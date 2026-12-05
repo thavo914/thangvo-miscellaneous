@@ -1,5 +1,5 @@
 # 🏃‍♂️ Hướng Dẫn Thực Hiện Các Bài Tập (Workout Guidelines)
-**Kế Hoạch Tập Luyện Marathon 15 Tuần**
+**Kế Hoạch Tập Luyện Half Marathon 8 Tuần**
 
 ## 🔥 Quy Trình Khởi Động & Hạ Nhiệt (Warm-Up & Cool-Down)
 
