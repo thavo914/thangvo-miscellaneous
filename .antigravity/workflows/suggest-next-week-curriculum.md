@@ -1,18 +1,18 @@
 ---
-description: Propose and preview a cohesive curriculum blueprint for the upcoming week BEFORE generating lessons with /generate-english-lesson. Integrates all user notes from week-<N>/notes/, enriches with complementary B1-B2 daily conversational and technical vocabulary, and maps them across the 5-day cycle.
+description: Propose and preview a cohesive curriculum blueprint for the upcoming week BEFORE generating lessons with /generate-weekly-ai-practice (or /generate-english-lesson). Integrates all user notes from week-<N>/notes/, pairs Everyday Communication + Analytical Reasoning every day, and applies the 3-Tier Anti-Translation Progression.
 ---
 
 # Workflow: /suggest-next-week-curriculum (or /propose-next-week-curriculum)
 
 > [!IMPORTANT]
 > **🎯 PRE-GENERATION CURRICULUM BLUEPRINT & ENRICHMENT ENGINE**
-> - **When to Run**: Run this workflow **BEFORE** invoking `/generate-english-lesson`.
-> - **Core Objective**: Analyze all user-supplied notes queued in `english/week-<N>/notes/`, synthesize two cohesive weekly topics (General Workplace & Technical Engineering), and **enrich the curriculum with complementary high-frequency B1–B2 daily expressions, collocations, and slot formulas** so that every day has a complete, balanced practice set.
-> - **Plain English & Functional Self-Explanation (CRITICAL)**: All proposed additions must strictly adhere to [english/AGENTS.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/english/AGENTS.md).
+> - **When to Run**: Run this workflow on the weekend **BEFORE** invoking `/generate-weekly-ai-practice` (or `/generate-english-lesson`).
+> - **Core Objective**: Analyze all user-supplied notes queued in `english/week-<N>/notes/`, design **5 unified daily AI practice sessions (45–60 mins/day, Text + Verbal)** where every day pairs **1 Everyday Communication Roleplay** + **1 Analytical & Reasoning Question**, and enrich the curriculum with complementary high-frequency B1–B2 expressions.
+> - **Plain English & Functional Self-Explanation (CRITICAL)**: All proposed additions must strictly adhere to [english/AGENTS.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/AGENTS.md).
 >   - Prioritize natural, high-frequency spoken English for daily workplace syncs, coffee talk, and engineering teamwork.
 >   - Strictly avoid show-off words (*utilize, facilitate, commence*), empty corporate buzzwords (*bring to the table, synergy, go above and beyond*), and stiff academic bloat.
 >   - Keep formulas breath-friendly (12–20 words on average).
->   - **Mandatory Sound-Block Chunking**: Apply the Keith Speaking Academy chunking framework ([chunk-text-and-lessons.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/.antigravity/workflows/chunk-text-and-lessons.md)) across all proposed lessons, transcripts, and formula drills.
+>   - **Mandatory Sound-Block Chunking & 3-Tier Anti-Translation Progression**: Apply [chunk-text-and-lessons.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/chunk-text-and-lessons.md) and [linearthinking.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/linearthinking.md) across all days: *Tier 1 (5–6 natural Vietnamese Quick-Fire drills)* ➔ *Tier 2 (English Keyword-Cue Dialogue, NO full Vietnamese & NO duplicates from Tier 1)* ➔ *Tier 3 (100% English Text/Verbal AI Roleplay + Analytical Sparring)*.
 > - **Git Rules**: Keep all generated files and proposals in the local working tree only. **Do not auto-commit or auto-push** without explicit user permission.
 
 ---
@@ -27,26 +27,21 @@ description: Propose and preview a cohesive curriculum blueprint for the upcomin
    - Open and read `english/week-<N>/notes/README.md`.
    - Read the individual `.md` note files inside `english/week-<N>/notes/` to grasp all target concepts, phrases, grammar rules, and idioms already submitted by the user.
 3. Check the Registry Anti-Duplication Guard:
-   - Review [english/lesson-registry.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/english/lesson-registry.md) for the **last 3 generated weeks** to ensure newly suggested topics, vocabulary, and formulas do not repeat recent material.
+   - Review [english/lesson-registry.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/lesson-registry.md) for the **last 3 generated weeks** to ensure newly suggested topics, vocabulary, and formulas do not repeat recent material.
 
 ---
 
-### Step 2: Thematic Clustering & Storyline Mapping (Define Weekly Story Arcs)
-Cluster the staged user notes into **2–3 practical, connected story arcs** aligned with the 5-day speed-reflex schedule in [weekly-exercise-schedule.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/.antigravity/workflows/weekly-exercise-schedule.md):
+### Step 2: Thematic Clustering & Dual-Mode Mapping (Everyday + Analytical)
+Cluster the staged user notes across **Day 1 – Day 5** so that **every single day** covers both communication muscles (usable seamlessly in **Text Chat OR Verbal Voice**):
 
-* **Story Arc 1 (Days 1–2: Daily Life, Commuting & Workplace Collaboration)**:
-  - Situations: Morning routines, coffee orders, negotiating earliest start times, equipment service logistics, accommodation policies, manager 1-on-1s.
-* **Story Arc 2 (Days 3–4: Technical Incidents, Triage & Client Empathy)**:
-  - Situations: Executive leadership changes, emergency safety sirens, device freezing up, customer de-escalation, hardware repairs, service add-ons.
-* **Story Arc 3 (Day 5: Milestone Celebrations, Leadership & Expansion)**:
-  - Situations: Annual Town Hall, record profitability, praising employee diligence, geographic expansion, MC stage handovers, applause cues.
-* **Day 6 (Milestone Assessment)**:
-  - 90-minute Written Proficiency Review Test (100 Points, 4 Parts).
+* **Part 1 — Everyday Communication (~20 mins/day)**: Casual life, errands, health/running, coffee banter, polite workplace requests, scheduling, and quick social reflexes.
+* **Part 2 — Analytical & Reasoning (~25 mins/day)**: Open-ended questions requiring **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example/Action`) — weighing options, diagnosing root causes, explaining decisions, and handling pushback ("What if...?").
+* **Topic Balance**: Aim for ~50% real-world daily life/personal decisions & ~50% practical Data Engineering/workplace trade-offs (anchored directly in `week-<N>/notes/`).
 
 ---
 
 ### Step 3: Curriculum Enrichment & Expansion
-The user's notes are Priority 1, but they may not cover all required slots for the full 5-day curriculum (e.g., Day 1 needs 3 grammar rules, 5 sentence templates, 5 collocations; Day 4 needs 3 tech grammar rules, 5 tech templates, 5 tech collocations).
+The user's notes are Priority 1, but they may not fill all 5–7 target phrase/chunk slots per day across the 5-day cycle.
 
 **Enrichment Guidelines**:
 1. **Fill Missing Gaps**: Propose complementary, high-yield words and expressions that naturally connect with the user's staged notes.
@@ -79,15 +74,15 @@ Present the proposal clearly using the standard blueprint format:
 
 ---
 
-## 📑 1. Weekly Mapping Overview
+## 📑 1. Weekly Mapping Overview (Unified Text + Verbal AI Practice | 45–60m/Day)
 
-| Day | Theme & Focus | User-Staged Notes (Priority 1) | Newly Suggested Additions (Enriched B1-B2) | Speaking / Roleplay Scenario |
+| Day | User-Staged Notes (Priority 1) | Enriched B1–B2 Chunks | Part 1: Everyday Roleplay (~20m) | Part 2: Analytical & Reasoning Question (~25m) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Day 1** | [General Grammar & Foundations] | • `[User Note 1]`<br>• `[User Note 2]` | • `[Suggested Collocation 1]`<br>• `[Suggested Template 1]` | **Daily Commentator**: [Scenario description] |
-| **Day 2** | [IELTS / Workplace Speaking] | • `[User Note 3]` | • `[Suggested Phrase 1]`<br>• `[Suggested Collocation 2]` | **ChatGPT Voice Mode**: [Roleplay scenario] |
-| **Day 3** | [Conversation Transcreation] | • `[User Note 4]`<br>• `[User Note 5]` | • `[Suggested Formula 1]` | **Vietnamese-to-English Dialogue**: [8-12 turn scenario] |
-| **Day 4** | [Tech Grammar & Slot Formulas] | • `[User Tech Note 1]`<br>• `[User Tech Note 2]` | • `[Suggested Tech Collocation 1]`<br>• `[Suggested Tech Template 1]` | **System Explanation Drill**: [Architecture scenario] |
-| **Day 5** | [Tech Transcreation & Simulation] | • `[User Tech Note 3]` | • `[Suggested Tech Phrase 1]` | **Devil's Advocate Challenge**: [Debate scenario] |
+| **Day 1** | • `[User Note 1]`<br>• `[User Note 2]` | • `[Chunk 1]` | [Everyday / Casual Workplace Scenario] | [Analytical / Trade-off Question] |
+| **Day 2** | • `[User Note 3]`<br>• `[User Note 4]` | • `[Chunk 2]` | [Everyday / Casual Workplace Scenario] | [Analytical / Trade-off Question] |
+| **Day 3** | • `[User Note 5]`<br>• `[User Note 6]` | • `[Chunk 3]` | [Everyday / Casual Workplace Scenario] | [Analytical / Trade-off Question] |
+| **Day 4** | • `[User Tech Note 1]`<br>• `[User Tech Note 2]` | • `[Tech Chunk 1]` | [Quick Tech/Office Sync Scenario] | [Engineering Trade-off / Root-Cause Question] |
+| **Day 5** | • `[User Tech Note 3]`<br>• `[User Note 4]` | • `[Tech Chunk 2]` | [Social / Wrap-up Scenario] | [Decision / Reflection Question] |
 
 ---
 
@@ -103,11 +98,11 @@ Present the proposal clearly using the standard blueprint format:
 
 ---
 
-## 🎙️ 3. Spoken Practice & Roleplay Plan
+## 🎙️💬 3. Unified AI Practice Preview (2-Line Inline Feedback Loop)
 
-* **Day 2 Speaking Reflex (60s Pitch / Voice Simulation)**: [Specific prompt]
-* **Day 3 Conversation Translation Context**: [Real-world Vietnamese dialogue synopsis]
-* **Day 5 Tech Negotiation / War Room Context**: [Real-world incident or architectural debate synopsis]
+* **How It Runs**: Every day works identically for **Text Chat OR Verbal Voice** with immediate 2-line feedback (`Fix` + `Native upgrade` with `/` chunks) after every turn.
+* **Sample Everyday Triggers**: [2 quick highlights from Days 1–5]
+* **Sample Analytical Pushbacks ("What if...?")**: [2 quick highlights from Days 1–5]
 ```
 
 ---
@@ -115,10 +110,10 @@ Present the proposal clearly using the standard blueprint format:
 ### Step 5: Present Summary to User & Handoff
 1. Display a concise executive summary in chat with a clickable link to `[curriculum-proposal.md](file:///...)`.
 2. Highlight:
-   - The two selected weekly topics.
    - Which staged notes are assigned to which days.
-   - The key newly suggested vocabulary and grammar items added for balance.
+   - The paired **Everyday Roleplay** + **Analytical Question** for each day.
+   - Any key newly suggested B1–B2 chunks added for balance.
 3. Solicit user feedback:
-   - Ask if the user wants to adjust any topic, swap words, or add more specific situations.
-   - Once approved, guide the user that they can run `/generate-english-lesson week-<N>` to produce the complete 5-day module files.
+   - Ask if the user wants to swap any topic, adjust difficulty, or add personal situations.
+   - Once approved, guide the user that they can run **`/generate-weekly-ai-practice week-<N>`** (recommended for the 45–60 min daily Text + Verbal AI format) or `/generate-english-lesson week-<N>`.
 4. **Remember Git Rules**: Keep all files in the working tree without committing or pushing.

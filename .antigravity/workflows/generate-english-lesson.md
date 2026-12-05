@@ -7,8 +7,8 @@ description: The core topic-agnostic project backbone of the English learning sy
 > [!IMPORTANT]
 > **⚓ CORE PROJECT BACKBONE (Story-Driven Speed Reflex Engine & Data Engineer Communication)**
 > - This workflow rule is the permanent structural engine for weekly lesson generation in this repository.
-> - **Daily Commitment (90–120 Mins/Day, Monday to Friday)**: Each day focuses 80% of its time on active speaking, quick-fire sentence construction, and AI Voice Mode simulation.
-> - **Single Consolidated Daily File**: Every day from Day 1 to Day 5 is contained in **1 single file** (`day<N>-speed-reflex.md`) to create a seamless, uninterrupted learning flow.
+> - **Daily Commitment (45–60 Mins/Day Core AI Practice, expandable to 90 Mins with extra drills)**: Aligned with the unified **Text + Verbal AI Practice** format ([generate-weekly-ai-practice.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/generate-weekly-ai-practice.md)). For the streamlined 45–60 min daily AI Text + Verbal pack (without the Day 6 written exam), prefer running `/generate-weekly-ai-practice`.
+> - **Single Consolidated Daily File**: Every day from Day 1 to Day 5 is contained in **1 single file** (`day<N>-speed-reflex.md`) covering **both Everyday Communication and Analytical/Reasoning Sparring** in a modality-agnostic flow (Text or Voice).
 > - **Story-Driven Narrative Journey**: Each week is organized around **2–3 connected real-life story arcs** (e.g. from planning a launch/migration, to handling system incidents, coordinating with teammates, reporting to leadership, celebrating milestones, and casual coffee banter). The notes from `english/week-<N>/notes/` serve as the narrative fabric and target formulas.
 > - **The 3-Second Rule**: Train involuntary spoken reflexes — hear/read a Vietnamese prompt and fire out natural B1-B2 spoken English within 3 seconds.
 > - **Day 6 Review Test (90 Mins / 100 Pts)**: A rigorous 4-part written milestone test validating mastery of collocations, Vietlish trap avoidance, sentence formulas, and contextual dialogue transcreation.
@@ -73,24 +73,33 @@ Each daily file contains a complete 4-block training engine taking 90–120 minu
   * **15-Second Rapid Mini-Story Drill**: 3–4 connected sentences combining today's chunks at natural speaking speed (following the 90/10 logic guard in [english/AGENTS.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/english/AGENTS.md)).
   * **Transcripts / Reference Sheets**: When generating listening or reading reference files, include a collapsible `🧱 Chunked Transcript` section with sound-block markers (`/`) and extracted reusable chunks.
 
-### Block 2: 3-Second Quick-Fire Reflex Drills ⚡ (35–45 Mins)
-* **15–20 Rapid Situational Prompts**:
-  * Format: Realistic Vietnamese prompt/thought $\longrightarrow$ Speak out native English in 3 seconds.
+### Block 2: Tier 1 — 3-Second Quick-Fire Reflex Drills ⚡ (15–20 Mins)
+* **6–10 Rapid Situational Prompts (Natural Vietnamese Only)**:
+  * Format: Natural, idiomatic Vietnamese thought $\longrightarrow$ Speak out native English Sound-Blocks in 3 seconds.
+  * **Anti-Literal Rule**: NEVER write unnatural Vietnamese wording (like *"sẽ đang bận"*) just to telegraph an English tense — keep the Vietnamese 100% natural so the learner thinks in context, not word-by-word translation.
   * Covering both **Daily Life** and **Data Engineering Workplace** scenarios.
   * Explicit **De-Vietlish Traps**: Highlight common mistranslations and explain why the native phrasing works better.
   * Collapsible model answers with alternative reflexes (Spoken reflex vs. Workplace reflex).
 
-### Block 3: Storyline Transcreation & Dialogue Breakdown 🎭 (20–25 Mins)
-* **Storyline Multi-turn Dialogue (10–14 Turns)**:
-  * Realistic conversational script between the learner and a coworker/client/lead.
-  * Active Vietnamese-to-English transcreation for learner's turns before checking answers.
-  * Nuance analysis of collocations and natural phrase choices.
+### Block 3: Tier 2 — Keyword-Cue Storyline Dialogue 🎭 (15–20 Mins — NO Full Vietnamese!)
+* **Storyline Multi-turn Dialogue (8–12 Turns)**:
+  * Realistic conversational script between the learner and a coworker/client/lead using **fresh situations** (*strictly DO NOT copy-paste or repeat sentences from Block 2*).
+  * **Keyword-Cue Format (Anti-Translation Guard)**: For all learner turns, provide **English Keyword Cues ONLY** in brackets (e.g., `[No way! / face value / Chloe in HR / give them up / hosting a workshop]`) — **NO full Vietnamese sentences**. This removes idea freeze while forcing direct English sentence assembly.
+  * Collapsible model answers + nuance analysis of collocations and natural phrase choices.
 
-### Block 4: ChatGPT Voice Mode Real-Time Simulation 🎙️ (25–35 Mins)
-* **ChatGPT Voice Mode Battle Prompt (<300 chars, <10 hyphens)**:
-  * A battle-tested system prompt for hands-free interactive conversation with ChatGPT Voice Mode on phone or PC.
-  * **Mission Objectives**: Specific speaking challenges (e.g. *"Must use at least 3 formulas from today"*, *"De-escalate the user before proposing a fix"*).
-* **Daily Reflection & Anki Logging**: Quick error table and flashcard logging.
+### Block 4: Tier 3 — Unified AI Interactive Practice (Text or Verbal | **24-Hour Staggered Relay: Day `D-1` Targets**) 🎙️💬 (45 Mins Total: Everyday + Analytical)
+Aligned with [generate-weekly-ai-practice.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/generate-weekly-ai-practice.md), every daily lesson uses the **24-Hour Staggered Relay Rule (`Day D-1 ➔ Day D`)** so Block 4 tests **yesterday's material** after sleep consolidation (active retrieval) rather than today's fresh notes:
+* **Stagger Mapping**:
+  * **Day 1 Block 4**: Tests **Week `<N-1>` Day 5** targets (read from `english/week-<N-1>/` if available; otherwise light warm-up).
+  * **Days 2–5 Block 4**: Tests **Day `D-1`** targets (e.g., Tuesday's Block 4 drills Monday's phrases).
+  * **Day 6 (Saturday)**: Includes a light 25-min Tier 3 closing prompt for **Day 5**'s targets before/instead of heavy writing.
+* **Mandatory 2-Line Inline Feedback Protocol**: Both prompts below work in Text Chat or Voice Mode and enforce `1. Fix` + `2. Native upgrade` (with `/` sound blocks), then immediately continue:
+* **Part 4A — Everyday Communication Roleplay (~20 Mins | 6–8 Turns)**:
+  * Ready-to-use AI prompt for a casual daily or workplace situation requiring at least **3 target phrases from Day `D-1`**.
+* **Part 4B — Analytical & Reasoning Sparring (~25 Mins | 5–6 Deep Turns)**:
+  * Open-ended question requiring analysis, trade-offs, or defending a decision using **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example/Action`) while recycling **Day `D-1`** concepts.
+  * Includes **3 Escalating Follow-Up Layers** (*Open Stance ➔ "What if...?" Pushback ➔ Final Decision*) and a collapsible 3-sentence model answer (Level 1 Clean S–V–O & Level 2 Polished).
+* **Daily Takeaways & Next-Week Seed Log**: Quick 3–5 row table to record errors and native upgrades to feed back into next week's `notes/`.
 
 ---
 
