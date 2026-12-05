@@ -10,7 +10,7 @@ description: Generate a 5-day weekly pack of unified Text + Verbal AI interactiv
 > - **Modality-Agnostic Design**: Every daily file is built as **one unified flow** so the learner can **type (text chat) OR speak (voice/dictation)** on any turn depending on convenience.
 > - **Dual Communication Coverage (MANDATORY EVERY DAY)**:
 >   1. **Everyday Communication (~20 mins)**: Natural daily life or casual workplace exchanges focusing on speed, short reflexes, and Sound-Block Chunks (`/`).
->   2. **Analytical & Reasoning Sparring (~25 mins)**: Open-ended questions requiring analysis, trade-offs, and structured reasoning using **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example/Action`).
+>   2. **Analytical & Reasoning Sparring (~25 mins)**: Open-ended questions requiring analysis, trade-offs, and structured reasoning using **Linearthinking + O-R-E-O** (*Opinion ➔ Reason/Trade-off ➔ Example ➔ Opinion/Outcome*) or **S-T-A-R** for workplace problem-solving.
 > - **3-Tier Anti-Translation Progression (CRITICAL)**: To prevent getting stuck translating in your head while avoiding idea freeze at B1–B2:
 >   1. **Tier 1 — Quick-Fire Warm-Up (5–6 prompts)**: Natural Vietnamese meaning cues (*strictly NO literal word-by-word tense telegraphing like "sẽ đang bận"*) → fire English Sound-Blocks in 3 seconds.
 >   2. **Tier 2 — Keyword-Cue Mini-Dialogue (4–6 turns)**: Learner's turns use **English Keyword Cues ONLY** (e.g., `[No way! / face value / Chloe in HR / give them up / hosting a workshop]`) — **strictly NO full Vietnamese sentences** and **NO copy-pasting sentences from Tier 1**.
@@ -94,12 +94,13 @@ Every daily file (`45–60 mins`) MUST follow this exact 4-block structure:
 
 ### Block 2: Tier 3B — Analytical & Reasoning Sparring 🧠 (~25 Mins | 5–6 Deep Turns — **Uses Yesterday's Day `D-1` Targets**)
 - **Core Thinking Question**: A realistic question requiring analysis, weighing trade-offs, root-cause reasoning, or defending a decision (e.g., *personal finance/habits, health/training, or Data Engineering trade-offs*).
-- **Linearthinking Guide (Before You Answer)**:
+- **Linearthinking + O-R-E-O Guide (Before You Answer)**:
   - **Specify (2-Second Split)**: 2–3 concrete angles to choose from so the learner never rambles.
-  - **3-Sentence Linear Axis**:
-    1. *Direct Answer:* 1 crisp `S - V - O` sentence.
-    2. *Reason / Trade-off:* 1–2 sentences using `because / so / on the other hand / instead of`.
-    3. *Concrete Example / Next Action:* 1 grounded sentence.
+  - **O-R-E-O Linear Axis**:
+    1. **O — Opinion (Direct Answer):** 1 crisp `S - V - O` sentence stating your clear stance.
+    2. **R — Reason / Trade-off:** 1–2 sentences using `because / so / on the other hand / instead of`.
+    3. **E — Example:** 1 grounded real-life or workplace example.
+    4. **O — Opinion / Outcome (Wrap-up):** 1 short closing sentence (*"So overall..."* / *"That's why I'd..."*).
 - **3 Escalating Sparring Layers**:
   - *Turn 1–2 (Core Stance):* Initial open-ended "Why / How" question.
   - *Turn 3–4 (Pushback / Trade-off):* Devil's advocate follow-up (*"What if [Constraint]?"* / *"Wouldn't that cause [Downside]?"*).
@@ -109,7 +110,7 @@ Every daily file (`45–60 mins`) MUST follow this exact 4-block structure:
   Act as [Thoughtful Colleague / Tech Lead / Coach]. Interview me on: [Analytical Topic]. I may reply in text or voice.
   Rules:
   - Ask 1 probing question at a time across 5–6 turns: start open, then challenge my reasoning with "What if..." trade-offs, and end by asking for my final call.
-  - Coach me to answer in Plain English using a linear flow (Direct Answer -> Reason/Trade-off -> Example/Action).
+  - Coach me to answer in Plain English using the **O-R-E-O** linear flow (Opinion -> Reason/Trade-off -> Example -> Outcome/Decision).
   - After EACH of my replies, ALWAYS give a 2-line mini-review before asking the next question:
     1. Fix: [Point out any logic jump, run-on sentence, or Vietlish error, or write "Clear & logical!"]
     2. Native upgrade: [1 crisp B1–B2 version split into short / sound blocks]

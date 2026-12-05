@@ -97,7 +97,7 @@ Aligned with [generate-weekly-ai-practice.md](file:///c:/Users/Admin/source/repo
 * **Part 4A — Everyday Communication Roleplay (~20 Mins | 6–8 Turns)**:
   * Ready-to-use AI prompt for a casual daily or workplace situation requiring at least **3 target phrases from Day `D-1`**.
 * **Part 4B — Analytical & Reasoning Sparring (~25 Mins | 5–6 Deep Turns)**:
-  * Open-ended question requiring analysis, trade-offs, or defending a decision using **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example/Action`) while recycling **Day `D-1`** concepts.
+  * Open-ended question requiring analysis, trade-offs, or defending a decision using **Linearthinking + O-R-E-O** (*Opinion ➔ Reason/Trade-off ➔ Example ➔ Outcome/Decision*) while recycling **Day `D-1`** concepts.
   * Includes **3 Escalating Follow-Up Layers** (*Open Stance ➔ "What if...?" Pushback ➔ Final Decision*) and a collapsible 3-sentence model answer (Level 1 Clean S–V–O & Level 2 Polished).
 * **Daily Takeaways & Next-Week Seed Log**: Quick 3–5 row table to record errors and native upgrades to feed back into next week's `notes/`.
 
