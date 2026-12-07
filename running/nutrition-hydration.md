@@ -7,15 +7,17 @@ Dinh dưỡng và bù nước (**hydration**) hợp lý là yếu tố then ch�
 ## 👤 Hồ Sơ Cá Nhân
 
 - **Chiều cao**: 1.64m (5'4")
-- **Cân nặng**: 61.5kg (135.6 lbs)
-- **Tuổi**: 32 tuổi
-- **BMI**: 22.9 (Mức bình thường)
-- **Mục tiêu Marathon**: Sub-4:30
+- **Cân nặng hiện tại**: **63 kg** (138.9 lbs) — **BMI**: **23.4** *(hơi nặng nề khi chạy)*
+- **Mục tiêu cân nặng (10 tuần)**: **59–60 kg** *(giảm chậm, an toàn ~0.3–0.4 kg/tuần để nhẹ bước và bảo toàn cơ bắp)*
+- **Tuổi**: 33 tuổi
+- **Mục tiêu**: **Sub-2:00 Half Marathon (10 tuần)**
 
-### **Nhu Cầu Calo Hàng Ngày**
-- **Ngày nghỉ (Rest Days)**: 1,800–2,000 calories
-- **Ngày tập (Training Days)**: 2,200–2,600 calories
-- **Ngày Long Run**: 2,400–2,800 calories
+### **Nhu Cầu Calo Hàng Ngày (Có Kiểm Soát Giảm Mỡ Nhẹ ~250–300 kcal)**
+- **Ngày nghỉ chạy (Thứ 3, Thứ 6, Chủ Nhật)**: **1,650–1,800 kcal** *(tập trung tạo thâm hụt nhẹ ở các ngày này, giữ đủ ~95–100 g Protein/ngày)*
+- **Ngày chạy Easy / Tempo (Thứ 2, Thứ 4, Thứ 5)**: **1,950–2,150 kcal** *(nạp đủ Carb quanh buổi chạy, không nhịn đói sau chạy)*
+- **Ngày Long Run (Thứ 7)**: **2,200–2,450 kcal** *(ưu tiên 100% phục hồi & bù glycogen — KHÔNG ép giảm cân ngày Long Run)*
+
+> ⚠️ **Quy tắc vàng khi giảm cân lúc tập Sub-2:00**: Chỉ tạo thâm hụt calo nhẹ ở các bữa ngoài giờ tập và ngày nghỉ chạy. Nếu **HRV** tụt liên tiếp < 45ms hoặc thấy mệt mỏi kéo dài → tạm dừng thâm hụt calo và ăn về mức duy trì ngay.
 
 ---
 
@@ -25,8 +27,8 @@ Dinh dưỡng và bù nước (**hydration**) hợp lý là yếu tố then ch�
 
 #### **Bài Tập Cường Độ Cao (Intervals / Tempo)**
 - **Thời điểm**: 1.5–2 giờ trước khi tập
-- **Carbohydrates**: 61–92 g (1–1.5 g/kg cho người 61.5kg)
-- **Protein**: 12–18 g (0.2–0.3 g/kg cho người 61.5kg)
+- **Carbohydrates**: 63–95 g (1–1.5 g/kg cho người 63kg)
+- **Protein**: 13–19 g (0.2–0.3 g/kg cho người 63kg)
 - **Chất béo (Fat)**: Tối thiểu (tránh đồ ăn nhiều dầu mỡ, khó tiêu)
 - **Hydration**: 500–750 ml nước
 
@@ -341,7 +343,7 @@ Dinh dưỡng và bù nước (**hydration**) hợp lý là yếu tố then ch�
 
 ---
 
-## 📊 Theo Dõi Dinh Dưỡng & Thực Đơn Mẫu (Cho Runner 61.5kg)
+## 📊 Theo Dõi Dinh Dưỡng & Thực Đơn Mẫu (Cho Runner 63kg)
 
 ### **Mục Tiêu Macro Hàng Ngày**
 - **Ngày Nghỉ (Rest Days)**: 1,800–2,000 cal *(Carbs: 180–225g | Protein: 74–98g | Fat: 60–67g)*
@@ -359,7 +361,7 @@ Dinh dưỡng và bù nước (**hydration**) hợp lý là yếu tố then ch�
 
 ---
 
-## 🏁 Kế Hoạch Dinh Dưỡng Tuần Race (Cho Runner 61.5kg)
+## 🏁 Kế Hoạch Dinh Dưỡng Tuần Race (Cho Runner 63kg)
 
 - **3 Ngày Trước Race (Carb Loading)**: 3,000–3,500 cal | **Carbs**: 615g (10 g/kg) | **Protein**: 98g | **Fat**: 67g
 - **2 Ngày Trước Race (Peak Carb Loading)**: 3,200–3,700 cal | **Carbs**: 615g (10 g/kg) | **Protein**: 98g | **Fat**: 67g
