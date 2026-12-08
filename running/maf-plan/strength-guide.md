@@ -64,6 +64,7 @@
 | **Bài 1** | [**Mini-Band Clamshell**](../cross-training/README.md#7-mini-band-clamshell) | Aolikes ❤️ **Đỏ (5 kg)** (trên gối) | 3 hiệp × 15 lần/bên | 30 giây | Cơ mông nhỡ & mông bé: Chống sụp hông 1 chân |
 | **Bài 2** | [**Banded Glute Bridge**](../cross-training/README.md#8-banded-glute-bridge) | Aolikes 💙 **Xanh dương (9 kg)** + S05 **50–60 lbs** | 3 hiệp × 12 lần | 40 giây | Cơ mông lớn & gân kheo: Lực duỗi hông đẩy người |
 | **Bài 3** | [**Banded Bent-Over Row**](../cross-training/README.md#6-banded-bent-over-row) | S05 **30–40 lbs** (giẫm chân + 2 tay cầm) | 3 hiệp × 12–15 lần | 40 giây | Lưng trên & xô: Mở ngực, thẳng lưng |
+| **Bài 4** *(+2p)* | **Calf Raise** (Kiễng gót chậm — thẳng gối & hơi chùng gối) | Không (**Bodyweight**) | 2 hiệp × 15 lần *(lên nhanh, hạ 3s)* | 30 giây | Bắp chân (**Calves/Soleus**) & gân Achilles: Chống đau ống đồng khi tăng pace |
 
 ---
 
@@ -100,17 +101,17 @@
 
 ---
 
-## 🔨 Giai Đoạn 2 — Build & Sharpening (Tuần 5–7): Tăng Kháng Lực & Duy Trì Độ Tươi
+## 🔨 Giai Đoạn 2 — Build & Sharpening (Tuần 5–9): Tăng Kháng Lực & Duy Trì Độ Tươi
 
-**Trọng tâm**: Nâng mức dây S05/Aolikes lên mức **Trung bình–Khá**, thêm nhịp **giữ tĩnh 2 giây (Time Under Tension)** ở đỉnh động tác, vẫn giữ cấu trúc 5 buổi sáng 20–30 phút không gây mỏi chân trước các buổi Tempo & Long Run 15–18 km.
+**Trọng tâm**: Nâng mức dây S05/Aolikes lên mức **Trung bình–Khá**, thêm nhịp **giữ tĩnh 2 giây (Time Under Tension)** ở đỉnh động tác, vẫn giữ cấu trúc 5 buổi sáng 20–30 phút không gây mỏi chân trước các buổi Tempo & Long Run 15–19 km.
 
 - **Thứ 2, 4, 5 (Ngày có chạy):** Dùng mức dây Tuần 3–4+ trong [bảng chọn dây](../cross-training/README.md) cho nhóm **Thân trên (Bơi: Xô/Vai, Push-up) & Core**.
 - **Thứ 3 & Thứ 6 (Ngày Rest chạy):** Nâng mini-band Aolikes lên **Xanh lá (13.6 kg)** hoặc **Đen (18 kg)** cho **Glute Bridge** / **Clamshell**; S05 lên **40–60 lbs** cho **Bent-Over Row** và **70–80 lbs** cho **Glute Bridge**.
-- **Tuần 7 (Sharpening):** Giảm từ **3 hiệp xuống 2 hiệp** cho các bài chân/hông ở Thứ 3 & Thứ 6 để chân đạt độ bùng nổ tốt nhất chuẩn bị vào Tuần 8.
+- **Tuần 8–9 (Recovery & Sharpening):** Giảm từ **3 hiệp xuống 2 hiệp** cho các bài chân/hông ở Thứ 3 & Thứ 6 để chân đạt độ bùng nổ tốt nhất chuẩn bị vào Tuần 10.
 
 ---
 
-## 🎯 Giai Đoạn 3 — Taper & Race Week (Tuần 8): Giữ Cảm Giác Nhẹ Nhàng
+## 🎯 Giai Đoạn 3 — Taper & Race Week (Tuần 10): Giữ Cảm Giác Nhẹ Nhàng
 
 **Trọng tâm**: Duy trì độ linh hoạt khớp vai/hông, **không tích lũy mệt mỏi cơ bắp** trước ngày chạy **Half Marathon 21.1 km**.
 
@@ -127,7 +128,7 @@
 | 2 | **Lats & Upper Back (Xô & Lưng trên)** | Tạo lực kéo nước khi bơi & mở ngực giữ thẳng lưng khi chạy |
 | 3 | **Hip flexors (Cơ gấp hông - Psoas)** | Giữ tư thế chạy + nhấc gối duy trì guồng chân cao |
 | 4 | **Core (Chống xoay)** | Khóa trục thân vững vàng ở km 15–21 |
-| 5 | **Rotator Cuff & Shoulders (Chóp xoay vai)** | Phòng chấn thương vai khi bơi sải |
+| 5 | **Calves / Soleus & Rotator Cuff** | Bảo vệ gân Achilles khi chạy pace 5:40/km & bảo vệ vai khi bơi |
 
 ---
 
@@ -136,4 +137,4 @@
 - Tập **squat** hoặc **deadlift** tạ nặng hai chân (tốn quá nhiều năng lượng phục hồi, không cần thiết).
 - Tập tới ngưỡng thất bại (**training to failure** — luôn dừng trước 2 **reps** / **RIR 2**).
 - Tập bài chân/hông nặng vào ngày có **Long Run** (Thứ Bảy luôn nghỉ bổ trợ).
-- Thử bất kỳ động tác mới nào trong **Tuần 8 (Taper & Race Week)**.
+- Thử bất kỳ động tác mới nào trong **Tuần 10 (Taper & Race Week)**.
