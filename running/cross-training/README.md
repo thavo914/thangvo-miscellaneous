@@ -170,13 +170,13 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 ## 10. Banded Pallof Press
 ![Banded Pallof Press](./Banded%20Pallof%20Press.gif)
 
-- **Dụng cụ**: Dây ngũ sắc neo cố định **ngang tầm ngực**.
+- **Dụng cụ**: Dây ngũ sắc **S05 (20–40 lbs)** neo cố định **ngang tầm ngực** + **1 tay cầm**.
 - **Nhóm cơ & Mục tiêu**: Core sâu & cơ chéo bụng (**anti-rotation**) — giữ thân người ổn định, không bị vặn xoắn thừa khi chạy và xoay hông có kiểm soát khi bơi.
 - **Cách thực hiện**:
-  1. Đứng **vuông góc** (ngang thân) với điểm neo, bước ngang ra xa cho dây căng vừa phải. Hai chân rộng bằng vai, gối hơi chùng.
-  2. Hai tay đan vào nhau nắm đầu dây đặt sát giữa ngực.
-  3. Siết chặt bụng và mông, đẩy thẳng hai tay ra phía trước ngực, **giữ 2 giây** sao cho dây không kéo xoay thân người về phía điểm neo, rồi thu tay về ngực. Đổi bên.
-- **Lỗi cần tránh**: Xoay vai hoặc vặn hông theo lực kéo của dây; nhún vai lên cao.
+  1. **Đứng ngang (vuông góc 90° với điểm neo)** — vai hướng thẳng vào cửa/cột neo. Bước ngang ra xa cho đến khi dây căng mạnh sang một bên ngay từ lúc chưa đẩy tay. *(Mẹo tăng cảm nhận: khép hai chân hẹp hơn vai hoặc quỳ 1 gối xuống sàn).*
+  2. Hai tay đan vào nhau nắm tay cầm, kéo đặt sát giữa xương ức.
+  3. Siết chặt bụng và mông, đẩy thẳng hai tay ra phía trước mặt (vuông góc với đường dây), **thở mạnh hết hơi qua miệng ("xìiii...") và giữ cứng 3–5 giây** không để tay bị kéo lệch về phía cửa, rồi thu tay về ngực. Đổi bên.
+- **Lỗi cần tránh**: Đứng đối diện điểm neo (sai hướng lực); dây quá chùng; nín thở hoặc để tay bị kéo lệch khỏi trục giữa ngực.
 
 ---
 
