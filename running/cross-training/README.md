@@ -19,7 +19,6 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 | **Banded Standing Row** | Neo khe cửa ngang ngực + 2 tay cầm | **30 lbs** (~13.5 kg) | **40–50 lbs** (~18–22.5 kg) | Chọn mức kéo được 12–15 lần mà 2 lần cuối hơi mỏi |
 | **Banded Bent-Over Row** | Giẫm 2 chân lên giữa dây + 2 tay cầm | **30–40 lbs** (~13.5–18 kg) | **50–60 lbs** (~22.5–27 kg) | Dây 1,2 m khi giẫm 2 chân sẽ căng nhanh hơn, nên thử 30 lbs trước |
 | **Banded Side Bend** | Giẫm 1 chân lên 1 đầu dây + **1 tay cầm** | **30–40 lbs** (~13.5–18 kg) | **40–60 lbs** (~18–27 kg) | Biên độ ngắn nên cần dây khá nặng mới cảm nhận rõ cơ chéo bụng |
-| **Banded Glute Bridge** | Vắt ngang nếp gấp hông, 2 tay giữ 2 đầu xuống sàn | **50–60 lbs** (~22.5–27 kg) | **70–80 lbs** (hoặc kẹp 2 dây) | Cơ mông khỏe & biên độ ngắn → dùng dây nặng nhất |
 
 ### 2. Bộ 6 Dây Mini-Band Aolikes A-3601 (25 × 5 cm, chu vi 50 cm)
 
@@ -28,7 +27,6 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 | **Khởi động Bước ngang** *(Lateral Walk)* | Trên gối *(hoặc cổ chân)* | 🩷 **Hồng (3 kg)** *(cổ chân)* hoặc ❤️ **Đỏ (5 kg)** *(trên gối)* | ❤️ **Đỏ (5 kg)** → 💙 **Xanh dương (9 kg)** | Làm nóng khớp hông & mông nhỡ — không cần dây nặng |
 | **Supine Psoas March** | Móc qua **2 lòng bàn chân** | 🩷 **Hồng (3 kg)** *(hoặc ❤️ **Đỏ 5 kg**)* | ❤️ **Đỏ (5 kg)** → 💙 **Xanh dương (9 kg)** | Đòn bẩy dài, bắt đầu nhẹ để lưng dưới không bị võng |
 | **Mini-Band Clamshell** | Ngay **trên đầu gối** | ❤️ **Đỏ (5 kg)** *(hoặc 💙 **Xanh dương 9 kg**)* | 💙 **Xanh dương (9 kg)** → 💚 **Xanh lá (13.6 kg)** | Nếu 12–15 lần chưa thấy nóng mông ngoài → lên Xanh dương |
-| **Banded Glute Bridge** | Trên đầu gối *(kết hợp S05 ngang hông)* | 💙 **Xanh dương (9 kg)** | 💚 **Xanh lá (13.6 kg)** → 🖤 **Đen (18 kg)** | Đủ lực để chủ động tách nhẹ 2 gối khi đẩy hông |
 
 ---
 
@@ -39,11 +37,12 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 | **Khởi động & Vai** | [Band Pull-Apart](#1-band-pull-apart) | Dây ngũ sắc nhẹ | Kích hoạt lưng trên, mở ngực |
 | | [Scapular Push-Up](#2-scapular-push-up) | Bodyweight | Ổn định bả vai, hỗ trợ chống đẩy & bơi |
 | | [Banded Face Pull](#3-banded-face-pull) | Dây ngũ sắc (neo ngang ngực) | Bảo vệ chóp xoay vai khi bơi |
+| | [Push-Up (Chuẩn Trục & Hạ Chậm 3s)](#13-push-up-chuẩn-trục--hạ-chậm-3-giây) | Bodyweight | Ngực, vai trước, tay sau & khóa trục thân |
 | **Lưng & Xô (Bơi + Tư thế chạy)** | [Banded Straight-Arm Pulldown](#4-banded-straight-arm-pulldown) | Dây ngũ sắc (neo ngang ngực) | Mô phỏng kéo nước bơi sải (cơ xô) |
 | | [Banded Standing Row](#5-banded-standing-row) | Dây ngũ sắc (neo ngang ngực) | Lưng giữa, giữ thẳng lưng khi chạy mệt |
 | | [Banded Bent-Over Row](#6-banded-bent-over-row) | Dây ngũ sắc (giẫm dưới chân) | Lưng trên & xô, mở ngực |
 | **Hông, Mông & Gập Hông (Chạy)** | [Mini-Band Clamshell](#7-mini-band-clamshell) | Mini-band | Cơ mông nhỡ, chống sụp hông 1 chân |
-| | [Banded Glute Bridge](#8-banded-glute-bridge) | Mini-band + Dây ngũ sắc | Cơ mông lớn & gân kheo, tạo lực đẩy |
+| | [Single-Leg Glute Bridge](#8-single-leg-glute-bridge) | Bodyweight | Cơ mông lớn, gân kheo & khóa hông 1 trụ |
 | | [Supine Psoas March](#9-supine-psoas-march) | Mini-band | Cơ gập hông sâu (Psoas), giữ guồng chân |
 | **Core & Chống Xoay** | [Banded Pallof Press](#10-banded-pallof-press) | Dây ngũ sắc (neo ngang ngực) | Khóa trục thân, chống xoay khi chạy & bơi |
 | | [Banded Side Bend](#11-banded-side-bend) | Dây ngũ sắc (giẫm 1 đầu) | Cơ chéo bụng & vuông thắt lưng |
@@ -142,16 +141,16 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 
 ---
 
-## 8. Banded Glute Bridge
-![Banded Glute Bridge](./Banded%20Glute%20Bridge.gif)
+## 8. Single-Leg Glute Bridge
+![Single-Leg Glute Bridge](./Single-Leg%20Glute%20Bridge.gif)
 
-- **Dụng cụ**: Mini-band đặt trên gối + Dây ngũ sắc đặt ngang nếp gấp hông (hoặc chỉ dùng Mini-band).
-- **Nhóm cơ & Mục tiêu**: Cơ mông lớn & gân kheo — tạo lực duỗi hông đẩy cơ thể về trước khi chạy.
+- **Dụng cụ**: Không cần dụng cụ (**Bodyweight**).
+- **Nhóm cơ & Mục tiêu**: Cơ mông lớn, gân kheo & ổn định khóa hông trên 1 trụ — tạo lực duỗi hông đẩy người về trước và chống sụp/lệch hông khi chạy.
 - **Cách thực hiện**:
-  1. Nằm ngửa, hai gối gập, bàn chân đặt phẳng trên sàn rộng bằng vai (cách mông khoảng 1 gang tay). Đẩy nhẹ hai gối ra ngoài để tạo lực căng lên mini-band.
-  2. Nếu dùng dây ngũ sắc: luồn dây qua ngang hông và dùng hai tay giữ chặt hai đầu dây xuống sàn.
-  3. Nhấn gót chân xuống sàn, đẩy hông lên cao đến khi vai – hông – gối tạo thành một đường thẳng. Siết chặt mông 1–2 giây rồi hạ xuống chậm.
-- **Lỗi cần tránh**: Ưỡn quá mức làm đau thắt lưng; để hai đầu gối chụm vào nhau khi đẩy lên.
+  1. Nằm ngửa, hai gối gập, bàn chân đặt phẳng trên sàn rộng bằng vai (cách mông khoảng 1 gang tay).
+  2. Duỗi thẳng 1 chân lên cao (hoặc gác mắt cá chân đó lên gối chân trụ), giữ hai đùi song song hoặc hông cân bằng tuyệt đối.
+  3. Nhấn gót chân trụ xuống sàn, đẩy hông lên cao đến khi vai – hông – gối chân trụ tạo thành một đường thẳng. Siết chặt mông 1–2 giây rồi hạ xuống chậm; tập đủ số lần rồi đổi bên.
+- **Lỗi cần tránh**: Xoay/nghiêng khung chậu sang một bên; ưỡn thắt lưng quá mức để đẩy hông cao.
 
 ---
 
@@ -204,3 +203,16 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Siết chặt bụng và mông, nhấc chậm một tay lên **chạm nhẹ vào vai đối diện**, đặt xuống sàn rồi đổi tay.
   3. Giữ hai bên hông phẳng song song với mặt sàn xuyên suốt bài tập.
 - **Lỗi cần tránh**: Lắc hoặc xoay hông sang hai bên mỗi khi nhấc tay; làm quá nhanh mất kiểm soát.
+
+---
+
+## 13. Push-Up (Chuẩn Trục & Hạ Chậm 3 Giây)
+![Push-Up](./Push-Up.gif)
+
+- **Dụng cụ**: Bodyweight.
+- **Nhóm cơ & Mục tiêu**: Ngực, vai trước, tay sau & cơ core giữ trục thân — hỗ trợ lực đẩy/kéo nước khi bơi và giữ tư thế thân trên vững vàng khi chạy.
+- **Cách thực hiện**:
+  1. Vào tư thế **Plank cao**, hai tay đặt rộng hơn vai một chút, ngón tay xòe bám sàn. Siết chặt bụng và mông để **đầu – vai – hông – gót chân tạo thành một đường thẳng**.
+  2. Gập khuỷu tay khép góc **~45° so với thân người** (hình mũi tên `^`, **không banh ngang 90°**), **hạ chậm 3 giây** (đếm nhẩm 1 – 2 – 3) đến khi ngực gần chạm sàn. *(Với buổi Thứ 2 chuẩn trục thông thường, hạ kiểm soát 1–2 giây).*
+  3. Giữ nguyên trục thân thẳng (không võng lưng), đẩy mạnh lòng bàn tay xuống sàn để nâng người về vị trí ban đầu.
+- **Lỗi cần tránh**: Banh khuỷu tay ngang 90° dễ đau khớp vai; võng thắt lưng hoặc chổng mông lên trước khi đẩy.

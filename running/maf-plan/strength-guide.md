@@ -51,7 +51,7 @@
 |--------------------|-------------|----------------------------|-------------------------|----------------|--------------------------|
 | **Khởi động** (3p) | Xoay cổ tay/vai + [**Band Pull-Apart**](../cross-training/README.md#1-band-pull-apart) | S05 **10 lbs** | 1 hiệp × 12 lần | 0 giây | Làm nóng vai & lưng trên |
 | **Bài 1** | [**Banded Straight-Arm Pulldown**](../cross-training/README.md#4-banded-straight-arm-pulldown) | S05 **20–30 lbs** (neo cửa + 2 tay cầm) | 3 hiệp × 12–15 lần | 40 giây | Cơ xô: Mô phỏng kéo nước bơi sải |
-| **Bài 2** | **Push-Up** (Hít đất chuẩn trục) | Không (**Bodyweight**) | 3 hiệp × 10–15 lần | 45 giây | Ngực, vai trước & tay sau: Giữ thăng bằng thân trên |
+| **Bài 2** | [**Push-Up**](../cross-training/README.md#13-push-up-chuẩn-trục--hạ-chậm-3-giây) (Hít đất chuẩn trục) | Không (**Bodyweight**) | 3 hiệp × 10–15 lần | 45 giây | Ngực, vai trước & tay sau: Giữ thăng bằng thân trên |
 | **Bài 3** | [**Banded Face Pull**](../cross-training/README.md#3-banded-face-pull) | S05 **10–20 lbs** (neo cửa ngang ngực + 2 tay cầm) | 3 hiệp × 12–15 lần | 30 giây | Chóp xoay vai & vai sau: Chống chấn thương vai khi bơi |
 
 ---
@@ -62,7 +62,7 @@
 |--------------------|-------------|----------------------------|-------------------------|----------------|--------------------------|
 | **Khởi động** (3p) | Xoay khớp hông + Bước ngang nhẹ | Aolikes 🩷 **Hồng (3 kg)** / ❤️ **Đỏ (5 kg)** | 1 hiệp × 10 bước/bên | 0 giây | Làm nóng khớp hông & mông nhỡ |
 | **Bài 1** | [**Mini-Band Clamshell**](../cross-training/README.md#7-mini-band-clamshell) | Aolikes ❤️ **Đỏ (5 kg)** (trên gối) | 3 hiệp × 15 lần/bên | 30 giây | Cơ mông nhỡ & mông bé: Chống sụp hông 1 chân |
-| **Bài 2** | [**Banded Glute Bridge**](../cross-training/README.md#8-banded-glute-bridge) | Aolikes 💙 **Xanh dương (9 kg)** + S05 **50–60 lbs** | 3 hiệp × 12 lần | 40 giây | Cơ mông lớn & gân kheo: Lực duỗi hông đẩy người |
+| **Bài 2** | [**Single-Leg Glute Bridge**](../cross-training/README.md#8-single-leg-glute-bridge) | Không (**Bodyweight**) | 3 hiệp × 8–10 lần/bên | 40 giây | Cơ mông lớn, gân kheo & khóa hông 1 trụ: Lực duỗi hông đẩy người |
 | **Bài 3** | [**Banded Bent-Over Row**](../cross-training/README.md#6-banded-bent-over-row) | S05 **30–40 lbs** (giẫm chân + 2 tay cầm) | 3 hiệp × 12–15 lần | 40 giây | Lưng trên & xô: Mở ngực, thẳng lưng |
 | **Bài 4** *(+2p)* | **Calf Raise** (Kiễng gót chậm — thẳng gối & hơi chùng gối) | Không (**Bodyweight**) | 2 hiệp × 15 lần *(lên nhanh, hạ 3s)* | 30 giây | Bắp chân (**Calves/Soleus**) & gân Achilles: Chống đau ống đồng khi tăng pace |
 
@@ -73,7 +73,7 @@
 | Giai đoạn / Thứ tự | Tên bài tập | Dụng cụ (Mức dây Tuần 1–2) | Số hiệp × Số lần (Reps) | Thời gian nghỉ | Nhóm cơ chính & Mục tiêu |
 |--------------------|-------------|----------------------------|-------------------------|----------------|--------------------------|
 | **Khởi động** (3p) | Xoay cổ tay + [**Scapular Push-up**](../cross-training/README.md#2-scapular-push-up) + Xoay hông | Bodyweight | 1 hiệp × 10–12 lần | 0 giây | Kích hoạt bả vai & khớp hông |
-| **Bài 1** | **Push-Up** (hạ chậm 3 giây) | Không (**Bodyweight**) | 3 hiệp × 10–12 lần | 45 giây | Kiểm soát bả vai & sức bền thân trên |
+| **Bài 1** | [**Push-Up**](../cross-training/README.md#13-push-up-chuẩn-trục--hạ-chậm-3-giây) (hạ chậm 3 giây) | Không (**Bodyweight**) | 3 hiệp × 10–12 lần | 45 giây | Kiểm soát bả vai & sức bền thân trên |
 | **Bài 2** | [**Supine Psoas March**](../cross-training/README.md#9-supine-psoas-march) | Aolikes 🩷 **Hồng (3 kg)** / ❤️ **Đỏ (5 kg)** (móc bàn chân) | 3 hiệp × 10 lần/chân | 40 giây | Cơ gập hông sâu (**Psoas**): Nhấc gối nhanh, giữ guồng chân |
 | **Bài 3** | [**Banded Pallof Press**](../cross-training/README.md#10-banded-pallof-press) | S05 **20 lbs** (neo ngang ngực + 1 tay cầm) | 3 hiệp × 10–12 lần/bên | 30 giây | Core chống xoay: Giữ trục thân vững khi chạy & bơi |
 
@@ -106,7 +106,7 @@
 **Trọng tâm**: Nâng mức dây S05/Aolikes lên mức **Trung bình–Khá**, thêm nhịp **giữ tĩnh 2 giây (Time Under Tension)** ở đỉnh động tác, vẫn giữ cấu trúc 5 buổi sáng 20–30 phút không gây mỏi chân trước các buổi Tempo & Long Run 15–19 km.
 
 - **Thứ 2, 4, 5 (Ngày có chạy):** Dùng mức dây Tuần 3–4+ trong [bảng chọn dây](../cross-training/README.md) cho nhóm **Thân trên (Bơi: Xô/Vai, Push-up) & Core**.
-- **Thứ 3 & Thứ 6 (Ngày Rest chạy):** Nâng mini-band Aolikes lên **Xanh lá (13.6 kg)** hoặc **Đen (18 kg)** cho **Glute Bridge** / **Clamshell**; S05 lên **40–60 lbs** cho **Bent-Over Row** và **70–80 lbs** cho **Glute Bridge**.
+- **Thứ 3 & Thứ 6 (Ngày Rest chạy):** Nâng mini-band Aolikes lên **Xanh lá (13.6 kg)** hoặc **Đen (18 kg)** cho **Clamshell**; S05 lên **40–60 lbs** cho **Bent-Over Row**; tăng **Single-Leg Glute Bridge** lên **10–12 lần/bên** (giữ đỉnh 2 giây).
 - **Tuần 8–9 (Recovery & Sharpening):** Giảm từ **3 hiệp xuống 2 hiệp** cho các bài chân/hông ở Thứ 3 & Thứ 6 để chân đạt độ bùng nổ tốt nhất chuẩn bị vào Tuần 10.
 
 ---
