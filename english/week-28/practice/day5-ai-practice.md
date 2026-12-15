@@ -1,15 +1,22 @@
 # 🎙️💬 Week 28 — Day 5: Wellness Pitches, Credentials & Transit Disruptions (Unified Text + Verbal)
 
-> **Today's New Targets (Block 0)**: `find yourself struggling to get out of bed`, `Does it feel hard to do your everyday tasks?`, `If you answered yes..., ... are here to help`, `head therapist` vs `Head of`, `world-famous / the success he has had`, `was recently featured in / from 8 am until 8 pm`, `10% off your first appointment`, `Attention, all / on your way to / This is... speaking`, `conductor / shut down due to a recent landslide`, `clear the track / take around two hours`, `unforeseen circumstance / in 15 minutes`, `complimentary`, `get charged a fare`  
+> **Roadmap Phase**: Phase 1 – Week 1/12 (*Error Cleanup & Connecting Ideas*) | **Error-Log Focus**: `E1 (Verb Patterns)` & `E3 (Past Tense & must've + V3)` — see [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md)  
+> **Today's New Targets (Block 2A)**: `find yourself struggling to get out of bed`, `Does it feel hard to do your everyday tasks?`, `If you answered yes..., ... are here to help`, `head therapist` vs `Head of`, `world-famous / the success he has had`, `was recently featured in / from 8 am until 8 pm`, `10% off your first appointment`, `Attention, all / on your way to / This is... speaking`, `conductor / shut down due to a recent landslide`, `clear the track / take around two hours`, `unforeseen circumstance / in 15 minutes`, `complimentary`, `get charged a fare`  
 > **🔥 Mandatory `that` Focus**: Required Subject `that` (`a book **that** discusses...`) vs. Dropped Object `that` (`the success [Ø] he has had`)  
-> **Today's Tier 3 AI Stagger (Blocks 1 & 2)**: **Day 4 Review** (*Keynote Speaker Backs Out, Rescheduling, Causatives & Backup Plans*)  
-> **Estimated Time**: 45–60 mins | **Mode**: Text Chat or Voice (Gemini Live / ChatGPT Voice)
+> **Today's Tier 3A Stagger (Block 2B)**: **Day 4 Review** (*Keynote Speaker Backs Out, Rescheduling, Causatives & Backup Plans*)  
+> **Estimated Time**: **50 mins** (`Error Warm-up 2m` ➔ `Active Reflex 15m` ➔ `Vocab Switching 15m` ➔ `Linearthinking Speaking 15m` ➔ `Error Log Wrap-up 3m` | *Shadowing separate*)
 
 ---
 
-## 🧱 Block 0: Target Bank, Quick-Fire & Keyword-Cue Bridge (10 Mins — Today's New Material)
+## 🛠️ Block 1: Error Warm-up (2 Mins)
 
-### 0A. Target Bank & Sound-Block Warm-Up
+Speak **2 fresh sentences aloud** fixing yesterday's logged slips in [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md).
+
+---
+
+## ☕ Block 2: Active Reflex — Target Bank & Tier 3A Roleplay (15 Mins)
+
+### 2A. Target Bank, Quick-Fire & Keyword-Cue Bridge (5 Mins — Today's New Material)
 Read each chunk aloud as one smooth breath unit (`/`):
 
 1. **`Do you find yourself` / `struggling to get out of bed?`** & **`If you answered yes to these questions, ... are here to help.`**
@@ -90,7 +97,7 @@ Read each chunk aloud as one smooth breath unit (`/`):
 
 ---
 
-## ☕ Block 1: Tier 3A — Everyday Communication Roleplay (~20 Mins | 6–8 Turns)
+### 2B. Tier 3A — Everyday Communication Roleplay (10 Mins | 5–6 Turns)
 > **24h Stagger Anchor (Day 4 Targets)**: `got a call`, `give the farewell speech`, `had [something] pop up`, `would, however, still like to`, `we thought... would back out, didn't we?`, `I DID have some idea`, `around the time of / should've had a backup plan`, `worth trying / worth a shot`, `move the schedule / have [X] be earlier / get [the CEO] to give...`, `so relieved / work out`, `update the schedule to reflect the changes / no disappointment`
 
 - **Scenario**: Crisis huddle with your coworker 2 days before the company conference: your keynote speaker just called to cancel the closing speech because a business trip popped up.
@@ -111,8 +118,46 @@ Start now by asking how my call with Alex went.
 
 ---
 
-## 🧠 Block 2: Tier 3B — Analytical & Reasoning Sparring (~25 Mins | 5–6 Deep Turns)
-> **24h Stagger Anchor (Day 4)**: Why Teams Skip Backup Plans Until a Crisis Hits
+## 🔄 Block 3: Vocab Switching — B2–C1 ↔ Daily Plain English (15 Mins)
+
+### 3A. Today's Switching Bank
+| B2–C1 Term | Plain-English Meaning | Everyday B1 Fallbacks | Chunked Example (`/`) |
+| :--- | :--- | :--- | :--- |
+| **`unforeseen circumstance`** *(B2–C1)* | Unexpected problem nobody planned for (*tình huống bất ngờ*) | `unexpected issue`, `surprise problem`, `something that came up` | *"Due to this unforeseen circumstance, / we're heading back in 15 minutes."* |
+| **`complimentary`** *(B2)* | Free as a polite perk (*miễn phí tri ân*) | `free`, `on the house`, `at no extra cost` | *"You may have a complimentary coffee / while you wait."* |
+| **`soaring out of control`** *(B2–C1)* | Rising fast past limits (*tăng phi mã mất kiểm soát*) | `going through the roof`, `jumping way too fast`, `spiking` | *"Our cloud bills / have been soaring out of control / lately."* |
+
+### 3B. Two-Way Switching Drill
+**Direction 1 — Downshift (B2–C1 ➔ Everyday B1)**
+1. *"Due to an **unforeseen circumstance**, the 3 PM deploy is pushed to tomorrow."*
+2. *"The hotel gave us **complimentary** breakfast after the delay."*
+3. *"Our compute costs are **soaring out of control** this month."*
+
+**Direction 2 — Upgrade (Everyday B1 ➔ Workplace B2–C1)**
+1. *"Because of an **unexpected issue**, we need to roll back the release."*
+2. *"They offered **free** coffee while we waited for the bus."*
+3. *"Our BigQuery spend has been **going through the roof** since Monday."*
+
+<details>
+<summary>✅ Model Answers (Block 3)</summary>
+
+**Downshift (Daily B1)**:
+1. *"Because of an **unexpected issue**, / the 3 PM deploy is pushed to tomorrow."*
+2. *"The hotel gave us **free** breakfast (**breakfast on the house**) / after the delay."*
+3. *"Our compute costs are **going through the roof** (**spiking**) / this month."*
+
+**Upgrade (Workplace B2–C1)**:
+1. *"Due to an **unforeseen circumstance**, / we need to roll back the release."*
+2. *"They offered **complimentary** coffee / while we waited for the bus."*
+3. *"Our BigQuery spend has been **soaring out of control** / since Monday."*
+
+</details>
+
+---
+
+## 🧠 Block 4: Linearthinking Speaking & Sparring (15 Mins | 60–90s Recording + 4–5 Turns)
+> **Must-Use Injection (Force 2–3 right now!)**: `unforeseen circumstance` (or `unexpected issue`) • `should've had a backup plan` • `reflect the changes`
+> **👉 First**: Record a **60–90s spoken answer** using O-R-E-O and replay ONCE to catch `E1–E4` slips before starting AI sparring!
 
 - **Core Thinking Question**: *"Why do engineering and event teams often wait until a crisis hits to wish 'we should have had a backup plan,' and how do you decide which risks actually deserve a contingency plan?"*
 - **Linearthinking + O-R-E-O Guide**:
@@ -143,9 +188,11 @@ Start with Question 1 now.
 
 ---
 
-## 📝 Block 3: Daily Takeaways & Next-Week Seed Log (5–10 Mins)
+## 📝 Block 5: Error Log Wrap-up (3 Mins)
 
-| My Original Sentence | Better Native Version (`/`) | Key Takeaway / `that` Trap to Avoid |
+Log 2–3 slips you caught today (especially from Block 4 playback) and copy them into [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md):
+
+| What I Said (❌) | Natural Fix (`/`) (✅) | Error Group (`E1–E4` / `that`) |
 |---|---|---|
 | | | |
 | | | |

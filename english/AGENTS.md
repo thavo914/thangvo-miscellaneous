@@ -130,3 +130,17 @@ Whenever the user completes a practice exercise, multi-turn role-play, daily spe
   2. **Performance Evaluation**: Clear strengths, strict score/assessment, and recurring grammar, preposition, or collocation traps observed.
   3. **Targeted 3-Minute Chunking Fix Drill**: 3–5 sound-block sentences (`/`) designed specifically to correct the mistakes made during that session.
 
+---
+
+## 9. 12-Week B2 Roadmap, Error Log & 50-Minute Active-Output Flow
+Whenever generating weekly proposals (`/suggest-next-week-curriculum`), daily AI practice packs (`/generate-weekly-ai-practice`), or coaching sessions:
+- **Source of Truth**: Always read [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) (for the active Phase) and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md) (for `🔴 Active` foundation errors to drill).
+- **Mandatory 50-Minute Block Order (Prime → Practice → Produce)**:
+  1. **Error Warm-up (2m)**: 2 spoken sentences fixing yesterday's `error-log.md` slips.
+  2. **Active Reflex (15m)**: English Daily (quick Level 1 → Level 3, 100% English 24h staggered relay).
+  3. **Vocab Switching (15m)**: B2–C1 ↔ Daily Plain English two-way paraphrasing using `notes/` (downshift to B1 fallback + upgrade to B2–C1 workplace).
+  4. **Linearthinking Speaking (15m)**: 60–90s spoken/recorded response (`Direct Answer → Reason/Trade-off → Example → Outcome`) forcing 2–3 **Must-Use** chunks from Blocks 2 & 3.
+  5. **Error Log Wrap-up (3m)**: Log 2–3 mistakes caught today into `error-log.md`.
+- **Shadowing Separation**: Do **not** include Shadowing inside the 50-minute active-output plan; the learner practices Shadowing separately.
+
+

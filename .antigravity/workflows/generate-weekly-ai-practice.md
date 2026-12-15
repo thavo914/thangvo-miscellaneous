@@ -1,16 +1,19 @@
 ---
-description: Generate a 5-day weekly pack of unified Text + Verbal AI interactive practice lessons (45–60 mins/day) from the previous week's notes. Every daily session combines Everyday Communication Roleplay (~20m) and Analytical & Reasoning Sparring (~25m) with a 2-line inline correction loop.
+description: Generate a 5-day weekly pack of unified 50-minute active-output AI practice lessons (Text + Verbal) from the previous week's notes, integrated with the 12-week B2 roadmap and Error Log (Error Warm-up 2m -> Active Reflex 15m -> Vocab Switching B2-C1 <-> Daily 15m -> Linearthinking Speaking 15m -> Error Log Wrap-up 3m). Shadowing is kept separate.
 ---
 
 # Workflow: /generate-weekly-ai-practice
 
 > [!IMPORTANT]
-> **🎙️💬 UNIFIED DAILY AI PRACTICE ENGINE (Text + Verbal | 45–60 Mins/Day)**
-> - **When to Run**: Run on the **weekend** after approving `english/week-<N>/curriculum-proposal.md` (via `/suggest-next-week-curriculum`), using staged notes in `english/week-<N>/notes/`.
-> - **Modality-Agnostic Design**: Every daily file is built as **one unified flow** so the learner can **type (text chat) OR speak (voice/dictation)** on any turn depending on convenience.
-> - **Dual Communication Coverage (MANDATORY EVERY DAY)**:
->   1. **Everyday Communication (~20 mins)**: Natural daily life or casual workplace exchanges focusing on speed, short reflexes, and Sound-Block Chunks (`/`).
->   2. **Analytical & Reasoning Sparring (~25 mins)**: Open-ended questions requiring analysis, trade-offs, and structured reasoning using **Linearthinking + O-R-E-O** (*Opinion ➔ Reason/Trade-off ➔ Example ➔ Opinion/Outcome*) or **S-T-A-R** for workplace problem-solving.
+> **🎙️💬 UNIFIED DAILY 50-MINUTE ACTIVE-OUTPUT ENGINE (Text + Verbal | Prime → Practice → Produce)**
+> - **When to Run**: Run on the **weekend** after approving `english/week-<N>/curriculum-proposal.md` (via `/suggest-next-week-curriculum`), using staged notes in `english/week-<N>/notes/`, [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md), and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md).
+> - **Modality-Agnostic Design**: Every daily file is built as **one unified flow** so the learner can **type (text chat) OR speak (voice/dictation)** on any turn depending on convenience. *(Shadowing is practiced separately outside this 50-minute session.)*
+> - **Mandatory 5-Block Daily Order (50 Mins Total)**:
+>   1. **Block 1 — Error Warm-up (2 mins)**: Speak 2 fresh sentences fixing yesterday's slips from `error-log.md` to activate error awareness before speaking.
+>   2. **Block 2 — Active Reflex (15 mins)**: Fast Target Bank + Tier 1/2 warm-up (5m) → **Tier 3A** Everyday/Workplace Roleplay (10m, 100% English, 24h staggered relay from Day `D-1`).
+>   3. **Block 3 — Vocab Switching: B2–C1 ↔ Daily (15 mins)**: Drill **3–4 tougher B2–C1 items** from `week-<N>/notes/` in two directions: **Downshift** (B2–C1 → effortless B1 everyday fallback) and **Upgrade** (B1 → sharp B2–C1 workplace phrasing), priming them right before free speaking.
+>   4. **Block 4 — Linearthinking Speaking & Sparring (15 mins)**: **Tier 3B** 60–90s spoken/recorded response + AI follow-up sparring (`Direct Answer ➔ Reason/Trade-off ➔ Example ➔ Outcome`), forcing 2–3 **Must-Use** chunks from Blocks 2 & 3.
+>   5. **Block 5 — Error Log Wrap-up (3 mins)**: Log 2–3 mistakes caught today (especially from replaying Block 4) into `error-log.md` for tomorrow's Block 1.
 > - **3-Tier Anti-Translation Progression (CRITICAL)**: To prevent getting stuck translating in your head while avoiding idea freeze at B1–B2:
 >   1. **Tier 1 — Quick-Fire Warm-Up (5–6 prompts)**: Natural Vietnamese meaning cues (*strictly NO literal word-by-word tense telegraphing like "sẽ đang bận"*) → fire English Sound-Blocks in 3 seconds.
 >   2. **Tier 2 — Keyword-Cue Mini-Dialogue (4–6 turns)**: Learner's turns use **English Keyword Cues ONLY** (e.g., `[No way! / face value / Chloe in HR / give them up / hosting a workshop]`) — **strictly NO full Vietnamese sentences** and **NO copy-pasting sentences from Tier 1**.
@@ -41,7 +44,7 @@ english/week-<N>/practice/
 
 ## 🛠️ Step 1: Audit Notes & Approved Blueprint
 
-1. Read all files in `english/week-<N>/notes/` (including `README.md`).
+1. Read all files in `english/week-<N>/notes/` (including `README.md`), plus [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md).
 2. If `english/week-<N>/curriculum-proposal.md` exists, use its approved 5-day theme, note mapping, and dual scenarios as the source of truth.
 3. Check [english/lesson-registry.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/lesson-registry.md) (last 3 weeks) to avoid repeating identical topics or formulas.
 4. Distribute staged notes evenly across **Day 1 – Day 5** (5–7 target phrases/patterns per day), enriching lightly with B1–B2 everyday connectors where needed.
@@ -60,71 +63,41 @@ Create `english/week-<N>/practice/practice-overview.md` with:
 
 ## 📄 Step 3: Generate Daily Files `day<D>-ai-practice.md` (Days 1 to 5)
 
-Every daily file (`45–60 mins`) MUST follow this exact 4-block structure:
+Every daily file (**50 mins total**) MUST follow this exact 5-block sequence:
 
-### Block 0: Target Bank, Quick-Fire & Keyword-Cue Bridge 🧱 (10 Mins)
-- **0A. Target Bank & Sound-Block Warm-Up (5–7 Phrases)**:
-  - Pulled from `week-<N>/notes/` (Priority 1) + complementary B1–B2 connectors.
-  - For each item: **Chunked Form (`/`)**, **Plain Meaning (EN + VI)**, **90/10 Grammar Logic Guard**, and **1 Short Model Sentence** (12–20 words).
-- **0B. Tier 1 — 3-Second Quick-Fire Reflex Drills (5–6 Prompts)**:
-  - Short, **natural Vietnamese** thought prompts (*NEVER write unnatural literal Vietnamese like "sẽ đang bận" just to telegraph an English tense*) → speak out the English Sound-Block in 3 seconds.
-  - Include collapsible `<details>` Model Answers (Spoken vs. Workplace).
-- **0C. Tier 2 — Keyword-Cue Mini-Dialogue (4–6 Turns, NO Full Vietnamese)**:
-  - Realistic short dialogue between AI/Coworker and Learner using **fresh sentences** (*do NOT repeat sentences from 0B*).
-  - Learner's turns provide **English Keyword Cues ONLY** in brackets (e.g., `[No way! / face value / Chloe in HR / give them up / hosting a workshop]`) so the learner builds sentences directly in English without translating word-by-word from Vietnamese.
-  - Include collapsible `<details>` Model Answers.
+### Block 1: Error Warm-up 🛠️ (2 Mins)
+- Pull 1–2 `🔴 Active` rules from `english/b2-roadmap/error-log.md` (plus yesterday's logged slips).
+- Prompt the learner to speak **2 fresh sentences** out loud before starting Block 2.
 
-### Block 1: Tier 3A — Everyday Communication Roleplay ☕ (~20 Mins | 6–8 Turns — **Uses Yesterday's Day `D-1` Targets**)
-- **Stagger Anchor**: Explicitly list the **Day `D-1` target phrases** (or Week `<N-1>` Day 5 on Day 1) being retrieved after 24 hours.
-- **Scenario Brief**: Realistic everyday life or casual office situation (*Who you are, who AI plays, and your practical goal*).
-- **Mission Checklist**: Use at least **3 target phrases from Day `D-1`** naturally without looking at notes; keep answers crisp (1–2 breath-friendly sentences per turn).
-- **Ready-to-Use AI Prompt (Text or Voice)**:
-  ```text
-  Act as [Role] in [Everyday Situation]. We are having a natural, casual conversation (I may type or speak).
-  Goal: Push me to handle [Practical Goal] naturally across 6–8 turns.
-  Rules:
-  - Speak in plain, everyday English (1–2 short sentences per turn).
-  - After EACH of my replies, ALWAYS give a 2-line mini-review before continuing:
-    1. Fix: [Correct grammar/Vietlish concisely, or write "Natural!"]
-    2. Native upgrade: [1 shorter, more natural B1–B2 version with / breath chunks]
-  - Then immediately continue the conversation with your next reply/question.
-  Start now with your opening line.
-  ```
-- **Quick Reference Cues (Collapsed `<details>`)**: 3–4 natural starter/filler chunks (`To be honest,`, `Actually,`, `Sounds good, but...`) in case the learner freezes.
+### Block 2: Active Reflex — Target Bank & Tier 3A Roleplay ☕ (15 Mins)
+- **2A. Target Bank & Quick-Fire Bridge (5 Mins)**:
+  - 4–5 target patterns from `week-<N>/notes/` (Priority 1) with Chunked Form (`/`), Plain Meaning (EN + VI), 90/10 Grammar Logic Guard, and 1 Model Sentence.
+  - 4 rapid Tier 1 Vietnamese-cue prompts + a compact 4-turn Tier 2 English Keyword-Cue Mini-Dialogue (fresh sentences, NO full Vietnamese, collapsible `<details>` answers).
+- **2B. Tier 3A — Everyday/Workplace Roleplay (10 Mins | 5–6 Turns — Uses Yesterday's Day `D-1` Targets)**:
+  - **Stagger Anchor**: Explicitly list the **Day `D-1` target phrases** (or Week `<N-1>` Day 5 on Day 1) being retrieved after 24 hours.
+  - **Scenario Brief & Mission Checklist**: Use at least **3 target phrases from Day `D-1`** naturally; keep answers crisp (1–2 breath-friendly sentences per turn).
+  - **Ready-to-Use AI Prompt (Text or Voice)** with the mandatory 2-line mini-review (`Fix` + `Native upgrade` with `/` chunks) + collapsed Quick Reference Cues.
 
-### Block 2: Tier 3B — Analytical & Reasoning Sparring 🧠 (~25 Mins | 5–6 Deep Turns — **Uses Yesterday's Day `D-1` Targets**)
-- **Core Thinking Question**: A realistic question requiring analysis, weighing trade-offs, root-cause reasoning, or defending a decision (e.g., *personal finance/habits, health/training, or Data Engineering trade-offs*).
-- **Linearthinking + O-R-E-O Guide (Before You Answer)**:
-  - **Specify (2-Second Split)**: 2–3 concrete angles to choose from so the learner never rambles.
-  - **O-R-E-O Linear Axis**:
-    1. **O — Opinion (Direct Answer):** 1 crisp `S - V - O` sentence stating your clear stance.
-    2. **R — Reason / Trade-off:** 1–2 sentences using `because / so / on the other hand / instead of`.
-    3. **E — Example:** 1 grounded real-life or workplace example.
-    4. **O — Opinion / Outcome (Wrap-up):** 1 short closing sentence (*"So overall..."* / *"That's why I'd..."*).
-- **3 Escalating Sparring Layers**:
-  - *Turn 1–2 (Core Stance):* Initial open-ended "Why / How" question.
-  - *Turn 3–4 (Pushback / Trade-off):* Devil's advocate follow-up (*"What if [Constraint]?"* / *"Wouldn't that cause [Downside]?"*).
-  - *Turn 5–6 (Decision & Summary):* Force a clear final recommendation or priority call.
-- **Ready-to-Use AI Sparring Prompt (Text or Voice)**:
-  ```text
-  Act as [Thoughtful Colleague / Tech Lead / Coach]. Interview me on: [Analytical Topic]. I may reply in text or voice.
-  Rules:
-  - Ask 1 probing question at a time across 5–6 turns: start open, then challenge my reasoning with "What if..." trade-offs, and end by asking for my final call.
-  - Coach me to answer in Plain English using the **O-R-E-O** linear flow (Opinion -> Reason/Trade-off -> Example -> Outcome/Decision).
-  - After EACH of my replies, ALWAYS give a 2-line mini-review before asking the next question:
-    1. Fix: [Point out any logic jump, run-on sentence, or Vietlish error, or write "Clear & logical!"]
-    2. Native upgrade: [1 crisp B1–B2 version split into short / sound blocks]
-  - Then immediately ask your next probing follow-up question.
-  Start with Question 1 now.
-  ```
-- **Model 3-Sentence Linear Answer (Collapsed `<details>`)**:
-  - **Level 1 (Clean S–V–O)** with `/` sound blocks.
-  - **Level 2 (Natural Workplace/Everyday Polish)** with `/` sound blocks.
+### Block 3: Vocab Switching — B2–C1 ↔ Everyday Plain English 🔄 (15 Mins)
+- Select **3–4 tougher B2–C1 expressions** from `week-<N>/notes/` (e.g., `friction`, `a toss-up`, `tax rebates`, `soaring out of control`, `clearance`).
+- **3A. Switching Reference Table**: Columns: `B2–C1 Term | Plain-English Meaning | Everyday B1 Fallback(s) | Chunked Example (/)`.
+- **3B. Two-Way Switching Drill (2 Directions)**:
+  - **Direction 1 — Downshift (B2–C1 → Daily B1)**: 3–4 realistic workplace/news sentences containing the B2–C1 term → learner immediately rephrases them into casual everyday B1 English so they never freeze in fast speech.
+  - **Direction 2 — Upgrade (Daily B1 → Workplace B2–C1)**: 3–4 casual B1 sentences → learner upgrades them into crisp B2–C1 workplace sentences for emails, Slack updates, or management syncs.
+  - Include collapsible `<details>` Model Answers with `/` breath chunks.
 
-### Block 3: Daily Takeaways & Next-Week Seed Log 📝 (5–10 Mins)
-- Compact markdown table for the learner to fill in after the session:
-  - `My Original Sentence | Better Native Version | Key Takeaway / Trap to Avoid` (3–5 rows).
-- Reminder: Feed the best takeaways into next week's `notes/` via `/add-next-week-material`.
+### Block 4: Linearthinking Speaking & Sparring 🧠 (15 Mins | 60–90s Recording + 4–5 Turns)
+- **Must-Use Injection**: Explicitly list **2–3 chunks from Blocks 2 & 3** that the learner must weave into their answer right while those phrases are hot.
+- **Core Thinking Question**: A realistic workplace/daily trade-off or root-cause question.
+- **Linearthinking + O-R-E-O Guide**:
+  - **Specify (2-Second Split)**: 2–3 concrete angles.
+  - **O-R-E-O Linear Axis**: `Opinion (Direct Answer) ➔ Reason / Trade-off ➔ Example ➔ Outcome`.
+  - **60–90s Voice Recording Prompt**: Speak aloud & record once before starting the AI pushback turns (catches missing `-s`, `-ed`, and rhythm).
+- **Escalating AI Sparring Prompt (4–5 Turns)**: Open stance → `"What if..."` trade-off pushback → final call, with the mandatory 2-line mini-review (`Fix` + `Native upgrade` with `/` chunks).
+- **Model 3-Sentence Linear Answer (Collapsed `<details>`)**: Level 1 (Clean S–V–O) + Level 2 (Natural Workplace Polish) with `/` sound blocks.
+
+### Block 5: Error Log Wrap-up 📝 (3 Mins)
+- Compact 3-row table (`What I Said ❌ | Natural Fix ✅ | Error Group (E1–E4 / New)`) to copy directly into `english/b2-roadmap/error-log.md` for tomorrow's Block 1 warm-up.
 
 ---
 

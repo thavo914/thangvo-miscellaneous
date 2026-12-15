@@ -1,15 +1,24 @@
 # 🎙️💬 Week 28 — Day 3: Security Clearance, `look` Phrasal Verbs & Compliance Pushback (Unified Text + Verbal)
 
-> **Today's New Targets (Block 0)**: `security clearance request`, `get held up again`, `come through` (`gets approved / kicks in`), `flag this blocker / so we're covered`, **`look` Master Map** (`look over` vs `look into` vs `overlook`, `look up`, `look out for`, `look forward to + V-ing`), `blow things out of proportion / overreact`, `get caught up in the moment / lose sight of`, `leak customer data / get into trouble with Compliance`, `it's all about... if anything goes wrong later`  
+> **Roadmap Phase**: Phase 1 – Week 1/12 (*Error Cleanup & Connecting Ideas*) | **Error-Log Focus**: `E1 (Verb Patterns)` & `E3 (Past Tense & must've + V3)` — see [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md)  
+> **Today's New Targets (Block 2A)**: `security clearance request`, `get held up again`, `come through` (`gets approved / kicks in`), `flag this blocker / so we're covered`, **`look` Master Map** (`look over` vs `look into` vs `overlook`, `look up`, `look out for`, `look forward to + V-ing`), `blow things out of proportion / overreact`, `get caught up in the moment / lose sight of`, `leak customer data / get into trouble with Compliance`, `it's all about... if anything goes wrong later`  
 > **🔥 Mandatory `that` Focus**: Intensity `not that + [Adj/Adv]` (`not that hard`, `not that long`) & `That` linkers (`That makes sense`, `That's why...`)  
-> **Today's Tier 3 AI Stagger (Blocks 1 & 2)**: **Day 2 Review** (*Bookstore Exchange Without Receipt, Strict Policies & Polite Refusals*)  
-> **Estimated Time**: 45–60 mins | **Mode**: Text Chat or Voice (Gemini Live / ChatGPT Voice)
+> **Today's Tier 3A Stagger (Block 2B)**: **Day 2 Review** (*Bookstore Exchange Without Receipt, Strict Policies & Polite Refusals*)  
+> **Estimated Time**: **50 mins** (`Error Warm-up 2m` ➔ `Active Reflex 15m` ➔ `Vocab Switching 15m` ➔ `Linearthinking Speaking 15m` ➔ `Error Log Wrap-up 3m` | *Shadowing separate*)
 
 ---
 
-## 🧱 Block 0: Target Bank, Quick-Fire & Keyword-Cue Bridge (10 Mins — Today's New Material)
+## 🛠️ Block 1: Error Warm-up (2 Mins)
 
-### 0A. Target Bank & Sound-Block Warm-Up
+Speak **2 fresh sentences aloud** fixing yesterday's `🔴 Active` slips from [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md):
+1. **E1 (Verb Patterns)**: `recommend + [thing]` (NOT `recommend me...`) / `invite + [person] + to [V0]`.
+2. **E3 (Past Deduction)**: `I must've left [item] [place]` (NOT `It must be...` / `forgot it in...`).
+
+---
+
+## ☕ Block 2: Active Reflex — Target Bank & Tier 3A Roleplay (15 Mins)
+
+### 2A. Target Bank, Quick-Fire & Keyword-Cue Bridge (5 Mins — Today's New Material)
 Read each chunk aloud as one smooth breath unit (`/`):
 
 1. **`submit a security clearance request`**, **`get held up again`**, & **`when my access comes through`**
@@ -90,7 +99,7 @@ Read each chunk aloud as one smooth breath unit (`/`):
 
 ---
 
-## ☕ Block 1: Tier 3A — Everyday Communication Roleplay (~20 Mins | 6–8 Turns)
+### 2B. Tier 3A — Everyday Communication Roleplay (10 Mins | 5–6 Turns)
 > **24h Stagger Anchor (Day 2 Targets)**: `the other day`, `for some reason`, `binding / beginning to come loose`, `I was wondering if I could exchange [it] for...`, `within 30 days of purchase / original state`, `I'm afraid / must have left [it] / got home`, `original receipt must be presented`, `should probably`, `politely turned it down`
 
 - **Scenario**: You are at a bookstore counter returning a hardcover encyclopedia whose pages started coming loose, only to realize you left the paper receipt at home, and the clerk offers a store membership upsell.
@@ -111,8 +120,46 @@ Start now by greeting me at the counter.
 
 ---
 
-## 🧠 Block 2: Tier 3B — Analytical & Reasoning Sparring (~25 Mins | 5–6 Deep Turns)
-> **24h Stagger Anchor (Day 2)**: Strict Policies vs. Flexible Exceptions
+## 🔄 Block 3: Vocab Switching — B2–C1 ↔ Daily Plain English (15 Mins)
+
+### 3A. Today's Switching Bank
+| B2–C1 Term | Plain-English Meaning | Everyday B1 Fallbacks | Chunked Example (`/`) |
+| :--- | :--- | :--- | :--- |
+| **`clearance`** *(B2–C1)* | Official security/policy permission (*phê duyệt bảo mật*) | `approval`, `sign-off`, `permission`, `the green light` | *"I need security clearance / before exporting / customer phone numbers."* |
+| **`blow things out of proportion`** *(B2–C1)* | Make a small issue seem huge (*chuyện bé xé ra to*) | `overreact`, `make a big deal out of it`, `panic over nothing` | *"Let's not blow this out of proportion— / it's only a one-day delay."* |
+| **`lose sight of`** *(B2)* | Forget the main goal (*quên mất mục tiêu chính*) | `forget about`, `miss the big picture`, `get distracted from` | *"Don't get caught up in the rush / and lose sight of data security."* |
+
+### 3B. Two-Way Switching Drill
+**Direction 1 — Downshift (B2–C1 ➔ Everyday B1)** *(Speak immediately without pausing!)*
+1. *"We can't pull that customer table until Security gives us **clearance**."*
+2. *"I think the analytics lead is **blowing this delay out of proportion**."*
+3. *"Under tight deadlines, teams easily **lose sight of** basic compliance rules."*
+
+**Direction 2 — Upgrade (Everyday B1 ➔ Workplace B2–C1)**
+1. *"Once Security gives us **the green light**, I'll trigger the export."*
+2. *"Please don't **make a big deal out of** a minor staging alert."*
+3. *"We shouldn't **forget about** data privacy just to ship one day faster."*
+
+<details>
+<summary>✅ Model Answers (Block 3)</summary>
+
+**Downshift (Daily B1)**:
+1. *"We can't pull that table / until Security gives us **approval** (**the green light**)."*
+2. *"I think the analytics lead is **overreacting** (**making a big deal out of** this delay)."*
+3. *"Under tight deadlines, / teams easily **forget about** basic compliance rules."*
+
+**Upgrade (Workplace B2–C1)**:
+1. *"Once Security gives us **clearance**, / I'll trigger the export."*
+2. *"Let's not **blow** a minor staging alert **out of proportion**."*
+3. *"We shouldn't **lose sight of** data privacy / just to ship one day faster."*
+
+</details>
+
+---
+
+## 🧠 Block 4: Linearthinking Speaking & Sparring (15 Mins | 60–90s Recording + 4–5 Turns)
+> **Must-Use Injection (Force 2–3 right now!)**: `clearance` (or `approval`) • `blow things out of proportion` (or `overreact`) • `politely turn down`
+> **👉 First**: Record a **60–90s spoken answer** using O-R-E-O and replay ONCE to catch `E2` (`-s` plurals) and `E4` (`According to`, `$150`) before starting AI sparring!
 
 - **Core Thinking Question**: *"Should stores and companies enforce strict policies (like 'original receipt must be presented') with zero exceptions, or should frontline staff have the power to make exceptions for loyal customers?"*
 - **Linearthinking + O-R-E-O Guide**:
@@ -143,9 +190,11 @@ Start with Question 1 now.
 
 ---
 
-## 📝 Block 3: Daily Takeaways & Next-Week Seed Log (5–10 Mins)
+## 📝 Block 5: Error Log Wrap-up (3 Mins)
 
-| My Original Sentence | Better Native Version (`/`) | Key Takeaway / `that` Trap to Avoid |
+Log 2–3 slips you caught today (especially from Block 4 playback) and copy them into [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md):
+
+| What I Said (❌) | Natural Fix (`/`) (✅) | Error Group (`E1–E4` / `that`) |
 |---|---|---|
 | | | |
 | | | |

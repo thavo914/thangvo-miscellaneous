@@ -47,6 +47,16 @@ Start with Question 1 now.
 
 ---
 
+## 🔄 Part 3: 5-Item B2–C1 Speed Switch (3 Mins)
+Say the **Everyday B1 fallback** aloud in under 3 seconds for each term:
+1. `security clearance` ➔ *(e.g. approval / the green light)*
+2. `blow things out of proportion` ➔ *(e.g. overreact / make a big deal out of it)*
+3. `short-term friction` ➔ *(e.g. a bit of extra work / small hassle)*
+4. `a toss-up` ➔ *(e.g. fifty-fifty / up in the air)*
+5. `unforeseen circumstance` ➔ *(e.g. unexpected issue / surprise problem)*
+
+---
+
 ## 🔥 Final Week 28 `that` Mastery Self-Check (3 Mins)
 Before closing Week 28, read these 4 sentences aloud smoothly without hesitating:
 1. *(Drop short `that`)*: *"I think it's feasible, and I'm so relieved it'll all work out."*
@@ -54,6 +64,7 @@ Before closing Week 28, read these 4 sentences aloud smoothly without hesitating
 3. *(Keep subject `that`)*: *"It's a policy that protects us if anything goes wrong."*
 4. *(Intensity + Summary `that`)*: *"Waiting two hours isn't **that** bad—**that's** why complimentary coffee helps."*
 
-## 📝 Week 28 Closing Checklist (2 Mins)
-- [ ] Review your **Block 3** takeaway tables from Days 1–5.
-- [ ] Copy any phrases you still stumbled on into `english/week-29/notes/` via `/add-next-week-material`!
+## 🛠️ Week 28 Closing & Error-Log Audit (3 Mins)
+- [ ] Open [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md) and audit `E1–E4` (upgrade any item to `🟡 Improving` or `🟢 Cleared` if you went 3 sessions without repeating it).
+- [ ] Mark **Week 28** as `🟢 Done` in [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md).
+- [ ] Run `/suggest-next-week-curriculum` for **Week 29** once your week's notes are ready!

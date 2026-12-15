@@ -1,15 +1,22 @@
 # 🎙️💬 Week 28 — Day 4: Last-Minute Cancellations, Rescheduling & Causatives (Unified Text + Verbal)
 
-> **Today's New Targets (Block 0)**: `got a call` vs `received a call`, `give the farewell speech`, `had [something] pop up`, `He would, however, still like to... on changes in the market`, `we thought [X] would back out, didn't we?`, `I did have some idea`, `around the time of / should have had a backup plan`, `worth trying / worth a shot`, `move the schedule / have [X] be earlier / get [the CEO] to give...`, `so relieved / all work out`, `update the schedule to reflect the changes / no disappointment`  
+> **Roadmap Phase**: Phase 1 – Week 1/12 (*Error Cleanup & Connecting Ideas*) | **Error-Log Focus**: `E1 (Verb Patterns)` & `E3 (Past Tense & must've + V3)` — see [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md)  
+> **Today's New Targets (Block 2A)**: `got a call` vs `received a call`, `give the farewell speech`, `had [something] pop up`, `He would, however, still like to... on changes in the market`, `we thought [X] would back out, didn't we?`, `I did have some idea`, `around the time of / should have had a backup plan`, `worth trying / worth a shot`, `move the schedule / have [X] be earlier / get [the CEO] to give...`, `so relieved / all work out`, `update the schedule to reflect the changes / no disappointment`  
 > **🔥 Mandatory `that` Focus**: Parallel `that` clauses (`admitted that [A] and that [B]`) vs. drop short `that` (`I'm so relieved [Ø] it'll all work out`)  
-> **Today's Tier 3 AI Stagger (Blocks 1 & 2)**: **Day 3 Review** (*Security Clearance Held Up, `look over / into`, Flagging Blockers & Compliance Pushback*)  
-> **Estimated Time**: 45–60 mins | **Mode**: Text Chat or Voice (Gemini Live / ChatGPT Voice)
+> **Today's Tier 3A Stagger (Block 2B)**: **Day 3 Review** (*Security Clearance Held Up, `look over / into`, Flagging Blockers & Compliance Pushback*)  
+> **Estimated Time**: **50 mins** (`Error Warm-up 2m` ➔ `Active Reflex 15m` ➔ `Vocab Switching 15m` ➔ `Linearthinking Speaking 15m` ➔ `Error Log Wrap-up 3m` | *Shadowing separate*)
 
 ---
 
-## 🧱 Block 0: Target Bank, Quick-Fire & Keyword-Cue Bridge (10 Mins — Today's New Material)
+## 🛠️ Block 1: Error Warm-up (2 Mins)
 
-### 0A. Target Bank & Sound-Block Warm-Up
+Speak **2 fresh sentences aloud** fixing yesterday's logged slips in [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md).
+
+---
+
+## ☕ Block 2: Active Reflex — Target Bank & Tier 3A Roleplay (15 Mins)
+
+### 2A. Target Bank, Quick-Fire & Keyword-Cue Bridge (5 Mins — Today's New Material)
 Read each chunk aloud as one smooth breath unit (`/`):
 
 1. **`got a call from [Name]`**, **`give the farewell speech`**, & **`had [an important trip] pop up`**
@@ -90,7 +97,7 @@ Read each chunk aloud as one smooth breath unit (`/`):
 
 ---
 
-## ☕ Block 1: Tier 3A — Everyday Communication Roleplay (~20 Mins | 6–8 Turns)
+### 2B. Tier 3A — Everyday Communication Roleplay (10 Mins | 5–6 Turns)
 > **24h Stagger Anchor (Day 3 Targets)**: `security clearance request`, `get held up again`, `come through`, `flag this blocker / so we're covered`, `look over` vs `look into` vs `overlook`, `blow things out of proportion / overreact`, `leak customer data / get into trouble with Compliance`, `it's all about following the security policy... if anything goes wrong later`
 
 - **Scenario**: Morning standup with your teammate and team lead: your security clearance request got held up again, a stakeholder is overreacting about the delay, and someone suggests skipping the security check just to get it done today.
@@ -111,8 +118,46 @@ Start now by asking how my access request is going.
 
 ---
 
-## 🧠 Block 2: Tier 3B — Analytical & Reasoning Sparring (~25 Mins | 5–6 Deep Turns)
-> **24h Stagger Anchor (Day 3)**: Holding the Line on Data Security Under Deadline Pressure
+## 🔄 Block 3: Vocab Switching — B2–C1 ↔ Daily Plain English (15 Mins)
+
+### 3A. Today's Switching Bank
+| B2–C1 Term | Plain-English Meaning | Everyday B1 Fallbacks | Chunked Example (`/`) |
+| :--- | :--- | :--- | :--- |
+| **`short-term friction`** *(B2–C1)* | Small temporary hassle during a change (*bất tiện nhỏ lúc đầu*) | `a bit of extra work`, `a small hassle`, `minor hiccups` | *"Moving the schedule adds / a bit of short-term friction, / but it's worth it."* |
+| **`middle ground`** *(B2)* | Balanced compromise (*điểm dung hòa / phương án cân bằng*) | `compromise`, `win-win`, `meet in the middle` | *"Giving a shorter talk earlier / is our best middle ground."* |
+| **`a toss-up`** *(B2–C1)* | 50/50 chance, hard to predict (*ngang ngửa 50/50 / hên xui*) | `fifty-fifty`, `up in the air`, `could go either way` | *"Whether he can make it / is still a toss-up."* |
+
+### 3B. Two-Way Switching Drill
+**Direction 1 — Downshift (B2–C1 ➔ Everyday B1)**
+1. *"Changing the schedule last minute will create some **short-term friction**."*
+2. *"Let's find a **middle ground** so Alex still speaks and the CEO closes the event."*
+3. *"Right now, Q3 budget approval is really **a toss-up**."*
+
+**Direction 2 — Upgrade (Everyday B1 ➔ Workplace B2–C1)**
+1. *"Switching formats takes **a bit of extra work** at first, but it saves hours later."*
+2. *"Exporting in batches is the best **compromise** between speed and stability."*
+3. *"It's **fifty-fifty** whether the speaker will back out before Friday."*
+
+<details>
+<summary>✅ Model Answers (Block 3)</summary>
+
+**Downshift (Daily B1)**:
+1. *"Changing the schedule last minute / will cause **a small hassle** (**a bit of extra work**)."*
+2. *"Let's **find a compromise** (**win-win**) / so Alex still speaks / and the CEO closes the event."*
+3. *"Right now, Q3 budget approval / is **fifty-fifty** (**still up in the air**)."*
+
+**Upgrade (Workplace B2–C1)**:
+1. *"Switching formats adds **a bit of short-term friction** / at first, / but it saves hours later."*
+2. *"Exporting in batches / is our best **middle ground** / between speed and stability."*
+3. *"Whether the speaker backs out / before Friday / is **a toss-up**."*
+
+</details>
+
+---
+
+## 🧠 Block 4: Linearthinking Speaking & Sparring (15 Mins | 60–90s Recording + 4–5 Turns)
+> **Must-Use Injection (Force 2–3 right now!)**: `short-term friction` (or `extra work`) • `middle ground` (or `compromise`) • `flag this blocker`
+> **👉 First**: Record a **60–90s spoken answer** using O-R-E-O and replay ONCE to catch `E1–E4` slips before starting AI sparring!
 
 - **Core Thinking Question**: *"When a manager or business partner gets heated and pushes you to skip security checks to meet a tight deadline, how do you stay calm, avoid overreacting, and hold your ground?"*
 - **Linearthinking + O-R-E-O Guide**:
@@ -143,9 +188,11 @@ Start with Question 1 now.
 
 ---
 
-## 📝 Block 3: Daily Takeaways & Next-Week Seed Log (5–10 Mins)
+## 📝 Block 5: Error Log Wrap-up (3 Mins)
 
-| My Original Sentence | Better Native Version (`/`) | Key Takeaway / `that` Trap to Avoid |
+Log 2–3 slips you caught today (especially from Block 4 playback) and copy them into [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md):
+
+| What I Said (❌) | Natural Fix (`/`) (✅) | Error Group (`E1–E4` / `that`) |
 |---|---|---|
 | | | |
 | | | |
