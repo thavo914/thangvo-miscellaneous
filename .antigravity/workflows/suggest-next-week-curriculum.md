@@ -7,7 +7,7 @@ description: Propose and preview a cohesive curriculum blueprint for the upcomin
 > [!IMPORTANT]
 > **🎯 PRE-GENERATION CURRICULUM BLUEPRINT & ENRICHMENT ENGINE**
 > - **When to Run**: Run this workflow on the weekend **BEFORE** invoking `/generate-weekly-ai-practice` (or `/generate-english-lesson`).
-> - **Core Objective**: Analyze all user-supplied notes queued in `english/week-<N>/notes/`, design **5 unified daily AI practice sessions (45–60 mins/day, Text + Verbal)** where every day pairs **1 Everyday Communication Roleplay** + **1 Analytical & Reasoning Question**, and enrich the curriculum with complementary high-frequency B1–B2 expressions.
+> - **Core Objective**: Analyze all user-supplied notes queued in `english/week-<N>/notes/` alongside [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md), design **5 unified daily 50-minute active-output sessions (Text + Verbal)** following the exact order: **Error Warm-up (2m) ➔ Active Reflex (15m) ➔ Vocab Switching B2–C1 ↔ Daily (15m) ➔ Linearthinking Speaking & Sparring (15m) ➔ Error Log Wrap-up (3m)** (*keep Shadowing separate*).
 > - **Plain English & Functional Self-Explanation (CRITICAL)**: All proposed additions must strictly adhere to [english/AGENTS.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/AGENTS.md).
 >   - Prioritize natural, high-frequency spoken English for daily workplace syncs, coffee talk, and engineering teamwork.
 >   - Strictly avoid show-off words (*utilize, facilitate, commence*), empty corporate buzzwords (*bring to the table, synergy, go above and beyond*), and stiff academic bloat.
@@ -26,16 +26,22 @@ description: Propose and preview a cohesive curriculum blueprint for the upcomin
 2. Read the backlog:
    - Open and read `english/week-<N>/notes/README.md`.
    - Read the individual `.md` note files inside `english/week-<N>/notes/` to grasp all target concepts, phrases, grammar rules, and idioms already submitted by the user.
-3. Check the Registry Anti-Duplication Guard:
-   - Review [english/lesson-registry.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/lesson-registry.md) for the **last 3 generated weeks** to ensure newly suggested topics, vocabulary, and formulas do not repeat recent material.
+3. Check the 12-Week Roadmap & Error Log:
+   - Read [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) to tag the exact **Phase & Roadmap Week**.
+   - Read [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md) and select **2 `🔴 Active` error groups** as the week's **Target Error-Log Focus**.
+4. Check the Registry Anti-Duplication Guard:
+   - Review [english/lesson-registry.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/lesson-registry.md) for the **last 3 generated weeks** to ensure newly suggested topics, vocabulary, and formulas do not repeat recent material.
 
 ---
 
-### Step 2: Thematic Clustering & Dual-Mode Mapping (Everyday + Analytical)
-Cluster the staged user notes across **Day 1 – Day 5** so that **every single day** covers both communication muscles (usable seamlessly in **Text Chat OR Verbal Voice**):
+### Step 2: Thematic Clustering & 50-Minute Block Mapping (Prime → Practice → Produce)
+Cluster the staged user notes across **Day 1 – Day 5** so that **every single day** follows the 50-minute active-output flow (usable seamlessly in **Text Chat OR Verbal Voice**, with Shadowing kept separate):
 
-* **Part 1 — Everyday Communication (~20 mins/day)**: Casual life, errands, health/running, coffee banter, polite workplace requests, scheduling, and quick social reflexes.
-* **Part 2 — Analytical & Reasoning (~25 mins/day)**: Open-ended questions requiring **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example/Action`) — weighing options, diagnosing root causes, explaining decisions, and handling pushback ("What if...?").
+* **Block 1 — Error Warm-up (2m)**: 2 spoken sentences targeting yesterday's slips in `error-log.md`.
+* **Block 2 — Active Reflex (15m)**: Quick Level 1 phrase warm-up → **Level 3** Everyday/Workplace Roleplay (100% English, 24h staggered relay).
+* **Block 3 — Vocab Switching: B2–C1 ↔ Daily (15m)**: Select **3–4 tougher B2–C1 items** from `week-<N>/notes/` each day — practice (1) explaining in Plain English, (2) downshifting to an effortless B1 everyday fallback, and (3) upgrading a B1 workplace sentence to B2–C1.
+* **Block 4 — Linearthinking Speaking & Sparring (15m)**: Open-ended workplace/daily question requiring **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example ➔ Outcome`) spoken/recorded in 60–90s, forcing 2–3 **Must-Use** chunks from Blocks 2 & 3.
+* **Block 5 — Error Log Wrap-up (3m)**: Log 2–3 mistakes caught today into `error-log.md`.
 * **Topic Balance**: Aim for ~50% real-world daily life/personal decisions & ~50% practical Data Engineering/workplace trade-offs (anchored directly in `week-<N>/notes/`).
 
 ---
@@ -68,21 +74,24 @@ Present the proposal clearly using the standard blueprint format:
 # 📋 Week <N> Curriculum Proposal & Exercise Blueprint
 
 > **Target Week**: Week <N>  
+> **Roadmap Phase**: Phase [1/2/3] – Week [X]/12 ([Phase Name])  
+> **Target Error-Log Focus**: [e.g., E1 Verb Patterns + E3 Past Tense & `must've + V3`]  
+> **Weekly Must-Use Checklist (5–7 Core Chunks)**: `[Chunk 1]`, `[Chunk 2]`, `[Chunk 3]`, `[Chunk 4]`, `[Chunk 5]`  
 > **Status**: 🟡 Proposed / Awaiting User Approval  
 > **Topic 1 (Days 1–3)**: [e.g. Workplace Flexibility, Polite Boundaries & Team Collaboration]  
 > **Topic 2 (Days 4–5)**: [e.g. Cloud Cost Optimization, Capacity Planning & System Reliability]  
 
 ---
 
-## 📑 1. Weekly Mapping Overview (Unified Text + Verbal AI Practice | 45–60m/Day)
+## 📑 1. Weekly Mapping Overview (50m/Day Active-Output Flow | Shadowing Separate)
 
-| Day | User-Staged Notes (Priority 1) | Enriched B1–B2 Chunks | Part 1: Everyday Roleplay (~20m) | Part 2: Analytical & Reasoning Question (~25m) |
+| Day | User-Staged Notes (Priority 1) | Block 2: Active Reflex Roleplay (15m) | Block 3: Vocab Switching B2–C1 ↔ Daily (15m) | Block 4: Linearthinking Speaking & Sparring (15m) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Day 1** | • `[User Note 1]`<br>• `[User Note 2]` | • `[Chunk 1]` | [Everyday / Casual Workplace Scenario] | [Analytical / Trade-off Question] |
-| **Day 2** | • `[User Note 3]`<br>• `[User Note 4]` | • `[Chunk 2]` | [Everyday / Casual Workplace Scenario] | [Analytical / Trade-off Question] |
-| **Day 3** | • `[User Note 5]`<br>• `[User Note 6]` | • `[Chunk 3]` | [Everyday / Casual Workplace Scenario] | [Analytical / Trade-off Question] |
-| **Day 4** | • `[User Tech Note 1]`<br>• `[User Tech Note 2]` | • `[Tech Chunk 1]` | [Quick Tech/Office Sync Scenario] | [Engineering Trade-off / Root-Cause Question] |
-| **Day 5** | • `[User Tech Note 3]`<br>• `[User Note 4]` | • `[Tech Chunk 2]` | [Social / Wrap-up Scenario] | [Decision / Reflection Question] |
+| **Day 1** | • `[User Note 1]`<br>• `[User Note 2]` | [Everyday / Workplace Scenario] | `[B2–C1 Item 1 ↔ B1]`<br>`[B2–C1 Item 2 ↔ B1]` | [Analytical / Trade-off Question] |
+| **Day 2** | • `[User Note 3]`<br>• `[User Note 4]` | [Everyday / Workplace Scenario] | `[B2–C1 Item 3 ↔ B1]`<br>`[B2–C1 Item 4 ↔ B1]` | [Analytical / Trade-off Question] |
+| **Day 3** | • `[User Note 5]`<br>• `[User Note 6]` | [Everyday / Workplace Scenario] | `[B2–C1 Item 5 ↔ B1]`<br>`[B2–C1 Item 6 ↔ B1]` | [Analytical / Trade-off Question] |
+| **Day 4** | • `[User Tech Note 1]`<br>• `[User Tech Note 2]` | [Quick Tech/Office Sync Scenario] | `[B2–C1 Item 7 ↔ B1]`<br>`[B2–C1 Item 8 ↔ B1]` | [Engineering Trade-off / Root-Cause Question] |
+| **Day 5** | • `[User Tech Note 3]`<br>• `[User Note 4]` | [Social / Wrap-up Scenario] | `[B2–C1 Item 9 ↔ B1]`<br>`[Review Mix]` | [Decision / Reflection Question] |
 
 ---
 
