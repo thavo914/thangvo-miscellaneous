@@ -52,7 +52,7 @@
 
 | Roadmap Week | Repo Folder | Phase | Target Focus | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **1** | `week-28` | Phase 1 | Foundation Error Cleanup (Days 1–2 done; new 50m format starts Day 3) | 🟡 In Progress |
+| **1** | `week-28` | Phase 1 | Foundation Error Cleanup (Day 1 done; new 50m format active from Day 2) | 🟡 In Progress |
 | **2** | `week-29` | Phase 1 | Foundation Error Cleanup + B2–C1 ↔ Daily Switching (Staging `notes/`) | ⬜ Pending |
 | **3** | `week-30` | Phase 1 | Foundation Error Cleanup + Connecting Ideas | ⬜ Pending |
 | **4** | `week-31` | Phase 1 | Phase 1 Checkpoint (Clean 3–4 Sentence Output) | ⬜ Pending |

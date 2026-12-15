@@ -1,15 +1,24 @@
 # 🎙️💬 Week 28 — Day 2: Store Exchanges, Strict Policies & Polite Refusals (Unified Text + Verbal)
 
-> **Today's New Targets (Block 0)**: `the other day`, `for some reason`, `binding / beginning to come loose`, `I was wondering if I could exchange [it] for...`, `within 30 days of purchase / in its original state`, `I'm afraid... / must have left [it] in the bag / got home`, `original receipt must be presented`, `[S] should probably + V0`, `politely turned it down` (`pass on / decline / push back on`)  
+> **Roadmap Phase**: Phase 1 – Week 1/12 (*Error Cleanup & Connecting Ideas*) | **Error-Log Focus**: `E1 (Verb Patterns)` & `E3 (Past Tense & must've + V3)` — see [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md)  
+> **Today's New Targets (Block 2A)**: `the other day`, `for some reason`, `binding / beginning to come loose`, `I was wondering if I could exchange [it] for...`, `within 30 days of purchase / in its original state`, `I'm afraid... / must have left [it] in the bag / got home`, `original receipt must be presented`, `[S] should probably + V0`, `politely turned it down` (`pass on / decline / push back on`)  
 > **🔥 Mandatory `that` Focus**: Drop object-`that` in relative clauses (`the book [Ø] I bought`, `the receipt [Ø] I left at home`)  
-> **Today's Tier 3 AI Stagger (Blocks 1 & 2)**: **Day 1 Review** (*Rising Costs, Long-Term Trade-Offs, Tax Rebates & Feasibility*)  
-> **Estimated Time**: 45–60 mins | **Mode**: Text Chat or Voice (Gemini Live / ChatGPT Voice)
+> **Today's Tier 3A Stagger (Block 2B)**: **Day 1 Review** (*Rising Costs, Long-Term Trade-Offs, Tax Rebates & Feasibility*)  
+> **Estimated Time**: **50 mins** (`Error Warm-up 2m` ➔ `Active Reflex 15m` ➔ `Vocab Switching 15m` ➔ `Linearthinking Speaking 15m` ➔ `Error Log Wrap-up 3m` | *Shadowing separate*)
 
 ---
 
-## 🧱 Block 0: Target Bank, Quick-Fire & Keyword-Cue Bridge (10 Mins — Today's New Material)
+## 🛠️ Block 1: Error Warm-up (2 Mins)
 
-### 0A. Target Bank & Sound-Block Warm-Up
+Speak **2 fresh sentences aloud** fixing these `🔴 Active` slips from [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md):
+1. **E1 & E4**: *"According **to** store policy, I can **recommend** these earbuds (to you)."* (NOT `According policy`, NOT `recommend me`).
+2. **E2 & E3**: *"I must've **left** my $150 **earbuds** in the bag when I got home."* (NOT `must be`, NOT `150$`, keep plural `-s`).
+
+---
+
+## ☕ Block 2: Active Reflex — Target Bank & Tier 3A Roleplay (15 Mins)
+
+### 2A. Target Bank, Quick-Fire & Keyword-Cue Bridge (5 Mins — Today's New Material)
 Read each chunk aloud as one smooth breath unit (`/`):
 
 1. **`I bought [this encyclopedia] here` / `the other day,` / `and for some reason,` / `the binding is not very tight.`**
@@ -90,7 +99,7 @@ Read each chunk aloud as one smooth breath unit (`/`):
 
 ---
 
-## ☕ Block 1: Tier 3A — Everyday Communication Roleplay (~20 Mins | 6–8 Turns)
+### 2B. Tier 3A — Everyday Communication Roleplay (10 Mins | 5–6 Turns)
 > **24h Stagger Anchor (Day 1 Targets)**: `cut down on`, `soaring out of control`, `We could try + V-ing, but that would...`, `incentives / tax rebates`, `I wonder what... down the road`, `in the long run`, `a toss-up`, `authorized dealers / feasible`, `a bit of extra work / minor headache / small bump`
 
 - **Scenario**: You and your operations/tech lead are grabbing coffee and talking about how your company's electricity (or cloud) bills have been spiking for 3 months straight, brainstorming ways to cut costs.
@@ -111,8 +120,46 @@ Start now by bringing up this month's shocking bill.
 
 ---
 
-## 🧠 Block 2: Tier 3B — Analytical & Reasoning Sparring (~25 Mins | 5–6 Deep Turns)
-> **24h Stagger Anchor (Day 1)**: Upfront Cost vs. Long-Term Savings Under Tight Budgets
+## 🔄 Block 3: Vocab Switching — B2–C1 ↔ Daily Plain English (15 Mins)
+
+### 3A. Today's Switching Bank
+| B2–C1 Term | Plain-English Meaning | Everyday B1 Fallbacks | Chunked Example (`/`) |
+| :--- | :--- | :--- | :--- |
+| **`tax rebates`** *(B2–C1)* | Money returned by the government after spending/tax (*tiền hoàn thuế*) | `tax refunds`, `money back on taxes`, `tax breaks` | *"Companies using solar power / can get tax rebates / from the government."* |
+| **`financial implications`** *(B2)* | Downstream budget/cost effects (*tác động / hệ lụy tài chính*) | `financial impact`, `what it'll cost us`, `how it affects our budget` | *"I wonder what / the financial implications / might be down the road."* |
+| **`feasible`** *(B2)* | Practical and realistic to do (*khả thi*) | `doable`, `realistic`, `possible`, `makes sense` | *"I'll get a few quotes / to figure out / if it's feasible."* |
+
+### 3B. Two-Way Switching Drill
+**Direction 1 — Downshift (B2–C1 ➔ Everyday B1)** *(Speak immediately without pausing!)*
+1. *"The government gives green businesses **tax rebates** when they install solar panels."*
+2. *"Before upgrading our data warehouse, we need to check the **financial implications**."*
+3. *"Moving 400k images from a laptop doesn't sound **feasible**."*
+
+**Direction 2 — Upgrade (Everyday B1 ➔ Workplace B2–C1)**
+1. *"You get **money back on taxes** if you buy an electric car."*
+2. *"I'm worried about **what this upgrade will cost us** down the road."*
+3. *"Do you think migrating before Friday is **doable**?"*
+
+<details>
+<summary>✅ Model Answers (Block 3)</summary>
+
+**Downshift (Daily B1)**:
+1. *"The government gives green businesses / **money back on taxes** (**tax refunds**) / when they install solar panels."*
+2. *"Before upgrading our warehouse, / we need to see **what it'll cost us** / (**how it affects our budget**)."*
+3. *"Moving 400k images from a laptop / doesn't sound **doable** (**realistic**)."*
+
+**Upgrade (Workplace B2–C1)**:
+1. *"You can qualify for **tax rebates** / if you buy an electric car."*
+2. *"I'm wondering what / the **financial implications** / might be down the road."*
+3. *"Do you think migrating before Friday / is **feasible**?"*
+
+</details>
+
+---
+
+## 🧠 Block 4: Linearthinking Speaking & Sparring (15 Mins | 60–90s Recording + 4–5 Turns)
+> **Must-Use Injection (Force 2–3 right now!)**: `feasible` (or `doable`) • `financial implications` (or `what it'll cost us`) • `tax rebates` (or `tax breaks`)
+> **👉 First**: Record a **60–90s spoken answer** using O-R-E-O and replay ONCE to catch `E2` (`-s` plurals) and `E4` (`According to`, `$150`) before starting AI sparring!
 
 - **Core Thinking Question**: *"When a company isn't in a great financial situation this year, how should a team decide between paying a high upfront cost for long-term savings (like solar panels or reserved cloud capacity) versus keeping short-term cash flow safe?"*
 - **Linearthinking + O-R-E-O Guide**:
@@ -143,9 +190,11 @@ Start with Question 1 now.
 
 ---
 
-## 📝 Block 3: Daily Takeaways & Next-Week Seed Log (5–10 Mins)
+## 📝 Block 5: Error Log Wrap-up (3 Mins)
 
-| My Original Sentence | Better Native Version (`/`) | Key Takeaway / `that` Trap to Avoid |
+Log 2–3 slips you caught today (especially from Block 4 playback) and copy them into [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md):
+
+| What I Said (❌) | Natural Fix (`/`) (✅) | Error Group (`E1–E4` / `that`) |
 |---|---|---|
 | | | |
 | | | |
