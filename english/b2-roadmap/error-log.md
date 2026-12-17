@@ -12,7 +12,7 @@
 | ID | Category | Common Slip (❌) | Correct Native Form (✅) | Quick Mental Rule | Status |
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | **E1** | **Verb Patterns** | `recommend me [X]`, `invite someone [V-ing]`<br>`it just keep` (missing `-s`), `pass on` (no object)<br>`tell them don't...`, `waiting to [X] comes` | `recommend [X] (to me)`, `invite someone to [V0]`<br>`it just keeps [V-ing]`, `pass on it`<br>`tell them not to...`, `waiting for [X] to come` | `recommend` goes straight to the **thing**; `invite/tell + person + (not) to V0`; `wait for [X] to V0`; add `-s` on `he/she/it` & keep object after `pass on`. | 🔴 Active |
-| **E2** | **Plurals & Articles** | `offer exchange`, `this earbuds`, `a 150 pair` | `offer exchanges`, `these earbuds`, `a $150 pair of earbuds` | Always pronounce final `-s` on countable plurals & paired items (`earbuds`, `glasses`, `pants`). | 🔴 Active |
+| **E2** | **Plurals, Articles & Uncountables** | `offer exchange`, `this earbuds`, `a 150 pair`, `a few day`<br>`a income`, `pecfect figure`, `the social media`<br>`advices`, `contents` | `offer exchanges`, `these earbuds`, `a $150 pair`, `a few days`<br>`an income`, `a perfect figure`, `social media` (no `the`)<br>`advice`, `content` (uncountable) | Pronounce `-s` on countable plurals; check `a/an` before singular nouns; never add `-s` to `advice`/`content` or `the` before `social media`. | 🔴 Active |
 | **E3** | **Past Tense & Past Deduction** | `I have turned it down` / `have submitted on Monday`<br>`It must be in the bag when I got home`<br>`is just happened` / `get happened` | `I politely turned it down` / `submitted on Monday`<br>`I must've left it in the bag when I got home`<br>`just happened` / `came up` | Finished past action (with `on Monday`, etc.) → **Past Simple**; `happen/come up` are **active** (never `is/get happened`); 90% past guess → **`must've + V3`**. | 🔴 Active |
 | **E4** | **Prepositions, Connectors & Formatting** | `According store policy`, `150$`<br>`even it...`, `guilty of`, `in 15 minutes` (duration) | `According to store policy`, `$150`<br>`even though it...`, `guilty about`, `for 15 minutes` | Always `According to`; put `$` **before** number; use `even though` (never bare `even`); `guilty about [V-ing/feeling]`; `for [duration]` vs `in [future ETA]`. | 🔴 Active |
 
@@ -46,5 +46,36 @@
 | 2026-12-16 | Week 28 – Day 3 | `testing phase is so important, if a dashboard crashes in production, who will be responsible?` | `The testing phase is so important—if a dashboard crashes in production, we're the ones on the hook.` | ⬜ |
 | 2026-12-16 | Week 28 – Day 3 | `Sure, we should push them to complete it quickly since there are so many tasks waiting to the access comes through` | `Sure, we should push them to finish it quickly since so many tasks are waiting for the access to come through.` | ⬜ |
 | 2026-12-16 | Week 28 – Day 3 | `I'll look at the dashboard perfomance first` | `I'll look into the dashboard performance first.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `all things happened at the time around the rehersal, I should've had a back up plan before` | `Everything happened around the time of the rehearsal—I should've had a backup plan.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `we should try to get Sam deliver a speech. although this is a backup plan but it's worth to try` | `We should try to get Sam to deliver the speech—even though it's just a backup plan, it's worth trying / worth a shot.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `I will have technical team check the micro, and you help me call Sam to confirm as soon as posible.` | `I'll have the tech team check the mic, and could you get Sam to confirm as soon as possible?` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `I'm relieved that we can keep the meeting (at 2 PM / schedule)` | `I'll have my assistant send the new invite around 2 PM—I'm relieved we can keep the meeting.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `...hopefully Mark can solve the issue and get back to the meeting` | `...and hopefully Mark can solve the issue and join us later.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `It's worth to give a shot. I will get Lisa to join us around the time of the lunch.` | `It's worth a shot / worth giving a shot. I'll get Lisa to join us around lunchtime.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `can you get someone to update the invite on the conference?` | `Can you get someone to update the invite for the kickoff?` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `I have some idea that he would back out. So, I have had a backup plan` | `I had some idea he would back out, so I already had a backup plan.` | ⬜ |
+| 2026-12-17 | Week 28 – Day 4 | `Mark already canceled the speech one time, we can't reschedule it more.` | `Mark already canceled the speech once, so we can't reschedule it again.` | ⬜ |
+| 2026-12-17 | Ch 4 – L1 | `tracking progress is movitated` | `tracking progress is motivating` | ⬜ |
+| 2026-12-17 | Ch 4 – L1 | `someone have pecfect figure on social media` | `someone with a perfect figure on social media` | ⬜ |
+| 2026-12-17 | Ch 4 – L1 | `productive advices` | `productivity advice` *(uncountable)* | ⬜ |
+| 2026-12-17 | Ch 4 – L1 | `you will feel myself falling short` | `you will feel like you're falling short` | ⬜ |
+| 2026-12-17 | Ch 4 – L2 | `starts to be full-time responsibility` | `starts feeling like a full-time responsibility` | ⬜ |
+| 2026-12-17 | Ch 4 – L2 | `easy to feel motivative at fist` | `easy to feel motivated at first` | ⬜ |
+| 2026-12-17 | Ch 4 – L2 | `the socia media starts to make us feel` | `social media makes us feel` *(no "the")* | ⬜ |
+| 2026-12-17 | Ch 5 – L1 | `good enough reason to do anymore` | `good enough reason to keep doing it anymore` | ⬜ |
+| 2026-12-17 | Ch 5 – L1 | `at the moment you start to worry` | `the moment you start worrying` *(no "at")* | ⬜ |
+| 2026-12-17 | Ch 5 – L1 | `that just is just out of reach` | `that is just out of reach` | ⬜ |
+| 2026-12-17 | Ch 5 – L2 | `into a income stream` | `into an income stream` | ⬜ |
+| 2026-12-17 | Ch 5 – L2 | `the easiest way that suck the fun out of` | `the easiest way to suck the fun out of` | ⬜ |
+| 2026-12-17 | Ch 5 – L2 | `appreciating what you've achieve` | `appreciating what you've achieved` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `suck the fun out the it` | `suck the fun out of it` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `tracking everything a few day` | `tracking everything for a few days` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `that way can help you feel motivated with running` | `doing that can help you feel motivated to run` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `eveything of my running progress` | `all of my running progress` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `I feels like... just feeling my body` | `I feel like... just listening to my body` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `keep following them but for getting advice` | `follow them to get advice` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `shouldn't compare ourself with them` | `shouldn't compare ourselves with them` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `making contents is your main income` | `making content is their main income` | ⬜ |
+| 2026-12-17 | Ch 4 & 5 – L3 | `while it just a hobby for us` | `while it's just a hobby for us` | ⬜ |
 
-> **🎯 Tomorrow's Block 1 Warm-up Focus (2m)**: Whenever a problem occurs suddenly, use active **`happened`** or **`came up`** (never `get happened` or `is happened`), and check **`for [something] to [do]`** after `wait` + **`tell them not to...`**.
+> **🎯 Tomorrow's Block 1 Warm-up Focus (2m)**: Do a quick 1-second check on **articles (`a`/`an`/no `the`)** and **uncountable nouns (`advice`, `content`, `social media`)** + plural `-s` (`a few days`, `ourselves`) whenever you finish a sentence.
