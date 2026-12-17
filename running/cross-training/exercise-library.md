@@ -1,6 +1,6 @@
 # 🏋️ Thư Viện Hướng Dẫn Bài Tập Bổ Trợ (Cross-Training)
 
-Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** phục vụ **Chạy bộ (Running)** & **Bơi lội (Swimming)** với **Bodyweight**, **Mini-band** và **Dây ngũ sắc**.
+Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ chính + 10 bài thay thế không dụng cụ** phục vụ **Chạy bộ (Running)** & **Bơi lội (Swimming)** với **Bodyweight**, **Mini-band** và **Dây ngũ sắc**.
 
 > **Nguyên tắc chung**: Luôn siết nhẹ bụng (**core**) giữ cột sống trung lập, thực hiện chậm rãi có kiểm soát, không dùng đà giật dây.
 
@@ -12,7 +12,6 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 
 | Bài Tập | Cách Lắp Dây (S05) | Tuần 1–2 (Làm quen / Ổn định) | Tuần 3–4+ (Tăng kháng lực) | Lưu Ý Thực Tế |
 |---------|--------------------|-------------------------------|----------------------------|---------------|
-| **Band Pull-Apart** | Cầm trực tiếp 2 đầu dây | **10 lbs** (~4.5 kg) | **15–20 lbs** (~7–9 kg) | Cơ vai sau nhỏ — ưu tiên ép bả vai, không dùng dây quá nặng |
 | **Banded Face Pull** | Neo khe cửa ngang ngực/vai + 2 tay cầm | **10–20 lbs** (~4.5–9 kg) | **20–30 lbs** (~9–13.5 kg) | Chóp xoay vai cần nhẹ và chuẩn góc chữ **W** |
 | **Banded Pallof Press** | Neo khe cửa ngang ngực + **1 tay cầm** | **20 lbs** (~9 kg) | **30–40 lbs** (~13.5–18 kg) | Muốn tăng độ nặng: bước ngang xa điểm neo thêm 20–30 cm |
 | **Banded Straight-Arm Pulldown** | Neo khe cửa (cạnh trên hoặc ngang ngực) + 2 tay cầm | **20–30 lbs** (~9–13.5 kg) | **30–40 lbs** (~13.5–18 kg) | Gập hông 45° (nếu neo ngang ngực) hoặc kéo thẳng từ neo trên cửa |
@@ -27,6 +26,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 | **Khởi động Bước ngang** *(Lateral Walk)* | Trên gối *(hoặc cổ chân)* | 🩷 **Hồng (3 kg)** *(cổ chân)* hoặc ❤️ **Đỏ (5 kg)** *(trên gối)* | ❤️ **Đỏ (5 kg)** → 💙 **Xanh dương (9 kg)** | Làm nóng khớp hông & mông nhỡ — không cần dây nặng |
 | **Supine Psoas March** | Móc qua **2 lòng bàn chân** | 🩷 **Hồng (3 kg)** *(hoặc ❤️ **Đỏ 5 kg**)* | ❤️ **Đỏ (5 kg)** → 💙 **Xanh dương (9 kg)** | Đòn bẩy dài, bắt đầu nhẹ để lưng dưới không bị võng |
 | **Mini-Band Clamshell** | Ngay **trên đầu gối** | ❤️ **Đỏ (5 kg)** *(hoặc 💙 **Xanh dương 9 kg**)* | 💙 **Xanh dương (9 kg)** → 💚 **Xanh lá (13.6 kg)** | Nếu 12–15 lần chưa thấy nóng mông ngoài → lên Xanh dương |
+| **Mini-Band Pull-Apart** | Luồn **2 bàn tay** vào trong vòng dây | 🩷 **Hồng (3 kg)** | ❤️ **Đỏ (5 kg)** | Cơ vai sau nhỏ — ưu tiên ép bả vai, không dùng dây quá nặng |
 
 ---
 
@@ -34,7 +34,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 
 | Nhóm | Bài Tập | Dụng Cụ | Mục Tiêu Chính |
 |------|---------|---------|----------------|
-| **Khởi động & Vai** | [Band Pull-Apart](#1-band-pull-apart) | Dây ngũ sắc nhẹ | Kích hoạt lưng trên, mở ngực |
+| **Khởi động & Vai** | [Mini-Band Pull-Apart](#1-mini-band-pull-apart) | Mini-band (Hồng / Đỏ) | Kích hoạt lưng trên, mở ngực |
 | | [Scapular Push-Up](#2-scapular-push-up) | Bodyweight | Ổn định bả vai, hỗ trợ chống đẩy & bơi |
 | | [Banded Face Pull](#3-banded-face-pull) | Dây ngũ sắc (neo ngang ngực) | Bảo vệ chóp xoay vai khi bơi |
 | | [Push-Up (Chuẩn Trục & Hạ Chậm 3s)](#13-push-up-chuẩn-trục--hạ-chậm-3-giây) | Bodyweight | Ngực, vai trước, tay sau & khóa trục thân |
@@ -47,19 +47,30 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
 | **Core & Chống Xoay** | [Banded Pallof Press](#10-banded-pallof-press) | Dây ngũ sắc (neo ngang ngực) | Khóa trục thân, chống xoay khi chạy & bơi |
 | | [Banded Side Bend](#11-banded-side-bend) | Dây ngũ sắc (giẫm 1 đầu) | Cơ chéo bụng & vuông thắt lưng |
 | | [Shoulder Tap Plank](#12-shoulder-tap-plank) | Bodyweight | Giữ hông bất động, ổn định toàn thân |
+| **Thay thế Không Dụng Cụ** | [Wall Angels](#14-wall-angels) | Bodyweight + Tường | Thay cho Mini-Band Pull-Apart (mở ngực, vai sau) |
+| | [Prone W-Raise](#15-prone-w-raise) | Bodyweight | Thay cho Banded Face Pull (chóp xoay vai chữ W) |
+| | [Prone Lat Sweep (Swimmer)](#16-prone-lat-sweep-swimmer) | Bodyweight | Thay cho Banded Straight-Arm Pulldown (cơ xô bơi) |
+| | [Prone Cobra Row](#17-prone-cobra-row) | Bodyweight | Thay cho Banded Standing Row (lưng giữa, mở ngực) |
+| | [Reverse Snow Angels](#18-reverse-snow-angels) | Bodyweight | Thay cho Banded Bent-Over Row (lưng trên & xô) |
+| | [Side-Lying Hip Abduction](#19-side-lying-hip-abduction) | Bodyweight | Thay cho Mini-Band Clamshell (cơ mông nhỡ) |
+| | [Dead Bug (Hạ Chậm 3 Giây)](#20-dead-bug-hạ-chậm-3-giây) | Bodyweight | Thay cho Supine Psoas March (gập hông sâu & core) |
+| | [Bird-Dog (Giữ Tĩnh 3 Giây)](#21-bird-dog-giữ-tĩnh-3-giây) | Bodyweight | Thay cho Banded Pallof Press (core chống xoay) |
+| | [Side Plank](#22-side-plank) | Bodyweight | Thay cho Banded Side Bend (chéo bụng & QL) |
+| | [Standing Hip Hike](#23-standing-hip-hike) | Bodyweight | Thay cho Khởi động Bước ngang (kích hoạt mông nhỡ) |
 
 ---
 
-## 1. Band Pull-Apart
-![Band Pull-Apart](./Band%20Pull-Apart.gif)
+## 1. Mini-Band Pull-Apart
+![Mini-Band Pull-Apart](./Mini-Band%20Pull-Apart.gif)
 
-- **Dụng cụ**: Dây ngũ sắc mức nhẹ (không cần điểm neo).
+- **Dụng cụ**: Mini-band Aolikes mức nhẹ (🩷 **Hồng 3 kg** hoặc ❤️ **Đỏ 5 kg**, không cần điểm neo).
 - **Nhóm cơ & Mục tiêu**: Vai sau, cơ thang giữa/dưới — mở ngực, giải tỏa căng cổ vai trước khi chạy hoặc bơi.
 - **Cách thực hiện**:
-  1. Đứng thẳng, hai tay cầm dây đưa thẳng ra trước ngang tầm ngực/vai, rộng bằng vai, lòng bàn tay úp xuống.
+  1. Đứng thẳng, luồn hai bàn tay vào trong vòng dây mini-band, đưa thẳng tay ra trước ngang tầm ngực/vai, giữ cổ tay thẳng.
   2. Giữ khuỷu tay duỗi thẳng (hơi mềm nhẹ), kéo căng dây sang hai bên theo phương ngang cho đến khi dây chạm nhẹ vào giữa ngực.
   3. Ép hai bả vai vào nhau ở sau lưng, giữ 1 giây rồi đưa tay về trước chậm rãi.
 - **Lỗi cần tránh**: Nhún vai lên gần tai; ưỡn võng lưng dưới để lấy đà kéo.
+- **🔄 Thay thế không dụng cụ**: Xem [Wall Angels](#14-wall-angels).
 
 ---
 
@@ -86,6 +97,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Kéo dây thẳng về phía **trán/mũi**, đồng thời mở rộng hai khuỷu tay sang ngang ngang bằng vai và xoay cẳng tay hướng lên (tạo hình chữ **W**).
   3. Siết chặt bả vai ở điểm cuối 1–2 giây rồi duỗi tay ra có kiểm soát.
 - **Lỗi cần tránh**: Khuỷu tay chúi xuống đất; kéo dây xuống thấp ngang ngực; ngả người ra sau.
+- **🔄 Thay thế không dụng cụ**: Xem [Prone W-Raise](#15-prone-w-raise).
 
 ---
 
@@ -99,6 +111,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Hai tay duỗi gần thẳng về phía điểm neo (khuỷu tay hơi mềm cố định), lòng bàn tay úp xuống.
   3. Dùng cơ xô kéo hai tay theo hình vòng cung từ trước mặt xuống ép sát hai bên đùi/hông. Giữ 1–2 giây rồi trả về chậm rãi.
 - **Lỗi cần tránh**: Gập khuỷu tay thành động tác kéo lưng (row); gù lưng hoặc rướn cổ.
+- **🔄 Thay thế không dụng cụ**: Xem [Prone Lat Sweep (Swimmer)](#16-prone-lat-sweep-swimmer).
 
 ---
 
@@ -112,6 +125,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Hai tay nắm dây duỗi thẳng về trước, lòng bàn tay hướng vào nhau.
   3. Kéo hai tay thẳng về phía hai bên sườn, **khuỷu tay ép sát thân người** ra sau. Mở ngực, giữ 1 giây rồi trả về từ từ.
 - **Lỗi cần tránh**: Nhún vai lên tai; ngả người ra sau hoặc ưỡn võng thắt lưng.
+- **🔄 Thay thế không dụng cụ**: Xem [Prone Cobra Row](#17-prone-cobra-row).
 
 ---
 
@@ -125,6 +139,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Đẩy hông ra sau, gập thân người về trước khoảng 45°, giữ lưng phẳng tuyệt đối.
   3. Kéo hai khuỷu tay hướng lên trần nhà, ép sát sườn và siết hai bả vai ở đỉnh 1 giây trước khi hạ xuống.
 - **Lỗi cần tránh**: Gù lưng dưới; dùng lực giật thân người lên xuống để kéo dây.
+- **🔄 Thay thế không dụng cụ**: Xem [Reverse Snow Angels](#18-reverse-snow-angels).
 
 ---
 
@@ -138,6 +153,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Giữ hai bàn chân chạm nhau, mở đầu gối chân trên hướng lên trần nhà hết biên độ mà hông không bị ngả ra sau.
   3. Siết mông ngoài ở đỉnh 1 giây rồi hạ xuống chậm rãi. Tập đủ số lần rồi đổi bên.
 - **Lỗi cần tránh**: Ngả hông xoay người ra sau để mở gối cao hơn; để dây cuộn lên đầu gối.
+- **🔄 Thay thế không dụng cụ**: Xem [Side-Lying Hip Abduction](#19-side-lying-hip-abduction).
 
 ---
 
@@ -164,6 +180,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Giữ nguyên một chân ở vị trí 90°, từ từ duỗi thẳng chân còn lại ra phía trước (cách sàn vài cm) mà không để lưng dưới cong hở khỏi sàn.
   3. Kéo nhanh nhưng có kiểm soát chân duỗi trở lại góc 90°, sau đó đổi bên luân phiên.
 - **Lỗi cần tránh**: Võng lưng dưới hở khỏi sàn khi duỗi chân; gồng cổ nhấc đầu lên quá cao.
+- **🔄 Thay thế không dụng cụ**: Xem [Dead Bug (Hạ Chậm 3 Giây)](#20-dead-bug-hạ-chậm-3-giây).
 
 ---
 
@@ -177,6 +194,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Hai tay đan vào nhau nắm tay cầm, kéo đặt sát giữa xương ức.
   3. Siết chặt bụng và mông, đẩy thẳng hai tay ra phía trước mặt (vuông góc với đường dây), **thở mạnh hết hơi qua miệng ("xìiii...") và giữ cứng 3–5 giây** không để tay bị kéo lệch về phía cửa, rồi thu tay về ngực. Đổi bên.
 - **Lỗi cần tránh**: Đứng đối diện điểm neo (sai hướng lực); dây quá chùng; nín thở hoặc để tay bị kéo lệch khỏi trục giữa ngực.
+- **🔄 Thay thế không dụng cụ**: Xem [Bird-Dog (Giữ Tĩnh 3 Giây)](#21-bird-dog-giữ-tĩnh-3-giây).
 
 ---
 
@@ -190,6 +208,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Giữ thân người thẳng trên một mặt phẳng (không cúi trước hay ngả sau), nghiêng nhẹ thân người sang phía ngược lại (hoặc hạ nhẹ sang bên cầm dây rồi dùng cơ hông bên đối diện kéo thân về thẳng).
   3. Kiểm soát chuyển động chậm rãi, không lắc hông. Đổi bên sau khi hết hiệp.
 - **Lỗi cần tránh**: Gập người về phía trước thay vì nghiêng ngang; dùng tay kéo dây lên thay vì dùng cơ thân.
+- **🔄 Thay thế không dụng cụ**: Xem [Side Plank](#22-side-plank).
 
 ---
 
@@ -216,3 +235,133 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **12 bài tập bổ trợ** p
   2. Gập khuỷu tay khép góc **~45° so với thân người** (hình mũi tên `^`, **không banh ngang 90°**), **hạ chậm 3 giây** (đếm nhẩm 1 – 2 – 3) đến khi ngực gần chạm sàn. *(Với buổi Thứ 2 chuẩn trục thông thường, hạ kiểm soát 1–2 giây).*
   3. Giữ nguyên trục thân thẳng (không võng lưng), đẩy mạnh lòng bàn tay xuống sàn để nâng người về vị trí ban đầu.
 - **Lỗi cần tránh**: Banh khuỷu tay ngang 90° dễ đau khớp vai; võng thắt lưng hoặc chổng mông lên trước khi đẩy.
+
+---
+
+## 14. Wall Angels
+
+- **Dụng cụ**: Bodyweight + Tường.
+- **Thay thế cho**: [Mini-Band Pull-Apart](#1-mini-band-pull-apart)
+- **Nhóm cơ & Mục tiêu**: Vai sau, cơ thang giữa/dưới & độ linh hoạt cột sống ngực — mở ngực, giải tỏa căng cổ vai trước khi chạy hoặc bơi.
+- **Cách thực hiện**:
+  1. Đứng tựa lưng vào tường, hai gót chân cách tường ~10 cm, gối hơi mềm. Ép sát mông, lưng trên và gáy vào tường, siết nhẹ bụng để thắt lưng không bị võng hở quá nhiều.
+  2. Đưa hai tay lên áp cẳng tay, khuỷu tay và mu bàn tay sát tường tạo hình chữ **W**.
+  3. Từ từ trượt hai tay thẳng lên trên đầu thành hình chữ **Y** (luôn cố giữ cẳng tay và cổ tay bám tường), rồi kéo chậm về chữ **W** đồng thời ép nhẹ hai bả vai xuống.
+- **Lỗi cần tránh**: Ưỡn võng thắt lưng rời khỏi tường để rướn tay lên cao; nhún vai lên gần tai.
+
+---
+
+## 15. Prone W-Raise
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Banded Face Pull](#3-banded-face-pull)
+- **Nhóm cơ & Mục tiêu**: Chóp xoay vai (**rotator cuff**), vai sau & lưng trên — bảo vệ khớp vai khi bơi sải và chống gù vai.
+- **Cách thực hiện**:
+  1. Nằm sấp trên thảm, trán tựa nhẹ xuống sàn (hoặc khăn gấp nhỏ) để cổ thẳng tự nhiên; hai tay mở ngang gập khuỷu tay tạo hình chữ **W**.
+  2. Nhấc hai tay và cẳng tay khỏi sàn, đồng thời **xoay ngoài khớp vai** để hai ngón cái hướng lên trần nhà.
+  3. Ép chặt hai bả vai vào nhau và giữ ở đỉnh **2 giây**, sau đó hạ xuống chậm rãi có kiểm soát.
+- **Lỗi cần tránh**: Ngẩng đầu rướn cổ lên cao; nhún vai sát tai; dùng lực ưỡn lưng dưới thay vì lực vai sau.
+
+---
+
+## 16. Prone Lat Sweep (Swimmer)
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Banded Straight-Arm Pulldown](#4-banded-straight-arm-pulldown)
+- **Nhóm cơ & Mục tiêu**: Cơ xô (**lats**) & cơ tròn lớn — mô phỏng trực tiếp pha tì và quạt nước kéo dài khi bơi sải.
+- **Cách thực hiện**:
+  1. Nằm sấp trên thảm, mũi chân chạm sàn, siết nhẹ mông và nhấc nhẹ ngực khỏi sàn (~5–10 cm), mắt nhìn xuống sàn giữ cổ thẳng.
+  2. Duỗi thẳng hai tay về phía trước mặt (lòng bàn tay úp xuống), không chạm sàn.
+  3. Giữ khuỷu tay duỗi thẳng, dùng cơ xô **quét hai tay theo vòng cung** sang ngang rồi ép sát xuống hai bên đùi. Siết chặt cơ xô **2 giây** ở điểm cuối rồi quét chậm tay về phía trước.
+- **Lỗi cần tránh**: Gập khuỷu tay khi kéo; ngửa cổ nhìn về trước gây mỏi gáy; thả tay rơi tự do xuống sàn.
+
+---
+
+## 17. Prone Cobra Row
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Banded Standing Row](#5-banded-standing-row)
+- **Nhóm cơ & Mục tiêu**: Lưng giữa, cơ xô & bả vai — giúp mở ngực, giữ thân trên thẳng và thoáng nhịp thở ở những km cuối.
+- **Cách thực hiện**:
+  1. Nằm sấp trên thảm, hai tay duỗi thẳng về trước, siết nhẹ mông và nhấc nhẹ ngực khỏi sàn.
+  2. Kéo mạnh hai khuỷu tay **ép sát dọc theo hai bên sườn** về phía hông, đồng thời xoay nhẹ lòng bàn tay hướng ra ngoài để mở rộng ngực.
+  3. Ép hai bả vai vào nhau giữ **2 giây** rồi duỗi tay chậm rãi về trước.
+- **Lỗi cần tránh**: Nhún vai lên gần tai; ưỡn thắt lưng quá mức (chỉ cần nhấc nhẹ ngực đủ để vai hoạt động).
+
+---
+
+## 18. Reverse Snow Angels
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Banded Bent-Over Row](#6-banded-bent-over-row)
+- **Nhóm cơ & Mục tiêu**: Lưng trên, cơ thang dưới, cơ xô & cơ dựng cột sống — tăng sức bền lưng giữ trục thân thẳng khi chạy dài.
+- **Cách thực hiện**:
+  1. Nằm sấp trên thảm, trán tựa nhẹ hoặc nhấc cách sàn 2–3 cm, hai tay đặt xuôi dọc hai bên đùi (lòng bàn tay úp xuống) và nhấc khỏi sàn 5–10 cm.
+  2. Giữ khuỷu tay thẳng, từ từ **quét hai tay theo vòng cung rộng** từ hai bên đùi lên phía trên đầu (xoay nhẹ ngón cái hướng lên khi tay qua ngang vai).
+  3. Dừng 1 giây trên đầu rồi quét chậm ngược về hai bên đùi, luôn giữ tay lơ lửng không chạm sàn suốt hiệp.
+- **Lỗi cần tránh**: Làm quá nhanh theo đà; nhún vai lên tai; để lưng dưới bị gồng quá mức thay vì tập trung vào lưng trên.
+
+---
+
+## 19. Side-Lying Hip Abduction
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Mini-Band Clamshell](#7-mini-band-clamshell)
+- **Nhóm cơ & Mục tiêu**: Cơ mông nhỡ & mông bé (**glute medius/minimus**) — chống sụp hông và vẹo đầu gối khi tiếp đất một chân lúc chạy.
+- **Cách thực hiện**:
+  1. Nằm nghiêng một bên, hông xếp thẳng chồng lên nhau vuông góc với sàn. Chân dưới hơi gập để giữ thăng bằng; chân trên duỗi thẳng, **đưa hơi lùi ra sau trục thân một chút** và **xoay nhẹ mũi chân hướng xuống sàn**.
+  2. Giữ hông cố định (không ngả ra sau), nâng chậm chân trên lên góc khoảng 40°–45°.
+  3. Siết chặt mông ngoài ở đỉnh **2 giây** rồi hạ xuống chậm rãi trong 2–3 giây. Đủ số lần thì đổi bên.
+- **Lỗi cần tránh**: Xoay mũi chân hướng lên trần nhà (làm cơ đùi trước TFL gánh lực thay cho mông nhỡ); đá chân quá cao làm nghiêng hông.
+
+---
+
+## 20. Dead Bug (Hạ Chậm 3 Giây)
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Supine Psoas March](#9-supine-psoas-march)
+- **Nhóm cơ & Mục tiêu**: Cơ gập hông sâu (**Psoas**) & cơ bụng sâu — cải thiện khả năng kiểm soát nhấc gối và giữ khung chậu ổn định khi chạy.
+- **Cách thực hiện**:
+  1. Nằm ngửa trên thảm, **ép sát thắt lưng xuống sàn** (không còn khe hở). Hai tay giơ thẳng lên trần nhà, hai chân nâng lên sao cho hông và gối tạo góc 90°.
+  2. Thở ra chậm và đồng thời hạ tay phải qua đầu + duỗi thẳng chân trái xuống cách sàn vài cm **trong 3 giây** (chân phải và tay trái giữ nguyên bất động).
+  3. Kéo tay chân về vị trí ban đầu rồi đổi bên luân phiên.
+- **Lỗi cần tránh**: Võng lưng dưới hở khỏi sàn khi duỗi chân; hạ quá nhanh không kiểm soát; nín thở.
+
+---
+
+## 21. Bird-Dog (Giữ Tĩnh 3 Giây)
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Banded Pallof Press](#10-banded-pallof-press)
+- **Nhóm cơ & Mục tiêu**: Core sâu chống xoay (**anti-rotation**), cơ mông & lưng dưới — khóa trục thân vững chắc không bị vặn xoắn khi chạy và bơi.
+- **Cách thực hiện**:
+  1. Vào tư thế chống bốn điểm: hai bàn tay đặt thẳng dưới vai, hai gối đặt thẳng dưới hông, lưng phẳng trung lập, siết nhẹ bụng.
+  2. Từ từ duỗi thẳng tay phải về trước (ngang tai) đồng thời duỗi thẳng chân trái ra sau (gót chân đẩy về sau, mũi chân hướng xuống sàn).
+  3. Giữ cứng tư thế **3–5 giây** sao cho hai bên hông song song mặt sàn (tưởng tượng đang đặt một ly nước trên lưng dưới không được đổ), rồi thu về đổi bên.
+- **Lỗi cần tránh**: Xoay hoặc nghiêng hông lên phía chân duỗi; đá chân quá cao làm võng thắt lưng; ngẩng đầu nhìn về trước.
+
+---
+
+## 22. Side Plank
+
+- **Dụng cụ**: Bodyweight (trên sàn/thảm).
+- **Thay thế cho**: [Banded Side Bend](#11-banded-side-bend)
+- **Nhóm cơ & Mục tiêu**: Cơ chéo bụng (**obliques**), cơ vuông thắt lưng (**QL**) & mông nhỡ — chống nghiêng sụp hông ở cuối chặng đua dài.
+- **Cách thực hiện**:
+  1. Nằm nghiêng một bên, chống khuỷu tay vuông góc thẳng ngay dưới khớp vai; hai chân duỗi thẳng xếp chồng lên nhau *(hoặc đặt chân trên ở phía trước chân dưới để giữ thăng bằng dễ hơn)*.
+  2. Siết chặt bụng và mông, nâng hông lên khỏi sàn sao cho **đầu – vai – hông – gót chân tạo thành một đường thẳng**.
+  3. Giữ tĩnh **25–40 giây/bên**, hít thở đều. *(Muốn tăng độ khó: hạ nhẹ hông gần chạm sàn rồi đẩy lên — Side Plank Hip Dip)*.
+- **Lỗi cần tránh**: Để hông sụp xuống hoặc xoay đổ người về phía trước; đẩy vai nhô lên sát tai.
+
+---
+
+## 23. Standing Hip Hike
+
+- **Dụng cụ**: Bodyweight (không cần dụng cụ; có thể đứng sát mép bậc thang thấp nếu muốn tăng biên độ).
+- **Thay thế cho**: Khởi động Bước ngang *(Lateral Walk)*
+- **Nhóm cơ & Mục tiêu**: Cơ mông nhỡ (**glute medius**) trên 1 chân trụ — kích hoạt trực tiếp cơ chế giữ cân bằng khung chậu khi chạy bộ.
+- **Cách thực hiện**:
+  1. Đứng thẳng hai tay chống hông (có thể vịn nhẹ tay vào tường nếu cần thăng bằng), dồn toàn bộ trọng lượng lên **chân trụ** (gối chân trụ giữ thẳng nhưng không khóa cứng), nhấc nhẹ bàn chân còn lại khỏi sàn vài cm.
+  2. Từ từ thả thấp nhẹ bên hông của chân đang nhấc xuống khoảng 2–3 cm.
+  3. Dùng cơ mông ngoài của **chân trụ** kéo nâng bên hông đang nhấc lên cao hơn mức ngang bằng, giữ **1–2 giây** rồi lặp lại. Tập đủ số lần rồi đổi chân.
+- **Lỗi cần tránh**: Nghiêng thân trên sang một bên để kéo hông lên thay vì dùng cơ mông chân trụ; gập gối chân trụ quá nhiều.

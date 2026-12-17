@@ -40,15 +40,15 @@
 
 | Tuần | Giai Đoạn (Phase) | Trọng Tâm (Focus) | Tổng Tuần | Long Run (Thứ 7) |
 |:----:|-------------------|-------------------|:---------:|:----------------:|
-| **1** | **Base Building** | Xây **aerobic base**, 100% **Zone 2** | **25 km** | **9 km** |
-| **2** | **Base Building** | Tăng đều **aerobic volume** (+12%, vẫn giữ 4 buổi) | **28 km** | **11 km** |
-| **3** | **Base Building** | Củng cố nền hiếu khí + bắt đầu **4×20s Strides** Thứ 4 | **32 km** | **13 km** |
-| **4** | **Recovery & Checkpoint** | Giảm tải ~28%, kiểm tra **Easy Pace & HRV** | **23 km** | **10 km** |
-| **5** | **Build Phase** | Bắt đầu **Tempo** Thứ 2 + kéo dài **LR** | **34 km** | **15 km** |
-| **6** | **Build Phase** | Tăng cường **Tempo** + **Finish Strong** ở **HMP** | **38 km** | **17 km** |
-| **7** | **Build Peak** | Tuần khối lượng đỉnh trước giai đoạn giảm tải | **40 km** | **18–19 km** |
-| **8** | **Recovery Week** | Giảm tải 30%, hấp thụ khối lượng đỉnh | **28 km** | **13 km** |
-| **9** | **Sharpening** | Chạy làm quen nhịp **HMP (~5:40/km)** | **30 km** | **14 km** |
+| **1** | **Base Building** | Xây **aerobic base**, 100% **Zone 2** *(thực tế: 5+5+6 km, bỏ LR)* | **16 km** *(KH: 25)* | **—** *(bỏ LR 9 km)* |
+| **2** | **Base Building** | Điều chỉnh giữ nền **aerobic**, hoàn thành LR 9 km *(không chạy bù)* | **25 km** *(điều chỉnh)* | **9 km** |
+| **3** | **Base Building** | Tăng đều **aerobic volume** (+12%) + bắt đầu **4×20s Strides** Thứ 4 | **28 km** | **11 km** |
+| **4** | **Recovery & Checkpoint** | Giảm tải ~25%, kiểm tra **Easy Pace & HRV** | **21 km** | **9 km** |
+| **5** | **Build Phase** | Bắt đầu **Tempo** Thứ 2 + kéo dài **LR** | **32 km** | **13 km** |
+| **6** | **Build Phase** | Tăng cường **Tempo** + **Finish Strong** ở **HMP** | **36 km** | **15–16 km** |
+| **7** | **Build Peak** | Tuần khối lượng đỉnh trước giai đoạn giảm tải | **39–40 km** | **18 km** |
+| **8** | **Recovery Week** | Giảm tải ~30%, hấp thụ khối lượng đỉnh | **27–28 km** | **12–13 km** |
+| **9** | **Sharpening** | Chạy làm quen nhịp **HMP (~5:40/km)** | **29–30 km** | **14 km** |
 | **10** | **Taper & Race** | Nghỉ xả mệt đầu tuần + **Half Marathon 21.1 km** | **~14 km + 21.1 km** | **🏁 Race 21.1 km** |
 
 ---
