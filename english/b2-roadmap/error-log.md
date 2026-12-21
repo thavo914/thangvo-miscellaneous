@@ -77,5 +77,13 @@
 | 2026-12-17 | Ch 4 & 5 – L3 | `shouldn't compare ourself with them` | `shouldn't compare ourselves with them` | ⬜ |
 | 2026-12-17 | Ch 4 & 5 – L3 | `making contents is your main income` | `making content is their main income` | ⬜ |
 | 2026-12-17 | Ch 4 & 5 – L3 | `while it just a hobby for us` | `while it's just a hobby for us` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `set a quick appointment for free, please visit our website at ..` | `book a free quick consultation, just visit our website.` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `thanks for wating me, I have come already` | `Thanks for waiting for me—I'm finally here` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `set a time for commute so it don't affect our meeting` | `leave extra time for my commute so it doesn't affect our meeting` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `If your team find themselves struggling... help building a better sleep habits` | `If your team finds itself struggling... help you build better sleep habits` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `in our team, with degree in nutrition. Would you like book` | `on our team, with a degree in nutrition. Would you like to book` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `so it won't cause delayed for our meeting` | `so it won't delay our meeting (or cause a delay)` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `speadread the program by booking a quick chat with therapist` | `promote the program with a quick chat with a therapist` | ⬜ |
+| 2026-12-18 | Week 28 – Day 5 | `make the best time suite them most` | `pick the time that suits them best` | ⬜ |
 
-> **🎯 Tomorrow's Block 1 Warm-up Focus (2m)**: Do a quick 1-second check on **articles (`a`/`an`/no `the`)** and **uncountable nouns (`advice`, `content`, `social media`)** + plural `-s` (`a few days`, `ourselves`) whenever you finish a sentence.
+> **🎯 Tomorrow's Block 1 Warm-up Focus (2m)**: Do a quick 2-second scan for **singular countable nouns** (`a degree`, `a therapist`, `a delay`), **`to` after `would you like`**, bare verb after **`help`** (`help you build`), and prepositions (**`on our team`**, **`waiting for me`**).
