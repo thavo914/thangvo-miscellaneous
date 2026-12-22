@@ -1,0 +1,6 @@
+CREATE TABLE edits (
+  path TEXT PRIMARY KEY,
+  content TEXT NOT NULL,
+  metadata TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

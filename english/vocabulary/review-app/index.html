@@ -1,38 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>Vocabulary Review App</title>
+    <title>Stride · English & Running</title>
     <meta name="description" content="Interactive vocabulary flashcards, live markdown reader, markdown file editor, Gemini multi-turn AI coach, and real-time voice conversations with gemini-3.8-live">
-    <meta property="og:title" content="Vocabulary Review App">
+    <meta property="og:title" content="Stride · English & Running">
     <meta property="og:description" content="Interactive vocabulary flashcards, live markdown reader, markdown file editor, Gemini multi-turn AI coach, and real-time voice conversations with gemini-3.8-live">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark-dimmed.min.css">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
     <script src="vocab_data.js"></script>
+    <script src="dictation.js" defer></script>
+    <script src="reader.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Top Global App Bar -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+        <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l3 3h6q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m-7 3h2"/></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"/></symbol>
+        <symbol id="icon-log" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 4h4m-4 4h4m4-8h5m-5 4h3"/></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></symbol>
+        <symbol id="icon-switch" viewBox="0 0 24 24"><path d="M3 8h18l-5-5m5 13H3l5 5"/></symbol>
+        <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></symbol>
+        <symbol id="icon-headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z"/></symbol>
+    </svg>
     <header id="app-topbar" class="app-topbar">
         <div class="topbar-inner">
-            <div class="brand-container">
-                <div class="brand-logo">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
-                        <path d="M6 6h10"></path>
-                        <path d="M6 10h10"></path>
-                    </svg>
-                </div>
-                <div class="brand-text">
-                    <span class="brand-title">Study & Training Hub</span>
-                    <span class="brand-subtitle">English Curriculum • Vocabulary • MAF Running</span>
-                </div>
-            </div>
+            <a class="brand-container" href="./" aria-label="Stride · Trang chủ">
+                <svg width="35" height="35" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="11" fill="#08776b"/>
+                    <path fill="#fff" d="M5 23 15 8h7L12 23zM13 28l10-15h7L20 28z"/>
+                    <circle cx="28" cy="8" r="2.6" fill="#ffd88a"/>
+                </svg>
+                Stride
+            </a>
 
             <!-- View Switcher Tabs -->
             <nav id="app-navigation" class="view-navigation" aria-label="Main Navigation">
@@ -41,13 +51,19 @@
                         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                         <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
                     </svg>
-                    <span>Markdown Reader</span>
+                    <span>Thư viện</span>
+                </button>
+                <button type="button" id="tab-btn-dictation" class="nav-tab">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z"/>
+                    </svg>
+                    <span><span class="long-label">Luyện </span>nghe</span>
                 </button>
                 <button type="button" id="tab-btn-chat" class="nav-tab">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
                     </svg>
-                    <span>Gemini AI Coach</span>
+                    <span>Gemini</span>
                 </button>
                 <button type="button" id="tab-btn-voice" class="nav-tab">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -55,34 +71,37 @@
                         <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
                         <line x1="12" x2="12" y1="19" y2="22"></line>
                     </svg>
-                    <span>Live Voice</span>
+                    <span><span class="long-label">Luyện </span>nói</span>
                 </button>
-                <button type="button" id="tab-btn-editor" class="nav-tab">
+                <button type="button" id="tab-btn-editor" class="nav-tab" aria-label="Soạn bài" title="Soạn bài">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 20h9"></path>
                         <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                     </svg>
-                    <span>File Editor</span>
+                    <span>Soạn bài</span>
                 </button>
                 <button type="button" id="tab-btn-vocab" class="nav-tab">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-                        <path d="m9 9 6 6"></path>
-                        <path d="m15 9-6 6"></path>
+                        <rect width="14" height="11" x="7" y="4" rx="2"></rect>
+                        <path d="M3 9v9a2 2 0 0 0 2 2h12M11 8h6m-6 3h4"></path>
                     </svg>
-                    <span>Flashcards</span>
+                    <span>Từ vựng</span>
                 </button>
                 <button type="button" id="tab-btn-running" class="nav-tab">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
                         <line x1="4" x2="4" y1="22" y2="15"></line>
                     </svg>
-                    <span>MAF Running Guide</span>
+                    <span>Chạy bộ</span>
                 </button>
             </nav>
 
             <div class="topbar-actions">
-                <span id="global-stats-badge" class="stats-badge">95 Docs • 3.6k Words</span>
+                <button id="theme-toggle" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối">
+                    <svg class="icon moon" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-11-11A9 9 0 1 0 20.5 14Z"/></svg>
+                    <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+                </button>
+                <span class="profile" title="Thang Vo">TV</span>
             </div>
         </div>
     </header>
@@ -102,26 +121,25 @@
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
-                            <input type="text" id="doc-search-input" placeholder="Search lessons, topics, guides..." autocomplete="off">
-                            <button type="button" id="btn-clear-doc-search" class="clear-search-btn" title="Clear search" style="display: none;">&times;</button>
+                            <input type="text" id="doc-search-input" placeholder="Tìm tài liệu…" aria-label="Tìm tài liệu" autocomplete="off">
+                            <kbd>/</kbd>
+                            <button type="button" id="btn-clear-doc-search" class="clear-search-btn" title="Xóa tìm kiếm" style="display: none;">&times;</button>
                         </div>
-                        <button type="button" id="btn-create-new-doc" class="btn-new-file" title="Create a new Markdown file">
+                        <button type="button" id="btn-create-new-doc" class="btn-new-file" title="Tạo tài liệu">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="12" y1="5" x2="12" y2="19"></line>
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                             </svg>
-                            <span>New</span>
                         </button>
                     </div>
 
-                    <!-- Category Pills -->
-                    <div class="category-pills" id="category-pills">
-                        <button type="button" class="pill active" data-category="all">All (95)</button>
-                        <button type="button" class="pill" data-category="curriculum">Curriculum (65)</button>
-                        <button type="button" class="pill" data-category="youtube">YouTube (13)</button>
-                        <button type="button" class="pill" data-category="techniques">Guides (6)</button>
-                        <button type="button" class="pill" data-category="running">Running (11)</button>
-                    </div>
+                    <select id="library-filter" aria-label="Lọc thư viện">
+                        <option value="all">Tất cả tài liệu</option>
+                        <option value="curriculum">Bài học theo tuần</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="techniques">Phương pháp học</option>
+                        <option value="running">Chạy bộ</option>
+                    </select>
                 </div>
 
                 <!-- Document List / Tree -->
@@ -131,7 +149,7 @@
 
                 <div class="sidebar-footer">
                     <div class="reading-progress">
-                        <span id="read-progress-label">Reviewed: 0 / 95</span>
+                        <span id="read-progress-label">Tiến độ học</span>
                         <div class="progress-bar-bg">
                             <div id="read-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
                         </div>
@@ -144,7 +162,7 @@
                 <!-- Mobile Sidebar Toggle & Sticky Action Toolbar -->
                 <div id="reader-toolbar" class="reader-toolbar">
                     <div class="toolbar-left">
-                        <button type="button" id="btn-toggle-sidebar" class="toolbar-icon-btn" title="Toggle Navigation Sidebar">
+                        <button type="button" id="btn-toggle-sidebar" class="toolbar-icon-btn" title="Đóng/mở thư viện">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="3" y1="12" x2="21" y2="12"></line>
                                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -152,11 +170,7 @@
                             </svg>
                         </button>
                         <div id="doc-breadcrumbs" class="doc-breadcrumbs">
-                            <span class="crumb-cat">English Curriculum</span>
-                            <span class="crumb-sep">/</span>
-                            <span class="crumb-sub">Week 10</span>
-                            <span class="crumb-sep">/</span>
-                            <span class="crumb-title">Day 1: Grammar & Structures</span>
+                            Thư viện
                         </div>
                     </div>
 
@@ -175,7 +189,7 @@
                                 </svg>
                             </button>
                             <button type="button" id="btn-font-reset" class="scale-btn scale-btn-display" title="Scale Presets & Width (Click for menu)" aria-label="Scale Options" aria-haspopup="true">
-                                <span id="scale-percent-text">100%</span>
+                                <span>Aa</span>
                                 <svg class="scale-caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
@@ -190,7 +204,7 @@
                             <!-- Scale Popover Menu (Flyout) -->
                             <div id="scale-popover-menu" class="scale-popover-menu" style="display: none;">
                                 <div class="scale-popover-header">
-                                    <span class="scale-header-title">Reader Scale</span>
+                                    <span class="scale-header-title">Cỡ chữ · <span id="scale-percent-text">100%</span></span>
                                     <div class="scale-header-actions">
                                         <button type="button" id="btn-scale-autofit-direct" class="scale-action-link highlight" title="Auto fit to current screen width">Auto Fit</button>
                                         <button type="button" id="btn-scale-reset-direct" class="scale-action-link" title="Reset to standard 100%">100%</button>
@@ -219,7 +233,7 @@
 
                                 <!-- Reading Width Selection (Desktop & Mobile) -->
                                 <div class="scale-width-section">
-                                    <span class="scale-section-title">Reading Width</span>
+                                    <span class="scale-section-title">Độ rộng trang</span>
                                     <div class="scale-width-toggles" id="scale-width-toggles">
                                         <button type="button" class="width-toggle-btn active" data-width="standard" title="Optimal reading column (880px)">Optimal</button>
                                         <button type="button" class="width-toggle-btn" data-width="wide" title="Wide reading column (1180px)">Wide</button>
@@ -235,7 +249,7 @@
                         </div>
 
                         <!-- Action Buttons (Responsive on Mobile and Desktop) -->
-                        <button type="button" id="btn-toggle-mark-done" class="toolbar-btn" title="Toggle reviewed status">
+                        <button type="button" id="btn-toggle-mark-done" class="toolbar-btn" title="Đánh dấu đã học">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
@@ -245,7 +259,7 @@
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
                             </svg>
-                            <span class="btn-text">Ask AI</span>
+                            <span class="btn-text">Hỏi Gemini</span>
                         </button>
                         <button type="button" id="btn-voice-practice-doc" class="toolbar-btn voice-coach-btn" title="Start live voice simulation on this topic with gemini-3.8-live">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -253,14 +267,14 @@
                                 <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
                                 <line x1="12" x2="12" y1="19" y2="22"></line>
                             </svg>
-                            <span class="btn-text">Voice</span>
+                            <span class="btn-text">Luyện nói</span>
                         </button>
                         <button type="button" id="btn-edit-current-doc" class="toolbar-btn highlight-accent" title="Open this file in Markdown Editor">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M12 20h9"></path>
                                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                             </svg>
-                            <span class="btn-text">Edit</span>
+                            <span class="btn-text">Sửa</span>
                         </button>
                         <button type="button" id="btn-copy-doc-markdown" class="toolbar-btn desktop-only" title="Copy raw Markdown to clipboard">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -283,18 +297,20 @@
                                 </svg>
                             </button>
                             <div id="reader-more-menu" class="reader-more-menu" style="display: none;">
+                                <button type="button" class="more-menu-item" id="toggle-contents">Mục lục</button>
+                                <button type="button" class="more-menu-item" id="edit-article">Sửa tài liệu</button>
                                 <button type="button" class="more-menu-item" id="btn-mobile-autofit">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
                                     </svg>
-                                    <span>Auto Fit Phone Screen</span>
+                                    <span>Vừa màn hình</span>
                                 </button>
                                 <button type="button" class="more-menu-item" id="btn-mobile-copy-markdown">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
                                         <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
                                     </svg>
-                                    <span>Copy Full Markdown</span>
+                                    <span>Sao chép Markdown</span>
                                 </button>
                                 <button type="button" class="more-menu-item" id="btn-mobile-toggle-raw">
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -306,6 +322,7 @@
                             </div>
                         </div>
                     </div>
+                    <div id="reading-meter"></div>
                 </div>
 
                 <!-- Article Content Container -->
@@ -320,12 +337,16 @@
                         <article id="doc-article" class="doc-article prose">
                             <div class="doc-meta-header">
                                 <div class="doc-badges">
-                                    <span id="doc-meta-badge" class="badge-tag">Day 1</span>
-                                    <span id="doc-meta-reading-time" class="badge-time">⏱️ 5 min read</span>
-                                    <span id="doc-meta-word-count" class="badge-words">📝 1,200 words</span>
+                                    <span id="doc-meta-badge" class="badge-tag"></span>
+                                    <span id="doc-meta-reading-time" class="badge-time"></span>
+                                    <span id="doc-meta-word-count" class="badge-words"></span>
                                 </div>
-                                <h1 id="doc-main-title">Select a lesson to start reading</h1>
-                                <p id="doc-meta-filepath" class="meta-path">english/week-10/lessons/day1-grammar-and-structures.md</p>
+                                <h1 id="doc-main-title"></h1>
+                                <p id="doc-meta-filepath" class="meta-path"></p>
+                                <div class="roadmap-meta">
+                                    <svg class="icon"><use href="#icon-calendar"/></svg>12 tuần
+                                    <svg class="icon"><use href="#icon-clock"/></svg>50 phút/ngày
+                                </div>
                             </div>
 
                             <!-- Structured YAML Front-Matter Metadata Table -->
@@ -359,14 +380,18 @@
                                     <line x1="21" y1="14" x2="3" y2="14"></line>
                                     <line x1="21" y1="18" x2="7" y2="18"></line>
                                 </svg>
-                                <span>ON THIS PAGE</span>
+                                <span>Mục lục</span>
                             </div>
                             <ul id="toc-list" class="toc-list">
                                 <!-- Populated dynamically by script.js -->
                             </ul>
-                            <a href="#doc-main-title" class="back-to-top-btn">
-                                <span>↑ Back to top</span>
-                            </a>
+                            <div class="shortcuts">
+                                <h3>Luyện nhanh</h3>
+                                <button data-open="dictation"><svg class="icon"><use href="#icon-headphones"/></svg>Chép chính tả</button>
+                                <button data-open="voice"><svg class="icon"><use href="#icon-mic"/></svg>Luyện nói với AI</button>
+                                <button data-open="vocab"><svg class="icon"><use href="#icon-book"/></svg>Ôn từ vựng</button>
+                            </div>
+                            <button class="back-to-top-btn">↑ Đầu trang</button>
                         </nav>
                     </div>
                 </div>
@@ -379,26 +404,26 @@
         <div class="app-container">
             <div class="vocab-banner">
                 <div class="banner-content">
-                    <strong>💡 Pro Tip:</strong> These vocabulary words are directly paired with the 8-Week Curriculum. You can read the daily grammar rules and IELTS simulation dialogues in the <strong>Markdown Reader</strong> tab anytime!
+                    <span id="global-stats-badge"></span>
                 </div>
-                <button type="button" id="btn-quick-switch-reader" class="banner-action-btn">Open Markdown Lessons →</button>
+                <button type="button" id="btn-quick-switch-reader" class="banner-action-btn">Mở thư viện →</button>
             </div>
 
             <header class="vocab-header">
-                <h1>Vocabulary Review</h1>
-                <p class="subtitle">Click on any card to flip it and reveal the meaning, sentence context, and synonyms</p>
+                <h1>Ôn từ vựng</h1>
+                <p class="subtitle">Thử nhớ nghĩa, sau đó mở thẻ để xem ví dụ và cách dùng.</p>
                 <div class="search-container">
-                    <input type="text" id="search-input" placeholder="Search for words or meanings...">
+                    <input type="text" id="search-input" placeholder="Tìm từ hoặc nghĩa…">
                 </div>
                 <div class="controls">
                     <select id="sort-select" class="sort-select">
-                        <option value="default">Default Order</option>
-                        <option value="newest">Newest First</option>
-                        <option value="oldest">Oldest First</option>
+                        <option value="default">Mặc định</option>
+                        <option value="newest">Mới nhất</option>
+                        <option value="oldest">Cũ nhất</option>
                     </select>
-                    <button type="button" id="btn-show-all">Reveal All</button>
-                    <button type="button" id="btn-hide-all">Hide All</button>
-                    <button type="button" id="btn-shuffle">Shuffle</button>
+                    <button type="button" id="btn-show-all">Hiện nghĩa</button>
+                    <button type="button" id="btn-hide-all">Ẩn nghĩa</button>
+                    <button type="button" id="btn-shuffle">Trộn thẻ</button>
                 </div>
             </header>
 
@@ -412,28 +437,52 @@
         </div>
     </section>
 
-    <!-- VIEW 3: RUNNING & MAF REPORT (QUARTO HTML REPORT) -->
+    <section id="view-dictation" class="view-panel" aria-labelledby="tab-btn-dictation">
+        <div class="running-banner">
+            <div class="running-info">
+                <h2>TOEIC · DailyDictation</h2>
+                <p>Nghe và viết trên DailyDictation. Chép câu khó sang sổ để ôn lại.</p>
+            </div>
+            <a id="dictation-link" href="https://dailydictation.com/exercises/toeic" target="_blank" rel="noopener noreferrer" class="banner-external-btn">Mở ở tab riêng ↗</a>
+        </div>
+        <div class="dictation-workspace">
+            <iframe id="dictation-frame" title="DailyDictation TOEIC" referrerpolicy="no-referrer"></iframe>
+            <aside class="dictation-notes" lang="vi">
+                <h3>Sổ nghe sai</h3>
+                <p>Trang ngoài không tự chia sẻ đáp án. Dán từng câu vào đây để so sánh.</p>
+                <label for="dictation-attempt">Câu bạn nghe được</label>
+                <textarea id="dictation-attempt" rows="3" maxlength="600" lang="en" spellcheck="false" placeholder="Type what you heard…"></textarea>
+                <label for="dictation-answer">Đáp án gốc</label>
+                <textarea id="dictation-answer" rows="3" maxlength="600" lang="en" placeholder="Paste the transcript…"></textarea>
+                <div id="dictation-result" aria-live="polite"></div>
+                <div class="practice-actions">
+                    <button class="banner-action-btn" id="dictation-coach">Hỏi Gemini</button>
+                    <button class="banner-external-btn" id="dictation-save">Lưu câu</button>
+                    <button class="banner-external-btn" id="dictation-clear">Câu mới</button>
+                </div>
+                <h4>Đã lưu trên trình duyệt này</h4>
+                <div id="dictation-saved"></div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Running plans come from the Markdown library. -->
     <section id="view-running" class="view-panel" aria-labelledby="tab-btn-running">
         <div class="running-view-container">
             <div class="running-banner">
                 <div class="running-info">
-                    <h2>MAF Aerobic Base & Training Periodization</h2>
-                    <p>Interactive Quarto data-driven marathon running manual with heart-rate aerobic monitoring and weekly volume</p>
+                    <h2>MAF · Half Marathon Sub-2:00</h2>
+                    <p>Lộ trình 10 tuần · 07/12/2026 – 14/02/2027</p>
                 </div>
                 <div class="running-actions">
-                    <button type="button" id="btn-jump-maf-docs" class="banner-action-btn">View MAF Markdown Docs</button>
-                    <a href="/running/README.html" target="_blank" rel="noopener noreferrer" class="banner-external-btn">
-                        <span>Open Full Screen in New Tab</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                            <polyline points="15 3 21 3 21 9"></polyline>
-                            <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                    </a>
+                    <button type="button" id="btn-jump-maf-docs" class="banner-action-btn">Xem kế hoạch 10 tuần</button>
                 </div>
             </div>
-            <div class="iframe-wrapper">
-                <iframe id="quarto-iframe" src="/running/README.html" title="Running MAF Guidelines and Report"></iframe>
+            <div class="running-library">
+                <h3>Lịch tập chi tiết</h3>
+                <div id="running-weeks"></div>
+                <h3>Hướng dẫn tập luyện</h3>
+                <div id="running-guides"></div>
             </div>
         </div>
     </section>
@@ -596,10 +645,7 @@
                             <span>Model</span>
                         </label>
                         <select id="chat-model-select" class="chat-model-select" title="Choose Gemini Model">
-                            <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview (Recommended • Active & Fast)</option>
-                            <option value="gemini-3.5-flash">gemini-3.5-flash (Conversational & Review)</option>
-                            <option value="gemini-3.1-flash-lite-preview">gemini-3.1-flash-lite (Ultra Fast Feedback)</option>
-                            <option value="gemini-3.8-flash">gemini-3.8-flash (Auto-Fallback)</option>
+                            <option value="">Server default</option>
                         </select>
                     </div>
 
@@ -612,7 +658,8 @@
                             <span>Role</span>
                         </label>
                         <select id="chat-role-select" class="chat-role-select" title="Choose AI Coach Role">
-                            <option value="ielts-coach" selected>IELTS & Professional English Coach (Band 7+ / C1)</option>
+                            <option value="plain-english" selected>Plain English · B1 → B2</option>
+                            <option value="ielts-coach">IELTS & Professional English Coach (Band 7+ / C1)</option>
                             <option value="negotiator">Salary & Performance Review Partner (Simulation)</option>
                             <option value="grammar-tutor">Grammar & Sentence Transformations Drillmaster</option>
                             <option value="data-engineer">Data Engineering Technical English Specialist</option>
@@ -687,16 +734,20 @@
 
             <!-- Chat Input Area -->
             <div class="chat-input-area">
+                <div class="practice-actions gemini-handoff" lang="vi">
+                    <span id="gemini-status" role="status"></span>
+                    <button type="button" class="chat-pill-btn" id="copy-gemini">Sao chép yêu cầu</button>
+                    <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Mở Gemini ↗</a>
+                </div>
                 <!-- Quick Starter Prompt Chips -->
                 <div class="chat-quick-chips" id="chat-quick-chips">
-                    <button type="button" class="quick-chip" data-prompt="Please review my answers in Day 1 drills and highlight any grammatical improvements.">✍️ Review my Day 1 drill answers</button>
-                    <button type="button" class="quick-chip" data-prompt="Act as an Engineering Director and challenge my 25% salary raise proposal based on business impact.">💼 Mock salary raise negotiation</button>
-                    <button type="button" class="quick-chip" data-prompt="Quiz me on Cleft sentences (Spotlight Fronting) with 3 practical Data Engineering scenarios.">🎯 Quiz me on Cleft sentences</button>
-                    <button type="button" class="quick-chip" data-prompt="How can I rewrite this accomplishment using Negative Inversion (Not only did I...) for high impact?">⚡ Practice Negative Inversion</button>
+                    <button type="button" class="quick-chip" data-prompt="Let's practice a short stand-up in English. Ask me why a report is late. Wait for my answer, then help me explain the cause and next step clearly.">Stand-up</button>
+                    <button type="button" class="quick-chip" data-prompt="Give me one workplace phrase to explain in everyday English. Wait for my answer. Then switch directions and ask for a professional version of a simple sentence.">Vocab switching</button>
+                    <button type="button" class="quick-chip" data-prompt="Ask me about my last run. Help me explain what happened, why I changed my pace and how I felt afterward. Wait for my answer before suggesting a more natural version.">Talk about a run</button>
                 </div>
 
                 <div class="chat-input-box">
-                    <textarea id="chat-input-textarea" class="chat-input-textarea" placeholder="Ask Gemini to review grammar, roleplay salary negotiations, or explain vocabulary..." rows="1"></textarea>
+                    <textarea id="chat-input-textarea" class="chat-input-textarea" placeholder="Ask a question or try a sentence…" rows="1"></textarea>
                     <div class="chat-input-controls">
                         <span id="chat-char-counter" class="chat-char-counter">Shift+Enter for new line</span>
                         <button type="button" id="btn-chat-send" class="chat-send-btn" title="Send message (Enter)">

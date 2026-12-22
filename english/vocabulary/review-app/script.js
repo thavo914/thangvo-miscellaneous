@@ -30,6 +30,15 @@ window.copySnippet = function(button) {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+    root.dataset.theme = localStorage.getItem('stride:theme') || 'light';
+    document.getElementById('theme-toggle').onclick = () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('stride:theme', root.dataset.theme);
+    };
+    document.querySelectorAll('[data-open]').forEach(button => {
+        button.onclick = () => switchView(button.dataset.open);
+    });
     // =========================================================================
     // 1. Toast Notification Helper
     // =========================================================================
@@ -52,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabBtnEditor = document.getElementById('tab-btn-editor');
     const tabBtnVocab = document.getElementById('tab-btn-vocab');
     const tabBtnRunning = document.getElementById('tab-btn-running');
+    const tabBtnDictation = document.getElementById('tab-btn-dictation');
     const tabBtnChat = document.getElementById('tab-btn-chat');
     const tabBtnVoice = document.getElementById('tab-btn-voice');
 
@@ -59,21 +69,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const viewEditor = document.getElementById('view-editor');
     const viewVocab = document.getElementById('view-vocabulary');
     const viewRunning = document.getElementById('view-running');
+    const viewDictation = document.getElementById('view-dictation');
     const viewChat = document.getElementById('view-chat');
     const viewVoice = document.getElementById('view-voice');
 
     const btnQuickSwitchReader = document.getElementById('btn-quick-switch-reader');
     const btnJumpMafDocs = document.getElementById('btn-jump-maf-docs');
 
-    function switchView(viewName) {
+    function switchView(viewName, path) {
         // Deactivate all
-        [tabBtnReader, tabBtnEditor, tabBtnVocab, tabBtnRunning, tabBtnChat, tabBtnVoice].forEach(btn => btn?.classList.remove('active'));
-        [viewReader, viewEditor, viewVocab, viewRunning, viewChat, viewVoice].forEach(view => view?.classList.remove('active'));
+        document.querySelectorAll('.nav-tab.active, .view-panel.active').forEach(el => el.classList.remove('active'));
 
         if (viewName === 'vocab') {
             tabBtnVocab?.classList.add('active');
             viewVocab?.classList.add('active');
             window.location.hash = 'vocab';
+        } else if (viewName === 'dictation') {
+            tabBtnDictation.classList.add('active');
+            viewDictation.classList.add('active');
+            const frame = document.getElementById('dictation-frame');
+            if (!frame.hasAttribute('src')) frame.src = document.getElementById('dictation-link').href;
+            window.location.hash = 'dictation';
         } else if (viewName === 'running') {
             tabBtnRunning?.classList.add('active');
             viewRunning?.classList.add('active');
@@ -92,37 +108,60 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (viewName === 'editor') {
             tabBtnEditor?.classList.add('active');
             viewEditor?.classList.add('active');
-            if (activeDocPath && (!currentEditorPath || currentEditorPath !== activeDocPath)) {
-                loadDocIntoEditor(activeDocPath);
-            } else if (!currentEditorPath && allDocuments.length > 0) {
-                loadDocIntoEditor(allDocuments[0].path);
-            }
+            const target = path || activeDocPath || currentEditorPath || roadmapPath;
+            if (currentEditorPath !== target) loadDocIntoEditor(target);
             window.location.hash = currentEditorPath ? `editor=${encodeURIComponent(currentEditorPath)}` : 'editor';
         } else {
             // Default to reader
             tabBtnReader?.classList.add('active');
             viewReader?.classList.add('active');
-            if (activeDocPath) {
+            if (path && path !== activeDocPath) {
+                loadDocument(path);
+            } else if (activeDocPath) {
                 window.location.hash = `doc=${encodeURIComponent(activeDocPath)}`;
             } else {
-                window.location.hash = 'reader';
+                loadDocument(roadmapPath);
             }
         }
+        document.querySelectorAll('.nav-tab').forEach(button => {
+            button.setAttribute('aria-pressed', button.classList.contains('active'));
+        });
+        document.querySelector('.nav-tab.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
 
     tabBtnReader?.addEventListener('click', () => switchView('reader'));
     tabBtnEditor?.addEventListener('click', () => switchView('editor'));
     tabBtnVocab?.addEventListener('click', () => switchView('vocab'));
     tabBtnRunning?.addEventListener('click', () => switchView('running'));
+    tabBtnDictation.addEventListener('click', () => switchView('dictation'));
     tabBtnChat?.addEventListener('click', () => switchView('chat'));
     tabBtnVoice?.addEventListener('click', () => switchView('voice'));
     btnQuickSwitchReader?.addEventListener('click', () => switchView('reader'));
-    btnJumpMafDocs?.addEventListener('click', () => {
-        switchView('reader');
-        // Filter to running docs and pick plan overview
+    const planPath = 'running/maf-plan/plan-overview.md';
+    function openRunDoc(path) {
+        docSearchInput.value = '';
+        btnClearDocSearch.style.display = 'none';
         filterDocsByCategory('running');
-        loadDocument('running/maf-plan/plan-overview.md');
-    });
+        switchView('reader', path);
+    }
+    btnJumpMafDocs.addEventListener('click', () => openRunDoc(planPath));
+
+    function renderRunningLibrary() {
+        const weeks = document.getElementById('running-weeks');
+        const guides = document.getElementById('running-guides');
+        weeks.replaceChildren();
+        guides.replaceChildren();
+        const docs = allDocuments.filter(doc => doc.path.startsWith('running/') && doc.path !== planPath);
+        docs.sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
+        for (const doc of docs) {
+            const button = document.createElement('button');
+            button.textContent = cleanTitle(doc.title);
+            button.onclick = () => openRunDoc(doc.path);
+            const section = doc.path.startsWith('running/maf-plan/week-') ? weeks : guides;
+            section.append(button);
+        }
+        if (!weeks.childElementCount) weeks.textContent = 'Chưa có lịch tuần chi tiết.';
+    }
 
     // =========================================================================
     // 3. VOCABULARY FLASHCARDS ENGINE (Preserved & Enhanced with Windowed Pagination)
@@ -156,6 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
         pageData.forEach((item) => {
             const card = document.createElement('div');
             card.className = 'vocab-card';
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.onkeydown = event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    card.click();
+                }
+            };
 
             const sentencesHtml = item.sentences && item.sentences.length > 0 ? 
                 item.sentences.slice(0, 2).map(s => `<li>${s}</li>`).join('') : '';
@@ -357,7 +404,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const docListContainer = document.getElementById('doc-list-container');
     const docSearchInput = document.getElementById('doc-search-input');
     const btnClearDocSearch = document.getElementById('btn-clear-doc-search');
-    const categoryPills = document.querySelectorAll('#category-pills .pill');
+    const libraryFilter = document.getElementById('library-filter');
+    const categories = {
+        curriculum: 'Weekly Curriculum',
+        youtube: 'YouTube Lessons',
+        techniques: 'Practices & Techniques',
+        running: 'Running & MAF Training'
+    };
     const readProgressLabel = document.getElementById('read-progress-label');
     const readProgressBar = document.getElementById('read-progress-bar');
 
@@ -410,6 +463,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const zoomHudText = document.getElementById('zoom-hud-text');
     const readerScrollArea = document.getElementById('reader-scroll-area');
     const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    const renderTOC = readerContents(readerScrollArea, docRenderedBody, tocList);
+    document.getElementById('edit-article').onclick = () => {
+        closeReaderMoreMenu();
+        document.getElementById('btn-edit-current-doc').click();
+    };
+    document.getElementById('toggle-contents').addEventListener('click', closeReaderMoreMenu);
 
     // Mobile overflow actions
     const btnReaderMore = document.getElementById('btn-reader-more');
@@ -805,10 +864,24 @@ document.addEventListener('DOMContentLoaded', () => {
         setAutoFitActiveState(false);
     }
 
-    // Toggle Mobile Sidebar & Backdrop
+    // On desktop the library shares the reading surface. On phones it overlays it.
     btnToggleSidebar?.addEventListener('click', () => {
+        if (window.innerWidth > 860) {
+            readerSidebar.classList.toggle('collapsed');
+            return;
+        }
         const isOpen = readerSidebar?.classList.toggle('open');
         sidebarBackdrop?.classList.toggle('active', isOpen);
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') sidebarBackdrop.click();
+        if (event.key !== '/' || !viewReader.classList.contains('active') || event.ctrlKey || event.metaKey ||
+            event.target.closest('input, textarea, select, [contenteditable]')) return;
+        event.preventDefault();
+        readerSidebar.classList.remove('collapsed');
+        if (window.innerWidth <= 860 && !readerSidebar.classList.contains('open')) btnToggleSidebar.click();
+        docSearchInput.focus();
     });
 
     sidebarBackdrop?.addEventListener('click', () => {
@@ -888,10 +961,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const isReviewed = activeDocPath && reviewedDocs.has(activeDocPath);
         if (isReviewed) {
             btnToggleMarkDone?.classList.add('completed');
-            if (markDoneText) markDoneText.innerText = 'Reviewed ✓';
+            if (markDoneText) markDoneText.innerText = 'Đã học';
         } else {
             btnToggleMarkDone?.classList.remove('completed');
-            if (markDoneText) markDoneText.innerText = 'Mark Reviewed';
+            if (markDoneText) markDoneText.innerText = 'Hoàn thành';
         }
 
         // Update list items
@@ -909,7 +982,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const total = allDocuments.length;
         const count = reviewedDocs.size;
         if (readProgressLabel) {
-            readProgressLabel.innerText = `Reviewed: ${count} / ${total}`;
+            readProgressLabel.innerHTML = `Đã học <strong>${count} / ${total}</strong>`;
         }
         if (readProgressBar) {
             const pct = total > 0 ? Math.round((count / total) * 100) : 0;
@@ -917,22 +990,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Category Filter Pills
-    categoryPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-            categoryPills.forEach(p => p.classList.remove('active'));
-            pill.classList.add('active');
-            currentCategoryFilter = pill.getAttribute('data-category') || 'all';
-            filterAndRenderDocTree();
-        });
-    });
+    libraryFilter.onchange = () => filterDocsByCategory(libraryFilter.value);
 
     function filterDocsByCategory(cat) {
         currentCategoryFilter = cat;
-        categoryPills.forEach(p => {
-            if (p.getAttribute('data-category') === cat) p.classList.add('active');
-            else p.classList.remove('active');
-        });
+        libraryFilter.value = cat;
         filterAndRenderDocTree();
     }
 
@@ -951,6 +1013,25 @@ document.addEventListener('DOMContentLoaded', () => {
         filterAndRenderDocTree();
     });
 
+    function route() {
+        const hash = window.location.hash.slice(1);
+        if (hash.startsWith('doc=') || !hash) {
+            const path = hash ? decodeURIComponent(hash.slice(4)) : roadmapPath;
+            if (viewReader.classList.contains('active') && path === activeDocPath) return;
+            if (!filteredDocuments.some(doc => doc.path === path)) {
+                docSearchInput.value = '';
+                btnClearDocSearch.style.display = 'none';
+                filterDocsByCategory('all');
+            }
+            switchView('reader', path);
+        } else if (hash.startsWith('editor=')) {
+            const path = decodeURIComponent(hash.slice(7));
+            if (!viewEditor.classList.contains('active') || path !== currentEditorPath) switchView('editor', path);
+        } else if (['chat', 'voice', 'vocab', 'running', 'dictation', 'editor'].includes(hash)) {
+            if (!document.getElementById(`tab-btn-${hash}`).classList.contains('active')) switchView(hash);
+        } else if (!activeDocPath) switchView('reader');
+    }
+
     // Fetch All Documents
     async function loadDocumentsList() {
         try {
@@ -958,41 +1039,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
             if (data.success && Array.isArray(data.documents)) {
                 allDocuments = data.documents;
+                for (const option of libraryFilter.options) {
+                    const category = categories[option.value];
+                    const count = allDocuments.filter(doc => !category || doc.category === category).length;
+                    option.dataset.label ??= option.textContent;
+                    option.textContent = `${option.dataset.label} (${count})`;
+                }
+                document.getElementById('global-stats-badge').textContent = `${allDocuments.length} tài liệu · ${currentVocabData.length} từ`;
+                renderRunningLibrary();
                 updateProgressUI();
                 filterAndRenderDocTree();
 
-                // Check URL hash or load default
-                const hash = window.location.hash;
-                if (hash.startsWith('#doc=')) {
-                    const docPath = decodeURIComponent(hash.replace('#doc=', ''));
-                    loadDocument(docPath);
-                } else if (hash.startsWith('#editor=')) {
-                    const docPath = decodeURIComponent(hash.replace('#editor=', ''));
-                    switchView('editor');
-                    loadDocIntoEditor(docPath);
-                } else if (hash === '#editor') {
-                    switchView('editor');
-                    if (allDocuments.length > 0) {
-                        loadDocIntoEditor(allDocuments[0].path);
-                    }
-                } else if (hash === '#vocab') {
-                    switchView('vocab');
-                } else if (hash === '#running') {
-                    switchView('running');
-                } else if (hash === '#chat') {
-                    switchView('chat');
-                } else if (hash === '#voice') {
-                    switchView('voice');
-                } else {
-                    // Default first document: Week 9 Day 1
-                    const initialDoc = allDocuments.find(d => d.path.includes('week-9') && d.badge === 'Day 1') || allDocuments[0];
-                    if (initialDoc) {
-                        loadDocument(initialDoc.path);
-                    }
-                }
-
-                // Populate file editor selector dropdown
                 populateEditorFileSelector();
+                route();
+                window.addEventListener('hashchange', route);
             } else {
                 if (docListContainer) docListContainer.innerHTML = '<div style="color: #f87171; padding: 1rem;">Failed to load documents list.</div>';
             }
@@ -1005,21 +1065,16 @@ document.addEventListener('DOMContentLoaded', () => {
     function filterAndRenderDocTree() {
         if (!docListContainer) return;
 
-        const query = docSearchInput?.value.toLowerCase().trim() || '';
+        const query = foldText(docSearchInput.value.trim());
 
         filteredDocuments = allDocuments.filter(doc => {
             // Category check
-            if (currentCategoryFilter === 'curriculum' && doc.category !== 'Weekly Curriculum') return false;
-            if (currentCategoryFilter === 'youtube' && doc.category !== 'YouTube Lessons') return false;
-            if (currentCategoryFilter === 'techniques' && doc.category !== 'Practices & Techniques') return false;
-            if (currentCategoryFilter === 'running' && doc.category !== 'Running & MAF Training') return false;
+            if (categories[currentCategoryFilter] && doc.category !== categories[currentCategoryFilter]) return false;
 
             // Search query check
             if (query) {
-                const matchTitle = doc.title.toLowerCase().includes(query);
-                const matchPath = doc.path.toLowerCase().includes(query);
-                const matchSub = doc.subcategory.toLowerCase().includes(query);
-                return matchTitle || matchPath || matchSub;
+                const alias = doc.path === roadmapPath ? 'Lộ trình B2' : doc.path === errorLogPath ? 'Sổ lỗi cá nhân' : '';
+                return foldText(`${doc.title} ${doc.path} ${doc.subcategory.replace('Week ', 'Tuần ')} ${alias}`).includes(query);
             }
             return true;
         });
@@ -1029,68 +1084,20 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Group by category then subcategory
-        const tree = {};
-        filteredDocuments.forEach(doc => {
-            if (!tree[doc.category]) tree[doc.category] = {};
-            if (!tree[doc.category][doc.subcategory]) tree[doc.category][doc.subcategory] = [];
-            tree[doc.category][doc.subcategory].push(doc);
-        });
-
-        let html = '';
-
-        for (const [catName, subcats] of Object.entries(tree)) {
-            html += `<div class="tree-category">
-                <div class="tree-category-title">${catName}</div>`;
-
-            for (const [subName, docs] of Object.entries(subcats)) {
-                // If searching, keep groups expanded by default
-                const isExpanded = query.length > 0 || (activeDocPath && docs.some(d => d.path === activeDocPath)) || subName === 'Week 9' || subName === 'Week 10';
-
-                html += `
-                    <div class="tree-group ${isExpanded ? 'expanded' : ''}" data-group="${subName}">
-                        <button type="button" class="tree-group-header">
-                            <span class="group-title">
-                                <span class="group-chevron">▶</span>
-                                <span>${subName}</span>
-                            </span>
-                            <span class="doc-item-badge">${docs.length}</span>
-                        </button>
-                        <div class="tree-group-items">
-                            ${docs.map(doc => {
-                                const isActive = doc.path === activeDocPath;
-                                const isRev = reviewedDocs.has(doc.path);
-                                return `
-                                    <a class="doc-item-link ${isActive ? 'active' : ''} ${isRev ? 'reviewed' : ''}" data-path="${doc.path}" href="#doc=${encodeURIComponent(doc.path)}">
-                                        <div class="doc-item-left">
-                                            <span class="doc-status-indicator"></span>
-                                            <span class="doc-item-title">${doc.title}</span>
-                                        </div>
-                                        <span class="doc-item-badge">${doc.badge || doc.readingTime + 'm'}</span>
-                                    </a>
-                                `;
-                            }).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            html += `</div>`;
-        }
-
-        docListContainer.innerHTML = html;
+        docListContainer.innerHTML = libraryTree(filteredDocuments, activeDocPath, reviewedDocs, !!query);
 
         // Group accordions toggle
         docListContainer.querySelectorAll('.tree-group-header').forEach(header => {
             header.addEventListener('click', (e) => {
                 e.stopPropagation();
-                header.closest('.tree-group')?.classList.toggle('expanded');
+                header.setAttribute('aria-expanded', header.closest('.tree-group').classList.toggle('expanded'));
             });
         });
 
         // Doc links click
         docListContainer.querySelectorAll('.doc-item-link').forEach(link => {
             link.addEventListener('click', (e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return;
                 e.preventDefault();
                 const path = link.getAttribute('data-path');
                 loadDocument(path);
@@ -1104,10 +1111,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Load Single Document from Server
-    async function loadDocument(docPath) {
+    async function loadDocument(docPath, updateHash = true) {
         if (!docPath) return;
         activeDocPath = docPath;
-        window.location.hash = `doc=${encodeURIComponent(docPath)}`;
+        activeRawMarkdown = '';
+        if (updateHash) window.location.hash = `doc=${encodeURIComponent(docPath)}`;
 
         // Highlight active link in sidebar
         document.querySelectorAll('.doc-item-link').forEach(link => {
@@ -1115,6 +1123,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 link.classList.add('active');
                 // Ensure parent group is expanded
                 link.closest('.tree-group')?.classList.add('expanded');
+                link.closest('.tree-group')?.querySelector('button').setAttribute('aria-expanded', 'true');
                 link.scrollIntoView({ block: 'nearest' });
             } else {
                 link.classList.remove('active');
@@ -1133,26 +1142,29 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const res = await fetch(`/api/document?path=${encodeURIComponent(docPath)}`);
             const data = await res.json();
+            if (activeDocPath !== docPath) return;
 
             if (data.success) {
                 activeRawMarkdown = data.rawMarkdown || '';
 
                 // Header & Badges
-                if (docMainTitle) docMainTitle.innerText = data.title;
+                const isRoadmap = docPath === roadmapPath;
+                const article = document.getElementById('doc-article');
+                article.classList.toggle('roadmap', isRoadmap);
+                const title = cleanTitle(data.title);
+                docMainTitle.textContent = isRoadmap ? 'Workplace English' : title;
+                docMainTitle.title = title;
                 if (docMetaFilepath) docMetaFilepath.innerText = data.path;
-                if (docMetaBadge) docMetaBadge.innerText = data.badge || data.category;
-                if (docMetaReadingTime) docMetaReadingTime.innerText = `⏱️ ${data.readingTime} min read`;
-                if (docMetaWordCount) docMetaWordCount.innerText = `📝 ${data.wordCount.toLocaleString()} words`;
+                docMetaBadge.textContent = isRoadmap ? 'B1+ → B2' : data.badge || data.category;
+                docMetaReadingTime.textContent = `${data.readingTime} phút đọc`;
+                docMetaWordCount.textContent = `${data.wordCount.toLocaleString()} từ`;
 
                 // Breadcrumbs
                 if (docBreadcrumbs) {
-                    docBreadcrumbs.innerHTML = `
-                        <span class="crumb-cat">${data.category}</span>
-                        <span class="crumb-sep">/</span>
-                        <span class="crumb-sub">${data.subcategory}</span>
-                        <span class="crumb-sep">/</span>
-                        <span class="crumb-title">${data.title}</span>
-                    `;
+                    const group = docPath.startsWith('running/') ? 'Chạy bộ' : 'Tiếng Anh';
+                    const name = isRoadmap ? 'Lộ trình B2' : docPath === errorLogPath ? 'Sổ lỗi cá nhân' : data.subcategory.replace('Week ', 'Tuần ');
+                    docBreadcrumbs.innerHTML = `${group} ${icon('chevron')} <strong>${escapeHtml(name)}</strong>`;
+                    docBreadcrumbs.title = docPath;
                 }
 
                 // Front-Matter Metadata Table
@@ -1173,16 +1185,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Rendered HTML
                 if (docRenderedBody) {
                     docRenderedBody.innerHTML = data.html;
+                    if (isRoadmap) renderDailyFlow(docRenderedBody);
+                    // Keep relative Markdown links and local exercise images in the reader.
+                    const base = new URL(`/${docPath}`, location.origin);
+                    for (const link of docRenderedBody.querySelectorAll('a[href]')) {
+                        const href = link.getAttribute('href');
+                        const local = href.match(/^file:.*\/thangvo-miscellaneous\/((?:running|english)\/.*)$/i);
+                        const target = URL.parse(local ? `/${local[1]}` : href, base);
+                        if (!target || target.origin !== location.origin || href.startsWith('#')) continue;
+                        const path = decodeURIComponent(target.pathname.slice(1));
+                        if (!allDocuments.some(doc => doc.path === path)) continue;
+                        link.href = `#doc=${encodeURIComponent(path)}`;
+                        link.onclick = event => {
+                            if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                            event.preventDefault();
+                            loadDocument(path);
+                        };
+                    }
+                    for (const img of docRenderedBody.querySelectorAll('img[src]')) {
+                        const url = URL.parse(img.getAttribute('src'), base);
+                        if (url?.origin === location.origin) img.src = url.href;
+                    }
                 }
                 if (docRawBody) {
                     docRawBody.textContent = data.rawMarkdown;
                 }
 
-                applyReaderScale(readerScale, false);
+                applyReaderScale(readerScale, false, false);
                 applyReaderWidth(readerWidthMode, false);
 
                 // Populate Table of Contents
-                renderTOC(data.headings || []);
+                renderTOC();
 
                 // Update Sequential Previous / Next Links
                 updateSequentialNav(docPath);
@@ -1191,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateReviewStateUI();
 
                 // Scroll reader area to top
-                document.querySelector('.reader-scroll-area')?.scrollTo({ top: 0, behavior: 'smooth' });
+                readerScrollArea.scrollTop = 0;
 
             } else {
                 if (docRenderedBody) {
@@ -1204,37 +1237,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 docRenderedBody.innerHTML = `<div style="color: #f87171; padding: 2rem;">Error connecting to server.</div>`;
             }
         }
-    }
-
-    // Render Table of Contents
-    function renderTOC(headings) {
-        if (!tocList) return;
-        if (!headings || headings.length <= 1) {
-            tocList.innerHTML = '<li style="color: var(--text-muted); font-size: 0.78rem;">Overview</li>';
-            return;
-        }
-
-        tocList.innerHTML = headings.map(h => {
-            return `
-                <li>
-                    <a href="#${h.id}" class="toc-link toc-depth-${h.depth}">
-                        ${h.text}
-                    </a>
-                </li>
-            `;
-        }).join('');
-
-        // Smooth scroll for TOC links
-        tocList.querySelectorAll('.toc-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href').replace('#', '');
-                const targetEl = document.getElementById(targetId);
-                if (targetEl) {
-                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
     }
 
     // Previous / Next Nav
@@ -1460,7 +1462,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (editorLivePreview) {
                     editorLivePreview.innerHTML = data.html;
                 }
-                window.location.hash = `editor=${encodeURIComponent(docPath)}`;
+                if (viewEditor.classList.contains('active') && currentEditorPath === docPath) {
+                    window.location.hash = `editor=${encodeURIComponent(docPath)}`;
+                }
             } else {
                 showToast(`Failed to load file: ${data.error}`);
             }
@@ -1515,17 +1519,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (andSwitchToReader) {
-                    switchView('reader');
-                    loadDocument(currentEditorPath);
+                    if (currentEditorPath === activeDocPath) await loadDocument(currentEditorPath, false);
+                    switchView('reader', currentEditorPath);
                 } else if (activeDocPath === currentEditorPath) {
-                    // Update reader if active
-                    activeRawMarkdown = content;
-                    if (docMainTitle) docMainTitle.innerText = data.title;
-                    if (docMetaReadingTime) docMetaReadingTime.innerText = `⏱️ ${data.readingTime} min read`;
-                    if (docMetaWordCount) docMetaWordCount.innerText = `📝 ${data.wordCount.toLocaleString()} words`;
-                    if (docRenderedBody) docRenderedBody.innerHTML = data.html;
-                    if (docRawBody) docRawBody.textContent = content;
-                    renderTOC(data.headings || []);
+                    await loadDocument(currentEditorPath, false);
                 }
             } else {
                 showToast(`Save failed: ${data.error || 'Unknown error'}`);
@@ -1713,8 +1710,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Edit current document button in Reader
     btnEditCurrentDoc?.addEventListener('click', () => {
         if (!activeDocPath) return;
-        switchView('editor');
-        loadDocIntoEditor(activeDocPath);
+        switchView('editor', activeDocPath);
     });
 
     // Modal: Create New File
@@ -1871,8 +1867,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatQuickChips = document.getElementById('chat-quick-chips');
 
     // Reader Toolbar Quick Action Buttons
-    const btnAskAiReader = document.getElementById('btn-ask-ai-reader');
-    const btnVoiceReader = document.getElementById('btn-voice-reader');
+    const btnAskAiReader = document.getElementById('btn-ask-gemini-doc');
+    const btnVoiceReader = document.getElementById('btn-voice-practice-doc');
 
     let chatHistory = []; // Array of { role: 'user' | 'model', content: string }
     let chatActiveAbortController = null;
@@ -1881,6 +1877,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Role preset system prompts
     const ROLE_PROMPTS = {
+        'plain-english': `Coach a Vietnamese learner aiming for B2 workplace English. Use short, everyday English without buzzwords. When I write in Vietnamese, give a natural English version. When I try an English sentence, tell me if it sounds natural and suggest one concise alternative with a reason.
+Start with the core subject, verb and object. Show how ideas connect (cause, problem, solution). For speaking, guide me from a direct answer to a reason, example and outcome. Mark short sound blocks with / in spoken examples. Ask one question at a time and wait for my answer.`,
+
         'ielts-coach': `You are an elite IELTS Examiner and C1/C2 Professional English Coach.
 Your objectives:
 1. Provide actionable, high-impact feedback on lexical resource, grammatical range and accuracy, and natural discourse markers.
@@ -1913,7 +1912,7 @@ Your focus:
         'custom': `You are an intelligent, versatile AI English Coach. Provide clear, accurate, and structured explanations.`
     };
 
-    let activeSystemInstruction = ROLE_PROMPTS['ielts-coach'];
+    let activeSystemInstruction = ROLE_PROMPTS[chatRoleSelect.value];
     if (chatSystemPromptTextarea) chatSystemPromptTextarea.value = activeSystemInstruction;
 
     // Toggle custom system prompt drawer
@@ -1983,22 +1982,22 @@ Your focus:
                     </svg>
                     <span>Gemini AI English Coach</span>
                 </div>
-                <h3 class="welcome-title">Welcome to your Personal AI English & IELTS Coach</h3>
+                <h3 class="welcome-title">What would you like to practice?</h3>
                 <p class="welcome-desc">
-                    Practice multi-turn conversational drills, simulate salary raise discussions, review grammar exercises from your lessons, and refine your Data Engineering technical English.
+                    Bring a sentence from Dictation, attach a lesson, or start a short conversation.
                 </p>
                 <div class="welcome-features">
                     <div class="welcome-feature-item">
-                        <h4>🎯 IELTS & Professional Feedback</h4>
-                        <p>Analyze sentences for band score criteria, lexical range, and idiomatic phrasing.</p>
+                        <h4>Listening</h4>
+                        <p>Compare what you heard with the transcript. Practice the missing phrase.</p>
                     </div>
                     <div class="welcome-feature-item">
-                        <h4>💼 Salary Negotiation Simulation</h4>
-                        <p>Roleplay executive discussions with realistic pushbacks and tactical justifications.</p>
+                        <h4>Workplace English</h4>
+                        <p>Explain a problem, its impact and your next step in a stand-up.</p>
                     </div>
                     <div class="welcome-feature-item">
-                        <h4>📑 Context-Aware Lesson Review</h4>
-                        <p>Attach any curriculum lesson or markdown document to ask targeted questions.</p>
+                        <h4>Lesson review</h4>
+                        <p>Use the first 3,500 characters of your current lesson as context.</p>
                     </div>
                 </div>
             </div>
@@ -2015,7 +2014,7 @@ Your focus:
 
         if (isAttachedDocActive) {
             // Find current active document
-            const currentDoc = allDocuments.find(d => d.path === activeDocPath) || allDocuments[0];
+            const currentDoc = activeRawMarkdown && allDocuments.find(d => d.path === activeDocPath);
             if (currentDoc) {
                 chatAttachedDocData = {
                     path: currentDoc.path,
@@ -2129,8 +2128,10 @@ Your focus:
         if (!chip) return;
         const prompt = chip.getAttribute('data-prompt');
         if (prompt && chatInputTextarea) {
+            if (chatInputTextarea.value.trim() || chatActiveAbortController) return showToast('Hãy hoàn tất tin nhắn hiện tại trước.');
             chatInputTextarea.value = prompt;
-            sendChatMessage();
+            chatInputTextarea.dispatchEvent(new Event('input'));
+            chatInputTextarea.focus();
         }
     });
 
@@ -2155,7 +2156,7 @@ Your focus:
                     <span class="message-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
                 <div class="message-bubble rendered-markdown-body">
-                    ${isStreaming ? '<span class="streaming-content"></span><span class="streaming-cursor"></span>' : renderMarkdownToHtml(content)}
+                    ${isStreaming ? '<span class="streaming-content"></span><span class="streaming-cursor"></span>' : isUser ? escapeHtml(content).replaceAll('\n', '<br>') : renderMarkdownToHtml(content)}
                 </div>
                 ${!isUser && !isStreaming ? `
                     <div class="message-actions-bar">
@@ -2190,20 +2191,61 @@ Your focus:
         document.querySelectorAll('.streaming-cursor').forEach(c => c.remove());
     }
 
+    function composeMessage(text) {
+        if (isAttachedDocActive && chatAttachedDocData) {
+            return `[Context Attached: "${chatAttachedDocData.title}"]\nDocument Path: ${chatAttachedDocData.path}\n\nDocument Content Excerpt:\n"""\n${chatAttachedDocData.rawMarkdown.substring(0, 3500)}\n"""\n\nUser Question:\n${text}`;
+        }
+        return text;
+    }
+
+    let hasApiKey;
+    const status = document.getElementById('gemini-status');
+    fetch('/api/gemini/status').then(res => res.json()).then(data => {
+        chatModelSelect.replaceChildren(...data.supportedModels.map(model => new Option(model.name, model.id)));
+        chatModelSelect.value = data.defaultModel;
+        hasApiKey = data.available;
+        status.textContent = hasApiKey ? 'Đã cấu hình API key' : 'Chưa có API key. Sao chép rồi dán vào Gemini.';
+    }).catch(() => {
+        status.textContent = 'Không kiểm tra được kết nối API.';
+    });
+
+    document.getElementById('copy-gemini').onclick = async () => {
+        const text = chatInputTextarea.value.trim();
+        if (!text) return showToast('Nhập câu hỏi trước khi sao chép.');
+        const prompt = `${activeSystemInstruction}\n\n${composeMessage(text)}`;
+        try {
+            await navigator.clipboard.writeText(prompt);
+            showToast('Đã sao chép. Mở Gemini và dán yêu cầu.');
+        } catch {
+            window.prompt('Sao chép yêu cầu này vào Gemini:', prompt);
+        }
+    };
+
+    function prepareCoach(prompt, attach) {
+        if (chatActiveAbortController || chatInputTextarea.value.trim()) {
+            switchView('chat');
+            showToast('Hãy hoàn tất tin nhắn hiện tại trước.');
+            return;
+        }
+        switchView('chat');
+        toggleAttachDoc(attach);
+        if (!attach) {
+            chatRoleSelect.value = 'plain-english';
+            chatRoleSelect.dispatchEvent(new Event('change'));
+        }
+        chatInputTextarea.value = prompt;
+        chatInputTextarea.dispatchEvent(new Event('input'));
+    }
+    setupDictation(prompt => prepareCoach(prompt, false), showToast);
+
     // Send Message to Gemini Chat API
     async function sendChatMessage() {
         const text = chatInputTextarea?.value.trim();
-        if (!text) return;
-
-        // Reset input textarea
+        if (!text || chatActiveAbortController) return;
+        if (hasApiKey === false) return showToast('Sao chép yêu cầu sang Gemini hoặc đặt GEMINI_API_KEY trong .env.');
+        const messageToSend = composeMessage(text);
         chatInputTextarea.value = '';
         chatInputTextarea.style.height = 'auto';
-
-        // Check if document context needs to be prefixed
-        let messageToSend = text;
-        if (isAttachedDocActive && chatAttachedDocData) {
-            messageToSend = `[Context Attached: "${chatAttachedDocData.title}"]\nDocument Path: ${chatAttachedDocData.path}\n\nDocument Content Excerpt:\n"""\n${chatAttachedDocData.rawMarkdown.substring(0, 3500)}\n"""\n\nUser Question:\n${text}`;
-        }
 
         // Add user message to history & UI
         chatHistory.push({ role: 'user', content: messageToSend });
@@ -2219,7 +2261,7 @@ Your focus:
         const bubbleEl = assistantRow.querySelector('.message-bubble');
 
         let fullAssistantReply = '';
-        const model = chatModelSelect?.value || 'gemini-3-flash-preview';
+        const model = chatModelSelect?.value || undefined;
 
         chatActiveAbortController = new AbortController();
 
@@ -2406,12 +2448,8 @@ Your focus:
 
     // Reader Toolbar "Ask AI" button handler
     btnAskAiReader?.addEventListener('click', () => {
-        switchView('chat');
-        toggleAttachDoc(true);
-        if (chatInputTextarea) {
-            chatInputTextarea.value = 'Please provide a comprehensive study guide for this lesson: highlight key grammatical formulas, breakdown high-yield vocabulary with collocations, and give 3 practice sentences.';
-            chatInputTextarea.focus();
-        }
+        if (!activeRawMarkdown) return showToast('Hãy mở một bài trước.');
+        prepareCoach('Help me explain the main idea of this text in plain English. Pick two useful phrases, then ask me one question so I can try them.', true);
     });
 
     // =========================================================================

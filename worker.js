@@ -1,0 +1,131 @@
+import { GoogleGenAI } from '@google/genai/web';
+import { analyzeDoc, renderMarkdown } from './markdown.js';
+import { chat, connectVoice, geminiStatus } from './gemini.js';
+
+const fail = (status, error) => Response.json({ success: false, error }, { status });
+
+function validPath(file) {
+  return typeof file === 'string' && file.length <= 512 &&
+    /^(english|running)\/.+\.md$/.test(file) && !/[\\?#%\x00-\x1f]/.test(file) &&
+    file.split('/').every(part => part && !part.startsWith('.') && part !== 'AGENTS.md');
+}
+
+function libraryAsset(env, url, file) {
+  const path = file.split('/').map(encodeURIComponent).join('/');
+  return env.ASSETS.fetch(new URL(`/_library/${path}.json`, url).href);
+}
+
+async function listDocuments(env, url) {
+  const [base, edits] = await Promise.all([
+    libraryAsset(env, url, 'index'),
+    env.EDITS.prepare('SELECT metadata FROM edits').all()
+  ]);
+  if (!base.ok) throw new Error('Missing document index');
+  const byPath = new Map((await base.json()).map(doc => [doc.path, doc]));
+  for (const { metadata } of edits.results) {
+    const doc = JSON.parse(metadata);
+    byPath.set(doc.path, doc);
+  }
+  const documents = [...byPath.values()];
+  if (url.pathname === '/api/stats') {
+    const categories = Object.create(null);
+    for (const { category } of documents) categories[category] = (categories[category] || 0) + 1;
+    return Response.json({ success: true, totalDocuments: documents.length, categories, hasQuartoReport: false });
+  }
+  documents.sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
+  return Response.json({ success: true, count: documents.length, documents });
+}
+
+async function readDocument(env, url, file, raw = false) {
+  if (!validPath(file)) return fail(400, 'Invalid Markdown path.');
+  const edit = await env.EDITS.prepare('SELECT content FROM edits WHERE path = ?').bind(file).first();
+  if (edit && !raw) return Response.json(await renderMarkdown(edit.content, file));
+  const base = edit ? null : await libraryAsset(env, url, file);
+  if (base && !base.ok) return fail(404, 'Document not found.');
+  if (raw) {
+    const content = edit ? edit.content : (await base.json()).rawMarkdown;
+    return new Response(content, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  return new Response(base.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+}
+
+async function writeDocument(env, url, { path, content }, create) {
+  if (create && typeof path === 'string' && !path.endsWith('.md')) path += '.md';
+  if (!validPath(path)) return fail(400, 'Use a Markdown path under english/ or running/.');
+  const conflict = () => fail(409, 'A file with this name already exists.');
+  if (create) {
+    const existing = await libraryAsset(env, url, path);
+    if (existing.ok) return conflict();
+    if (existing.status !== 404) return fail(502, 'Cannot check existing documents.');
+    if (!content?.trim()) content = `# ${path.split('/').pop().slice(0, -3).replace(/[-_]/g, ' ')}\n`;
+  }
+  if (typeof content !== 'string') return fail(400, 'Content must be a string.');
+  const doc = await renderMarkdown(content, path);
+  const onConflict = create ? 'DO NOTHING' :
+    'DO UPDATE SET content = excluded.content, metadata = excluded.metadata, updated_at = CURRENT_TIMESTAMP';
+  const result = await env.EDITS.prepare(`
+    INSERT INTO edits (path, content, metadata) VALUES (?, ?, ?)
+    ON CONFLICT(path) ${onConflict}
+  `).bind(path, content, JSON.stringify(analyzeDoc(path, content))).run();
+  if (!result.meta.changes) return conflict();
+  return Response.json({ ...doc, message: create ? 'File created successfully' : 'File saved successfully' });
+}
+
+async function route(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== url.origin) return fail(403, 'Invalid origin.');
+  if (request.method === 'GET') {
+    if (path === '/health' || path === '/api/health') {
+      return Response.json({ status: 'ok', timestamp: new Date().toISOString() });
+    }
+    if (path === '/api/documents' || path === '/api/stats') return listDocuments(env, url);
+    if (path === '/api/document') return readDocument(env, url, url.searchParams.get('path'));
+    if (path === '/api/gemini/status') return Response.json(geminiStatus(env.GEMINI_API_KEY));
+    if (path === '/api/live' || path === '/live') {
+      if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return fail(426, 'WebSocket required.');
+      if (!env.GEMINI_API_KEY) return fail(503, 'Gemini is not configured.');
+      const [client, server] = Object.values(new WebSocketPair());
+      server.accept();
+      ctx.waitUntil(connectVoice(new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }), server, url));
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    if (/^\/(english|running)\/.+\.md$/.test(path)) {
+      return readDocument(env, url, decodeURIComponent(path.slice(1)), true);
+    }
+    if (path === '/english/vocabulary/review-app/' || path === '/english/vocabulary/review-app/index.html') {
+      return Response.redirect(new URL('/', url), 302);
+    }
+  }
+  if (request.method === 'POST' && path.startsWith('/api/')) {
+    if (!request.headers.get('Content-Type')?.startsWith('application/json')) return fail(415, 'JSON required.');
+    const length = Number(request.headers.get('Content-Length'));
+    if (!length || length > 1024 * 1024) return fail(413, 'Expected a JSON body of up to 1 MiB.');
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object') return fail(400, 'Invalid JSON.');
+    if (path === '/api/document/preview') {
+      if (typeof body.markdown !== 'string') return fail(400, 'Markdown is required.');
+      return Response.json(await renderMarkdown(body.markdown));
+    }
+    if (path === '/api/document/create' || path === '/api/document/save') {
+      return writeDocument(env, url, body, path.endsWith('/create'));
+    }
+    if (path === '/api/chat' || path === '/api/chat/stream') {
+      if (!env.GEMINI_API_KEY) return fail(503, 'Gemini is not configured.');
+      return chat(new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }), body, path.endsWith('/stream'));
+    }
+  }
+  return fail(404, 'Not found.');
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      return await route(request, env, ctx);
+    } catch (error) {
+      console.error('Stride request failed', new URL(request.url).pathname, error.name);
+      return fail(500, 'Could not complete the request.');
+    }
+  }
+};
