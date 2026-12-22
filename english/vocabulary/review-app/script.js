@@ -76,6 +76,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnQuickSwitchReader = document.getElementById('btn-quick-switch-reader');
     const btnJumpMafDocs = document.getElementById('btn-jump-maf-docs');
 
+    const plan = fetch('/english/b2-roadmap/workplace-speaking.json').then(res => res.json());
+    let practice = practiceCalendar([], null);
+    let pausePractice;
+    function readerHash(path) {
+        return path === practice.today ? 'practice' : `doc=${encodeURIComponent(path)}`;
+    }
+
     function switchView(viewName, path) {
         // Deactivate all
         document.querySelectorAll('.nav-tab.active, .view-panel.active').forEach(el => el.classList.remove('active'));
@@ -123,9 +130,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (path && path !== activeDocPath) {
                 loadDocument(path);
             } else if (activeDocPath) {
-                window.location.hash = `doc=${encodeURIComponent(activeDocPath)}`;
+                window.location.hash = readerHash(activeDocPath);
             } else {
-                loadDocument(roadmapPath);
+                loadDocument(practice.today || roadmapPath);
             }
         }
         document.querySelectorAll('.nav-tab').forEach(button => {
@@ -1020,8 +1027,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function route() {
         const hash = window.location.hash.slice(1);
-        if (hash.startsWith('doc=') || !hash) {
-            const path = hash ? decodeURIComponent(hash.slice(4)) : roadmapPath;
+        if (hash.startsWith('doc=') || hash === 'practice' || !hash) {
+            const path = hash.startsWith('doc=') ? decodeURIComponent(hash.slice(4)) : practice.today || roadmapPath;
             if (viewReader.classList.contains('active') && path === activeDocPath) return;
             if (!filteredDocuments.some(doc => doc.path === path)) {
                 docSearchInput.value = '';
@@ -1046,6 +1053,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await res.json();
             if (data.success && Array.isArray(data.documents)) {
                 allDocuments = data.documents;
+                practice = practiceCalendar(allDocuments, (await plan.catch(() => null))?.currentWeek);
                 for (const option of libraryFilter.options) {
                     const category = categories[option.value];
                     const count = allDocuments.filter(doc => !category || doc.category === category).length;
@@ -1080,7 +1088,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Search query check
             if (query) {
-                const alias = doc.path === roadmapPath ? 'Lộ trình B2' : doc.path === errorLogPath ? 'Sổ lỗi cá nhân' : '';
+                const alias = doc.path === practice.today ? 'Luyện hằng ngày' :
+                    doc.path === roadmapPath ? 'Lộ trình B2' : doc.path === errorLogPath ? 'Sổ lỗi cá nhân' : '';
                 return foldText(`${doc.title} ${doc.path} ${doc.subcategory.replace('Week ', 'Tuần ')} ${alias}`).includes(query);
             }
             return true;
@@ -1091,7 +1100,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        docListContainer.innerHTML = libraryTree(filteredDocuments, activeDocPath, reviewedDocs, !!query);
+        docListContainer.innerHTML = libraryTree(filteredDocuments, activeDocPath, reviewedDocs, !!query, practice);
 
         // Group accordions toggle
         docListContainer.querySelectorAll('.tree-group-header').forEach(header => {
@@ -1120,9 +1129,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load Single Document from Server
     async function loadDocument(docPath, updateHash = true) {
         if (!docPath) return;
+        pausePractice?.();
+        pausePractice = null;
         activeDocPath = docPath;
         activeRawMarkdown = '';
-        if (updateHash) window.location.hash = `doc=${encodeURIComponent(docPath)}`;
+        if (updateHash) window.location.hash = readerHash(docPath);
 
         // Highlight active link in sidebar
         document.querySelectorAll('.doc-item-link').forEach(link => {
@@ -1158,6 +1169,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isRoadmap = docPath === roadmapPath;
                 const article = document.getElementById('doc-article');
                 article.classList.toggle('roadmap', isRoadmap);
+                article.classList.remove('daily-session');
                 const title = cleanTitle(data.title);
                 docMainTitle.textContent = isRoadmap ? 'Workplace English' : title;
                 docMainTitle.title = title;
@@ -1213,6 +1225,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         const url = URL.parse(img.getAttribute('src'), base);
                         if (url?.origin === location.origin) img.src = url.href;
                     }
+                    if (practice.days.length) {
+                        pausePractice = renderPractice({
+                            practice, path: docPath, body: docRenderedBody, title,
+                            onStep: renderTOC, chat: prompt => prepareCoach(prompt, false),
+                            voice: preparePracticeVoice, showToast
+                        });
+                    }
                 }
                 if (docRawBody) {
                     docRawBody.textContent = data.rawMarkdown;
@@ -1248,12 +1267,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Previous / Next Nav
     function updateSequentialNav(currentPath) {
-        const index = allDocuments.findIndex(d => d.path === currentPath);
+        const docs = practice.days.some(day => day.path === currentPath) ? practice.days : allDocuments;
+        const index = docs.findIndex(d => d.path === currentPath);
         if (index === -1) return;
 
         // Previous
         if (index > 0) {
-            const prevDoc = allDocuments[index - 1];
+            const prevDoc = docs[index - 1];
             btnNavPrevDoc.disabled = false;
             navPrevLabel.innerText = prevDoc.title;
             btnNavPrevDoc.onclick = () => loadDocument(prevDoc.path);
@@ -1264,8 +1284,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Next
-        if (index < allDocuments.length - 1) {
-            const nextDoc = allDocuments[index + 1];
+        if (index < docs.length - 1) {
+            const nextDoc = docs[index + 1];
             btnNavNextDoc.disabled = false;
             navNextLabel.innerText = nextDoc.title;
             btnNavNextDoc.onclick = () => loadDocument(nextDoc.path);
@@ -2457,6 +2477,14 @@ Your focus:
     // Reader Toolbar "Ask AI" button handler
     btnAskAiReader?.addEventListener('click', () => {
         if (!activeRawMarkdown) return showToast('Hãy mở một bài trước.');
+        const block = docRenderedBody.querySelector('.session-block:not([hidden])');
+        if (block && !isRawMode) {
+            const prompt = block.querySelector('.code-block-wrapper code')?.textContent.trim();
+            if (prompt) return prepareCoach(prompt, false);
+            const exercise = block.cloneNode(true);
+            exercise.querySelectorAll('details, .header-anchor, .session-recall, .session-log').forEach(node => node.remove());
+            return prepareCoach(`Guide me through this exercise in English, one question at a time. Wait for my answer before giving feedback. Correct one real mistake if needed, then give a natural B1–B2 version with / between sound blocks. Do not invent errors.\n\n${exercise.textContent.trim()}`, false);
+        }
         prepareCoach('Help me explain the main idea of this text in plain English. Pick two useful phrases, then ask me one question so I can try them.', true);
     });
 
@@ -2499,6 +2527,7 @@ Your focus:
     let analyserDataArray = null;
 
     const speaking = setupSpeaking({
+        plan,
         scenario: voiceScenarioSelect,
         toggleVoice: startVoiceConversation,
         sendLive(text) {
@@ -2531,6 +2560,36 @@ Evaluate their spoken answer immediately, give praise or correction, and present
         'free-conversation': `You are a friendly, articulate native English conversationalist.
 Discuss books, running, habit formation, technology, and life philosophies with warmth, humor, and intellectual curiosity.`
     };
+
+    const practiceLive = document.getElementById('practice-live');
+    voiceScenarioSelect.addEventListener('change', () => {
+        practiceLive.hidden = voiceScenarioSelect.value !== 'daily';
+    });
+    function preparePracticeVoice(prompt, label) {
+        if (voiceConnecting || isVoiceConnected) {
+            switchView('voice');
+            return showToast('Hãy kết thúc cuộc gọi hiện tại trước khi đổi bài.');
+        }
+        let option = voiceScenarioSelect.querySelector('[value="daily"]');
+        if (!option) {
+            option = new Option('', 'daily');
+            voiceScenarioSelect.add(option);
+        }
+        option.textContent = label;
+        VOICE_SCENARIOS.daily = `${prompt}\nOn START, begin in character. Speak English only. Pause at / instead of saying slash.`;
+        const path = activeDocPath;
+        document.getElementById('practice-return').onclick = () => {
+            if (voiceConnecting) return showToast('Đang kết nối với Gemini…');
+            if (isVoiceConnected) disconnectVoice();
+            voiceScenarioSelect.value = 'workplace';
+            voiceScenarioSelect.dispatchEvent(new Event('change'));
+            switchView('reader', path);
+        };
+        voiceScenarioSelect.value = 'daily';
+        voiceScenarioSelect.dispatchEvent(new Event('change'));
+        switchView('voice');
+        viewVoice.scrollTop = 0;
+    }
 
     function updateVoiceStatus(status, label) {
         if (!voiceStatusPill || !voiceStatusLabel) return;
@@ -2809,9 +2868,10 @@ Discuss books, running, habit formation, technology, and life philosophies with 
                         isVoiceConnected = true;
                         voiceControlsRow.style.display = 'flex';
                         initWaveformVisualizer();
-                        if (speaking.workplace()) {
+                        if (speaking.workplace() || selectedScenario === 'daily') {
                             const heading = document.createElement('h3');
-                            heading.textContent = document.getElementById('speaking-name').textContent;
+                            heading.textContent = selectedScenario === 'daily' ? voiceScenarioSelect.selectedOptions[0].text :
+                                document.getElementById('speaking-name').textContent;
                             voiceTranscriptFeed.append(heading);
                             socket.send(JSON.stringify({ type: 'text', text: 'START' }));
                         }

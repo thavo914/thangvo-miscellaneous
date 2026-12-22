@@ -1,4 +1,4 @@
-function setupSpeaking({ scenario, toggleVoice, sendLive, showToast }) {
+function setupSpeaking({ plan, scenario, toggleVoice, sendLive, showToast }) {
     const get = name => document.getElementById(`speaking-${name}`);
     const workshop = get('workshop'), selector = get('week'), menu = get('topics');
     const draft = get('draft'), feedback = get('feedback'), done = get('done');
@@ -183,7 +183,7 @@ Give a concise 4-line reply without Markdown: one useful correction in Vietnames
     };
 
     updateMode();
-    fetch('/english/b2-roadmap/workplace-speaking.json').then(res => res.json()).then(data => {
+    plan.then(data => {
         plans = data;
         selector.replaceChildren(...plans.weeks.map(item => new Option(`Tuần ${item.week}`, item.week)));
         selector.value = plans.currentWeek;

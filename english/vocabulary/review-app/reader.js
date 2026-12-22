@@ -4,19 +4,22 @@ const icon = name => `<svg class="icon" aria-hidden="true"><use href="#icon-${na
 const cleanTitle = title => title.replace(/^[^\p{L}\p{N}]+/u, '').trim();
 const foldText = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
 
-function libraryTree(docs, current, reviewed, searching) {
+function libraryTree(docs, current, reviewed, searching, practice) {
     const link = doc => {
-        const pinned = doc.path === roadmapPath || doc.path === errorLogPath;
-        const label = doc.path === roadmapPath ? 'Lộ trình B2' : doc.path === errorLogPath ? 'Sổ lỗi cá nhân' : cleanTitle(doc.title);
+        const pinned = doc.path === roadmapPath || doc.path === errorLogPath || doc.path === practice.today;
+        const label = doc.path === practice.today ? `Luyện hằng ngày · Tuần ${practice.week}` :
+            doc.path === roadmapPath ? 'Lộ trình B2' : doc.path === errorLogPath ? 'Sổ lỗi cá nhân' : cleanTitle(doc.title);
         return `<a class="doc-item-link ${current === doc.path ? 'active' : ''} ${reviewed.has(doc.path) ? 'reviewed' : ''}"
             href="#doc=${encodeURIComponent(doc.path)}" data-path="${escapeHtml(doc.path)}" title="${escapeHtml(doc.path)}">
-            ${pinned ? icon(doc.path === roadmapPath ? 'map' : 'log') : ''}
+            ${pinned ? icon(doc.path === practice.today ? 'calendar' : doc.path === roadmapPath ? 'map' : 'log') : ''}
             <span>${escapeHtml(label)}</span></a>`;
     };
-    const entries = docs.filter(d => d.path !== roadmapPath && d.path !== errorLogPath);
-    const featured = [roadmapPath, errorLogPath].map(path => docs.find(d => d.path === path)).filter(Boolean);
+    const pins = [practice.today, roadmapPath, errorLogPath];
+    const entries = docs.filter(d => !pins.includes(d.path));
+    const featured = pins.map(path => docs.find(d => d.path === path)).filter(Boolean);
     const tree = Object.groupBy(entries, doc => doc.subcategory);
     const names = {
+        [`Week ${practice.week}`]: `Tuần ${practice.week} · Hiện tại`,
         'Daily Routines': 'Học hằng ngày', Methodology: 'Phương pháp học', 'Video Study': 'YouTube',
         Overview: 'Tổng quan', 'MAF Plan': 'Kế hoạch MAF', 'Nutrition & Health': 'Dinh dưỡng',
         'Workouts & Strength': 'Tập bổ trợ'
@@ -36,7 +39,9 @@ function libraryTree(docs, current, reviewed, searching) {
             </div>`;
         }).join('');
     };
-    const weeks = Object.keys(tree).filter(group => group.startsWith('Week ')).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+    const activeWeek = `Week ${practice.week}`;
+    const weeks = Object.keys(tree).filter(group => group.startsWith('Week ')).sort((a, b) =>
+        Number(b === activeWeek) - Number(a === activeWeek) || b.localeCompare(a, 'en', { numeric: true }));
     return (featured.length ? `<h3>Góc học tập</h3>${featured.map(link).join('')}` : '')
         + section('Bài học theo tuần', weeks)
         + section('Tài nguyên', ['Daily Routines', 'Methodology', 'Video Study'])
@@ -123,7 +128,8 @@ function readerContents(area, body, list) {
     return () => {
         panel.classList.remove('open');
         list.replaceChildren();
-        items = Array.from(body.querySelectorAll('h2[id], h3[id]'), heading => {
+        const headings = [...body.querySelectorAll('h2[id], h3[id]')].filter(heading => !heading.closest('[hidden]'));
+        items = headings.map(heading => {
             const li = document.createElement('li');
             const link = document.createElement('a');
             link.className = `toc-link toc-${heading.localName}`;

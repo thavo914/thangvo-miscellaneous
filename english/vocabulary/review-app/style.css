@@ -217,6 +217,58 @@ summary { cursor: pointer; color: var(--title) }
 .nav-step-btn.next { text-align: right; align-items: end }
 .step-dir { color: var(--accent) }
 
+/* Daily sessions use the current week's Markdown, one section at a time. */
+.daily-session .meta-path, .daily-session [hidden], .daily-session .nav-step-btn:disabled,
+.session-intro > hr, .session-block > hr:last-child { display: none }
+.daily-session .doc-meta-header { margin-bottom: 15px }
+.daily-session .doc-badges { flex-wrap: wrap; gap: 9px }
+.daily-session #doc-main-title { font-size: clamp(22px, 2vw, 31px) }
+.session-calendar, .session-steps, .session-controls, .session-footer, .session-coach, .session-intro > summary {
+    font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; font-size: 13px;
+}
+.session-calendar { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--side); margin-bottom: 14px }
+.session-week, .session-controls { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--muted) }
+.session-week a, .session-controls span { margin-left: auto }
+.session-days, .session-steps { display: grid; gap: 6px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin-top: 10px }
+.session-days a, .session-steps button {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px; background: var(--paper);
+    text-decoration: none; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); text-align: center;
+}
+.session-days strong, .session-steps strong { color: var(--title); font-size: 13px }
+.session-days a:hover, .session-steps button:hover { border-color: var(--accent) }
+.session-days [aria-current], .session-steps [aria-pressed=true] { background: var(--tint); color: var(--accent); border-color: var(--accent) }
+:is(.session-days,.session-steps) .finished strong::after { content: ' ✓'; color: var(--accent) }
+.session-intro { margin-bottom: 16px }
+.session-intro > summary, .session-log small { color: var(--muted) }
+.session-controls { padding: 7px 10px; margin-top: 10px; background: var(--side); border-radius: 10px; gap: 3px; position: sticky; top: 0; z-index: 1 }
+.session-controls strong { font-size: 18px; font-variant-numeric: tabular-nums; margin-right: 6px }
+.session-controls button:first-of-type { background: var(--tint); color: var(--accent); font-weight: 600 }
+.session-block > h2:first-child { margin-top: 1em; font-size: 1.15em }
+.session-block :is(h2,h3) { scroll-margin-top: 62px }
+.session-block .session-coach { margin: 15px 0 7px }
+.session-coach + details summary { font-size: .85em; color: var(--muted) }
+.session-coach + details pre { white-space: pre-wrap }
+.session-recall { border-left: 3px solid var(--accent); background: var(--side); padding: 12px; white-space: pre-wrap }
+.session-log { display: block; margin: 20px 0; font-size: .92em }
+.session-log textarea { display: block; width: 100%; margin-top: 7px; font-size: 16px }
+.session-footer { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 24px }
+.session-footer a { margin-left: auto }
+.daily-session .doc-nav-footer { margin-top: 1.3em }
+.daily-session .nav-step-btn.next { margin-left: auto }
+#practice-live { padding: 15px 0 0 }
+#practice-return { color: var(--accent); padding-left: 0 }
+@media (max-width: 600px) {
+    .session-calendar { padding: 10px }
+    .session-days { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row }
+    .session-days a { flex-direction: row; justify-content: center; gap: 4px; flex-wrap: wrap; line-height: 1.3 }
+    .session-steps { gap: 4px }
+    .session-steps strong { font-size: 11px }
+    .session-steps button { justify-content: space-between }
+    .session-controls { padding: 5px; font-size: 12px }
+    .session-controls button { padding-inline: 7px }
+    .session-footer a { margin-left: 0 }
+}
+
 /* Daily roadmap */
 .roadmap #doc-rendered-body > blockquote:first-of-type { font-size: .965em; border: 0; background: transparent; padding: 0; margin: 0 }
 .roadmap #doc-rendered-body > hr:first-of-type { display: none }
