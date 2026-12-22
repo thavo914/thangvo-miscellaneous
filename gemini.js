@@ -1,8 +1,15 @@
+import { analyzeTranscript } from './transcript-lesson.js';
+
 const models = [
   { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', role: 'Quick feedback' },
   { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', role: 'Detailed review' }
 ];
 const liveModel = 'gemini-3.8-live';
+
+export function transcriptLesson(ai, body) {
+  // Prefer the detailed reviewer for meaning-preserving rewrites, then Flash-Lite.
+  return analyzeTranscript(ai, body, [models[1], models[0]]);
+}
 
 export function geminiStatus(key) {
   return {

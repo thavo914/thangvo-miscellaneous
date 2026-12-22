@@ -1,5 +1,5 @@
 {
-  "name": "Vocabulary Review App",
+  "name": "Miscellaneous",
   "description": "Interactive vocabulary flashcards, live markdown reader, markdown file editor, Gemini multi-turn AI coach, and real-time voice conversations with gemini-3.8-live",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

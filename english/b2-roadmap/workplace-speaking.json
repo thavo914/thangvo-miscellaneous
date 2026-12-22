@@ -1,0 +1,195 @@
+{
+  "currentWeek": 29,
+  "weeks": [
+    {
+      "week": 29, "topics": ["updates", "clarify"],
+      "focus": "Mẫu động từ · Mạo từ và số nhiều",
+      "review": [
+        ["Trong cuộc họp với Finance, xác nhận họ cần tệp nào trước rồi báo thời gian dự kiến.", "a finance lead", "We need some of the data before lunch. Can you give me an update?"],
+        ["Một lượt tải bị lỗi. Hỏi khách cần dữ liệu của ngày nào, giải thích tiến độ và chốt giờ cập nhật.", "a client waiting for a report", "The folder is still empty. Will we have the report in time for our meeting?"],
+        ["Nói lại hai câu khó nhất trong tuần. Sau đó tóm tắt tiến độ không nhìn mẫu và hỏi một câu để xác nhận.", "a teammate returning from leave", "What did I miss, and what do you need me to confirm?"]
+      ]
+    },
+    {
+      "week": 30, "topics": ["team", "solutions"],
+      "focus": "Nêu quan điểm · Nối nguyên nhân với giải pháp",
+      "review": [
+        ["Đồng tình một phần với đồng nghiệp rồi đề xuất cách xử lý thanh toán trùng.", "an engineer proposing to disable all retries", "Should we just turn off automatic retries?"],
+        ["Người mới muốn sửa thẳng trên hệ thống thật. Giải thích rủi ro và đề xuất cách thử an toàn.", "a new teammate", "Can I test the fix on a real order?"],
+        ["Nói lại hai câu cần sửa rồi giải thích phương án nhóm đã chọn bằng 3–4 câu.", "your team lead", "Which solution did you agree on, and why?"]
+      ]
+    },
+    {
+      "week": 31, "topics": ["client", "negotiate"],
+      "focus": "Xử lý phản hồi · Chốt cam kết thực tế",
+      "review": [
+        ["Khách muốn hoàn tiền trong ngày. Xác nhận yêu cầu, nêu giới hạn và hẹn lần cập nhật tiếp theo.", "a client waiting for a refund", "I need my money back today. What can you do?"],
+        ["Khách muốn thêm tính năng mà không dời hạn. Đề xuất hai lựa chọn và hỏi ưu tiên.", "a client with a fixed budget", "Can you add an export button by Friday at no extra cost?"],
+        ["Sửa lại hai câu từng nói quá chắc chắn. Tóm tắt điều đã thống nhất với khách.", "your manager", "What exactly did we promise the client?"]
+      ]
+    },
+    {
+      "week": 32, "topics": ["small-talk", "interview"],
+      "focus": "Mở đầu tự nhiên · Giới thiệu kinh nghiệm bằng ví dụ",
+      "review": [
+        ["Tại buổi gặp mặt, bắt chuyện rồi giới thiệu công việc bằng một ví dụ dễ hiểu.", "a new colleague at a meetup", "Is this your first time here? What kind of work do you do?"],
+        ["Nói về một thói quen chạy bộ, liên hệ với cách bạn giải quyết một khó khăn khi đi làm.", "a friendly interviewer", "Has a hobby ever helped you at work?"],
+        ["Nói lại hai câu còn vấp. Tự giới thiệu trong 60–90 giây rồi đặt một câu hỏi cho người đối diện.", "a hiring manager", "Tell me a little about yourself and what you’d like to do next."]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "interview",
+      "name": "Interview & Positioning",
+      "label": "Phỏng vấn & định hướng",
+      "role": "a hiring manager interviewing a data engineer",
+      "task": "Giới thiệu công việc, kể một lần bạn giúp nhóm giảm chi phí rồi nói về hướng phát triển tiếp theo.",
+      "question": "What do you do, and what would you like to work on next?",
+      "phrases": [
+        ["build data pipelines", "xây dựng luồng xử lý dữ liệu"],
+        ["cut costs by 10%", "giảm 10% chi phí"],
+        ["take on more responsibility", "đảm nhận thêm trách nhiệm"]
+      ],
+      "patterns": [
+        ["I help [team] / [verb] …", "I help our team / build data pipelines / that cost less to run."],
+        ["I’d like to … / because …", "I’d like to / take on more responsibility / because I enjoy / coaching new engineers."]
+      ],
+      "tip": "Sau help + người, dùng động từ nguyên mẫu. Sau would like, dùng to + động từ.",
+      "followUp": "How did you measure the savings?"
+    },
+    {
+      "id": "client",
+      "name": "Client Communication",
+      "label": "Trao đổi với khách hàng",
+      "role": "a client who sees two payments for one order",
+      "task": "Khách bị tính phí hai lần. Xin lỗi, xác nhận điều bạn thấy và hẹn thời điểm cập nhật mà không hứa quá sớm.",
+      "question": "I only placed one order. Why was I charged twice?",
+      "phrases": [
+        ["a duplicate charge", "khoản phí bị tính hai lần"],
+        ["check your bank statement", "kiểm tra sao kê ngân hàng"],
+        ["reverse the charge", "hoàn lại khoản phí"]
+      ],
+      "patterns": [
+        ["It looks like / [subject] + [verb] …", "I’m sorry. / It looks like / we charged you twice."],
+        ["Once we confirm … / we should be able to …", "Once we confirm / the duplicate charge, / we should be able to / reverse it within / three business days."]
+      ],
+      "tip": "Dùng a duplicate charge khi mới nhắc đến khoản phí. Nhớ âm cuối của days sau three.",
+      "followUp": "When can I expect an update?"
+    },
+    {
+      "id": "team",
+      "name": "Team Discussions",
+      "label": "Thảo luận trong nhóm",
+      "role": "a teammate who wants new hires to start on real tickets immediately",
+      "task": "Bạn đồng ý cho người mới thực hành, nhưng lo họ bị quá tải. Gợi ý cách kết hợp hướng dẫn và làm việc thật.",
+      "question": "Should new engineers start working on real tickets on their first day?",
+      "phrases": [
+        ["walk someone through a task", "hướng dẫn ai làm từng bước"],
+        ["get overwhelmed", "cảm thấy quá tải"],
+        ["start with a small task", "bắt đầu bằng việc nhỏ"]
+      ],
+      "patterns": [
+        ["I agree that … / but …", "I agree that / practice helps, / but new hires / can get overwhelmed."],
+        ["What if we … / before we …?", "What if we / walk them through / a simple task / before we assign / a real ticket?"]
+      ],
+      "tip": "Practice là danh từ không đếm được ở đây: practice helps. Sau What if we dùng động từ nguyên mẫu.",
+      "followUp": "What would be a good first ticket?"
+    },
+    {
+      "id": "updates",
+      "name": "Work Updates",
+      "label": "Báo cáo tiến độ",
+      "role": "a finance lead waiting for a transfer of 400,000 files",
+      "task": "Bạn đã chuyển được 300.000 trong 400.000 tệp. Giải thích vì sao chậm, đưa ra thời gian dự kiến và hẹn xác nhận.",
+      "question": "How is the transfer going, and when can we use the files?",
+      "phrases": [
+        ["transfer the files", "chuyển các tệp"],
+        ["take longer than expected", "mất nhiều thời gian hơn dự tính"],
+        ["build in a buffer", "dự trù thêm thời gian"]
+      ],
+      "patterns": [
+        ["We’ve already … / but we’re still waiting for …", "We’ve already transferred / 300,000 files, / but we’re still waiting for / the last batch / to finish."],
+        ["It should be done / in about … / so I’ll …", "It should be done / in about an hour, / so I’ll check back / with you then."]
+      ],
+      "tip": "Dùng wait for + danh từ + to + động từ. In an hour là một giờ nữa, còn for an hour là trong suốt một giờ.",
+      "followUp": "What slowed the transfer down?"
+    },
+    {
+      "id": "clarify",
+      "name": "Asking & Clarifying",
+      "label": "Hỏi & làm rõ yêu cầu",
+      "role": "a project manager who has not specified which report or folder to use",
+      "task": "Quản lý nhờ gửi báo cáo nhưng chưa nói rõ phiên bản và thư mục. Hỏi lại rồi xác nhận bước tiếp theo.",
+      "question": "Could you send Finance a copy of the report before lunch?",
+      "phrases": [
+        ["a copy of the report", "một bản báo cáo"],
+        ["confirm the details", "xác nhận thông tin cụ thể"],
+        ["the latest version", "phiên bản mới nhất"]
+      ],
+      "patterns": [
+        ["Just to check, / do you mean …?", "Just to check, / do you mean / the latest version / of the sales report?"],
+        ["Would you mind / [verb-ing] / which …?", "Would you mind / confirming which folder / I should use?"]
+      ],
+      "tip": "Sau mind dùng V-ing. Trong câu hỏi gián tiếp, giữ thứ tự which folder I should use.",
+      "followUp": "Yes, the sales report. What else do you need from me?"
+    },
+    {
+      "id": "small-talk",
+      "name": "Small Talk",
+      "label": "Trò chuyện giờ nghỉ",
+      "role": "a colleague chatting over coffee about weekend hobbies",
+      "task": "Kể một chuyện ngắn về buổi chạy cuối tuần, nói vì sao bạn thích chạy và hỏi lại đồng nghiệp.",
+      "question": "Did you get up to anything fun over the weekend?",
+      "phrases": [
+        ["go for a run", "đi chạy bộ"],
+        ["clear my head", "giúp đầu óc thư thái"],
+        ["keep up with a friend", "theo kịp một người bạn"]
+      ],
+      "patterns": [
+        ["I went … / with … / on …", "I went for a run / with a friend / on Saturday. / How about you?"],
+        ["What I like about … / is that …", "What I like / about running / is that it helps me / clear my head."]
+      ],
+      "tip": "Kể chuyện cuối tuần đã qua bằng went. Với chủ ngữ it, nói it helps me, nhớ âm cuối của helps.",
+      "followUp": "Do you prefer running alone or with friends?"
+    },
+    {
+      "id": "solutions",
+      "name": "Solutions",
+      "label": "Đề xuất giải pháp",
+      "role": "an engineer investigating duplicate payments after automatic retries",
+      "task": "Hệ thống gửi lại yêu cầu khi mạng chậm, khiến khách có thể bị trừ tiền hai lần. Đề xuất cách ngăn lỗi và kiểm tra kết quả.",
+      "question": "How can we stop the system from charging a customer twice?",
+      "phrases": [
+        ["find the root cause", "tìm nguyên nhân gốc"],
+        ["check for duplicates", "kiểm tra dữ liệu trùng"],
+        ["run a test", "chạy thử để kiểm tra"]
+      ],
+      "patterns": [
+        ["This happens / when …", "This happens / when the system / sends the same request / a second time."],
+        ["I’d recommend / [verb-ing] / before …", "I’d recommend / checking for duplicates / before we process / another payment."]
+      ],
+      "tip": "Dùng recommend + V-ing hoặc recommend that we + động từ. Nếu có nhiều bản trùng, dùng duplicates.",
+      "followUp": "How would you test that fix before we release it?"
+    },
+    {
+      "id": "negotiate",
+      "name": "Negotiating",
+      "label": "Thương lượng công việc",
+      "role": "a manager who wants a dashboard and a training session by Friday",
+      "task": "Lịch tuần này đã kín. Thương lượng giữ hạn bàn giao dashboard nhưng chuyển buổi đào tạo hai giờ sang thứ Hai.",
+      "question": "Can you finish the dashboard and train the team by Friday?",
+      "phrases": [
+        ["meet the deadline", "kịp hạn bàn giao"],
+        ["a packed schedule", "lịch làm việc kín"],
+        ["find a middle ground", "tìm phương án dung hòa"]
+      ],
+      "patterns": [
+        ["I can … / by … / if we …", "I can finish / the dashboard by Friday / if we move / the training session / to Monday."],
+        ["Would it work / for you / if we …?", "Would it work / for you / if we held / the two-hour session / on Monday instead?"]
+      ],
+      "tip": "Nói a two-hour session khi bổ nghĩa cho danh từ, nhưng the session takes two hours khi nói về thời lượng.",
+      "followUp": "What can we deliver on Friday if the training can’t move?"
+    }
+  ]
+}

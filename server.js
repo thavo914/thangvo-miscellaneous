@@ -8,7 +8,7 @@ import { WebSocketServer } from 'ws';
 import { GoogleGenAI } from '@google/genai';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { chat, connectVoice, geminiStatus } from './gemini.js';
+import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -213,9 +213,11 @@ app.get('/api/stats', (req, res) => {
 });
 
 app.get('/api/gemini/status', (req, res) => res.json(geminiStatus(process.env.GEMINI_API_KEY)));
-app.post(['/api/chat', '/api/chat/stream'], async (req, res) => {
+app.post(['/api/chat', '/api/chat/stream', '/api/transcript'], async (req, res) => {
   try {
-    const result = await chat(getAI(), req.body, req.path.endsWith('/stream'));
+    const result = req.path === '/api/transcript'
+      ? await transcriptLesson(getAI(), req.body)
+      : await chat(getAI(), req.body, req.path.endsWith('/stream'));
     res.status(result.status).set(Object.fromEntries(result.headers));
     await pipeline(Readable.fromWeb(result.body), res);
   } catch (err) {

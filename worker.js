@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai/web';
 import { analyzeDoc, renderMarkdown } from './markdown.js';
-import { chat, connectVoice, geminiStatus } from './gemini.js';
+import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js';
 
 const fail = (status, error) => Response.json({ success: false, error }, { status });
 
@@ -111,9 +111,10 @@ async function route(request, env, ctx) {
     if (path === '/api/document/create' || path === '/api/document/save') {
       return writeDocument(env, url, body, path.endsWith('/create'));
     }
-    if (path === '/api/chat' || path === '/api/chat/stream') {
+    if (path === '/api/chat' || path === '/api/chat/stream' || path === '/api/transcript') {
       if (!env.GEMINI_API_KEY) return fail(503, 'Gemini is not configured.');
-      return chat(new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }), body, path.endsWith('/stream'));
+      const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+      return path === '/api/transcript' ? transcriptLesson(ai, body) : chat(ai, body, path.endsWith('/stream'));
     }
   }
   return fail(404, 'Not found.');
@@ -124,7 +125,7 @@ export default {
     try {
       return await route(request, env, ctx);
     } catch (error) {
-      console.error('Stride request failed', new URL(request.url).pathname, error.name);
+      console.error('Miscellaneous request failed', new URL(request.url).pathname, error.name);
       return fail(500, 'Could not complete the request.');
     }
   }

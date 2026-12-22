@@ -287,6 +287,50 @@ summary { cursor: pointer; color: var(--title) }
 #dictation-saved button { text-align: left; overflow-wrap: anywhere }
 #dictation-saved button:last-child { flex: none; color: var(--red) }
 
+/* Transcript comparison */
+.lesson-desk { max-width: 1110px; overflow-wrap: anywhere }
+.lesson-desk [hidden] { display: none }
+.lesson-back { padding: 5px 0; color: var(--accent); margin-bottom: 9px }
+.lesson-desk > .subtitle { margin: 7px 0 22px; max-width: 74ch }
+#lesson-source, .lesson-practice { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--side) }
+.lesson-desk summary { font-size: 14px; font-weight: 600 }
+#lesson-count, #lesson-status { font-weight: 400; color: var(--muted); font-size: 13px }
+#lesson-count { margin-left: 7px }
+#lesson-status.lesson-error { color: var(--red) }
+#lesson-input { width: 100%; display: block; margin-top: 12px; font-size: 16px; line-height: 1.75; padding: 14px; min-height: 120px }
+.lesson-tools { display: flex; justify-content: space-between; margin-top: 6px }
+.lesson-tools button { color: var(--accent); padding-inline: 4px }
+.lesson-controls { margin: 16px 0 22px }
+.lesson-part { margin-block: 24px 38px }
+.lesson-part h2 { margin-bottom: 14px }
+.lesson-part h3 { margin-top: 22px }
+.lesson-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden }
+.lesson-compare p { padding: 14px 20px; font-size: 16px; line-height: 1.85; white-space: pre-wrap }
+.lesson-compare p:nth-child(even) { background: var(--side); border-left: 1px solid var(--line) }
+.lesson-compare p:nth-child(n+3) { border-top: 1px solid var(--line) }
+.lesson-label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; color: var(--muted) }
+.lesson-compare p:nth-child(n+3) .lesson-label { display: none }
+.lesson-highlight, .lesson-tag { background: var(--tint); color: var(--accent); border-radius: 4px }
+.lesson-highlight { display: inline; padding: 0; font: inherit; white-space: inherit; text-align: left }
+.lesson-highlight strong { color: inherit; font-weight: 700 }
+.lesson-highlight:hover { text-decoration: underline; color: var(--accent) }
+.lesson-desk .Idiom { background: #fff0c8; color: #844b0e }
+[data-theme=dark] .lesson-desk .Idiom { background: #49371f; color: #ffda94 }
+.lesson-tag { display: inline-block; padding: 2px 6px; margin-right: 9px; font-size: 12px; font-weight: 600 }
+.lesson-term { border-bottom: 1px solid var(--line); font-size: 14px }
+.lesson-term summary { padding-block: 12px; font-weight: 400 }
+.lesson-term p { padding: 0 0 8px 18px }
+.lesson-example { color: var(--accent) }
+.lesson-practice { margin-top: 22px; font-size: 14px }
+.lesson-chunks { white-space: pre-wrap; line-height: 1.85; margin-block: 14px; font-size: 16px }
+@media (max-width: 760px) {
+    .lesson-compare { display: block }
+    .lesson-compare p { padding: 12px 14px }
+    .lesson-compare p:nth-child(even) { border: 0 }
+    .lesson-compare p:nth-child(n+3) .lesson-label { display: block }
+    #lesson-source, .lesson-practice { padding: 12px }
+}
+
 /* Coach and conversation */
 .chat-view-container { padding-block: 15px 22px }
 .chat-header-bar, .voice-header-bar { padding: 6px 0 16px; border-bottom: 1px solid var(--line) }
@@ -321,6 +365,50 @@ summary { cursor: pointer; color: var(--title) }
 .chat-input-box:focus-within, .voice-text-fallback:focus-within { border-color: var(--accent) }
 .chat-input-textarea, .voice-text-fallback input { flex: 1; padding: 7px; border: 0; outline: 0; resize: none }
 .chat-input-controls { flex: none }
+/* Weekly speaking workshop */
+.voice-view-container [hidden] { display: none }
+.speaking-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 24px 0 6px }
+#speaking-progress { margin-left: auto; font-size: 13px; color: var(--accent); font-weight: 600 }
+.speaking-grid { display: grid; grid-template-columns: minmax(225px, 26%) minmax(0, 1fr); gap: 24px; margin-top: 22px; align-items: start }
+#speaking-topics { display: grid; gap: 5px }
+#speaking-topics button { align-items: stretch; flex-direction: column; gap: 2px; padding: 10px 13px; text-align: left; border: 1px solid var(--line) }
+#speaking-topics button.active { border-color: var(--accent) }
+#speaking-topics small { font-size: 12px; font-weight: 600 }
+.speaking-hour { margin-top: 16px; font-size: 13px; padding: 12px; border-radius: 10px; background: var(--side) }
+.speaking-grid summary, .speaking-grid label { font-weight: 600; font-size: 14px }
+.speaking-hour ol { list-style: none; margin: 8px 0 0; padding: 0 }
+.speaking-hour li { display: flex; padding: 5px 0 }
+.speaking-hour b { min-width: 34px; color: var(--accent) }
+#speaking-topic { overflow-wrap: anywhere; font-size: 14px }
+#speaking-task { margin-top: 6px }
+#speaking-question { background: var(--tint); color: var(--accent); font-weight: 600; padding: 14px 18px; margin: 16px 0; border-radius: 10px; font-size: 17px }
+#speaking-hints { padding: 14px 0; border-block: 1px solid var(--line); margin-bottom: 16px }
+#speaking-phrases, #speaking-patterns { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 12px }
+#speaking-phrases > :only-child { grid-column: 1 / -1 }
+#speaking-phrases h3 { color: var(--accent); font-size: 13px; margin-bottom: 6px }
+#speaking-phrases p { margin: 4px 0 }
+#speaking-patterns > div { padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--side) }
+#speaking-patterns strong { color: var(--accent); display: block; margin-bottom: 6px }
+#speaking-tip, #speaking-help { color: var(--muted); font-size: 13px; margin-top: 10px }
+#speaking-draft { display: block; width: 100%; margin: 10px 0; font-size: 16px }
+#speaking-feedback:not(:empty) { margin: 12px 0; white-space: pre-wrap; background: var(--side); border-left: 3px solid var(--accent); padding: 12px }
+.speaking-complete { display: flex; align-items: center; gap: 6px; margin-top: 12px; cursor: pointer }
+.speaking-complete input { width: 17px; height: 17px; flex: none }
+.transcript-header { flex-wrap: wrap }
+@media (max-width: 860px) {
+    .speaking-grid { grid-template-columns: minmax(0,1fr); gap: 18px }
+    #speaking-topics { display: flex; overflow-x: auto; padding: 3px 3px 8px }
+    #speaking-topics button { flex: 0 0 156px; justify-content: flex-start }
+    .speaking-hour { margin-top: 6px }
+    .speaking-hour ol { display: flex; flex-wrap: wrap; column-gap: 14px }
+    .speaking-hour b { min-width: 29px }
+    #speaking-progress { margin-left: 0 }
+}
+@media (max-width: 550px) {
+    #speaking-phrases, #speaking-patterns { grid-template-columns: minmax(0,1fr) }
+    #speaking-topic .practice-actions { gap: 6px }
+    #speaking-topic .practice-actions button { padding-inline: 8px }
+}
 .voice-stage { position: relative; background: var(--side); border-radius: 16px; padding: 45px 0; margin: 20px 0 }
 .voice-visualizer-wrapper { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none }
 .voice-waveform-canvas { max-width: 100% }
@@ -372,8 +460,10 @@ summary { cursor: pointer; color: var(--title) }
     .nav-tab { gap: 5px }
     .topbar-actions { gap: 4px }
 }
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
     .profile, .nav-tab svg { display: none }
+}
+@media (max-width: 960px) {
     .reader-toolbar { padding-inline: 10px }
     .toolbar-right { gap: 1px }
     .scale-popover-menu { position: fixed; top: calc(var(--bar) + 53px); right: 12px; max-width: 94vw }
@@ -386,6 +476,9 @@ summary { cursor: pointer; color: var(--title) }
     .welcome-features { display: none }
 }
 @media (max-width: 860px) {
+    .brand-container { font-size: 20px; gap: 7px }
+    .topbar-inner { padding-inline: 12px; gap: 9px }
+    .nav-tab { padding-inline: 4px }
     .reader-sidebar, .sidebar-backdrop { position: fixed; inset: var(--bar) auto 0 0; width: min(315px,88vw); height: auto; z-index: 8; display: none }
     .reader-sidebar.open { display: flex }
     .sidebar-backdrop.active { display: block; width: 100%; z-index: 7; background: #0c203655 }

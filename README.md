@@ -1,4 +1,4 @@
-# Stride · English & Running
+# Miscellaneous · English & Running
 
 Chạy từ thư mục `thangvo-miscellaneous` với Node.js 22.9+ (khuyến nghị Node 24):
 
@@ -11,7 +11,7 @@ Mở [http://127.0.0.1:3000](http://127.0.0.1:3000). Nếu đã đặt `PORT`, d
 
 ## Cloudflare Workers
 
-[Stride online](https://miscellaneous.thangvo.workers.dev/) dùng Cloudflare Access. Bản build đóng gói giao diện, nội dung Markdown trong `english/` và `running/` cùng các GIF hướng dẫn tập. Trình sửa bài trên web lưu bản sửa trong D1 (`miscellaneous-stride-edits`). Bản sửa được ưu tiên so với tệp cùng đường dẫn trong lần deploy tiếp theo. Để đưa thay đổi về Git, sao chép Markdown từ trình sửa bài về tệp tương ứng. Tiến độ cá nhân vẫn lưu riêng trên từng trình duyệt và địa chỉ web.
+[Miscellaneous online](https://miscellaneous.thangvo.workers.dev/) dùng Cloudflare Access. Bản build đóng gói giao diện, nội dung Markdown trong `english/` và `running/` cùng các GIF hướng dẫn tập. Trình sửa bài trên web lưu bản sửa trong D1 (`miscellaneous-stride-edits`). Bản sửa được ưu tiên so với tệp cùng đường dẫn trong lần deploy tiếp theo. Để đưa thay đổi về Git, sao chép Markdown từ trình sửa bài về tệp tương ứng. Tiến độ cá nhân vẫn lưu riêng trên từng trình duyệt và địa chỉ web.
 
 Kiểm tra bản Worker trên máy với Node 24, sau khi chạy `npm install`:
 
@@ -27,6 +27,8 @@ npm run dev:worker
 - **Thư viện:** bắt đầu từ [lộ trình B2](english/b2-roadmap/roadmap-12-weeks.md) và [sổ lỗi](english/b2-roadmap/error-log.md). Nhấn `/` để tìm tài liệu không dấu. Nút **Hỏi Gemini** đính kèm tối đa 3.500 ký tự đầu của bài. Có thể bỏ đính kèm và dán riêng đoạn cần hỏi.
 - **Daily practice:** mở từng dòng trong lộ trình B2 để đọc hướng dẫn. Đánh dấu từng phần của buổi học 50 phút. Danh sách được lưu theo ngày trên trình duyệt, độc lập với nút **Hoàn thành** của cả tài liệu.
 - **[Luyện nghe](http://127.0.0.1:3000/#dictation):** chọn bài TOEIC, nghe, gõ và kiểm tra trên DailyDictation. Nếu cần đăng nhập hoặc phát âm thanh trong tab riêng, bấm **Mở ở tab riêng**. Hai trang không tự đồng bộ đáp án hoặc điểm.
+- **[Phân tích transcript](https://miscellaneous.thangvo.workers.dev/#transcript):** vào **Luyện nghe** hoặc **Gemini**, dán hội thoại hay phụ đề tiếng Anh và bấm **Phân tích với Gemini**. So sánh bản gốc với bản A2–B1, chọn cụm in đậm để xem nghĩa theo ngữ cảnh, cách nói đơn giản và ví dụ. Mở **Chunked Transcript** để luyện nói. Bài dài được gửi từng phần qua Gemini API; có thể dừng rồi tiếp tục trên cùng trang. Sao chép bản đơn giản trước khi sửa đầu vào hoặc tải lại trang.
+- **[Luyện nói công sở](https://miscellaneous.thangvo.workers.dev/#voice):** mỗi tuần tập hai chủ đề, mỗi chủ đề hai ngày. Thứ Sáu kết hợp, thứ Bảy đổi tình huống, Chủ nhật ôn lỗi. Lịch 60 phút dành cho buổi luyện nói riêng. Chọn ngày, mở gợi ý B1–B2, tự đặt câu rồi đóng vai với Gemini Live. Bấm **Dùng câu vừa nói** để đưa câu gần nhất vào ô nháp, kiểm tra lời nhận dạng rồi bấm **Sửa câu**. Dấu hoàn thành lưu theo tuần và ngày trên trình duyệt. Lịch, chủ đề và tuần mặc định được cấu hình tại [workplace-speaking.json](english/b2-roadmap/workplace-speaking.json).
 - **Sổ nghe sai:** dán câu đã gõ và đáp án để so sánh theo từ, bỏ qua chữ hoa và dấu câu thông thường. **Lưu câu** lưu trong trình duyệt; lưu lại cùng đáp án sẽ cập nhật lần thử. **Hỏi Gemini** soạn sẵn yêu cầu để bạn xem trước.
 - **[Chạy bộ](http://127.0.0.1:3000/#running):** xem [kế hoạch 10 tuần](running/maf-plan/plan-overview.md), lịch chi tiết và các hướng dẫn bổ trợ. Thêm lịch `running/maf-plan/week-*.md` rồi tải lại trang để cập nhật danh sách.
 

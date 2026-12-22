@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>Stride · English & Running</title>
+    <title>Miscellaneous · English &amp; Running</title>
     <meta name="description" content="Interactive vocabulary flashcards, live markdown reader, markdown file editor, Gemini multi-turn AI coach, and real-time voice conversations with gemini-3.8-live">
-    <meta property="og:title" content="Stride · English & Running">
+    <meta property="og:title" content="Miscellaneous · English &amp; Running">
     <meta property="og:description" content="Interactive vocabulary flashcards, live markdown reader, markdown file editor, Gemini multi-turn AI coach, and real-time voice conversations with gemini-3.8-live">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,8 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
     <script src="vocab_data.js"></script>
     <script src="dictation.js" defer></script>
+    <script src="transcript.js" defer></script>
+    <script src="speaking.js" defer></script>
     <script src="reader.js" defer></script>
     <script src="script.js" defer></script>
 </head>
@@ -35,13 +37,13 @@
     </svg>
     <header id="app-topbar" class="app-topbar">
         <div class="topbar-inner">
-            <a class="brand-container" href="./" aria-label="Stride · Trang chủ">
+            <a class="brand-container" href="./" aria-label="Miscellaneous · Trang chủ">
                 <svg width="35" height="35" viewBox="0 0 36 36" fill="none">
                     <rect width="36" height="36" rx="11" fill="#08776b"/>
                     <path fill="#fff" d="M5 23 15 8h7L12 23zM13 28l10-15h7L20 28z"/>
                     <circle cx="28" cy="8" r="2.6" fill="#ffd88a"/>
                 </svg>
-                Stride
+                Miscellaneous
             </a>
 
             <!-- View Switcher Tabs -->
@@ -443,7 +445,10 @@
                 <h2>TOEIC · DailyDictation</h2>
                 <p>Nghe và viết trên DailyDictation. Chép câu khó sang sổ để ôn lại.</p>
             </div>
-            <a id="dictation-link" href="https://dailydictation.com/exercises/toeic" target="_blank" rel="noopener noreferrer" class="banner-external-btn">Mở ở tab riêng ↗</a>
+            <div class="practice-actions">
+                <button class="banner-action-btn" data-open="transcript">Phân tích transcript</button>
+                <a id="dictation-link" href="https://dailydictation.com/exercises/toeic" target="_blank" rel="noopener noreferrer" class="banner-external-btn">Mở ở tab riêng ↗</a>
+            </div>
         </div>
         <div class="dictation-workspace">
             <iframe id="dictation-frame" title="DailyDictation TOEIC" referrerpolicy="no-referrer"></iframe>
@@ -463,6 +468,30 @@
                 <h4>Đã lưu trên trình duyệt này</h4>
                 <div id="dictation-saved"></div>
             </aside>
+        </div>
+    </section>
+
+    <section id="view-transcript" class="view-panel" aria-labelledby="lesson-title">
+        <div class="app-container lesson-desk">
+            <button class="lesson-back" data-open="dictation">← Luyện nghe</button>
+            <h1 id="lesson-title">Phân tích transcript</h1>
+            <p class="subtitle">Dán hội thoại TOEIC hoặc lời thoại YouTube bằng tiếng Anh. Gemini sẽ tìm thành ngữ, từ vựng B2 và viết lại bằng tiếng Anh đơn giản hơn.</p>
+            <details id="lesson-source" open>
+                <summary>Hội thoại gốc <span id="lesson-count"></span></summary>
+                <textarea id="lesson-input" rows="8" lang="en" aria-label="English transcript" spellcheck="false"
+                    placeholder="A: Can we still meet the deadline?&#10;B: It depends on when the shipment arrives."></textarea>
+                <div class="lesson-tools">
+                    <button id="lesson-sample">Dùng ví dụ TOEIC</button>
+                    <button id="lesson-clear" disabled>Xóa nội dung</button>
+                </div>
+            </details>
+            <div class="practice-actions lesson-controls">
+                <button class="banner-action-btn" id="lesson-run" disabled>Phân tích với Gemini</button>
+                <button id="lesson-stop" hidden>Dừng</button>
+                <button id="lesson-copy" hidden>Sao chép bản đơn giản</button>
+                <span id="lesson-status" role="status"></span>
+            </div>
+            <div id="lesson-results"></div>
         </div>
     </section>
 
@@ -736,6 +765,7 @@
             <div class="chat-input-area">
                 <div class="practice-actions gemini-handoff" lang="vi">
                     <span id="gemini-status" role="status"></span>
+                    <button type="button" class="chat-pill-btn" data-open="transcript">Phân tích transcript</button>
                     <button type="button" class="chat-pill-btn" id="copy-gemini">Sao chép yêu cầu</button>
                     <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Mở Gemini ↗</a>
                 </div>
@@ -792,9 +822,10 @@
                     </div>
 
                     <div class="voice-select-group">
-                        <label for="voice-scenario-select">Scenario</label>
+                        <label for="voice-scenario-select">Chế độ</label>
                         <select id="voice-scenario-select" class="voice-select" title="Select Spoken Practice Scenario">
-                            <option value="performance-review" selected>Mock Performance Review & 25% Raise (Executive Lead)</option>
+                            <option value="workplace" selected>Giao tiếp công sở · B1–B2</option>
+                            <option value="performance-review">Mock Performance Review & 25% Raise (Executive Lead)</option>
                             <option value="ielts-speaking">IELTS Speaking Part 3: Technology & Data Architecture</option>
                             <option value="grammar-drills">Spoken Cleft & Inversion Sentence Transformations</option>
                             <option value="free-conversation">Free English Discussion & Accent Practice</option>
@@ -810,6 +841,52 @@
                 </div>
             </div>
 
+            <section id="speaking-workshop" aria-label="Luyện giao tiếp công sở">
+                <div class="speaking-heading">
+                    <h1>Tiếng Anh công sở</h1>
+                    <select id="speaking-week" aria-label="Tuần luyện nói"></select>
+                    <span id="speaking-progress" role="status"></span>
+                </div>
+                <p class="subtitle" id="speaking-focus"></p>
+                <div class="speaking-grid">
+                    <aside>
+                        <nav id="speaking-topics" aria-label="Lịch luyện nói từng ngày"></nav>
+                        <details class="speaking-hour" open>
+                            <summary>60 phút mỗi ngày</summary>
+                            <ol>
+                                <li><b>5′</b> Nói lại 2 câu từng sai</li>
+                                <li><b>10′</b> Nói theo mẫu, thay ý của bạn</li>
+                                <li><b>15′</b> Tự trả lời, mỗi lượt 60–90 giây</li>
+                                <li><b>20′</b> Đóng vai với Gemini</li>
+                                <li><b>10′</b> Sửa lỗi và nói lại không nhìn mẫu</li>
+                            </ol>
+                        </details>
+                    </aside>
+                    <p id="speaking-loading" role="status">Đang tải lịch luyện nói…</p>
+                    <article id="speaking-topic" hidden>
+                        <h2 id="speaking-name"></h2>
+                        <p id="speaking-task"></p>
+                        <p id="speaking-question" lang="en"></p>
+                        <details id="speaking-hints" open>
+                            <summary>1 · Học mẫu câu và cụm từ</summary>
+                            <div id="speaking-phrases"></div>
+                            <div id="speaking-patterns"></div>
+                            <p id="speaking-tip"></p>
+                        </details>
+                        <label for="speaking-draft">2 · Tự đặt câu</label>
+                        <p class="subtitle">Chọn 2 cụm từ. Trả lời thẳng → nêu lý do → ví dụ → kết quả hoặc bước tiếp theo.</p>
+                        <textarea id="speaking-draft" rows="3" maxlength="2500" lang="en" placeholder="Write your own answer here…"></textarea>
+                        <div class="practice-actions">
+                            <button class="banner-action-btn" id="speaking-start">3 · Nói với Gemini</button>
+                            <button id="speaking-review">4 · Sửa câu</button>
+                            <button id="speaking-retry">5 · Luyện lại</button>
+                        </div>
+                        <p class="subtitle" id="speaking-help">Bật mic để luyện theo vai. Gemini sẽ hỏi, sửa một lỗi rồi mời bạn nói lại. Bạn cũng có thể sửa câu đã gõ.</p>
+                        <div id="speaking-feedback" role="status"></div>
+                        <label class="speaking-complete"><input type="checkbox" id="speaking-done"> Tôi đã sửa và nói lại câu này</label>
+                    </article>
+                </div>
+            </section>
             <!-- Hero Stage: Live Visualizer & Circular Voice Button -->
             <div class="voice-stage">
                 <div class="voice-visualizer-wrapper">
@@ -868,7 +945,10 @@
                         </svg>
                         <span>Live Conversation Transcript</span>
                     </div>
-                    <button type="button" id="btn-clear-voice-transcript" class="transcript-clear-btn" title="Clear transcript">Clear</button>
+                    <div class="practice-actions">
+                        <button type="button" id="speaking-use-last">Dùng câu vừa nói</button>
+                        <button type="button" id="btn-clear-voice-transcript" class="transcript-clear-btn" title="Clear transcript">Clear</button>
+                    </div>
                 </div>
                 <div id="voice-transcript-feed" class="voice-transcript-feed">
                     <div class="transcript-empty-state">

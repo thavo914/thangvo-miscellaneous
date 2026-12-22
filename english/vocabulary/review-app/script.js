@@ -84,6 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
             tabBtnVocab?.classList.add('active');
             viewVocab?.classList.add('active');
             window.location.hash = 'vocab';
+        } else if (viewName === 'transcript') {
+            tabBtnDictation.classList.add('active');
+            document.getElementById('view-transcript').classList.add('active');
+            window.location.hash = 'transcript';
         } else if (viewName === 'dictation') {
             tabBtnDictation.classList.add('active');
             viewDictation.classList.add('active');
@@ -104,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (viewName === 'voice') {
             tabBtnVoice?.classList.add('active');
             viewVoice?.classList.add('active');
+            speaking.revealDay();
             window.location.hash = 'voice';
         } else if (viewName === 'editor') {
             tabBtnEditor?.classList.add('active');
@@ -1027,7 +1032,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (hash.startsWith('editor=')) {
             const path = decodeURIComponent(hash.slice(7));
             if (!viewEditor.classList.contains('active') || path !== currentEditorPath) switchView('editor', path);
-        } else if (['chat', 'voice', 'vocab', 'running', 'dictation', 'editor'].includes(hash)) {
+        } else if (hash === 'transcript' || hash === 'dictation') {
+            if (!document.getElementById(`view-${hash}`).classList.contains('active')) switchView(hash);
+        } else if (['chat', 'voice', 'vocab', 'running', 'editor'].includes(hash)) {
             if (!document.getElementById(`tab-btn-${hash}`).classList.contains('active')) switchView(hash);
         } else if (!activeDocPath) switchView('reader');
     }
@@ -2237,6 +2244,7 @@ Your focus:
         chatInputTextarea.dispatchEvent(new Event('input'));
     }
     setupDictation(prompt => prepareCoach(prompt, false), showToast);
+    setupTranscript(showToast);
 
     // Send Message to Gemini Chat API
     async function sendChatMessage() {
@@ -2480,6 +2488,7 @@ Your focus:
     let voiceAudioProcessor = null;
     let voiceAudioSource = null;
     let isVoiceConnected = false;
+    let voiceConnecting = false;
     let isVoiceMuted = false;
     let nextAudioPlayTime = 0;
     let audioScheduledSources = [];
@@ -2488,6 +2497,17 @@ Your focus:
     // Visualizer Audio Analyser
     let audioAnalyser = null;
     let analyserDataArray = null;
+
+    const speaking = setupSpeaking({
+        scenario: voiceScenarioSelect,
+        toggleVoice: startVoiceConversation,
+        sendLive(text) {
+            if (!isVoiceConnected) return showToast('Đang kết nối với Gemini…');
+            stopAllPlayingAudio();
+            voiceWs.send(JSON.stringify({ type: 'text', text }));
+        },
+        showToast
+    });
 
     // Live Scenario Prompt Definitions
     const VOICE_SCENARIOS = {
@@ -2595,12 +2615,9 @@ Discuss books, running, habit formation, technology, and life philosophies with 
         const source = voiceAudioCtx.createBufferSource();
         source.buffer = audioBuffer;
 
-        if (audioAnalyser) {
-            source.connect(audioAnalyser);
-            audioAnalyser.connect(voiceAudioCtx.destination);
-        } else {
-            source.connect(voiceAudioCtx.destination);
-        }
+        // The analyser also receives mic input. Only play the model's audio.
+        if (audioAnalyser) source.connect(audioAnalyser);
+        source.connect(voiceAudioCtx.destination);
 
         const now = voiceAudioCtx.currentTime;
         const startTime = Math.max(now, nextAudioPlayTime);
@@ -2638,8 +2655,15 @@ Discuss books, running, habit formation, technology, and life philosophies with 
         const emptyState = voiceTranscriptFeed.querySelector('.transcript-empty-state');
         if (emptyState) emptyState.remove();
 
+        const previous = voiceTranscriptFeed.lastElementChild;
+        if (previous?.classList.contains(role) && !previous.dataset.complete) {
+            previous.querySelector('.transcript-text').append(text);
+            voiceTranscriptFeed.scrollTop = voiceTranscriptFeed.scrollHeight;
+            return;
+        }
         const bubble = document.createElement('div');
         bubble.className = `transcript-bubble ${role}`;
+        if (speaking.workplace()) bubble.dataset.session = speaking.sessionKey();
         const speaker = role === 'user' ? 'You' : 'Gemini 3.8 Live';
 
         bubble.innerHTML = `
@@ -2704,12 +2728,21 @@ Discuss books, running, habit formation, technology, and life philosophies with 
 
     // Start Live Voice Connection
     async function startVoiceConversation() {
+        if (voiceConnecting) {
+            if (voiceWs) disconnectVoice();
+            else showToast('Đang chờ cấp quyền micro…');
+            return;
+        }
         if (isVoiceConnected) {
             disconnectVoice();
             return;
         }
 
+        voiceConnecting = true;
+        speaking.setLocked(true);
+        voicePickerSelect.disabled = true;
         updateVoiceStatus('connecting', 'Connecting...');
+        voiceStage.scrollIntoView({ block: 'center' });
         try {
             // 1. Request Microphone access
             voiceMediaStream = await navigator.mediaDevices.getUserMedia({
@@ -2753,25 +2786,35 @@ Discuss books, running, habit formation, technology, and life philosophies with 
             // 3. Connect to Backend WebSocket
             const selectedVoice = voicePickerSelect?.value || 'Zephyr';
             const selectedScenario = voiceScenarioSelect?.value || 'performance-review';
-            const instruction = VOICE_SCENARIOS[selectedScenario] || VOICE_SCENARIOS['performance-review'];
+            const instruction = speaking.workplace() ? speaking.liveInstruction() : VOICE_SCENARIOS[selectedScenario];
 
             const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
             const wsUrl = `${protocol}//${window.location.host}/api/live?voice=${encodeURIComponent(selectedVoice)}&instruction=${encodeURIComponent(instruction)}`;
 
-            voiceWs = new WebSocket(wsUrl);
-
-            voiceWs.onopen = () => {
-                isVoiceConnected = true;
-                if (voiceControlsRow) voiceControlsRow.style.display = 'flex';
-                updateVoiceStatus('listening', 'Connected • Listening (Speak now)');
-                initWaveformVisualizer();
-                showToast('Voice session connected');
-            };
-
-            voiceWs.onmessage = (event) => {
+            const socket = new WebSocket(wsUrl);
+            voiceWs = socket;
+            const timeout = setTimeout(() => {
+                if (voiceWs === socket && voiceConnecting) {
+                    showToast('Gemini chưa kết nối được. Hãy thử lại.');
+                    disconnectVoice();
+                }
+            }, 30000);
+            socket.onmessage = (event) => {
+                if (voiceWs !== socket) return;
                 try {
                     const data = JSON.parse(event.data);
                     if (data.type === 'ready') {
+                        clearTimeout(timeout);
+                        voiceConnecting = false;
+                        isVoiceConnected = true;
+                        voiceControlsRow.style.display = 'flex';
+                        initWaveformVisualizer();
+                        if (speaking.workplace()) {
+                            const heading = document.createElement('h3');
+                            heading.textContent = document.getElementById('speaking-name').textContent;
+                            voiceTranscriptFeed.append(heading);
+                            socket.send(JSON.stringify({ type: 'text', text: 'START' }));
+                        }
                         updateVoiceStatus('listening', 'Listening (Speak now)');
                     } else if (data.type === 'audio' && data.audio) {
                         const floatSamples = base64PCM24kToFloat(data.audio);
@@ -2784,6 +2827,8 @@ Discuss books, running, habit formation, technology, and life philosophies with 
                         stopAllPlayingAudio();
                         updateVoiceStatus('listening', 'Listening (Speak now)');
                     } else if (data.type === 'turnComplete') {
+                        const last = voiceTranscriptFeed.lastElementChild;
+                        if (last) last.dataset.complete = 'true';
                         if (audioScheduledSources.length === 0) {
                             updateVoiceStatus('listening', 'Listening (Speak now)');
                         }
@@ -2797,14 +2842,17 @@ Discuss books, running, habit formation, technology, and life philosophies with 
                 }
             };
 
-            voiceWs.onerror = (err) => {
+            socket.onerror = (err) => {
+                if (voiceWs !== socket) return;
                 console.error('Voice WebSocket error:', err);
                 updateVoiceStatus('idle', 'Connection Error');
                 showToast('Voice connection failed');
                 disconnectVoice();
             };
 
-            voiceWs.onclose = () => {
+            socket.onclose = () => {
+                clearTimeout(timeout);
+                if (voiceWs !== socket) return;
                 disconnectVoice();
                 updateVoiceStatus('idle', 'Disconnected');
             };
@@ -2819,8 +2867,13 @@ Discuss books, running, habit formation, technology, and life philosophies with 
 
     // Cleanly Disconnect Voice Session
     function disconnectVoice() {
+        voiceConnecting = false;
+        speaking.setLocked(false);
+        voicePickerSelect.disabled = false;
         isVoiceConnected = false;
         isVoiceMuted = false;
+        btnVoiceMuteText.textContent = 'Mute Mic';
+        btnVoiceMute.classList.remove('active');
         stopAllPlayingAudio();
 
         if (canvasAnimationId) {
@@ -2897,16 +2950,13 @@ Discuss books, running, habit formation, technology, and life philosophies with 
     function sendVoiceTextMessage() {
         const text = voiceTextInput?.value.trim();
         if (!text) return;
+        if (!isVoiceConnected) return showToast('Kết nối mic trước khi gửi tin nhắn thoại.');
         voiceTextInput.value = '';
 
         appendVoiceTranscript('user', text);
 
-        if (voiceWs && voiceWs.readyState === WebSocket.OPEN) {
-            voiceWs.send(JSON.stringify({ type: 'text', text }));
-            stopAllPlayingAudio();
-        } else {
-            showToast('Voice session not connected. Connect first.');
-        }
+        voiceWs.send(JSON.stringify({ type: 'text', text }));
+        stopAllPlayingAudio();
     }
 
     voiceTextInput?.addEventListener('keydown', (e) => {
