@@ -1,3 +1,23 @@
+---
+review:
+  - type: grammar
+    term: "a two-hour class"
+    sentence: "It's a two-hour class."
+    meaning: "Trước danh từ, dùng đơn vị số ít và dấu gạch nối."
+    pattern: "a + number-unit + noun"
+    chunked: "It's / a two-hour class."
+    rewrite: "The class lasts two hours."
+    mistake: "It's a two-hours class."
+    example: "We have / a two-hour class / on Friday."
+  - type: grammar
+    term: "two hours long"
+    sentence: "The class is two hours long."
+    meaning: "Sau động từ be, dùng đơn vị số nhiều khi số lượng lớn hơn một."
+    pattern: "be + number + units + long"
+    chunked: "The class is / two hours long."
+    rewrite: "It's a two-hour class."
+    mistake: "The class is two hour long."
+---
 # Note: Duration (`two hours long` vs. `a two-hour class`)
 
 - **Target Week**: Week 29 (Staging)

@@ -14,11 +14,13 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
     <script src="vocab_data.js"></script>
+    <script src="sync.js" defer></script>
     <script src="dictation.js" defer></script>
     <script src="transcript.js" defer></script>
     <script src="speaking.js" defer></script>
     <script src="reader.js" defer></script>
     <script src="practice.js" defer></script>
+    <script src="study-ui.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -104,10 +106,25 @@
                     <svg class="icon moon" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-11-11A9 9 0 1 0 20.5 14Z"/></svg>
                     <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
                 </button>
-                <span class="profile" title="Thang Vo">TV</span>
+                <button type="button" id="data-open" class="profile" data-state="pending" aria-label="Dữ liệu học tập và sao lưu" title="Dữ liệu học tập">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-9.9 7 7 0 0 1 13 2.2A4 4 0 0 1 18 18H7Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </button>
             </div>
         </div>
     </header>
+    <dialog id="data-dialog" aria-labelledby="data-title">
+        <div class="study-head">
+            <h2 id="data-title">Dữ liệu học tập</h2>
+            <button id="data-close" aria-label="Đóng">✕</button>
+        </div>
+        <p id="data-status" role="status">Đang đồng bộ…</p>
+        <p class="subtitle">Tiến độ tự lưu khi học. Sau khi đổi thiết bị, tải lại trang để nhận các thay đổi mới nhất.</p>
+        <button id="data-reload">↻ Đồng bộ và tải lại</button>
+        <h3>Sao lưu cá nhân</h3>
+        <p class="subtitle">Tệp JSON gồm tiến độ, sổ nghe sai, lịch sử phân tích transcript, bộ thẻ và từng lượt ôn FSRS.</p>
+        <button id="data-export" class="banner-action-btn">Tải bản sao JSON</button>
+        <p id="data-result" role="status"></p>
+    </dialog>
 
     <!-- VIEW 1: MARKDOWN READER (DEFAULT & PRIMARY FOR VIEWING ALL MARKDOWN FILES) -->
     <section id="view-reader" class="view-panel active" aria-labelledby="tab-btn-reader">
@@ -402,9 +419,94 @@
         </div>
     </section>
 
-    <!-- VIEW 2: VOCABULARY FLASHCARDS (3,600+ WORDS) -->
+    <button type="button" id="save-selection" hidden>＋ Lưu cụm từ</button>
+    <dialog id="study-quick" aria-labelledby="study-quick-title">
+        <form>
+            <p class="subtitle" id="study-quick-source"></p>
+            <h2 id="study-quick-title" lang="en"></h2>
+            <div id="study-quick-context" lang="en"></div>
+            <label for="study-quick-meaning">Nghĩa trong câu</label>
+            <textarea id="study-quick-meaning" rows="2" maxlength="3000" placeholder="Tự nhập nghĩa hoặc để Gemini phân tích"></textarea>
+            <p id="study-quick-status" role="status"></p>
+            <div class="practice-actions">
+                <button type="button" id="study-quick-cancel">Hủy</button>
+                <button type="submit" id="study-quick-submit" class="banner-action-btn">Lưu vào kho</button>
+            </div>
+        </form>
+    </dialog>
+    <!-- VIEW 2: Personal review and the original flashcards -->
     <section id="view-vocabulary" class="view-panel" aria-labelledby="tab-btn-vocab">
         <div class="app-container">
+            <div class="study-head">
+                <h1>Ôn tập tiếng Anh</h1>
+                <a id="study-return" hidden></a>
+                <button id="study-add" class="banner-action-btn">＋ Thêm thẻ</button>
+            </div>
+            <nav class="study-tabs" aria-label="Ôn tập">
+                <button data-study="today">Hôm nay</button>
+                <button data-study="grammar">Ngữ pháp</button>
+                <button data-study="library">Kho thẻ</button>
+                <button data-study="stats">Thống kê</button>
+            </nav>
+            <div id="study-status" role="status"></div>
+            <section id="study-home" hidden>
+                <div id="study-metrics"></div>
+                <div class="study-options">
+                    <label>Kiểu bài
+                        <select id="study-mode">
+                            <option value="mix">Luân phiên</option>
+                            <option value="recognize">Nhớ nghĩa / quy tắc</option>
+                            <option value="blank">Điền vào chỗ trống</option>
+                            <option value="recall">Nhớ cụm từ</option>
+                            <option value="rewrite">Biến đổi câu</option>
+                            <option value="fix">Sửa lỗi</option>
+                        </select>
+                    </label>
+                    <label>Nguồn <select id="study-source"></select></label>
+                    <button id="study-refresh">Cập nhật</button>
+                </div>
+                <div id="study-exercise"></div>
+                <p class="subtitle" id="study-policy"></p>
+            </section>
+            <section id="study-editor" hidden>
+                <div class="study-options">
+                    <h2 id="study-form-title">Thêm thẻ</h2>
+                    <select id="study-type" aria-label="Loại thẻ">
+                        <option value="vocab">Từ vựng</option>
+                        <option value="grammar">Ngữ pháp</option>
+                    </select>
+                </div>
+                <label>1 · Câu gốc
+                    <textarea id="study-sentence" lang="en" maxlength="2000" rows="3" placeholder="We've completed most of the hiring, but we are still looking for a general manager."></textarea>
+                </label>
+                <button id="study-select">＋ Thêm đoạn bôi đen trong câu</button>
+                <label>2 · Từ hoặc cụm cần ôn
+                    <input id="study-input" maxlength="2000" lang="en" placeholder="most of, are still looking for">
+                </label>
+                <p class="subtitle">Nhấn Enter hoặc dùng dấu phẩy. Mỗi cụm tạo một thẻ riêng.</p>
+                <div id="study-tags" class="practice-actions"></div>
+                <p id="study-highlight" lang="en"></p>
+                <button id="study-analyze">Phân tích với Gemini</button>
+                <div id="study-fields"></div>
+                <div class="practice-actions">
+                    <button id="study-save" class="banner-action-btn">Lưu thẻ</button>
+                    <button id="study-cancel">Hủy</button>
+                </div>
+            </section>
+            <section id="study-stats" hidden></section>
+            <section id="study-library" hidden>
+                <div class="study-options">
+                    <input type="search" id="study-search" aria-label="Tìm thẻ" placeholder="Tìm cụm từ, nghĩa hoặc câu…">
+                    <select id="study-filter" aria-label="Lọc nguồn"></select>
+                    <select id="study-kind" aria-label="Lọc loại thẻ">
+                        <option value="">Tất cả loại thẻ</option>
+                        <option value="vocab">Từ vựng</option>
+                        <option value="grammar">Ngữ pháp</option>
+                    </select>
+                </div>
+                <div id="study-list"></div>
+                <details class="study-legacy">
+                <summary>Tra cứu bộ flashcard gốc</summary>
             <div class="vocab-banner">
                 <div class="banner-content">
                     <span id="global-stats-badge"></span>
@@ -413,7 +515,7 @@
             </div>
 
             <header class="vocab-header">
-                <h1>Ôn từ vựng</h1>
+                <h2>Ôn từ vựng</h2>
                 <p class="subtitle">Thử nhớ nghĩa, sau đó mở thẻ để xem ví dụ và cách dùng.</p>
                 <div class="search-container">
                     <input type="text" id="search-input" placeholder="Tìm từ hoặc nghĩa…">
@@ -437,6 +539,8 @@
             <div id="pagination" class="pagination-container">
                 <!-- Smart windowed pagination inserted by script.js -->
             </div>
+                </details>
+            </section>
         </div>
     </section>
 
@@ -455,18 +559,20 @@
             <iframe id="dictation-frame" title="DailyDictation TOEIC" referrerpolicy="no-referrer"></iframe>
             <aside class="dictation-notes" lang="vi">
                 <h3>Sổ nghe sai</h3>
-                <p>Trang ngoài không tự chia sẻ đáp án. Dán từng câu vào đây để so sánh.</p>
+                <p>Dán câu từ DailyDictation vào đây để so sánh. Bôi đen từ hoặc cụm trong một trong hai ô để lưu vào kho từ vựng.</p>
                 <label for="dictation-attempt">Câu bạn nghe được</label>
                 <textarea id="dictation-attempt" rows="3" maxlength="600" lang="en" spellcheck="false" placeholder="Type what you heard…"></textarea>
+                <button type="button" data-quick-from="dictation-attempt" disabled>＋ Lưu cụm đã chọn</button>
                 <label for="dictation-answer">Đáp án gốc</label>
                 <textarea id="dictation-answer" rows="3" maxlength="600" lang="en" placeholder="Paste the transcript…"></textarea>
+                <button type="button" data-quick-from="dictation-answer" disabled>＋ Lưu cụm đã chọn</button>
                 <div id="dictation-result" aria-live="polite"></div>
                 <div class="practice-actions">
                     <button class="banner-action-btn" id="dictation-coach">Hỏi Gemini</button>
                     <button class="banner-external-btn" id="dictation-save">Lưu câu</button>
                     <button class="banner-external-btn" id="dictation-clear">Câu mới</button>
                 </div>
-                <h4>Đã lưu trên trình duyệt này</h4>
+                <h4>Sổ nghe sai của bạn</h4>
                 <div id="dictation-saved"></div>
             </aside>
         </div>
@@ -476,13 +582,19 @@
         <div class="app-container lesson-desk">
             <button class="lesson-back" data-open="dictation">← Luyện nghe</button>
             <h1 id="lesson-title">Phân tích transcript</h1>
-            <p class="subtitle">Dán hội thoại TOEIC hoặc lời thoại YouTube bằng tiếng Anh. Gemini sẽ tìm thành ngữ, từ vựng B2 và viết lại bằng tiếng Anh đơn giản hơn.</p>
+            <p class="subtitle">Dán hội thoại TOEIC hoặc lời thoại YouTube. Bôi đen cụm bất kỳ trong ô nhập hoặc kết quả phân tích để lưu vào kho từ vựng.</p>
+            <details id="lesson-history">
+                <summary>Lịch sử phân tích · Mở lại không gọi Gemini</summary>
+                <input type="search" id="lesson-filter" placeholder="Tìm theo phần mở đầu…" aria-label="Tìm transcript">
+                <div id="lesson-saved"></div>
+            </details>
             <details id="lesson-source" open>
                 <summary>Hội thoại gốc <span id="lesson-count"></span></summary>
                 <textarea id="lesson-input" rows="8" lang="en" aria-label="English transcript" spellcheck="false"
                     placeholder="A: Can we still meet the deadline?&#10;B: It depends on when the shipment arrives."></textarea>
                 <div class="lesson-tools">
                     <button id="lesson-sample">Dùng ví dụ TOEIC</button>
+                    <button type="button" data-quick-from="lesson-input" disabled>＋ Lưu cụm đã chọn</button>
                     <button id="lesson-clear" disabled>Xóa nội dung</button>
                 </div>
             </details>

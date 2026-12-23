@@ -19,7 +19,7 @@ This workflow ensures that any spontaneous language insight, grammar discovery, 
 
 ## 🧭 Core Principles & Constraints
 
-All processed notes must strictly adhere to the repository guidelines in [english/AGENTS.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/english/AGENTS.md):
+All processed notes must strictly adhere to the repository guidelines in [english/AGENTS.md](../../english/AGENTS.md):
 - **Plain English & Functional Self-Explanation**: Focus on how this language is actually used by engineers and professionals to explain situations, problems, actions, and results.
 - **Strictly Avoid**: Show-off vocabulary, academic bloat, and empty corporate buzzwords (*synergy*, *bring to the table*, etc.).
 - **Proactive Natural Alternative & Collocation Check (Must-Do)**: Always inspect the user-supplied phrase or sentence to identify if native speakers or engineers prefer a more idiomatic, punchier, or more natural everyday alternative (e.g., `keeps beeping` vs. `keeps making a beeping sound`; `by corporate` vs. `by the company`; `do their fair share` vs. `pull their weight`). Always document these natural alternatives in the note so the learner acquires both descriptive and rapid reflexive phrasing.
@@ -33,9 +33,15 @@ All processed notes must strictly adhere to the repository guidelines in [englis
 ## 🛠️ Execution Steps
 
 ### Step 1: Detect Target Upcoming Week & Folder Resolution
-1. Check `english/` directory to identify existing `week-<N>` folders.
-2. Determine the **highest current week number** (e.g., `week-18`).
-3. Set the **target week number** to `week-<N+2>` (e.g., `week-20`), unless the user explicitly specifies a different week (e.g., *"add this to week 21"*).
+1. Read `currentWeek` from `english/b2-roadmap/workplace-speaking.json`. Future folders can already exist.
+2. Default to `currentWeek + 1` (29 → 30). Honor `this week` / `tuần này` or an explicit week instead. If the configuration is unavailable, ask for the week.
+3. Accept free text or this short form directly in IDE chat:
+   ```
+   /add-next-week-material
+   Sentence: We've completed most of the hiring, but we are still looking for a general manager.
+   Terms: most of, are still looking for
+   ```
+   For grammar, use `Grammar: a two-hour class` with `Sentence: It's a two-hour class.` A week and source are optional. Accept lists one item per line. Preserve the original sentence. Use its exact inflected span as `term`, the reusable form as `pattern`. If there is no sentence, supply a natural example and label it as an example in the note.
 4. Resolve the target notes directory:
    ```
    english/week-<target>/notes/
@@ -94,7 +100,13 @@ english/week-<target>/notes/<topic-slug>.md
 - `english/week-19/notes/target-grammar-for-use.md`
 - `english/week-19/notes/collocation-iron-out-discrepancies.md`
 
-Write the structured markdown file using the standard template defined below.
+Search that week's notes first. Extend matching notes rather than creating duplicate targets. Use the template below.
+
+**Machine-readable review cards (required)**: put `review:` in YAML front matter at the very start of the file. Each entry creates one independent FSRS card. This list is authoritative: include **all** targets, including previous ones when upgrading an older note. Preserve unrelated front matter. The filename and term identify progress. Never put schedule or review history into notes.
+
+- Required strings: `type` (`vocab` or `grammar`), `term` (exact contiguous English span, ≤180 characters), `sentence` (original English, ≤2,000 characters, no inserted `/`), `meaning` (short Vietnamese gloss or rule). Repeat the same sentence for multiple spans. Quote YAML values.
+- Add `pattern`, `plain`, `example` and `chunked` with breath groups. Use `rewrite` for a natural equivalent without the target, retaining facts and modality. Grammar requires `rewrite`; also give `mistake` with one fixable error. Optional strings: `level`, `ipa`, `collocations`, `alternatives`, `skeleton` (core idea under ten words), `prompt` (one spoken practice question). Never make an incorrect form the answer.
+- See `english/week-30/notes/workplace-meeting-opener-grand-opening-hiring.md` and `english/week-29/notes/grammar-duration-two-hours-long-vs-two-hour-class.md`. Do not edit `vocab_data.js` or SQLite directly.
 
 ---
 
@@ -111,13 +123,25 @@ This allows `/generate-english-lesson` to inspect a single index file to discove
 Present a concise summary to the user:
 - Clickable link to the newly created file: `[<filename>](file:///...)`
 - Short summary of the target rule/words captured.
-- Confirmation that it is staged for automatic pickup during that week's lesson generation.
+- Run `npm run study:check` at the repo root and fix any invalid entries. Report the target week, cards added and validation outcome. Reload `npm run dev` in the browser to verify the week under **Từ vựng → Kho thẻ**. Online notes update on build/deploy, not when saving in the IDE. Do not automatically commit, push or deploy.
 
 ---
 
 ## 📋 Standard Note File Template (`<topic-slug>.md`)
 
 ```markdown
+---
+review:
+  - type: vocab
+    term: "most of"
+    sentence: "We've fixed most of the issues."
+    meaning: "Phần lớn trong một nhóm cụ thể"
+    pattern: "most of + the / our / these + noun"
+    plain: "the greater part of"
+    chunked: "We've fixed / most of the issues."
+    rewrite: "We've fixed the majority of the issues."
+    example: "Most of the team / works from home."
+---
 # 📘 Week <N> Curriculum Note: <Topic Title>
 
 > **Target Week**: Week <N>  

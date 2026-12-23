@@ -1,17 +1,17 @@
 # Miscellaneous · English & Running
 
-Chạy từ thư mục `thangvo-miscellaneous` với Node.js 22.9+ (khuyến nghị Node 24):
+Chạy từ thư mục `thangvo-miscellaneous` với Node.js 22.13+ (khuyến nghị Node 24):
 
 ```sh
 npm install
 npm run dev
 ```
 
-Mở [http://127.0.0.1:3000](http://127.0.0.1:3000). Nếu đã đặt `PORT`, dùng cổng đó. Hãy dùng cùng địa chỉ và trình duyệt để xem lại dữ liệu cá nhân. Khi chạy bằng `npm run dev`, trình sửa bài ghi trực tiếp vào các tệp Markdown trên máy.
+Mở [http://127.0.0.1:3000](http://127.0.0.1:3000). Nếu đã đặt `PORT`, dùng cổng đó. Khi chạy bằng `npm run dev`, trình sửa bài ghi trực tiếp vào các tệp Markdown trên máy. Dữ liệu học của Express dùng SQLite riêng trên máy, không kết nối D1 online.
 
 ## Cloudflare Workers
 
-[Miscellaneous online](https://miscellaneous.thangvo.workers.dev/) dùng Cloudflare Access. Bản build đóng gói giao diện, nội dung Markdown trong `english/` và `running/` cùng các GIF hướng dẫn tập. Trình sửa bài trên web lưu bản sửa trong D1 (`miscellaneous-stride-edits`). Bản sửa được ưu tiên so với tệp cùng đường dẫn trong lần deploy tiếp theo. Để đưa thay đổi về Git, sao chép Markdown từ trình sửa bài về tệp tương ứng. Tiến độ cá nhân vẫn lưu riêng trên từng trình duyệt và địa chỉ web.
+[Miscellaneous online](https://miscellaneous.thangvo.workers.dev/) dùng Cloudflare Access. Bản build đóng gói giao diện, nội dung Markdown trong `english/` và `running/` cùng các GIF hướng dẫn tập. Trình sửa bài trên web lưu bản sửa trong D1 (`miscellaneous-stride-edits`). Bản sửa được ưu tiên so với tệp cùng đường dẫn trong lần deploy tiếp theo. Để đưa thay đổi về Git, sao chép Markdown từ trình sửa bài về tệp tương ứng.
 
 Kiểm tra bản Worker trên máy với Node 24, sau khi chạy `npm install`:
 
@@ -22,15 +22,31 @@ npm run dev:worker
 
 Để triển khai lại sau khi đăng nhập `cf`, chạy `cf deploy --dry-run` rồi `cf deploy --prebuilt`. Khi có migration mới, áp dụng cho D1 bằng lệnh trên bỏ `--local` trước khi deploy. `GEMINI_API_KEY` là Worker secret. Chỉ khi cần đổi khóa, thêm `--secrets-file .env` vào lệnh deploy và đảm bảo tệp đó chỉ chứa `GEMINI_API_KEY`.
 
+## Đồng bộ và sao lưu
+
+- Đăng nhập **cùng tài khoản** và mở website một lần trên từng trình duyệt đã dùng. Lần đầu, ứng dụng nhập dấu đã học, checklist B2, hoàn thành buổi nói, các phần luyện hằng ngày, thời gian, ghi chú và sổ nghe sai. Dữ liệu cũ đã có trên máy chủ được ưu tiên, ghi chú khác nhau được ghép lại. Việc bỏ dấu hoặc xóa câu đã đồng bộ không bị đảo ngược khi nhập dữ liệu cũ từ máy khác.
+- Migration `0003_learning.sql` tạo `learning_progress` và `transcript_parts` theo tài khoản. Tiến độ được tự động ghi khi thay đổi; hàng đợi trên máy giữ các thay đổi chờ gửi nếu mất kết nối sau khi tải. Trên thiết bị đang mở sẵn trang, bấm **đám mây → Đồng bộ và tải lại** để nhận dữ liệu mới. Chấm vàng: đang chờ; chấm đỏ: mở để kiểm tra lỗi.
+- **Đám mây → Tải bản sao JSON** xuất tiến độ, sổ nghe sai, toàn bộ transcript đã lưu, thẻ gốc và thẻ cá nhân, trạng thái và từng lượt ôn FSRS. Đây là bản sao dữ liệu học, không gồm các chỉnh sửa Markdown dùng chung, nội dung chat hay âm thanh Live.
+- Trong **Phân tích transcript → Lịch sử phân tích**, tìm theo phần mở đầu, mở lại hoặc xóa bài. Mỗi phần được lưu sau khi phân tích; dán lại đúng nội dung sẽ dùng kết quả đã có. Chỉ những phần còn thiếu mới cần Gemini. Khi lưu lỗi, bấm **Thử lưu lại** trước khi rời trang.
+
 ## Học và luyện nghe
 
 - **Thư viện:** mở [lộ trình B2](english/b2-roadmap/roadmap-12-weeks.md) và [sổ lỗi](english/b2-roadmap/error-log.md) trong **Góc học tập**. Nhấn `/` để tìm tài liệu không dấu. Nút **Hỏi Gemini** soạn yêu cầu theo phần đang luyện trong buổi hằng ngày. Với tài liệu khác, nút này đính kèm tối đa 3.500 ký tự đầu của bài.
-- **[Luyện hằng ngày](https://miscellaneous.thangvo.workers.dev/#practice):** trang chủ mở bài theo thứ trên thiết bị, dùng `currentWeek` trong [workplace-speaking.json](english/b2-roadmap/workplace-speaking.json). [Tuần 29](english/week-29/practice/practice-overview.md) gồm 5 buổi 50 phút, thứ Bảy ôn 25 phút, Chủ nhật xem tổng quan. Bấm **Bắt đầu** để đếm giờ từng phần, **Hoàn thành phần này** để chuyển tiếp. Phần đóng vai có sẵn yêu cầu cho Gemini Chat và Live. Tiến độ và ghi chú lưu theo bài trên trình duyệt; lỗi đã ghi xuất hiện ở đầu buổi kế tiếp. Mở **Lộ trình B2** để dùng checklist theo ngày như trước.
+- **[Luyện hằng ngày](https://miscellaneous.thangvo.workers.dev/#practice):** trang chủ mở bài theo thứ trên thiết bị, dùng `currentWeek` trong [workplace-speaking.json](english/b2-roadmap/workplace-speaking.json). [Tuần 29](english/week-29/practice/practice-overview.md) gồm 5 buổi 50 phút, thứ Bảy ôn 25 phút, Chủ nhật xem tổng quan. Bấm **Bắt đầu** để đếm giờ từng phần, **Hoàn thành phần này** để chuyển tiếp. Phần đóng vai có sẵn yêu cầu cho Gemini Chat và Live. Tiến độ và ghi chú lưu theo bài; lỗi đã ghi xuất hiện ở đầu buổi kế tiếp. Mở **Lộ trình B2** để dùng checklist theo ngày như trước.
 - **[Luyện nghe](http://127.0.0.1:3000/#dictation):** chọn bài TOEIC, nghe, gõ và kiểm tra trên DailyDictation. Nếu cần đăng nhập hoặc phát âm thanh trong tab riêng, bấm **Mở ở tab riêng**. Hai trang không tự đồng bộ đáp án hoặc điểm.
 - **[Phân tích transcript](https://miscellaneous.thangvo.workers.dev/#transcript):** vào **Luyện nghe** hoặc **Gemini**, dán hội thoại hay phụ đề tiếng Anh và bấm **Phân tích với Gemini**. So sánh bản gốc với bản A2–B1, chọn cụm in đậm để xem nghĩa theo ngữ cảnh, cách nói đơn giản và ví dụ. Mở **Chunked Transcript** để luyện nói. Bài dài được gửi từng phần qua Gemini API; có thể dừng rồi tiếp tục trên cùng trang. Sao chép bản đơn giản trước khi sửa đầu vào hoặc tải lại trang.
-- **[Luyện nói công sở](https://miscellaneous.thangvo.workers.dev/#voice):** mỗi tuần tập hai chủ đề, mỗi chủ đề hai ngày. Thứ Sáu kết hợp, thứ Bảy đổi tình huống, Chủ nhật ôn lỗi. Lịch 60 phút dành cho buổi luyện nói riêng. Chọn ngày, mở gợi ý B1–B2, tự đặt câu rồi đóng vai với Gemini Live. Bấm **Dùng câu vừa nói** để đưa câu gần nhất vào ô nháp, kiểm tra lời nhận dạng rồi bấm **Sửa câu**. Dấu hoàn thành lưu theo tuần và ngày trên trình duyệt. Lịch, chủ đề và tuần mặc định được cấu hình tại [workplace-speaking.json](english/b2-roadmap/workplace-speaking.json).
-- **Sổ nghe sai:** dán câu đã gõ và đáp án để so sánh theo từ, bỏ qua chữ hoa và dấu câu thông thường. **Lưu câu** lưu trong trình duyệt; lưu lại cùng đáp án sẽ cập nhật lần thử. **Hỏi Gemini** soạn sẵn yêu cầu để bạn xem trước.
+- **[Luyện nói công sở](https://miscellaneous.thangvo.workers.dev/#voice):** mỗi tuần tập hai chủ đề, mỗi chủ đề hai ngày. Thứ Sáu kết hợp, thứ Bảy đổi tình huống, Chủ nhật ôn lỗi. Lịch 60 phút dành cho buổi luyện nói riêng. Chọn ngày, mở gợi ý B1–B2, tự đặt câu rồi đóng vai với Gemini Live. Bấm **Dùng câu vừa nói** để đưa câu gần nhất vào ô nháp, kiểm tra lời nhận dạng rồi bấm **Sửa câu**. Dấu hoàn thành lưu theo tuần và ngày. Lịch, chủ đề và tuần mặc định được cấu hình tại [workplace-speaking.json](english/b2-roadmap/workplace-speaking.json).
+- **Sổ nghe sai:** dán câu đã gõ và đáp án để so sánh theo từ, bỏ qua chữ hoa và dấu câu thông thường. **Lưu câu** lưu theo tài khoản; lưu lại cùng đáp án sẽ cập nhật lần thử. **Hỏi Gemini** soạn sẵn yêu cầu để bạn xem trước.
+- **Lưu nhanh từ khi nghe:** bôi đen cụm trong ô nhập của Sổ nghe sai hoặc Hội thoại gốc → **Lưu cụm đã chọn**. Trong bản gốc, bản đơn giản hoặc Chunked Transcript, bôi đen rồi bấm **Lưu cụm từ**. Kiểm tra câu gốc, tự nhập nghĩa hoặc chọn **Gemini phân tích & lưu**. Nếu cụm đã được đánh dấu, nghĩa được điền sẵn. Thẻ được lưu vào kho cá nhân, bạn vẫn ở bài đang nghe. Khung DailyDictation là trang riêng, cần sao chép câu sang ô **Đáp án gốc** trước.
 - **[Chạy bộ](http://127.0.0.1:3000/#running):** xem [kế hoạch 10 tuần](running/maf-plan/plan-overview.md), lịch chi tiết và các hướng dẫn bổ trợ. Thêm lịch `running/maf-plan/week-*.md` rồi tải lại trang để cập nhật danh sách.
+
+## Từ vựng & ngữ pháp
+
+- **[Hôm nay](https://miscellaneous.thangvo.workers.dev/#vocab):** ôn thẻ đến hạn trước. FSRS đặt mục tiêu nhớ 90%, tối đa 10 thẻ mới mỗi ngày theo giờ Việt Nam, dùng chung cho cả hai loại. Chọn **Ngữ pháp** để luyện riêng. Nói hoặc gõ, xem đáp án rồi tự chấm Again / Hard / Good / Easy; thời gian là dự kiến. **Ôn tự do** trong Kho thẻ không ghi lượt ôn.
+- **Thêm thẻ:** dán câu, chọn cụm ngay trong ô hoặc nhập nhiều cụm bằng dấu phẩy/Enter. Nhập nghĩa thủ công hoặc phân tích bằng Gemini rồi kiểm tra và lưu. Một câu có thể có nhiều thẻ với lịch riêng. Cũng có thể chọn chữ trong Thư viện hoặc mở giải nghĩa trong Phân tích transcript để lưu.
+- **Kho thẻ:** tìm kiếm và lọc theo tuần, loại thẻ hoặc nguồn. Toàn bộ bộ cũ và ghi chú trong `english/week-*/notes/` (trừ mục lục) được đưa vào hàng chờ. Thẻ cũ được tách theo tiêu đề, bảng từ và ví dụ có sẵn nên đôi khi hiển thị giải thích chung của bài; mở liên kết gốc hoặc sửa thẻ để bổ sung ngữ cảnh. Chỉ bài có cặp sai/đúng mới hỗ trợ sửa lỗi. Phiên bản cá nhân không ghi đè Markdown.
+- **IDE:** dùng [workflow](.antigravity/workflows/add-next-week-material.md) với `Sentence:` và `Terms:` hoặc `Grammar:`. `review:` trong YAML đầu tệp là danh sách đầy đủ các thẻ của ghi chú. Xem [ví dụ nhiều cụm](english/week-30/notes/workplace-meeting-opener-grand-opening-hiring.md) và [ví dụ ngữ pháp](english/week-29/notes/grammar-duration-two-hours-long-vs-two-hour-class.md). Chạy `npm run study:check`, sau đó tải lại trang local; trên Workers, bộ thẻ từ Git cập nhật sau build/deploy.
+- Thẻ cá nhân và lịch sử ôn lưu theo tài khoản Cloudflare Access trong D1 (migration `0002_study.sql`). `study_cards` chứa nội dung, nguồn, chỉnh sửa và trạng thái ẩn; `study_reviews` lưu từng lần chấm cùng lịch FSRS. Khi dùng Express, dữ liệu lưu riêng trong `study.sqlite` (đổi bằng `STUDY_DB`). Thẻ gốc không cần nhập lại vào D1: máy chủ chỉ lưu thay đổi và lịch ôn theo mã thẻ. Ôn tập và lưu với nghĩa có sẵn không gọi Gemini.
 
 ## Dùng Gemini
 

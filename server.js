@@ -3,6 +3,9 @@ import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+import { DatabaseSync } from 'node:sqlite';
+import { study } from './study.js';
+import { buildNoteDeck } from './study-notes.js';
 import { analyzeDoc, renderMarkdown } from './markdown.js';
 import { WebSocketServer } from 'ws';
 import { GoogleGenAI } from '@google/genai';
@@ -53,6 +56,27 @@ function getAI() {
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
+
+let studyDb;
+app.get('/api/study/deck', (req, res) => res.json(buildNoteDeck(__dirname)));
+app.get('/api/study', serveStudy);
+app.post('/api/study/:action', serveStudy);
+async function serveStudy(req, res) {
+  try {
+    if (!studyDb) {
+      studyDb = new DatabaseSync(process.env.STUDY_DB || path.join(__dirname, 'study.sqlite'));
+      studyDb.exec(fs.readFileSync(path.join(__dirname, 'migrations/0002_study.sql'), 'utf8'));
+      studyDb.exec(fs.readFileSync(path.join(__dirname, 'migrations/0003_learning.sql'), 'utf8'));
+    }
+    const action = req.params.action || 'list';
+    const result = await study((sql, ...args) => studyDb.prepare(sql).all(...args),
+      'personal', action, req.body || {}, action === 'analyze' && process.env.GEMINI_API_KEY ? getAI() : null);
+    res.status(result.status).set(Object.fromEntries(result.headers)).send(await result.text());
+  } catch (err) {
+    console.error('Study request failed', err.name);
+    res.status(500).json({ error: 'Không thể mở dữ liệu ôn tập.' });
+  }
+}
 
 // Function to scan directory recursively for markdown files
 function scanMarkdownFiles(dir, baseDir = '') {

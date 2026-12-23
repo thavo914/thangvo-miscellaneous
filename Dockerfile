@@ -1,5 +1,5 @@
 # Use official lightweight Node.js LTS image
-FROM node:20-alpine
+FROM node:24-alpine
 
 # Set working directory
 WORKDIR /app
@@ -11,7 +11,8 @@ COPY package.json ./
 RUN npm install --omit=dev
 
 # Copy application files
-COPY server.js markdown.js gemini.js transcript-lesson.js ./
+COPY server.js markdown.js gemini.js transcript-lesson.js study.js study-notes.js learning.js ./
+COPY migrations/ ./migrations/
 COPY english/ ./english/
 COPY running/ ./running/
 

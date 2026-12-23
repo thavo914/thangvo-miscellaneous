@@ -72,7 +72,15 @@ svg { flex: none; stroke-linecap: round; stroke-linejoin: round }
 #tab-btn-running { order: 3 }
 #tab-btn-editor { order: 4 }
 .topbar-actions { margin-left: auto; gap: 14px }
-.profile { display: grid; place-items: center; font-size: 13px; font-weight: 700; width: 35px; height: 35px; border-radius: 50% }
+.profile { display: grid; place-items: center; position: relative; padding: 0; width: 35px; height: 35px; border-radius: 50% }
+.profile[data-state=pending]::after, .profile[data-state=error]::after { content: ""; position: absolute; right: 0; top: 0; width: 9px; height: 9px; border-radius: 50%; background: #de8d00 }
+.profile[data-state=error]::after { background: var(--red) }
+#data-dialog { width: min(460px, 94vw); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 20px }
+#data-dialog::backdrop { background: #10252e70 }
+#data-dialog h3 { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px }
+#data-dialog p { margin: 10px 0 }
+#data-reload, #data-status { color: var(--accent) }
+#data-reload { background: var(--tint) }
 #theme-toggle { padding: 8px }
 #theme-toggle svg { width: 20px; height: 20px }
 :root:not([data-theme=dark]) .sun, [data-theme=dark] .moon { display: none }
@@ -223,7 +231,7 @@ summary { cursor: pointer; color: var(--title) }
 .daily-session .doc-meta-header { margin-bottom: 15px }
 .daily-session .doc-badges { flex-wrap: wrap; gap: 9px }
 .daily-session #doc-main-title { font-size: clamp(22px, 2vw, 31px) }
-.session-calendar, .session-steps, .session-controls, .session-footer, .session-coach, .session-intro > summary {
+.session-calendar, .session-steps, .session-controls, .session-footer, .session-coach, .session-review, .session-intro > summary {
     font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; font-size: 13px;
 }
 .session-calendar { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--side); margin-bottom: 14px }
@@ -245,7 +253,7 @@ summary { cursor: pointer; color: var(--title) }
 .session-controls button:first-of-type { background: var(--tint); color: var(--accent); font-weight: 600 }
 .session-block > h2:first-child { margin-top: 1em; font-size: 1.15em }
 .session-block :is(h2,h3) { scroll-margin-top: 62px }
-.session-block .session-coach { margin: 15px 0 7px }
+.session-block :is(.session-coach, .session-review) { margin: 15px 0 7px }
 .session-coach + details summary { font-size: .85em; color: var(--muted) }
 .session-coach + details pre { white-space: pre-wrap }
 .session-recall { border-left: 3px solid var(--accent); background: var(--side); padding: 12px; white-space: pre-wrap }
@@ -293,6 +301,66 @@ summary { cursor: pointer; color: var(--title) }
 .practice-block:nth-child(5) .block-icon { background: #f9eed4; color: #9b7424 }
 
 /* Practice library */
+#view-vocabulary [hidden], #save-selection[hidden] { display: none }
+#save-selection { position: fixed; z-index: 12; background: #087568; color: white; box-shadow: var(--shadow) }
+#study-quick { width: min(480px, 94vw); padding: 22px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow-wrap: anywhere }
+#study-quick::backdrop { background: #10252e70 }
+#study-quick-context { padding: 12px 14px; margin: 14px 0; background: var(--side); border-radius: 8px; max-height: 28dvh; overflow: auto }
+#study-quick mark { color: var(--accent); background: var(--tint); font-weight: 600 }
+#study-quick label { font-size: 14px; font-weight: 600 }
+#study-quick textarea { width: 100%; font-size: 16px; margin: 6px 0 }
+#study-quick-status { font-size: 14px; color: var(--muted) }
+#study-quick .practice-actions { margin-top: 14px; justify-content: flex-end }
+button[data-quick-from] { color: var(--accent); padding: 5px 8px }
+button[data-quick-from]:enabled { background: var(--tint) }
+#view-vocabulary .app-container { max-width: 1050px; overflow-wrap: anywhere }
+.study-head, .study-tabs, .study-options, #study-tags, .study-grades { display: flex; align-items: center; flex-wrap: wrap; gap: 9px }
+.study-head { justify-content: space-between; margin-bottom: 14px }
+.study-tabs { padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 16px }
+.study-tabs button { font-size: 14px }
+.study-tabs .active { font-weight: 600 }
+#study-status:not(:empty) { margin: 14px 0; border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--side); font-size: 14px }
+#study-metrics, .study-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px }
+#study-metrics > div, .study-numbers > div { background: var(--side); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px }
+#study-metrics strong, .study-numbers strong { display: block; font-size: 24px; color: var(--accent) }
+#study-metrics span, .study-numbers span, .study-options label, .study-row small, #study-exercise small { color: var(--muted); font-size: 13px }
+.study-options { margin-block: 14px }
+.study-options label { display: flex; align-items: center; gap: 8px }
+.study-options select { color: var(--title) }
+#study-refresh { margin-left: auto }
+#study-search { flex: 1; min-width: min(240px,100%) }
+#study-exercise, #study-editor { padding: clamp(16px,3vw,32px); border: 1px solid var(--line); border-radius: 16px; margin: 14px 0 }
+#study-exercise > h2 { margin: 10px 0 16px; font-size: clamp(20px,2vw,26px); line-height: 1.5 }
+#study-exercise p, .study-answer p, #study-stats p { margin: 8px 0 }
+#view-vocabulary textarea, #study-input { display: block; width: 100%; margin: 6px 0 10px; font: 16px/1.5 "Segoe UI", sans-serif }
+.study-answer { margin: 16px 0; border-left: 3px solid var(--accent); padding: 12px 18px; background: var(--side); font-size: 15px }
+.study-answer h3, #study-select, #study-analyze, .lesson-term button { color: var(--accent) }
+.study-grades button { flex: 1; flex-direction: column; background: var(--side); border: 1px solid var(--line); padding: 12px 4px; font-weight: 600 }
+.study-grades button:first-child { color: var(--red) }
+.study-grades button:nth-child(3) { color: var(--accent); background: var(--tint) }
+.study-grades button:hover { border-color: var(--accent) }
+.study-row, .study-legacy { border-bottom: 1px solid var(--line); padding: 12px 0 }
+.study-legacy { margin-top: 32px }
+.study-row summary { padding: 4px 0 }
+#study-editor .study-options { margin-top: 0; justify-content: space-between }
+#study-editor label { display: block; font-size: 14px; font-weight: 500; margin-top: 10px }
+#study-editor fieldset { min-width: 0; border-radius: 10px; border: 1px solid var(--line); margin: 14px 0; padding: 10px 15px }
+#study-editor legend { font-weight: 600; color: var(--accent); padding: 0 6px }
+#study-editor summary { font-size: 14px }
+#study-tags button, #study-analyze, #study-select { background: var(--tint); color: var(--accent) }
+#study-tags, #study-highlight, #study-fields { margin: 14px 0 }
+#view-vocabulary mark { color: var(--accent); background: var(--tint); font-weight: 700 }
+#study-stats h2 { margin-top: 22px }
+@media (max-width: 650px) {
+    #study-metrics, .study-numbers { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px }
+    #study-metrics > div, .study-numbers > div { padding: 9px 12px }
+    .study-tabs { gap: 3px; justify-content: space-between }
+    .study-tabs button { padding: 7px 4px; font-size: 12px }
+    .study-options label { width: 100%; justify-content: space-between }
+    .study-grades { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .study-grades button { gap: 1px; padding: 6px 2px }
+    #study-refresh { margin-left: 0 }
+}
 .app-container, .running-view-container, .voice-view-container, .chat-view-container { max-width: 1190px; padding: 28px var(--pad) 54px; margin: auto }
 .vocab-banner, .running-banner, .controls, .practice-actions, .pagination-container, .chat-header-bar, .chat-header-left, .chat-header-right, .chat-quick-chips, .voice-header-left, .voice-header-bar, .voice-controls-row, .editor-header-bar, .editor-file-info, .editor-actions, .editor-formatting-toolbar, .modal-footer {
     display: flex; gap: 9px; align-items: center; flex-wrap: wrap;
@@ -344,13 +412,19 @@ summary { cursor: pointer; color: var(--title) }
 .lesson-desk [hidden] { display: none }
 .lesson-back { padding: 5px 0; color: var(--accent); margin-bottom: 9px }
 .lesson-desk > .subtitle { margin: 7px 0 22px; max-width: 74ch }
-#lesson-source, .lesson-practice { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--side) }
+#lesson-history, #lesson-source, .lesson-practice { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--side) }
+#lesson-history { margin-bottom: 14px }
+#lesson-filter { width: 100%; margin: 12px 0 }
+#lesson-saved { max-height: 315px; overflow: auto; font-size: 14px }
+#lesson-saved > div { display: flex; align-items: center; border-top: 1px solid var(--line) }
+#lesson-saved button:first-child { text-align: left; flex: 1; display: block }
+#lesson-saved small { display: block; color: var(--muted) }
 .lesson-desk summary { font-size: 14px; font-weight: 600 }
 #lesson-count, #lesson-status { font-weight: 400; color: var(--muted); font-size: 13px }
 #lesson-count { margin-left: 7px }
 #lesson-status.lesson-error { color: var(--red) }
 #lesson-input { width: 100%; display: block; margin-top: 12px; font-size: 16px; line-height: 1.75; padding: 14px; min-height: 120px }
-.lesson-tools { display: flex; justify-content: space-between; margin-top: 6px }
+.lesson-tools { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 6px }
 .lesson-tools button { color: var(--accent); padding-inline: 4px }
 .lesson-controls { margin: 16px 0 22px }
 .lesson-part { margin-block: 24px 38px }
@@ -363,7 +437,8 @@ summary { cursor: pointer; color: var(--title) }
 .lesson-label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 600; color: var(--muted) }
 .lesson-compare p:nth-child(n+3) .lesson-label { display: none }
 .lesson-highlight, .lesson-tag { background: var(--tint); color: var(--accent); border-radius: 4px }
-.lesson-highlight { display: inline; padding: 0; font: inherit; white-space: inherit; text-align: left }
+.lesson-highlight { display: inline; padding: 0; font: inherit; white-space: inherit; text-align: left; user-select: text; -webkit-user-select: text }
+.lesson-label { user-select: none; -webkit-user-select: none }
 .lesson-highlight strong { color: inherit; font-weight: 700 }
 .lesson-highlight:hover { text-decoration: underline; color: var(--accent) }
 .lesson-desk .Idiom { background: #fff0c8; color: #844b0e }
@@ -513,7 +588,7 @@ summary { cursor: pointer; color: var(--title) }
     .topbar-actions { gap: 4px }
 }
 @media (max-width: 1024px) {
-    .profile, .nav-tab svg { display: none }
+    .nav-tab svg { display: none }
 }
 @media (max-width: 960px) {
     .reader-toolbar { padding-inline: 10px }

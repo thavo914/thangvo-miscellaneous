@@ -12,6 +12,7 @@ dist/
 .cloudflare/
 .wrangler/
 .dev.vars*
+study.sqlite*
 
 # Editor / IDE configs
 .idea/

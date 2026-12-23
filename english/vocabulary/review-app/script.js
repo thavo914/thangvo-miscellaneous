@@ -29,9 +29,10 @@ window.copySnippet = function(button) {
     });
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const root = document.documentElement;
     root.dataset.theme = localStorage.getItem('stride:theme') || 'light';
+    await learningStore.setup();
     document.getElementById('theme-toggle').onclick = () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         localStorage.setItem('stride:theme', root.dataset.theme);
@@ -91,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tabBtnVocab?.classList.add('active');
             viewVocab?.classList.add('active');
             window.location.hash = 'vocab';
+            studyUI.open();
         } else if (viewName === 'transcript') {
             tabBtnDictation.classList.add('active');
             document.getElementById('view-transcript').classList.add('active');
@@ -409,8 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentCategoryFilter = 'all';
 
     // LocalStorage reviewed docs set
-    const STORAGE_KEY_REVIEWED = 'study_hub_reviewed_docs';
-    let reviewedDocs = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEWED) || '[]'));
+    const reviewedDocs = new Set(learningStore.entries('doc:').map(([path]) => path));
 
     // DOM Elements for Reader
     const docListContainer = document.getElementById('doc-list-container');
@@ -964,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             reviewedDocs.add(activeDocPath);
         }
-        localStorage.setItem(STORAGE_KEY_REVIEWED, JSON.stringify(Array.from(reviewedDocs)));
+        learningStore.set(`doc:${activeDocPath}`, reviewedDocs.has(activeDocPath) || null);
         updateReviewStateUI();
         updateProgressUI();
     });
@@ -2264,7 +2265,10 @@ Your focus:
         chatInputTextarea.dispatchEvent(new Event('input'));
     }
     setupDictation(prompt => prepareCoach(prompt, false), showToast);
-    setupTranscript(showToast);
+    const studyUI = setupStudy({
+        plan, showToast, openView: () => switchView('vocab'), source: () => activeDocPath
+    });
+    setupTranscript(showToast, studyUI.capture);
 
     // Send Message to Gemini Chat API
     async function sendChatMessage() {

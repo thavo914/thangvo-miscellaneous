@@ -36,31 +36,13 @@ function setupDictation(askCoach, showToast) {
     const answer = document.getElementById('dictation-answer');
     const result = document.getElementById('dictation-result');
     const saved = document.getElementById('dictation-saved');
-    const storageKey = 'study-hub:dictation:v1';
-    let entries = [];
-    try {
-        const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
-        if (Array.isArray(data)) entries = data.filter(item =>
-            typeof item?.attempt === 'string' && typeof item.answer === 'string');
-    } catch {
-        showToast('Không đọc được sổ nghe sai trên trình duyệt này.');
-    }
 
     function compare() {
         result.textContent = compareDictation(attempt.value, answer.value);
     }
 
-    function updateEntries(next) {
-        try {
-            localStorage.setItem(storageKey, JSON.stringify(next));
-            entries = next;
-            renderEntries();
-        } catch {
-            showToast('Không thể lưu. Kiểm tra bộ nhớ trình duyệt.');
-        }
-    }
-
     function renderEntries() {
+        const entries = learningStore.entries('dict:').reverse().map(([answer, attempt]) => ({ answer, attempt }));
         saved.textContent = entries.length ? '' : 'Chưa có câu nào.';
         for (const entry of entries) {
             const row = document.createElement('div');
@@ -74,7 +56,10 @@ function setupDictation(askCoach, showToast) {
             };
             const remove = document.createElement('button');
             remove.textContent = 'Xóa';
-            remove.onclick = () => updateEntries(entries.filter(item => item !== entry));
+            remove.onclick = () => {
+                learningStore.set(`dict:${entry.answer}`, null);
+                renderEntries();
+            };
             row.append(open, remove);
             saved.append(row);
         }
@@ -89,7 +74,8 @@ function setupDictation(askCoach, showToast) {
     document.getElementById('dictation-save').onclick = () => {
         const entry = { attempt: attempt.value.trim(), answer: answer.value.trim() };
         if (!entry.attempt || !entry.answer) return showToast('Nhập cả câu nghe được và đáp án.');
-        updateEntries([entry, ...entries.filter(item => item.answer !== entry.answer)]);
+        learningStore.set(`dict:${entry.answer}`, entry.attempt);
+        renderEntries();
     };
     document.getElementById('dictation-coach').onclick = () => {
         if (!attempt.value.trim() || !answer.value.trim()) return showToast('Nhập cả câu nghe được và đáp án.');

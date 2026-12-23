@@ -7,7 +7,7 @@ function setupSpeaking({ plan, scenario, toggleVoice, sendLive, showToast }) {
     const reviews = ['Kết hợp hai chủ đề', 'Tình huống mới', 'Ôn và tự đánh giá'];
     const drafts = new Map();
     let plans, week, topics, day, lesson, reviewing, locked = false;
-    const key = () => `miscellaneous:speaking:${week.week}:${day}`;
+    const key = () => `speak:${week.week}:${day}`;
     const workplace = () => scenario.value === 'workplace';
 
     function node(tag, text) {
@@ -19,7 +19,7 @@ function setupSpeaking({ plan, scenario, toggleVoice, sendLive, showToast }) {
     function showProgress() {
         let count = 0;
         [...menu.children].forEach((button, i) => {
-            const complete = localStorage.getItem(`miscellaneous:speaking:${week.week}:${i}`) === 'done';
+            const complete = learningStore.get(`speak:${week.week}:${i}`);
             if (complete) count++;
             button.firstChild.textContent = `${days[i]}${complete ? ' ✓' : ''}`;
             button.classList.toggle('active', i === day);
@@ -62,7 +62,7 @@ function setupSpeaking({ plan, scenario, toggleVoice, sendLive, showToast }) {
         get('tip').textContent = targets.map(topic => topic.tip).join(' ');
         hints.open = day === 0 || day === 2;
         draft.value = drafts.get(key()) || '';
-        done.checked = localStorage.getItem(key()) === 'done';
+        done.checked = !!learningStore.get(key());
         feedback.textContent = '';
         review.disabled = !draft.value.trim();
         get('topic').hidden = false;
@@ -125,8 +125,7 @@ After each answer, correct the most useful error with a natural model and ask th
     selector.onchange = selectWeek;
     scenario.addEventListener('change', updateMode);
     done.onchange = () => {
-        if (done.checked) localStorage.setItem(key(), 'done');
-        else localStorage.removeItem(key());
+        learningStore.set(key(), done.checked || null);
         showProgress();
     };
     draft.oninput = () => {

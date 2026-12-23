@@ -18,6 +18,8 @@ function practiceCalendar(documents, week) {
 
 function renderPractice({ practice, path, body, title, onStep, chat, voice, showToast }) {
     const { days, week, overview, today } = practice;
+    const back = document.getElementById('study-return');
+    back.hidden = true;
     const day = days.find(item => item.path === path);
     if (!day && path !== overview && path !== roadmapPath) return;
     const element = (tag, text, className) => {
@@ -31,8 +33,12 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         link.href = target === today ? '#practice' : `#doc=${encodeURIComponent(target)}`;
         return link;
     };
-    const storageKey = item => `miscellaneous:practice:${item.path}`;
-    const read = item => JSON.parse(localStorage.getItem(storageKey(item)) || '{}');
+    const read = item => {
+        const saved = learningStore.get(`day:${item.path}`) || {};
+        const done = [];
+        for (let i = 0; i < saved.total; i++) if (learningStore.get(`block:${i}:${item.path}`)) done.push(i);
+        return { ...saved, done, notes: learningStore.get(`notes:${item.path}`) };
+    };
     const calendar = element('nav', '', 'session-calendar');
     calendar.setAttribute('aria-label', `Lịch luyện tập tuần ${week}`);
     const top = element('div', '', 'session-week');
@@ -90,10 +96,25 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         }
         return section;
     });
+    const review = element('div', '', 'practice-actions session-review');
+    const reviewLink = element('a', 'Ôn thẻ đến hạn · FSRS');
+    reviewLink.href = '#vocab';
+    reviewLink.onclick = () => {
+        back.href = day.path === today ? '#practice' : `#doc=${encodeURIComponent(day.path)}`;
+        back.hidden = false;
+        tick();
+    };
+    review.append(reviewLink, element('small', '5 phút ôn → 5 phút điền cụm → 3 phút đổi cách nói → 2 phút nói lại.'));
+    if (minutes[2] === 15) headings[2].after(review);
     const state = { index: 0, done: [], remaining: {}, ...read(day), total: blocks.length };
+    state.remaining = { ...state.remaining };
     if (!blocks[state.index]) state.index = 0;
     state.done = state.done.filter(i => blocks[i]);
-    const save = () => localStorage.setItem(storageKey(day), JSON.stringify(state));
+    function save() {
+        const { index, total, remaining, until = null } = state;
+        learningStore.set(`day:${path}`, { index, total, remaining: { ...remaining }, until });
+        for (let i = 0; i < total; i++) learningStore.set(`block:${i}:${path}`, state.done.includes(i) || null);
+    }
     const names = ['Sửa lỗi', 'Phản xạ', 'Đổi cách nói', 'Luyện nói', 'Ghi lỗi'];
     const steps = element('div', '', 'session-steps');
     const controls = element('div', '', 'session-controls');
@@ -118,6 +139,8 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         }
         const left = seconds();
         time.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+        if (state.index !== 2) back.hidden = true;
+        if (!back.hidden) back.textContent = `← Day ${day.number} · Phần 3 · ${time.textContent}`;
         timer.textContent = state.until ? 'Tạm dừng' : !left ? 'Luyện lại' :
             left === minutes[state.index] * 60 ? 'Bắt đầu' : 'Tiếp tục';
     }
@@ -153,13 +176,14 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     const log = element('label', 'Ghi lại 2–3 lỗi để ôn ở buổi sau', 'session-log');
     const input = element('textarea');
     input.rows = 4;
+    input.maxLength = 32000;
     input.placeholder = 'Câu đã nói → Cách sửa → E1 / E2';
     input.value = state.notes || '';
     input.oninput = () => {
         state.notes = input.value;
-        save();
+        learningStore.set(`notes:${path}`, input.value || null);
     };
-    log.append(input, element('small', 'Tự lưu trên trình duyệt này. '), docLink(errorLogPath, 'Mở sổ lỗi cá nhân'));
+    log.append(input, element('small', 'Tự lưu theo tài khoản. '), docLink(errorLogPath, 'Mở sổ lỗi cá nhân'));
     blocks.at(-1).append(log);
 
     const finish = element('button', '', 'banner-action-btn');

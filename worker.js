@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai/web';
 import { analyzeDoc, renderMarkdown } from './markdown.js';
 import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js';
+import { study } from './study.js';
 
 const fail = (status, error) => Response.json({ success: false, error }, { status });
 
@@ -76,7 +77,14 @@ async function route(request, env, ctx) {
   const path = url.pathname;
   const origin = request.headers.get('Origin');
   if (origin && origin !== url.origin) return fail(403, 'Invalid origin.');
+  const studyRequest = (action, body = {}) => study(
+    async (sql, ...args) => (await env.EDITS.prepare(sql).bind(...args).all()).results,
+    request.headers.get('Cf-Access-Authenticated-User-Email') || 'personal', action, body,
+    action === 'analyze' && env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }) : null
+  );
   if (request.method === 'GET') {
+    if (path === '/api/study/deck') return libraryAsset(env, url, 'deck');
+    if (path === '/api/study') return studyRequest('list');
     if (path === '/health' || path === '/api/health') {
       return Response.json({ status: 'ok', timestamp: new Date().toISOString() });
     }
@@ -104,6 +112,7 @@ async function route(request, env, ctx) {
     if (!length || length > 1024 * 1024) return fail(413, 'Expected a JSON body of up to 1 MiB.');
     const body = await request.json().catch(() => null);
     if (!body || typeof body !== 'object') return fail(400, 'Invalid JSON.');
+    if (path.startsWith('/api/study/')) return studyRequest(path.slice('/api/study/'.length), body);
     if (path === '/api/document/preview') {
       if (typeof body.markdown !== 'string') return fail(400, 'Markdown is required.');
       return Response.json(await renderMarkdown(body.markdown));

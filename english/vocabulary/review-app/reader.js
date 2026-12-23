@@ -58,10 +58,8 @@ function renderDailyFlow(body) {
     const icons = ['target', 'bolt', 'switch', 'mic', 'log'];
     const heading = body.querySelector('h2');
     const date = () => new Date().toLocaleDateString('sv-SE');
-    const key = 'stride:practice';
-    const saved = JSON.parse(localStorage.getItem(key) || 'null');
     let today = date();
-    let done = new Set(saved?.date === today ? saved.blocks : []);
+    const done = new Set(learningStore.entries(`flow:${today}:`).map(([i]) => Number(i)));
     const count = document.createElement('span');
     count.className = 'flow-count';
     if (heading) {
@@ -89,7 +87,7 @@ function renderDailyFlow(body) {
             }
             if (event.target.checked) done.add(i);
             else done.delete(i);
-            localStorage.setItem(key, JSON.stringify({ date: today, blocks: [...done] }));
+            learningStore.set(`flow:${today}:${i}`, event.target.checked || null);
             update();
         };
         flow.append(block);

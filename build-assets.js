@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMarkdown } from './markdown.js';
+import { buildNoteDeck } from './study-notes.js';
 
 // Keep the repository, .env and the vocabulary database outside the asset tree.
 export async function buildAssets() {
   const output = '.cloudflare/miscellaneous-public';
   fs.rmSync(output, { recursive: true, force: true });
   fs.mkdirSync(output, { recursive: true });
-  for (const name of ['index.html', 'style.css', 'script.js', 'reader.js', 'practice.js', 'dictation.js', 'transcript.js', 'speaking.js', 'trail.svg', 'vocab_data.js']) {
+  for (const name of ['index.html', 'style.css', 'script.js', 'reader.js', 'practice.js', 'dictation.js', 'transcript.js', 'speaking.js', 'sync.js', 'study-ui.js', 'trail.svg', 'vocab_data.js']) {
     fs.copyFileSync(`english/vocabulary/review-app/${name}`, `${output}/${name}`);
   }
 
@@ -33,6 +34,7 @@ export async function buildAssets() {
     }
   }
   fs.writeFileSync(`${output}/_library/index.json`, JSON.stringify(documents));
+  fs.writeFileSync(`${output}/_library/deck.json`, JSON.stringify(buildNoteDeck()));
   console.log(`Miscellaneous: ${documents.length} documents`);
   return output;
 }

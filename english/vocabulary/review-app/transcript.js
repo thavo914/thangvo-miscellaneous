@@ -27,12 +27,13 @@ function transcriptBatches(text) {
     return batches;
 }
 
-function setupTranscript(showToast) {
+function setupTranscript(showToast, capture) {
     const get = name => document.getElementById(`lesson-${name}`);
     const input = get('input'), source = get('source'), results = get('results');
     const run = get('run'), stop = get('stop'), copy = get('copy'), status = get('status');
     const sample = get('sample'), clear = get('clear');
-    let batches = [], completed = [], request;
+    const history = get('history'), saved = get('saved'), filter = get('filter');
+    let batches = [], completed = [], request, recordId, stored = 0, items = [];
 
     function element(tag, text, className) {
         const node = document.createElement(tag);
@@ -66,18 +67,33 @@ function setupTranscript(showToast) {
                 const heading = element('summary');
                 heading.append(element('span', term.kind, `lesson-tag ${term.kind}`),
                     element('strong', original.slice(start, end)), ` — ${term.meaning}`);
+                const save = element('button', '＋ Lưu vào kho từ vựng');
+                save.onclick = () => capture(original, original.slice(start, end), {
+                    meaning: term.meaning, plain: term.replacement, example: term.example, source: 'Transcript'
+                });
                 card.append(heading, element('p', `Nói đơn giản: ${term.replacement}`),
-                    element('p', term.example, 'lesson-example'));
+                    element('p', term.example, 'lesson-example'), save);
                 glossary.set(id, card);
             }
             const button = element('button', '', `lesson-highlight ${term.kind}`);
             button.title = `${term.kind} · ${term.meaning}`;
+            button.dataset.meaning = term.meaning;
+            button.dataset.plain = term.replacement;
+            button.dataset.example = term.example;
             button.append(element('strong', original.slice(start, end)));
-            button.onclick = () => {
+            const openGlossary = () => {
+                if (!window.getSelection().isCollapsed) return;
                 const card = glossary.get(id);
                 card.open = true;
                 card.firstChild.focus({ preventScroll: true });
                 card.scrollIntoView({ block: 'center' });
+            };
+            // A double click selects a word, even inside a highlighted phrase.
+            let clickTimer;
+            button.onclick = event => {
+                clearTimeout(clickTimer);
+                if (!event.detail) openGlossary();
+                else if (event.detail === 1) clickTimer = setTimeout(openGlossary, 260);
             };
             paragraph.append(original.slice(offset, start), button);
             offset = end;
@@ -124,9 +140,10 @@ function setupTranscript(showToast) {
         const busy = Boolean(request);
         const done = batches.length > 0 && completed.length === batches.length;
         input.readOnly = busy;
-        run.hidden = busy || done;
+        run.hidden = busy || (done && stored === completed.length);
         run.disabled = !batches.length;
-        run.textContent = completed.length ? 'Tiếp tục phân tích' : 'Phân tích với Gemini';
+        run.textContent = stored < completed.length ? 'Thử lưu lại' :
+            completed.length ? 'Tiếp tục phân tích' : 'Phân tích với Gemini';
         stop.hidden = !busy;
         copy.hidden = !done;
         sample.disabled = busy || !!input.value.trim();
@@ -135,6 +152,8 @@ function setupTranscript(showToast) {
 
     function reset() {
         batches = transcriptBatches(input.value);
+        recordId = null;
+        stored = 0;
         completed = [];
         results.replaceChildren();
         status.textContent = '';
@@ -142,6 +161,71 @@ function setupTranscript(showToast) {
         const words = input.value.match(/\S+/g)?.length || 0;
         get('count').textContent = words ? `${words} từ · ${batches.length} phần` : '';
         updateControls();
+    }
+    function restore(record) {
+        input.value = record.source;
+        reset();
+        recordId = record.id;
+        for (const { lesson, passages, part } of record.parts) {
+            renderPart(lesson, passages, part);
+            completed.push(lesson);
+        }
+        stored = completed.length;
+        source.open = history.open = false;
+        status.textContent = `Đã mở ${stored}/${record.total} phần đã lưu. Không gọi Gemini.`;
+        updateControls();
+    }
+    function showHistory() {
+        saved.replaceChildren();
+        const query = filter.value.trim().toLowerCase();
+        for (const item of items.filter(t => t.title.toLowerCase().includes(query))) {
+            const row = element('div');
+            const open = element('button', item.title);
+            open.append(element('small', `${new Date(item.updated).toLocaleString('vi-VN')} · ${item.saved}/${item.total} phần`));
+            open.onclick = async () => {
+                if (request) return;
+                request = new AbortController();
+                updateControls();
+                try {
+                    const record = await savedTranscript(item.id);
+                    if (!record.parts.length) return showToast('Transcript không còn trong lịch sử.');
+                    if (!request.signal.aborted) restore(record);
+                } catch (e) { showToast(e.message); }
+                finally { request = null; updateControls(); }
+            };
+            const remove = element('button', 'Xóa', 'danger');
+            remove.onclick = async () => {
+                if (request || !confirm('Xóa bản phân tích này khỏi lịch sử? Các thẻ từ vựng vẫn được giữ.')) return;
+                try {
+                    await studyRequest('transcript-delete', { id: item.id });
+                    if (recordId === item.id) { reset(); source.open = true; }
+                    items = items.filter(t => t.id !== item.id);
+                    showHistory();
+                } catch (e) { showToast(e.message); }
+            };
+            row.append(open, remove);
+            saved.append(row);
+        }
+        if (!saved.childElementCount) saved.textContent = items.length ? 'Không tìm thấy transcript.' : 'Chưa có bản phân tích nào.';
+    }
+    history.ontoggle = async () => {
+        if (!history.open) return;
+        saved.textContent = 'Đang tải…';
+        try {
+            items = (await studyRequest('transcripts', {})).items;
+            showHistory();
+        } catch (e) { saved.textContent = e.message; }
+    };
+    filter.oninput = showHistory;
+    async function saveParts() {
+        while (stored < completed.length) {
+            status.textContent = `Đang lưu phần ${stored + 1}…`;
+            await studyRequest('transcript-save', {
+                id: recordId, part: stored + 1, total: batches.length, source: stored ? undefined : input.value.trim(),
+                passages: batches[stored], lesson: completed[stored]
+            });
+            stored++;
+        }
     }
     input.oninput = reset;
     sample.onclick = () => {
@@ -174,10 +258,23 @@ M: Please keep me in the loop.`;
         }
         request = new AbortController();
         status.classList.remove('lesson-error');
-        source.open = false;
+        source.open = history.open = false;
         updateControls();
         try {
+            if (!recordId) {
+                status.textContent = 'Đang kiểm tra lịch sử…';
+                const bytes = new TextEncoder().encode(input.value.trim());
+                if (bytes.length > 800000) throw Error('Transcript quá dài. Hãy chia thành các bài nhỏ hơn.');
+                const digest = await crypto.subtle.digest('SHA-256', bytes);
+                const id = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
+                const existing = await savedTranscript(id);
+                if (existing.parts.length) restore(existing);
+                else recordId = id;
+                if (completed.length === batches.length) return;
+            }
+            await saveParts();
             while (completed.length < batches.length) {
+                request.signal.throwIfAborted();
                 const i = completed.length;
                 status.textContent = `Gemini đang phân tích phần ${i + 1} / ${batches.length}…`;
                 const response = await fetch('/api/transcript', {
@@ -197,12 +294,14 @@ M: Please keep me in the loop.`;
                 }
                 renderPart(lesson, batches[i], i + 1);
                 completed.push(lesson);
+                await saveParts();
             }
-            status.textContent = 'Đã phân tích xong. Mở hội thoại gốc để sửa hoặc nhập bài mới.';
-        } catch {
+            status.textContent = 'Đã phân tích và lưu vào lịch sử. Mở lại bài này không cần gọi Gemini.';
+        } catch (e) {
             status.textContent = request.signal.aborted
                 ? 'Đã dừng. Các phần đã phân tích vẫn ở bên dưới.'
-                : 'Chưa nhận được kết quả. Kiểm tra kết nối hoặc đăng nhập lại rồi thử tiếp.';
+                : stored < completed.length ? 'Chưa lưu được. Nhấn Thử lưu lại để giữ kết quả mà không gọi lại Gemini.'
+                    : e.message || 'Chưa nhận được kết quả. Kiểm tra kết nối hoặc đăng nhập lại rồi thử tiếp.';
             status.classList.toggle('lesson-error', !request.signal.aborted);
         } finally {
             if (!completed.length) source.open = true;

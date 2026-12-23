@@ -29,7 +29,7 @@ const schema = record({
 
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 
-function validateLesson(lesson, sources) {
+export function validateLesson(lesson, sources) {
   if (!Array.isArray(lesson?.passages) || lesson.passages.length !== sources.length ||
       !Array.isArray(lesson.phrases) || !lesson.phrases.every(nonempty) || !nonempty(lesson.question)) return false;
   return lesson.passages.every((part, i) =>

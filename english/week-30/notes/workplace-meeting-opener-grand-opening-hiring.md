@@ -1,3 +1,41 @@
+---
+review:
+  - type: vocab
+    term: "most of"
+    sentence: "We've completed most of the hiring, but we are still looking for a general manager."
+    meaning: "Phần lớn trong một nhóm hoặc khối lượng cụ thể"
+    pattern: "most of + the / our / these + noun"
+    plain: "the greater part of"
+    chunked: "We've completed / most of the hiring, / but we are still looking for / a general manager."
+    prompt: "How much of the work have you finished this week?"
+    rewrite: "We've filled nearly all the positions, but we haven't found a general manager yet."
+    example: "We've fixed / most of the bugs, / but two remain."
+  - type: vocab
+    term: "are still looking for"
+    sentence: "We've completed most of the hiring, but we are still looking for a general manager."
+    meaning: "Vẫn đang tìm, chưa tìm được"
+    pattern: "be + still + looking for + noun"
+    plain: "haven't found … yet"
+    chunked: "We've completed / most of the hiring, / but we are still looking for / a general manager."
+    prompt: "What are you and your team still looking for?"
+    rewrite: "We've completed most of the hiring, but we haven't found a general manager yet."
+    example: "We are still looking for / the cause of the delay."
+  - type: vocab
+    term: "I brought you here to talk about"
+    sentence: "I brought you here to talk about the grand opening of our Sydney location in September."
+    meaning: "Tôi mời mọi người đến đây để bàn về…"
+    chunked: "I brought you here / to talk about / the grand opening / of our Sydney location / in September."
+  - type: vocab
+    term: "grand opening"
+    sentence: "I brought you here to talk about the grand opening of our Sydney location in September."
+    meaning: "Lễ khai trương"
+    chunked: "I brought you here / to talk about / the grand opening / of our Sydney location / in September."
+  - type: vocab
+    term: "completed most of the hiring"
+    sentence: "We've completed most of the hiring, but we are still looking for a general manager."
+    meaning: "Đã hoàn thành phần lớn công việc tuyển dụng"
+    chunked: "We've completed / most of the hiring, / but we are still looking for / a general manager."
+---
 # 📘 Week 30 Curriculum Note: Meeting Opener, Location Events & Progress Updates
 
 > **Target Week**: Week 30  

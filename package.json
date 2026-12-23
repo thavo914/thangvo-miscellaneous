@@ -5,6 +5,7 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
+    "study:check": "node --input-type=module -e \"import {buildNoteDeck} from './study-notes.js';const cards=buildNoteDeck(); console.log(new Set(cards.map(c=>c.source)).size,'notes,',cards.length,'cards,',cards.filter(c=>c.type==='grammar').length,'grammar')\"",
     "dev": "node --env-file-if-exists=.env server.js --local",
     "build": "cf build",
     "dev:worker": "cf dev",
@@ -18,6 +19,7 @@
     "highlight.js": "^11.12.0",
     "js-yaml": "^5.4.2",
     "marked": "^18.0.11",
+    "ts-fsrs": "5.2.3",
     "ws": "^8.21.3"
   },
   "devDependencies": {

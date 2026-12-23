@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { study } from '../study.js';
+
+function setup(t) {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  for (const file of ['0002_study', '0003_learning']) {
+    db.exec(readFileSync(new URL(`../migrations/${file}.sql`, import.meta.url), 'utf8'));
+  }
+  return (action, body = {}, user = 'first') =>
+    study((sql, ...args) => db.prepare(sql).all(...args), user, action, body);
+}
+
+test('a second browser merges independent checks and cannot re-import an old deletion', async t => {
+  const call = setup(t);
+  const { scope } = await (await call('progress')).json();
+  const check = { key: 'speak:29:1', value: true };
+  const entry = { key: 'dict:What did he say?', value: 'What he say?' };
+  const sync = (changes, importOnly) => call('sync', { scope, changes, importOnly });
+  assert.ok((await sync([check, entry], true)).ok);
+  assert.ok((await sync([{ ...entry, value: null }])).ok);
+  assert.ok((await sync([entry, { key: 'flow:2026-12-23:1', value: true }], true)).ok);
+  const { rows } = await (await call('progress')).json();
+  assert.equal(rows.length, 3);
+  assert.equal(rows.find(r => r.key === entry.key).value, null);
+  assert.equal((await call('sync', { scope, changes: [check] }, 'other')).status, 409);
+  assert.deepEqual((await (await call('progress', {}, 'other')).json()).rows, []);
+  assert.equal((await sync([{ key: 'unknown', value: 'bad' }])).status, 400);
+});
+
+test('paid transcript parts are resumable, idempotent, private and deletable', async t => {
+  const call = setup(t);
+  const source = 'We are running late. We need ten minutes.';
+  const id = createHash('sha256').update(source).digest('hex');
+  const lesson = { passages: [{ id: 1, simple: 'We are late.', chunked: 'We are / running late.', terms: [] }],
+    phrases: [], question: 'When?' };
+  const payload = { id, total: 2, part: 1, source, passages: ['We are running late.'], lesson };
+  const save = data => call('transcript-save', data);
+  assert.equal((await save({ ...payload, part: 2 })).status, 409);
+  assert.equal((await save({ ...payload, source: 'different' })).status, 400);
+  assert.ok((await save(payload)).ok);
+  assert.ok((await save({ ...payload, lesson: { ...lesson, question: 'Who?' } })).ok);
+  assert.equal((await (await call('transcripts')).json()).items[0].saved, 1);
+  assert.ok((await save({ ...payload, part: 2, passages: ['We need ten minutes.'] })).ok);
+  assert.deepEqual((await (await call('transcript-read', { id }, 'other')).json()).parts, []);
+  const record = await (await call('transcript-read', { id })).json();
+  assert.equal(record.source, source);
+  assert.equal(record.parts.length, 2);
+  assert.equal(record.parts[0].lesson.question, 'When?');
+  await call('transcript-delete', { id });
+  assert.deepEqual((await (await call('transcripts')).json()).items, []);
+});
+
+test('backup contains each review, not only the last FSRS state, and isolates owners', async t => {
+  const call = setup(t);
+  const id = 'user:one';
+  await call('rate', { id, rep: 0, rating: 3 });
+  await call('rate', { id, rep: 0, rating: 1 }, 'other');
+  await call('rate', { id: 'old:12', rep: 0, rating: 4 });
+  const { rows } = await (await call('review-log', { after: 0 })).json();
+  assert.deepEqual(rows.map(r => r.rating), [3, 4]);
+  assert.deepEqual((await (await call('review-log', { after: rows[0].cursor })).json()).rows, rows.slice(1));
+});
