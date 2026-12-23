@@ -27,7 +27,7 @@ function transcriptBatches(text) {
     return batches;
 }
 
-function setupTranscript(showToast, capture) {
+function setupTranscript(showToast, study) {
     const get = name => document.getElementById(`lesson-${name}`);
     const input = get('input'), source = get('source'), results = get('results');
     const run = get('run'), stop = get('stop'), copy = get('copy'), status = get('status');
@@ -67,9 +67,8 @@ function setupTranscript(showToast, capture) {
                 const heading = element('summary');
                 heading.append(element('span', term.kind, `lesson-tag ${term.kind}`),
                     element('strong', original.slice(start, end)), ` — ${term.meaning}`);
-                const save = element('button', '＋ Lưu vào kho từ vựng');
-                save.onclick = () => capture(original, original.slice(start, end), {
-                    meaning: term.meaning, plain: term.replacement, example: term.example, source: 'Transcript'
+                const save = study.transcriptButton(original, start, end, {
+                    meaning: term.meaning, plain: term.replacement, example: term.example
                 });
                 card.append(heading, element('p', `Nói đơn giản: ${term.replacement}`),
                     element('p', term.example, 'lesson-example'), save);
@@ -134,6 +133,7 @@ function setupTranscript(showToast, capture) {
         practice.append(element('strong', 'Thử trả lời bằng tiếng Anh'), element('p', lesson.question));
         section.append(practice);
         results.append(section);
+        if (glossary.size) study.checkTranscript(number === 1);
     }
 
     function updateControls() {

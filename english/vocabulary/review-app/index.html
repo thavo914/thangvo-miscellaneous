@@ -454,16 +454,22 @@
                 <div class="study-options">
                     <label>Kiểu bài
                         <select id="study-mode">
-                            <option value="mix">Luân phiên</option>
-                            <option value="recognize">Nhớ nghĩa / quy tắc</option>
+                            <option value="mix">Smart Review · Tự chọn bài</option>
+                            <option value="recognize">Flashcard · Lật thẻ</option>
+                            <option value="choice">Trắc nghiệm · 4 đáp án</option>
                             <option value="blank">Điền vào chỗ trống</option>
-                            <option value="recall">Nhớ cụm từ</option>
+                            <option value="recall">Active Recall · Việt → Anh</option>
+                            <option value="speak">Tự đặt câu và nói</option>
                             <option value="rewrite">Biến đổi câu</option>
                             <option value="fix">Sửa lỗi</option>
                         </select>
                     </label>
                     <label>Nguồn <select id="study-source"></select></label>
                     <button id="study-refresh">Cập nhật</button>
+                </div>
+                <div id="study-session">
+                    <span id="study-count"></span>
+                    <progress id="study-progress" aria-labelledby="study-count"></progress>
                 </div>
                 <div id="study-exercise"></div>
                 <p class="subtitle" id="study-policy"></p>
@@ -476,6 +482,7 @@
                         <option value="grammar">Ngữ pháp</option>
                     </select>
                 </div>
+                <div id="study-matches" class="practice-actions"></div>
                 <label>1 · Câu gốc
                     <textarea id="study-sentence" lang="en" maxlength="2000" rows="3" placeholder="We've completed most of the hiring, but we are still looking for a general manager."></textarea>
                 </label>

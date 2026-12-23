@@ -30,6 +30,23 @@ test('the new-card cap is shared across devices, not across users, and rolls ove
   assert.deepEqual(list.history.map(d => [d.day, d.fresh, d.tested]), [['2026-12-24', 1, 0], ['2026-12-23', 10, 1]]);
 });
 
+test('smart review advances on recall, holds on Hard and restarts on Again across sessions', async t => {
+  const call = store(t);
+  const id = 'user:recall';
+  let state;
+  for (const [rating, stage] of [[3, 1], [2, 1], [4, 2], [3, 3], [3, 4], [4, 4], [1, 0]]) {
+    const body = { id, rep: state?.reps ?? 0 };
+    const time = state?.due ?? '2026-12-23T10:00Z';
+    const { intervals } = await (await call('preview', body, time)).json();
+    assert.deepEqual((await (await call('list')).json()).states[id], state);
+    const rated = await (await call('rate', { ...body, rating }, time)).json();
+    state = (await (await call('list')).json()).states[id];
+    assert.equal(state.stage, stage);
+    assert.deepEqual(rated.state, state);
+    assert.equal(Date.parse(state.due) - Date.parse(time), intervals[rating - 1]);
+  }
+});
+
 test('multiple spans are saved atomically, with independent schedules that survive edits', async t => {
   const call = store(t);
   const cards = ['most of', 'still looking for'].map((term, i) => ({

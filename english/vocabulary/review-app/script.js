@@ -2268,7 +2268,7 @@ Your focus:
     const studyUI = setupStudy({
         plan, showToast, openView: () => switchView('vocab'), source: () => activeDocPath
     });
-    setupTranscript(showToast, studyUI.capture);
+    setupTranscript(showToast, studyUI);
 
     // Send Message to Gemini Chat API
     async function sendChatMessage() {
