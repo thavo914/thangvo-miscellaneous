@@ -901,3 +901,151 @@ button[data-quick-from]:enabled { background: var(--tint) }
     .run-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .workout-grid { grid-template-columns: 1fr }
 }
+
+/* Daily Practice 2.0 Interactive UI */
+.weekly-export-btn {
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--tint); color: var(--accent);
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+}
+.weekly-export-btn:hover { background: var(--accent); color: #fff }
+.warmup-check { width: 16px; height: 16px; vertical-align: middle; cursor: pointer }
+.practice-tts-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; font-size: 11.5px; font-weight: 600; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--side); color: var(--accent);
+}
+.practice-tts-btn:hover { background: var(--tint) }
+
+.reflex-subtabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px;
+    padding: 5px; background: var(--side); border: 1px solid var(--line); border-radius: 12px;
+}
+.reflex-subtabs button {
+    flex: 1 1 120px; padding: 7px 11px; font-size: 13px; font-weight: 600;
+    border-radius: 9px; color: var(--muted);
+}
+.reflex-subtabs button.active {
+    background: var(--paper); color: var(--accent);
+    box-shadow: 0 2px 8px #132d3a12; border: 1px solid var(--line);
+}
+
+.rendered-markdown-body .target-card-list { list-style: none; padding-left: 0; display: grid; gap: 10px }
+.target-card-list > li {
+    background: var(--side); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px; margin: 0; position: relative;
+}
+.target-card-list > li .practice-tts-btn { float: right; margin-left: 8px }
+
+/* 3-Second Flashcard Deck (Tier 1) */
+.flash-deck { margin: 12px 0 }
+.flash-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted); margin-bottom: 10px;
+}
+.flash-card {
+    background: var(--side); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; box-shadow: 0 4px 16px #132d3a0c;
+}
+.flash-kicker {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--accent); margin-bottom: 8px;
+}
+.flash-prompt { font-size: 1.08em; font-weight: 600; color: var(--title); line-height: 1.6 }
+.flash-timer-bar {
+    height: 6px; border-radius: 999px; background: var(--line);
+    overflow: hidden; margin: 14px 0;
+}
+.flash-timer-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px }
+.flash-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.flash-cd-btn { border: 1px solid var(--line); background: var(--paper); color: var(--title); font-weight: 600 }
+.flash-answer {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+.flash-answer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px;
+}
+.flash-answer-body { font-size: .95em; line-height: 1.65 }
+.flash-rate-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.flash-rate-btn {
+    flex: 1 1 150px; border: 1px solid var(--line); background: var(--paper);
+    font-weight: 600; font-size: 12.5px;
+}
+.flash-rate-btn.active { background: var(--accent); border-color: var(--accent); color: #fff }
+.flash-rate-btn.slow.active { background: #de8d00; border-color: #de8d00; color: #fff }
+.flash-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px }
+.flash-nav button { border: 1px solid var(--line); background: var(--paper) }
+
+/* Turn-by-Turn Chat Bubbles (Tier 2) */
+.tier2-chat { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 }
+.chat-turn {
+    max-width: 88%; padding: 12px 15px; border-radius: 14px;
+    border: 1px solid var(--line); font-size: .95em; line-height: 1.6;
+}
+.chat-turn.is-partner { align-self: flex-start; background: var(--side); border-bottom-left-radius: 4px }
+.chat-turn.is-you {
+    align-self: flex-end; background: var(--tint); border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    border-bottom-right-radius: 4px;
+}
+.chat-speaker-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px }
+.chat-speaker { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .03em }
+.chat-turn-hint { margin-top: 8px; font-size: 12.5px }
+.chat-turn-hint > summary { font-weight: 600; color: var(--accent) }
+.chat-hint-body {
+    margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+    background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+}
+
+/* Block 3 Switching Reveal */
+.switch-drill-list > li {
+    background: var(--side); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 14px; margin: 8px 0; list-style-position: inside;
+}
+.switch-reveal { margin-top: 6px; font-size: 13px }
+.switch-reveal > summary { font-weight: 600; color: var(--accent) }
+.switch-answer-body {
+    margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+    background: var(--paper); border: 1px solid var(--line);
+}
+
+/* Block 4 Must-Use Chips & 60-90s Voice Recorder */
+.must-use-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+    margin: 10px 0 14px; padding: 10px 12px; border-radius: 12px;
+    background: var(--side); border: 1px solid var(--line);
+}
+.must-use-label { font-size: 12.5px; font-weight: 700; color: var(--title); margin-right: 4px }
+.must-use-chip {
+    padding: 4px 10px; font-size: 12.5px; font-weight: 600; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+}
+.must-use-chip.used { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: line-through }
+
+.voice-recorder-box {
+    margin: 12px 0 16px; padding: 14px 16px; border-radius: 14px;
+    background: var(--side); border: 1px solid var(--line);
+}
+.recorder-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
+.recorder-info { display: flex; flex-direction: column; gap: 2px }
+.recorder-info small { font-size: 12.5px; color: var(--muted) }
+.recorder-controls { display: flex; align-items: center; gap: 10px }
+.recorder-clock {
+    font-family: Consolas, monospace; font-size: 17px; font-weight: 700;
+    color: var(--title); font-variant-numeric: tabular-nums;
+}
+.recorder-clock.in-zone { color: var(--accent) }
+.recorder-btn.recording { background: var(--red) }
+.recorder-btn.recording:hover { background: #8f3025 }
+.recorder-playback { margin-top: 10px }
+.recorder-playback audio { width: 100%; height: 38px }
+
+/* Block 5 Quick Error Form */
+.error-quick-form {
+    display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px;
+    margin: 14px 0 8px; align-items: center;
+}
+@media (max-width: 720px) {
+    .chat-turn { max-width: 100% }
+    .error-quick-form { grid-template-columns: 1fr }
+}

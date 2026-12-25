@@ -9,9 +9,9 @@ description: Break down any English transcript, lesson file, dialogue, or workpl
 > - **Core Philosophy**: Proficient speakers do not think or speak word-by-word—they think and speak in **sound blocks (`chunks`)** of 2–5 words compressed into a single rhythmic unit (like picking up a *bunch* of bananas rather than one banana at a time).
 > - **Supported Inputs**:
 >   1. **Audio / Video Transcripts** (TOEIC Part 3, YouTube talks, Podcasts).
->   2. **Existing Lesson & Note Files** (`english/week-<N>/lessons/*.md`, `notes/*.md`).
+>   2. **Weekly AI Practice Files** (`english/week-<N>/practice/day<D>-ai-practice.md`, `weekly-source.md`).
 >   3. **Raw Workplace / Tech Text** (Emails, Slack updates, PR descriptions, Design docs).
-> - **Plain English & Functional Self-Explanation**: Strictly adhere to [english/AGENTS.md](file:///c:/Users/adm.thangvm/repos/thangvo-miscellaneous/english/AGENTS.md). Keep chunks B1–B2 natural, breath-friendly, and free of empty corporate jargon.
+> - **Plain English & Functional Self-Explanation**: Strictly adhere to [english/AGENTS.md](../../english/AGENTS.md). Keep chunks B1–B2 natural, breath-friendly, and free of empty corporate jargon.
 > - **Git Rules**: Keep all file edits in the local working tree only. **Do not auto-commit or auto-push** without explicit user permission.
 
 ---
@@ -22,7 +22,7 @@ description: Break down any English transcript, lesson file, dialogue, or workpl
 1. Inspect the user's input (pasted transcript/text or `@[file]` reference).
 2. Determine the target output mode:
    * **Chat-Only Breakdown**: When user pastes a raw transcript, email, or paragraph for quick practice.
-   * **Lesson / Cue Sheet Enrichment**: When user targets `day<N>-speed-reflex.md`, `verbal-recall-cues.md`, or asks to apply chunking to a week's lessons.
+   * **Practice Enrichment**: When user targets `day<D>-ai-practice.md` or asks to apply chunking to a week's practice files.
 
 ---
 
@@ -71,7 +71,7 @@ Generate a ready-to-speak 5-minute drill directly from the segmented chunks:
 ---
 
 ### Step 5: Deliver Output & Update Files (If Requested)
-1. If updating lesson files (`day<N>-speed-reflex.md`), insert a compact **`🧱 5-Minute Chunking Warm-Up (Keith Method)`** block right before Block 2.
+1. If updating weekly practice files (`day<D>-ai-practice.md`), insert segmented `/` sound blocks directly into Block 2 Target Bank and Block 4 Model Answers.
 2. If generating for a transcript or pasted text, output the complete segmented breakdown + 5-Minute Drill directly in chat (and optionally save to a dedicated note/drill file if requested).
 3. Provide clickable `file:///` links for any created or modified files.
 4. **Remember Git Rules**: Never auto-commit or auto-push.

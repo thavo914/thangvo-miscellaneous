@@ -1,36 +1,35 @@
 ---
-description: Propose and preview a cohesive curriculum blueprint for the upcoming week BEFORE generating lessons with /generate-weekly-ai-practice (or /generate-english-lesson). Integrates all user notes from week-<N>/notes/, pairs Everyday Communication + Analytical Reasoning every day, and applies the 3-Tier Anti-Translation Progression.
+description: Propose and preview a cohesive curriculum blueprint for the upcoming week BEFORE generating lessons with /generate-weekly-ai-practice. Uses exported weekly data from the web app (weekly-source.md: last week's analyzed transcripts, saved/forgotten FSRS cards, and error logs) instead of legacy notes/.
 ---
 
 # Workflow: /suggest-next-week-curriculum (or /propose-next-week-curriculum)
 
 > [!IMPORTANT]
 > **🎯 PRE-GENERATION CURRICULUM BLUEPRINT & ENRICHMENT ENGINE**
-> - **When to Run**: Run this workflow on the weekend **BEFORE** invoking `/generate-weekly-ai-practice` (or `/generate-english-lesson`).
-> - **Core Objective**: Analyze all user-supplied notes queued in `english/week-<N>/notes/` alongside [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md), design **5 unified daily 50-minute active-output sessions (Text + Verbal)** following the exact order: **Error Warm-up (2m) ➔ Active Reflex (15m) ➔ Vocab Switching B2–C1 ↔ Daily (15m) ➔ Linearthinking Speaking & Sparring (15m) ➔ Error Log Wrap-up (3m)** (*keep Shadowing separate*).
-> - **Plain English & Functional Self-Explanation (CRITICAL)**: All proposed additions must strictly adhere to [english/AGENTS.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/AGENTS.md).
+> - **When to Run**: Run this workflow on the weekend **AFTER** exporting `english/week-<N>/weekly-source.md` from the web app (`📦 Xuất dữ liệu tuần`) and **BEFORE** invoking `/generate-weekly-ai-practice`.
+> - **Core Objective**: Analyze last week's exported web data in `english/week-<N>/weekly-source.md` (analyzed transcripts, saved & forgotten FSRS cards, and recent Block 5 error logs; fallback to `notes/` only for legacy weeks) alongside [roadmap-12-weeks.md](../../english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](../../english/b2-roadmap/error-log.md), and design **5 unified daily active-output sessions (Text + Gemini Live Voice)** following the exact 5-block order: **Error Warm-up (2m) ➔ Active Reflex (15m) ➔ Vocab Switching B2–C1 ↔ Daily (15m) ➔ Linearthinking Speaking & Sparring (15m) ➔ Error Log Wrap-up (3m)** (*keep Shadowing separate*).
+> - **Plain English & Functional Self-Explanation (CRITICAL)**: All proposed additions must strictly adhere to [english/AGENTS.md](../../english/AGENTS.md).
 >   - Prioritize natural, high-frequency spoken English for daily workplace syncs, coffee talk, and engineering teamwork.
 >   - Strictly avoid show-off words (*utilize, facilitate, commence*), empty corporate buzzwords (*bring to the table, synergy, go above and beyond*), and stiff academic bloat.
 >   - Keep formulas breath-friendly (12–20 words on average).
->   - **Mandatory Sound-Block Chunking & 3-Tier Anti-Translation Progression**: Apply [chunk-text-and-lessons.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/chunk-text-and-lessons.md) and [linearthinking.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/linearthinking.md) across all days: *Tier 1 (5–6 natural Vietnamese Quick-Fire drills)* ➔ *Tier 2 (English Keyword-Cue Dialogue, NO full Vietnamese & NO duplicates from Tier 1)* ➔ *Tier 3 (100% English Text/Verbal AI Roleplay + Analytical Sparring)*.
+>   - **Mandatory Sound-Block Chunking & 3-Tier Anti-Translation Progression**: Apply [chunk-text-and-lessons.md](./chunk-text-and-lessons.md) and [linearthinking.md](./linearthinking.md) across all days: *Tier 1 (5–6 natural Vietnamese Quick-Fire drills)* ➔ *Tier 2 (English Keyword-Cue Dialogue, NO full Vietnamese & NO duplicates from Tier 1)* ➔ *Tier 3 (100% English Text/Gemini Live Roleplay + Analytical Sparring)*.
 > - **Git Rules**: Keep all generated files and proposals in the local working tree only. **Do not auto-commit or auto-push** without explicit user permission.
 
 ---
 
 ## 🛠️ Step-by-Step Execution Guide
 
-### Step 1: Detect Target Week & Audit Staged Notes
+### Step 1: Detect Target Week & Audit Weekly Source Data
 1. Identify the upcoming week folder:
-   - Check `english/` to find existing `week-<N>` directories.
-   - Determine target upcoming week `<N>` (e.g., `week-20`).
-2. Read the backlog:
-   - Open and read `english/week-<N>/notes/README.md`.
-   - Read the individual `.md` note files inside `english/week-<N>/notes/` to grasp all target concepts, phrases, grammar rules, and idioms already submitted by the user.
+   - Check `english/` to find existing `week-<N>` directories and determine the next target week `<N>`.
+2. Read the exported source pack:
+   - Open and read `english/week-<N>/weekly-source.md` (exported from the web app via `📦 Xuất dữ liệu tuần` — containing last week's analyzed dialogues/transcripts, `terms` (`Idiom`/`B2`), `phrases`, saved/forgotten `study_cards`, and Block 5 error logs).
+   - *(Legacy fallback: if `weekly-source.md` does not exist yet, check `english/week-<N>/notes/` or ask the user to export `weekly-source.md` from the web app.)*
 3. Check the 12-Week Roadmap & Error Log:
-   - Read [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) to tag the exact **Phase & Roadmap Week**.
-   - Read [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md) and select **2 `🔴 Active` error groups** as the week's **Target Error-Log Focus**.
+   - Read [roadmap-12-weeks.md](../../english/b2-roadmap/roadmap-12-weeks.md) to tag the exact **Phase & Roadmap Week**.
+   - Read [error-log.md](../../english/b2-roadmap/error-log.md) and select **2 `🔴 Active` error groups** as the week's **Target Error-Log Focus**.
 4. Check the Registry Anti-Duplication Guard:
-   - Review [english/lesson-registry.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/lesson-registry.md) for the **last 3 generated weeks** to ensure newly suggested topics, vocabulary, and formulas do not repeat recent material.
+   - Review [lesson-registry.md](../../english/lesson-registry.md) for the **last 3 generated weeks** to avoid repeating recent topics or formulas.
 
 ---
 
@@ -124,5 +123,5 @@ Present the proposal clearly using the standard blueprint format:
    - Any key newly suggested B1–B2 chunks added for balance.
 3. Solicit user feedback:
    - Ask if the user wants to swap any topic, adjust difficulty, or add personal situations.
-   - Once approved, guide the user that they can run **`/generate-weekly-ai-practice week-<N>`** (recommended for the 45–60 min daily Text + Verbal AI format) or `/generate-english-lesson week-<N>`.
+   - Once approved, guide the user to run **`/generate-weekly-ai-practice week-<N>`**.
 4. **Remember Git Rules**: Keep all files in the working tree without committing or pushing.

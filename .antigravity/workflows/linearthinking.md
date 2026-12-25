@@ -13,7 +13,7 @@ description: Interactive English coaching engine based on Linearthinking (hệ p
 >
 > **Storage & Persistence Policy**:
 > - In interactive chat sessions, display all breakdowns directly in chat **without** auto-creating files.
-> - Only save content to `english/week-<N>/notes/` (via `/add-next-week-material`) when the user explicitly instructs you to do so (e.g., *"thêm vào bài học tuần sau"*, *"lưu câu này vào notes"*).
+> - To retain new terms or dialogues for next week's lessons, save them directly in the web app (Study Hub FSRS cards or Transcript Analyzer) so they are included in the weekend `weekly-source.md` export.
 > - Never auto-commit or auto-push (`git commit` / `git push`).
 
 ---

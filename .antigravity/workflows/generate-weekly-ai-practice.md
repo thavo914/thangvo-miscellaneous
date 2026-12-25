@@ -1,17 +1,18 @@
 ---
-description: Generate a 5-day weekly pack of unified 50-minute active-output AI practice lessons (Text + Verbal) from the previous week's notes, integrated with the 12-week B2 roadmap and Error Log (Error Warm-up 2m -> Active Reflex 15m -> Vocab Switching B2-C1 <-> Daily 15m -> Linearthinking Speaking 15m -> Error Log Wrap-up 3m). Shadowing is kept separate.
+description: Generate a 5-day weekly pack (+ Day 6 wrap-up) of unified active-output AI practice lessons from last week's web-exported weekly-source.md (analyzed transcripts, saved/forgotten FSRS cards, and error logs), formatted for the Daily Practice 2.0 interactive web UI.
 ---
 
 # Workflow: /generate-weekly-ai-practice
 
 > [!IMPORTANT]
 > **🎙️💬 UNIFIED DAILY 50-MINUTE ACTIVE-OUTPUT ENGINE (Text + Verbal | Prime → Practice → Produce)**
-> - **When to Run**: Run on the **weekend** after approving `english/week-<N>/curriculum-proposal.md` (via `/suggest-next-week-curriculum`), using staged notes in `english/week-<N>/notes/`, [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md), and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md).
+> - **When to Run**: Run on the **weekend** after exporting `english/week-<N>/weekly-source.md` from the web app (`📦 Xuất dữ liệu tuần`) and approving `english/week-<N>/curriculum-proposal.md`, using [roadmap-12-weeks.md](../../english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](../../english/b2-roadmap/error-log.md).
+> - **Web UI Compatibility (Daily Practice 2.0)**: Keep heading markers consistent (`## 🛠️ Block 1: ... (2 Mins)`, `### 2A. Target Bank`, `### 0B. Tier 1`, `### 0C. Tier 2`, `### 2B. Tier 3A`, `## 🔄 Block 3: ... (15 Mins)` with `### 3A` table + `### 3B` drills, `## 🧠 Block 4: ... (15 Mins)`, `## 📝 Block 5: ... (3 Mins)`) so the web app automatically transforms each day into interactive sub-tabs, 3-second flashcards, chat-bubble dialogues, 60–90s voice recorder, and one-click Gemini Chat / Gemini Live launches.
 > - **Modality-Agnostic Design**: Every daily file is built as **one unified flow** so the learner can **type (text chat) OR speak (voice/dictation)** on any turn depending on convenience. *(Shadowing is practiced separately outside this 50-minute session.)*
 > - **Mandatory 5-Block Daily Order (50 Mins Total)**:
 >   1. **Block 1 — Error Warm-up (2 mins)**: Speak 2 fresh sentences fixing yesterday's slips from `error-log.md` to activate error awareness before speaking.
 >   2. **Block 2 — Active Reflex (15 mins)**: Fast Target Bank + Tier 1/2 warm-up (5m) → **Tier 3A** Everyday/Workplace Roleplay (10m, 100% English, 24h staggered relay from Day `D-1`).
->   3. **Block 3 — Vocab Switching: B2–C1 ↔ Daily (15 mins)**: Drill **3–4 tougher B2–C1 items** from `week-<N>/notes/` in two directions: **Downshift** (B2–C1 → effortless B1 everyday fallback) and **Upgrade** (B1 → sharp B2–C1 workplace phrasing), priming them right before free speaking.
+>   3. **Block 3 — Vocab Switching: B2–C1 ↔ Daily (15 mins)**: Drill **3–4 tougher B2–C1 items** from `weekly-source.md` (prioritizing newly analyzed transcript terms & forgotten FSRS cards) in two directions: **Downshift** (B2–C1 → effortless B1 everyday fallback) and **Upgrade** (B1 → sharp B2–C1 workplace phrasing), priming them right before free speaking.
 >   4. **Block 4 — Linearthinking Speaking & Sparring (15 mins)**: **Tier 3B** 60–90s spoken/recorded response + AI follow-up sparring (`Direct Answer ➔ Reason/Trade-off ➔ Example ➔ Outcome`), forcing 2–3 **Must-Use** chunks from Blocks 2 & 3.
 >   5. **Block 5 — Error Log Wrap-up (3 mins)**: Log 2–3 mistakes caught today (especially from replaying Block 4) into `error-log.md` for tomorrow's Block 1.
 > - **3-Tier Anti-Translation Progression (CRITICAL)**: To prevent getting stuck translating in your head while avoiding idea freeze at B1–B2:
@@ -22,7 +23,7 @@ description: Generate a 5-day weekly pack of unified 50-minute active-output AI 
 >      - **Day 2–5 Tier 3**: Reviews **Day `D-1`** target phrases (e.g., Tuesday's Tier 3 drills Monday's phrases).
 >      - **Day 6 (Optional Light Saturday Session, ~25m)**: Closes the loop with Tier 3 for **Day 5**.
 > - **2-Line Inline Feedback Protocol (MANDATORY IN ALL AI PROMPTS)**: After every learner turn, the AI must give a concise 2-line fix/upgrade and immediately fire the next conversational turn so the momentum never breaks.
-> - **Plain English & Functional Self-Explanation**: Strictly follow [english/AGENTS.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/AGENTS.md), [linearthinking.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/linearthinking.md), and [chunk-text-and-lessons.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/.antigravity/workflows/chunk-text-and-lessons.md). Keep sentences breath-friendly (12–20 words); avoid academic bloat and corporate clichés.
+> - **Plain English & Functional Self-Explanation**: Strictly follow [english/AGENTS.md](../../english/AGENTS.md), [linearthinking.md](./linearthinking.md), and [chunk-text-and-lessons.md](./chunk-text-and-lessons.md). Keep sentences breath-friendly (12–20 words); avoid academic bloat and corporate clichés.
 > - **Git Rules**: Keep all generated files in the local working tree only. **Do not auto-commit or auto-push** without explicit user permission.
 
 ---
@@ -42,12 +43,12 @@ english/week-<N>/practice/
 
 ---
 
-## 🛠️ Step 1: Audit Notes & Approved Blueprint
+## 🛠️ Step 1: Audit Weekly Source & Approved Blueprint
 
-1. Read all files in `english/week-<N>/notes/` (including `README.md`), plus [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md).
-2. If `english/week-<N>/curriculum-proposal.md` exists, use its approved 5-day theme, note mapping, and dual scenarios as the source of truth.
-3. Check [english/lesson-registry.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/lesson-registry.md) (last 3 weeks) to avoid repeating identical topics or formulas.
-4. Distribute staged notes evenly across **Day 1 – Day 5** (5–7 target phrases/patterns per day), enriching lightly with B1–B2 everyday connectors where needed.
+1. Read `english/week-<N>/weekly-source.md` (exported from the web app: last week's analyzed transcripts, saved & forgotten FSRS cards, and Block 5 error logs; fallback to `notes/` only if legacy), plus [roadmap-12-weeks.md](../../english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](../../english/b2-roadmap/error-log.md).
+2. If `english/week-<N>/curriculum-proposal.md` exists, use its approved 5-day theme, item mapping, and dual scenarios as the source of truth.
+3. Check [lesson-registry.md](../../english/lesson-registry.md) (last 3 weeks) to avoid repeating identical topics or formulas.
+4. Distribute last week's analyzed terms, phrases, and dialogue themes evenly across **Day 1 – Day 5** (5–7 target phrases/patterns per day), enriching lightly with B1–B2 everyday connectors where needed.
 
 ---
 
@@ -57,7 +58,7 @@ Create `english/week-<N>/practice/practice-overview.md` with:
 1. **Metadata**: Week `<N>`, Total Daily Time (`45–60 mins`), Mode (`Text Chat or Verbal Voice — Unified Flow`), Target Level (`B1–B2 Plain English`).
 2. **5-Day Dual-Scenario Matrix**:
    - Table with columns: `Day | Target Notes / Chunks | Part 1: Everyday Roleplay (~20m) | Part 2: Analytical & Reasoning Topic (~25m) | File Link`.
-3. **Quick Usage Guide**: How to paste the prompt into Voice AI (Gemini Live / ChatGPT Voice) OR run it directly in Antigravity chat.
+3. **Quick Usage Guide**: How to practice directly in the web app (`miscellaneous.thangvo.workers.dev` — built-in 3s Flashcards, 60–90s Recorder, Gemini Chat & Gemini Live).
 
 ---
 
@@ -103,6 +104,6 @@ Every daily file (**50 mins total**) MUST follow this exact 5-block sequence:
 
 ## ✅ Step 4: Registry Update & Handoff
 
-1. Append the week's summary (topics, target phrases, grammar/reasoning patterns) to [english/lesson-registry.md](file:///c:/Users/Admin/source/repos/thangvo-miscellaneous/english/lesson-registry.md) if not already logged.
+1. Append the week's summary (topics, target phrases, grammar/reasoning patterns) to [lesson-registry.md](../../english/lesson-registry.md) if not already logged.
 2. Output a concise summary in chat with clickable `file:///` links to `practice-overview.md` and `day1-ai-practice.md`–`day5-ai-practice.md`.
 3. **Never auto-commit or auto-push.**

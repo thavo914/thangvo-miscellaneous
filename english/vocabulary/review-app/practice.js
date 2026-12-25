@@ -16,6 +16,540 @@ function practiceCalendar(documents, week) {
     };
 }
 
+function speakPracticeText(text, rate = 0.95) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+        window.speechSynthesis.cancel();
+        const cleaned = text.replace(/\s*\/\s*/g, ' ').replace(/\[Ø\]/g, '').replace(/\s+/g, ' ').trim();
+        const utter = new SpeechSynthesisUtterance(cleaned);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
+    } catch { /* ignore speech synthesis errors */ }
+}
+
+// Export last week's analyzed transcripts, saved/forgotten FSRS cards, and Block 5 error logs
+// as a ready-to-use Markdown pack (english/week-<N>/weekly-source.md) for weekend lesson generation.
+async function exportWeeklySource(week, showToast) {
+    const toast = msg => typeof showToast === 'function' ? showToast(msg) : null;
+    toast('Đang tổng hợp dữ liệu tuần từ D1...');
+    try {
+        const [studyData, transcriptList] = await Promise.all([
+            studyRequest('').catch(() => ({ cards: [], states: {} })),
+            studyRequest('transcripts').catch(() => ({ items: [] }))
+        ]);
+
+        const now = Date.now();
+        const tenDaysMs = 10 * 24 * 3600 * 1000;
+        const allTranscripts = Array.isArray(transcriptList?.items) ? transcriptList.items : [];
+        let pickedTranscripts = allTranscripts.filter(t => t.updated && (now - t.updated) <= tenDaysMs).slice(0, 8);
+        if (!pickedTranscripts.length) pickedTranscripts = allTranscripts.slice(0, 5);
+
+        const loadedTranscripts = [];
+        for (const item of pickedTranscripts) {
+            try {
+                const full = await savedTranscript(item.id);
+                loadedTranscripts.push({ ...item, ...full });
+            } catch { /* skip unreadable transcript */ }
+        }
+
+        const allCards = Array.isArray(studyData?.cards) ? studyData.cards.filter(c => !c.archived) : [];
+        const states = studyData?.states || {};
+        const scoredCards = allCards.map(c => {
+            const st = states[c.id] || {};
+            const isRecent = c.updated && (now - c.updated) <= tenDaysMs;
+            const isHard = (st.lapses || 0) > 0 || st.stage === 0;
+            return { card: c, state: st, isRecent, isHard };
+        });
+        let pickedCards = scoredCards.filter(x => x.isRecent || x.isHard).slice(0, 24);
+        if (!pickedCards.length) pickedCards = scoredCards.slice(0, 15);
+
+        const recentErrors = learningStore.entries('notes:')
+            .filter(([, val]) => typeof val === 'string' && val.trim())
+            .slice(0, 10);
+
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const lines = [
+            `# 📦 Weekly Source Pack (For Week ${week + 1} Lesson Generation)`,
+            '',
+            `> **Exported**: ${dateStr}  `,
+            `> **Transcripts included**: ${loadedTranscripts.length} | **FSRS Cards included**: ${pickedCards.length} | **Error Notes**: ${recentErrors.length}  `,
+            `> **Next step**: Save this file to \`english/week-${week + 1}/weekly-source.md\`, then run \`/suggest-next-week-curriculum\` and \`/generate-weekly-ai-practice\`.`,
+            '',
+            '---',
+            '',
+            '## 1. Analyzed Dialogues & Transcripts (Last Week)',
+            ''
+        ];
+
+        if (!loadedTranscripts.length) {
+            lines.push('_No saved transcripts found yet._', '');
+        } else {
+            loadedTranscripts.forEach((tr, idx) => {
+                const title = (tr.title || tr.source || `Transcript ${idx + 1}`).replace(/\s+/g, ' ').trim();
+                lines.push(`### Transcript ${idx + 1}: ${title.slice(0, 90)}`, '');
+                const terms = [];
+                const phrases = new Set();
+                const questions = [];
+                const excerpts = [];
+                for (const part of tr.parts || []) {
+                    const lesson = part.lesson || {};
+                    for (const p of lesson.passages || []) {
+                        if (p.simple || p.chunked) excerpts.push({ simple: p.simple, chunked: p.chunked });
+                        for (const t of p.terms || []) terms.push(t);
+                    }
+                    for (const ph of lesson.phrases || []) phrases.add(ph);
+                    if (lesson.question) questions.push(lesson.question);
+                }
+                if (terms.length) {
+                    lines.push('| Quote | Kind | Meaning (VI) | Everyday Replacement | Chunked Example |');
+                    lines.push('|---|---|---|---|---|');
+                    for (const t of terms) {
+                        const esc = s => String(s || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                        lines.push(`| **${esc(t.quote)}** | ${esc(t.kind)} | ${esc(t.meaning)} | ${esc(t.replacement)} | ${esc(t.example)} |`);
+                    }
+                    lines.push('');
+                }
+                if (phrases.size) {
+                    lines.push(`- **Reusable Phrases**: ${[...phrases].map(p => `\`${p}\``).join(' · ')}`);
+                }
+                if (questions.length) {
+                    lines.push(`- **Comprehension / Speaking Questions**: ${questions.join(' / ')}`);
+                }
+                if (excerpts.length) {
+                    lines.push('- **Dialogue / Passage Excerpts (Simple B1 ↔ Chunked)**:');
+                    excerpts.slice(0, 4).forEach((ex, i) => {
+                        lines.push(`  ${i + 1}. *Simple*: ${ex.simple || ''}`);
+                        lines.push(`     *Chunked*: ${ex.chunked || ''}`);
+                    });
+                }
+                lines.push('');
+            });
+        }
+
+        lines.push('---', '', '## 2. Saved & Forgotten FSRS Study Cards', '');
+        if (!pickedCards.length) {
+            lines.push('_No saved study cards found._', '');
+        } else {
+            lines.push('| Term | Level / Tag | Meaning (VI) | Plain English | Alternatives | Rewrite / Prompt |');
+            lines.push('|---|---|---|---|---|---|');
+            for (const { card: c, isHard, isRecent } of pickedCards) {
+                const esc = s => String(s || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+                const tag = [c.level || c.type, isHard ? '⚠️ Hard' : '', isRecent ? '🆕 New' : ''].filter(Boolean).join(' ');
+                lines.push(`| **${esc(c.term)}** | ${esc(tag)} | ${esc(c.meaning)} | ${esc(c.plain)} | ${esc(c.alternatives)} | ${esc(c.rewrite || c.prompt)} |`);
+            }
+            lines.push('');
+            const mistakes = pickedCards.filter(x => x.card.mistake).slice(0, 8);
+            if (mistakes.length) {
+                lines.push('### Common Mistake Traps from Cards (For Block 1 Warm-up)');
+                for (const { card: c } of mistakes) {
+                    lines.push(`- **${c.term}**: ❌ *${c.mistake}* → ✅ *${c.sentence || c.example}*`);
+                }
+                lines.push('');
+            }
+        }
+
+        lines.push('---', '', '## 3. Recent Block 5 Error Logs', '');
+        if (!recentErrors.length) {
+            lines.push('_No Block 5 error logs saved yet._', '');
+        } else {
+            for (const [key, val] of recentErrors) {
+                lines.push(`### ${key}`, '', val.trim(), '');
+            }
+        }
+
+        const markdown = lines.join('\n');
+        const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `weekly-source-week-${week + 1}.md`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        try { await navigator.clipboard.writeText(markdown); } catch { /* ignore clipboard failure */ }
+        toast(`Đã tải weekly-source-week-${week + 1}.md (${loadedTranscripts.length} hội thoại, ${pickedCards.length} thẻ) & copy clipboard!`);
+    } catch (err) {
+        toast(`Không thể xuất dữ liệu tuần: ${err.message}`);
+    }
+}
+
+// Enhance Block 2 into sub-tabs: Target Bank, 3-Second Flashcard Deck, Chat-Bubble Tier 2, AI Roleplay
+function enhanceActiveReflexBlock(block) {
+    const h3s = [...block.querySelectorAll(':scope > h3')];
+    if (h3s.length < 2) return;
+
+    const groups = h3s.map((h3, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'reflex-pane';
+        const nodes = [];
+        let cur = h3.nextSibling;
+        while (cur && cur !== h3s[idx + 1]) {
+            const next = cur.nextSibling;
+            if (cur.nodeType === 1 && cur.tagName === 'HR') { cur.remove(); }
+            else nodes.push(cur);
+            cur = next;
+        }
+        const rawTitle = h3.textContent.replace(/#\s*$/, '').trim();
+        let tabLabel = rawTitle;
+        let kind = 'other';
+        if (/target bank/i.test(rawTitle)) { tabLabel = 'Target Bank'; kind = 'targets'; }
+        else if (/tier 1|quick-fire/i.test(rawTitle)) { tabLabel = '⚡ Phản xạ 3s'; kind = 'tier1'; }
+        else if (/tier 2|keyword-cue|dialogue/i.test(rawTitle)) { tabLabel = '💬 Hội thoại'; kind = 'tier2'; }
+        else if (/tier 3|roleplay/i.test(rawTitle)) { tabLabel = '🎙️ Roleplay AI'; kind = 'tier3'; }
+        wrap.append(h3, ...nodes);
+        return { label: tabLabel, kind, pane: wrap };
+    });
+
+    // Enhance Target Bank with cards + TTS buttons
+    const targetGroup = groups.find(g => g.kind === 'targets');
+    if (targetGroup) {
+        const ol = targetGroup.pane.querySelector(':scope > ol');
+        if (ol) {
+            ol.classList.add('target-card-list');
+            for (const li of ol.querySelectorAll(':scope > li')) {
+                const speakText = li.querySelector('code, strong')?.textContent || li.firstChild?.textContent || '';
+                if (!speakText.trim()) continue;
+                const tts = document.createElement('button');
+                tts.type = 'button';
+                tts.className = 'practice-tts-btn';
+                tts.textContent = '🔊 Nghe';
+                tts.title = 'Nghe phát âm mẫu';
+                tts.onclick = () => speakPracticeText(speakText);
+                li.prepend(tts);
+            }
+        }
+    }
+
+    // Enhance Tier 1 into 1-card-at-a-time 3-Second Flashcard Deck
+    const tier1Group = groups.find(g => g.kind === 'tier1');
+    if (tier1Group) {
+        const ol = tier1Group.pane.querySelector(':scope > ol');
+        const details = tier1Group.pane.querySelector(':scope > details');
+        const promptItems = ol ? [...ol.querySelectorAll(':scope > li')] : [];
+        const answerItems = details ? [...details.querySelectorAll('ol > li')] : [];
+        if (promptItems.length && answerItems.length === promptItems.length) {
+            const deck = document.createElement('div');
+            deck.className = 'flash-deck';
+            let idx = 0;
+            let revealed = false;
+            let countdown = null;
+            const scores = new Map();
+
+            const stopCountdown = () => {
+                if (countdown) { clearInterval(countdown); countdown = null; }
+            };
+
+            const renderCard = () => {
+                stopCountdown();
+                const fastCount = [...scores.values()].filter(v => v === 'fast').length;
+                const slowCount = [...scores.values()].filter(v => v === 'slow').length;
+                const promptHtml = promptItems[idx].innerHTML;
+                const answerHtml = answerItems[idx].innerHTML;
+                const answerPlain = answerItems[idx].textContent;
+                const curRating = scores.get(idx);
+
+                deck.innerHTML = `
+                    <div class="flash-top">
+                        <span class="flash-counter">Câu <strong>${idx + 1}/${promptItems.length}</strong></span>
+                        <span class="flash-score">⚡ Nhanh: <strong>${fastCount}</strong> · 🐢 Chậm: <strong>${slowCount}</strong></span>
+                    </div>
+                    <div class="flash-card">
+                        <div class="flash-kicker">Bật phản xạ tiếng Anh trong 3 giây</div>
+                        <div class="flash-prompt">${promptHtml}</div>
+                        <div class="flash-timer-bar"><div class="flash-timer-fill"></div></div>
+                        <div class="flash-actions">
+                            <button type="button" class="flash-cd-btn">⏱ Đếm 3s</button>
+                            <button type="button" class="flash-reveal-btn primary-btn">${revealed ? '🙈 Ẩn đáp án' : '👁 Xem đáp án'}</button>
+                        </div>
+                        <div class="flash-answer" ${revealed ? '' : 'hidden'}>
+                            <div class="flash-answer-head">
+                                <span>Đáp án gợi ý</span>
+                                <button type="button" class="practice-tts-btn flash-tts">🔊 Nghe</button>
+                            </div>
+                            <div class="flash-answer-body">${answerHtml}</div>
+                            <div class="flash-rate-row">
+                                <button type="button" class="flash-rate-btn ${curRating === 'fast' ? 'active' : ''}" data-rate="fast">⚡ Phản xạ nhanh (&lt;3s)</button>
+                                <button type="button" class="flash-rate-btn slow ${curRating === 'slow' ? 'active' : ''}" data-rate="slow">🐢 Còn ngập ngừng</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flash-nav">
+                        <button type="button" class="flash-prev" ${idx === 0 ? 'disabled' : ''}>← Câu trước</button>
+                        <button type="button" class="flash-next" ${idx === promptItems.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
+                    </div>
+                `;
+
+                const fill = deck.querySelector('.flash-timer-fill');
+                const cdBtn = deck.querySelector('.flash-cd-btn');
+                cdBtn.onclick = () => {
+                    stopCountdown();
+                    let left = 3;
+                    cdBtn.textContent = `⏱ ${left}s...`;
+                    fill.style.transition = 'none';
+                    fill.style.width = '100%';
+                    requestAnimationFrame(() => {
+                        fill.style.transition = 'width 3s linear';
+                        fill.style.width = '0%';
+                    });
+                    countdown = setInterval(() => {
+                        left -= 1;
+                        if (left <= 0) {
+                            stopCountdown();
+                            cdBtn.textContent = '⏱ Hết 3s!';
+                            revealed = true;
+                            deck.querySelector('.flash-answer').hidden = false;
+                            deck.querySelector('.flash-reveal-btn').textContent = '🙈 Ẩn đáp án';
+                        } else {
+                            cdBtn.textContent = `⏱ ${left}s...`;
+                        }
+                    }, 1000);
+                };
+                deck.querySelector('.flash-reveal-btn').onclick = () => {
+                    stopCountdown();
+                    revealed = !revealed;
+                    renderCard();
+                };
+                deck.querySelector('.flash-tts').onclick = () => {
+                    const spoken = answerPlain.match(/Spoken:\s*["“]?([^"\n]+)/i)?.[1] || answerPlain;
+                    speakPracticeText(spoken);
+                };
+                deck.querySelectorAll('.flash-rate-btn').forEach(b => {
+                    b.onclick = () => {
+                        scores.set(idx, b.dataset.rate);
+                        if (idx < promptItems.length - 1) { idx += 1; revealed = false; }
+                        renderCard();
+                    };
+                });
+                deck.querySelector('.flash-prev').onclick = () => { if (idx > 0) { idx -= 1; revealed = false; renderCard(); } };
+                deck.querySelector('.flash-next').onclick = () => { if (idx < promptItems.length - 1) { idx += 1; revealed = false; renderCard(); } };
+            };
+
+            renderCard();
+            ol.replaceWith(deck);
+            details.hidden = true;
+        }
+    }
+
+    // Enhance Tier 2 into Chat Bubbles with per-turn answer reveal
+    const tier2Group = groups.find(g => g.kind === 'tier2');
+    if (tier2Group) {
+        const ul = tier2Group.pane.querySelector(':scope > ul');
+        const details = tier2Group.pane.querySelector(':scope > details');
+        const turns = ul ? [...ul.querySelectorAll(':scope > li')] : [];
+        const modelAnswers = details ? [...details.querySelectorAll('li')] : [];
+        if (turns.length >= 2) {
+            const chatWrap = document.createElement('div');
+            chatWrap.className = 'tier2-chat';
+            let youIndex = 0;
+            for (const li of turns) {
+                const strong = li.querySelector('strong');
+                const speaker = strong ? strong.textContent.replace(/:$/, '').trim() : '';
+                const isYou = /^you\b/i.test(speaker);
+                const bubble = document.createElement('div');
+                bubble.className = `chat-turn ${isYou ? 'is-you' : 'is-partner'}`;
+                const bodyClone = li.cloneNode(true);
+                bodyClone.querySelector('strong')?.remove();
+                const contentHtml = bodyClone.innerHTML.replace(/^\s*:\s*/, '').trim();
+
+                if (isYou) {
+                    const ans = modelAnswers[youIndex++];
+                    bubble.innerHTML = `
+                        <div class="chat-speaker">🗣️ Bạn (Nói theo từ khóa)</div>
+                        <div class="chat-cues">${contentHtml}</div>
+                        ${ans ? `
+                            <details class="chat-turn-hint">
+                                <summary>👁 Xem gợi ý lượt này</summary>
+                                <div class="chat-hint-body">${ans.innerHTML}</div>
+                            </details>` : ''}
+                    `;
+                } else {
+                    const partnerText = bodyClone.textContent.replace(/^\s*:\s*/, '').trim();
+                    bubble.innerHTML = `
+                        <div class="chat-speaker-row">
+                            <span class="chat-speaker">${escapeHtml(speaker || 'Đối tác')}</span>
+                            <button type="button" class="practice-tts-btn">🔊</button>
+                        </div>
+                        <div class="chat-msg">${contentHtml}</div>
+                    `;
+                    bubble.querySelector('.practice-tts-btn').onclick = () => speakPracticeText(partnerText);
+                }
+                chatWrap.append(bubble);
+            }
+            ul.replaceWith(chatWrap);
+            if (details && modelAnswers.length) details.hidden = true;
+        }
+    }
+
+    const tabs = document.createElement('div');
+    tabs.className = 'reflex-subtabs';
+    let activeIdx = 0;
+    const selectTab = i => {
+        activeIdx = i;
+        groups.forEach((g, n) => {
+            g.pane.hidden = n !== i;
+            tabs.children[n].classList.toggle('active', n === i);
+            tabs.children[n].setAttribute('aria-selected', String(n === i));
+        });
+    };
+    groups.forEach((g, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = g.label;
+        btn.onclick = () => selectTab(i);
+        tabs.append(btn);
+    });
+    const h2 = block.querySelector(':scope > h2');
+    if (h2) h2.after(tabs, ...groups.map(g => g.pane));
+    else block.prepend(tabs, ...groups.map(g => g.pane));
+    selectTab(0);
+}
+
+// Enhance Block 3 Two-Way Switching Drills with per-item reveal buttons
+function enhanceSwitchingBlock(block) {
+    const details = block.querySelector(':scope > details');
+    if (!details) return;
+    const promptLists = [...block.querySelectorAll(':scope > ol')];
+    const answerLists = [...details.querySelectorAll('ol')];
+    if (!promptLists.length || promptLists.length !== answerLists.length) return;
+
+    let enhanced = false;
+    promptLists.forEach((pList, listIdx) => {
+        const pItems = [...pList.querySelectorAll(':scope > li')];
+        const aItems = [...answerLists[listIdx].querySelectorAll(':scope > li')];
+        if (!pItems.length || pItems.length !== aItems.length) return;
+        enhanced = true;
+        pList.classList.add('switch-drill-list');
+        pItems.forEach((li, i) => {
+            const ansWrap = document.createElement('details');
+            ansWrap.className = 'switch-reveal';
+            const sum = document.createElement('summary');
+            sum.textContent = '👁 Xem cách đổi câu';
+            const body = document.createElement('div');
+            body.className = 'switch-answer-body';
+            body.innerHTML = aItems[i].innerHTML;
+            const tts = document.createElement('button');
+            tts.type = 'button';
+            tts.className = 'practice-tts-btn';
+            tts.textContent = '🔊 Nghe';
+            tts.onclick = () => speakPracticeText(aItems[i].textContent);
+            body.append(' ', tts);
+            ansWrap.append(sum, body);
+            li.append(ansWrap);
+        });
+    });
+    if (enhanced) details.hidden = true;
+}
+
+// Enhance Block 4 with interactive Must-Use checklist chips + built-in 60-90s voice recorder
+function enhanceSpeakingBlock(block) {
+    // 1. Clickable Must-Use chips from blockquote
+    const mustUseP = [...block.querySelectorAll('blockquote p')].find(p => /must-use/i.test(p.textContent));
+    if (mustUseP) {
+        const codes = [...mustUseP.querySelectorAll('code')];
+        if (codes.length) {
+            const bar = document.createElement('div');
+            bar.className = 'must-use-bar';
+            bar.innerHTML = '<span class="must-use-label">🎯 Tick cụm Must-Use khi nói trúng:</span>';
+            for (const c of codes) {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'must-use-chip';
+                chip.textContent = c.textContent;
+                chip.onclick = () => chip.classList.toggle('used');
+                bar.append(chip);
+            }
+            mustUseP.closest('blockquote').after(bar);
+        }
+    }
+
+    // 2. Built-in 60-90s Voice Recorder (MediaRecorder)
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return null;
+    const recBox = document.createElement('div');
+    recBox.className = 'voice-recorder-box';
+    recBox.innerHTML = `
+        <div class="recorder-row">
+            <div class="recorder-info">
+                <strong>🎙️ Tự ghi âm 60–90s (Linearthinking)</strong>
+                <small>Ghi âm và nghe lại 1 lần để tự bắt lỗi E1–E4 trước khi vào Gemini Live</small>
+            </div>
+            <div class="recorder-controls">
+                <span class="recorder-clock">00:00</span>
+                <button type="button" class="recorder-btn primary-btn">● Bắt đầu ghi</button>
+            </div>
+        </div>
+        <div class="recorder-playback" hidden></div>
+    `;
+
+    const clockEl = recBox.querySelector('.recorder-clock');
+    const recBtn = recBox.querySelector('.recorder-btn');
+    const playWrap = recBox.querySelector('.recorder-playback');
+    let recorder = null;
+    let stream = null;
+    let chunks = [];
+    let tickId = null;
+    let audioUrl = null;
+    let startedAt = 0;
+
+    const cleanupRecorder = () => {
+        if (tickId) { clearInterval(tickId); tickId = null; }
+        if (recorder && recorder.state !== 'inactive') {
+            try { recorder.stop(); } catch { /* ignore */ }
+        }
+        if (stream) {
+            stream.getTracks().forEach(t => t.stop());
+            stream = null;
+        }
+        recBtn.classList.remove('recording');
+        recBtn.textContent = '● Bắt đầu ghi';
+    };
+
+    recBtn.onclick = async () => {
+        if (recorder && recorder.state === 'recording') {
+            cleanupRecorder();
+            return;
+        }
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            chunks = [];
+            recorder = new MediaRecorder(stream);
+            recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+            recorder.onstop = () => {
+                if (!chunks.length) return;
+                if (audioUrl) URL.revokeObjectURL(audioUrl);
+                const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+                audioUrl = URL.createObjectURL(blob);
+                playWrap.hidden = false;
+                playWrap.innerHTML = `<audio controls src="${audioUrl}"></audio>`;
+            };
+            recorder.start();
+            startedAt = Date.now();
+            recBtn.classList.add('recording');
+            recBtn.textContent = '■ Dừng ghi';
+            clockEl.classList.remove('in-zone');
+            clockEl.textContent = '00:00';
+            tickId = setInterval(() => {
+                const sec = Math.floor((Date.now() - startedAt) / 1000);
+                clockEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+                clockEl.classList.toggle('in-zone', sec >= 60 && sec <= 90);
+            }, 250);
+        } catch {
+            playWrap.hidden = false;
+            playWrap.innerHTML = '<small class="dirty">Không truy cập được micro. Hãy cấp quyền micro cho trình duyệt.</small>';
+        }
+    };
+
+    const anchor = block.querySelector('.must-use-bar') || block.querySelector('blockquote') || block.querySelector('h2');
+    if (anchor) anchor.after(recBox);
+    else block.prepend(recBox);
+
+    return () => {
+        cleanupRecorder();
+        if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+    };
+}
+
 function renderPractice({ practice, path, body, title, onStep, chat, voice, showToast }) {
     const { days, week, overview, today } = practice;
     const back = document.getElementById('study-return');
@@ -43,7 +577,11 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     calendar.setAttribute('aria-label', `Lịch luyện tập tuần ${week}`);
     const top = element('div', '', 'session-week');
     const progress = element('span');
-    top.append(element('strong', `Tuần ${week} · Luyện hằng ngày`), progress);
+    const exportBtn = element('button', '📦 Xuất dữ liệu tuần', 'weekly-export-btn');
+    exportBtn.type = 'button';
+    exportBtn.title = 'Xuất transcript & thẻ FSRS tuần vừa học ra file weekly-source.md';
+    exportBtn.onclick = () => exportWeeklySource(week, showToast);
+    top.append(element('strong', `Tuần ${week} · Luyện hằng ngày`), progress, exportBtn);
     if (overview && path !== overview) top.append(docLink(overview, 'Tổng quan'));
     const links = element('div', '', 'session-days');
     const weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
@@ -83,7 +621,7 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     article.querySelector('#doc-main-title').textContent = title.replace(/^.*?Day \d+:\s*/, '').replace(/\s*\([^()]+\)$/, '');
     article.querySelector('.badge-tag').textContent = `${weekdays[day.number - 1]} · Day ${day.number}`;
     article.querySelector('.badge-time').textContent = `${minutes.reduce((a, b) => a + b)} phút`;
-    article.querySelector('.badge-words').textContent = `Tuần ${week} · E1 & E2`;
+    article.querySelector('.badge-words').textContent = `Tuần ${week} · Daily Practice 2.0`;
 
     const intro = element('details', '', 'session-intro');
     intro.append(element('summary', 'Mục tiêu và cụm từ của buổi học'));
@@ -96,6 +634,20 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         }
         return section;
     });
+
+    // Apply Daily Practice 2.0 block enhancements
+    if (blocks[0]) {
+        for (const li of blocks[0].querySelectorAll('ol > li')) {
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.className = 'warmup-check';
+            li.prepend(cb, ' ');
+        }
+    }
+    if (blocks[1]) enhanceActiveReflexBlock(blocks[1]);
+    if (blocks[2]) enhanceSwitchingBlock(blocks[2]);
+    const stopRecorder = blocks[3] ? enhanceSpeakingBlock(blocks[3]) : null;
+
     const review = element('div', '', 'practice-actions session-review');
     const reviewLink = element('a', 'Ôn thẻ đến hạn · FSRS');
     reviewLink.href = '#vocab';
@@ -146,6 +698,7 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     }
     function pause() {
         clearInterval(interval);
+        stopRecorder?.();
         if (!state.until) return;
         tick();
         state.until = null;
@@ -173,18 +726,46 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         recall.append(element('strong', `Lỗi cần ôn từ Day ${previous.number}`), element('p', notes));
         headings[0].after(recall);
     }
+
+    // Structured quick-add error row in Block 5 synced to notes textarea
+    const quickForm = element('div', '', 'error-quick-form');
+    quickForm.innerHTML = `
+        <input type="text" class="eq-wrong" placeholder="Câu đã nói (❌)...">
+        <input type="text" class="eq-fix" placeholder="Cách sửa chuẩn (✅)...">
+        <select class="eq-tag" aria-label="Nhóm lỗi">
+            <option value="E1">E1 · Verb</option>
+            <option value="E2">E2 · Plural/Article</option>
+            <option value="E3">E3 · Tense</option>
+            <option value="E4">E4 · Prep/Format</option>
+            <option value="that">that rule</option>
+        </select>
+        <button type="button" class="eq-add primary-btn">+ Thêm</button>
+    `;
     const log = element('label', 'Ghi lại 2–3 lỗi để ôn ở buổi sau', 'session-log');
     const input = element('textarea');
     input.rows = 4;
     input.maxLength = 32000;
     input.placeholder = 'Câu đã nói → Cách sửa → E1 / E2';
     input.value = state.notes || '';
-    input.oninput = () => {
+    const persistNotes = () => {
         state.notes = input.value;
         learningStore.set(`notes:${path}`, input.value || null);
     };
+    input.oninput = persistNotes;
+    quickForm.querySelector('.eq-add').onclick = () => {
+        const w = quickForm.querySelector('.eq-wrong');
+        const f = quickForm.querySelector('.eq-fix');
+        const t = quickForm.querySelector('.eq-tag');
+        if (!w.value.trim() && !f.value.trim()) return;
+        const line = `❌ ${w.value.trim()} → ✅ ${f.value.trim()} [${t.value}]`;
+        input.value = input.value.trim() ? `${input.value.trim()}\n${line}` : line;
+        w.value = '';
+        f.value = '';
+        persistNotes();
+        showToast('Đã lưu lỗi cho buổi học ngày mai.');
+    };
     log.append(input, element('small', 'Tự lưu theo tài khoản. '), docLink(errorLogPath, 'Mở sổ lỗi cá nhân'));
-    blocks.at(-1).append(log);
+    blocks.at(-1).append(quickForm, log);
 
     const finish = element('button', '', 'banner-action-btn');
     const footer = element('div', '', 'practice-actions session-footer');
