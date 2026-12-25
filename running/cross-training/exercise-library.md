@@ -1,6 +1,6 @@
 # 🏋️ Thư Viện Hướng Dẫn Bài Tập Bổ Trợ (Cross-Training)
 
-Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ chính + 10 bài thay thế không dụng cụ** phục vụ **Chạy bộ (Running)** & **Bơi lội (Swimming)** với **Bodyweight**, **Mini-band** và **Dây ngũ sắc**.
+Tài liệu tổng hợp kỹ thuật chuẩn cho **15 bài tập bổ trợ chính + 10 bài thay thế không dụng cụ** phục vụ **Chạy bộ (Running)** & **Bơi lội (Swimming)** với **Bodyweight**, **Mini-band** và **Dây ngũ sắc**.
 
 > **Nguyên tắc chung**: Luôn siết nhẹ bụng (**core**) giữ cột sống trung lập, thực hiện chậm rãi có kiểm soát, không dùng đà giật dây.
 
@@ -44,6 +44,8 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 | **Hông, Mông & Gập Hông (Chạy)** | [Mini-Band Clamshell](#7-mini-band-clamshell) | Mini-band | Cơ mông nhỡ, chống sụp hông 1 chân |
 | | [Single-Leg Glute Bridge](#8-single-leg-glute-bridge) | Bodyweight | Cơ mông lớn, gân kheo & khóa hông 1 trụ |
 | | [Supine Psoas March](#9-supine-psoas-march) | Mini-band | Cơ gập hông sâu (Psoas), giữ guồng chân |
+| | [Lateral Band Walk (Bước Ngang)](#24-lateral-band-walk) | Mini-band (Hồng / Đỏ) | Kích hoạt mông nhỡ & làm nóng khớp hông |
+| | [Calf Raise (Kiễng Gót Chậm)](#25-calf-raise) | Bodyweight | Bắp chân (Calves/Soleus) & gân Achilles |
 | **Core & Chống Xoay** | [Banded Pallof Press](#10-banded-pallof-press) | Dây ngũ sắc (neo ngang ngực) | Khóa trục thân, chống xoay khi chạy & bơi |
 | | [Banded Side Bend](#11-banded-side-bend) | Dây ngũ sắc (giẫm 1 đầu) | Cơ chéo bụng & vuông thắt lưng |
 | | [Shoulder Tap Plank](#12-shoulder-tap-plank) | Bodyweight | Giữ hông bất động, ổn định toàn thân |
@@ -239,6 +241,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 14. Wall Angels
+![Wall Angels](./Wall%20Angels.gif)
 
 - **Dụng cụ**: Bodyweight + Tường.
 - **Thay thế cho**: [Mini-Band Pull-Apart](#1-mini-band-pull-apart)
@@ -252,6 +255,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 15. Prone W-Raise
+![Prone W-Raise](./Prone%20W-Raise.gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Banded Face Pull](#3-banded-face-pull)
@@ -265,6 +269,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 16. Prone Lat Sweep (Swimmer)
+![Prone Lat Sweep (Swimmer)](./Prone%20Lat%20Sweep%20(Swimmer).gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Banded Straight-Arm Pulldown](#4-banded-straight-arm-pulldown)
@@ -278,6 +283,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 17. Prone Cobra Row
+![Prone Cobra Row](./Prone%20Cobra%20Row.gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Banded Standing Row](#5-banded-standing-row)
@@ -291,6 +297,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 18. Reverse Snow Angels
+![Reverse Snow Angels](./Reverse%20Snow%20Angels.gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Banded Bent-Over Row](#6-banded-bent-over-row)
@@ -304,6 +311,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 19. Side-Lying Hip Abduction
+![Side-Lying Hip Abduction](./Side-Lying%20Hip%20Abduction.gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Mini-Band Clamshell](#7-mini-band-clamshell)
@@ -317,6 +325,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 20. Dead Bug (Hạ Chậm 3 Giây)
+![Dead Bug (Hạ Chậm 3 Giây)](./Dead%20Bug%20(H%E1%BA%A1%20Ch%E1%BA%ADm%203%20Gi%C3%A2y).gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Supine Psoas March](#9-supine-psoas-march)
@@ -330,6 +339,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 21. Bird-Dog (Giữ Tĩnh 3 Giây)
+![Bird-Dog (Giữ Tĩnh 3 Giây)](./Bird-Dog%20(Gi%E1%BB%AF%20T%C4%A9nh%203%20Gi%C3%A2y).gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Banded Pallof Press](#10-banded-pallof-press)
@@ -343,6 +353,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 22. Side Plank
+![Side Plank](./Side%20Plank.gif)
 
 - **Dụng cụ**: Bodyweight (trên sàn/thảm).
 - **Thay thế cho**: [Banded Side Bend](#11-banded-side-bend)
@@ -356,6 +367,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
 ---
 
 ## 23. Standing Hip Hike
+![Standing Hip Hike](./Standing%20Hip%20Hike.gif)
 
 - **Dụng cụ**: Bodyweight (không cần dụng cụ; có thể đứng sát mép bậc thang thấp nếu muốn tăng biên độ).
 - **Thay thế cho**: Khởi động Bước ngang *(Lateral Walk)*
@@ -365,3 +377,31 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **13 bài tập bổ trợ ch�
   2. Từ từ thả thấp nhẹ bên hông của chân đang nhấc xuống khoảng 2–3 cm.
   3. Dùng cơ mông ngoài của **chân trụ** kéo nâng bên hông đang nhấc lên cao hơn mức ngang bằng, giữ **1–2 giây** rồi lặp lại. Tập đủ số lần rồi đổi chân.
 - **Lỗi cần tránh**: Nghiêng thân trên sang một bên để kéo hông lên thay vì dùng cơ mông chân trụ; gập gối chân trụ quá nhiều.
+
+---
+
+## 24. Lateral Band Walk
+![Lateral Band Walk](./Lateral%20Band%20Walk.gif)
+
+- **Dụng cụ**: Mini-band Aolikes mức nhẹ–vừa (🩷 **Hồng 3 kg** đặt ở cổ chân hoặc ❤️ **Đỏ 5 kg** đặt ngay trên gối).
+- **Nhóm cơ & Mục tiêu**: Cơ mông nhỡ (**glute medius**) & khớp hông — làm nóng và kích hoạt cơ giữ ổn định khung chậu trước khi chạy hoặc tập sức mạnh.
+- **Cách thực hiện**:
+  1. Luồn dây mini-band qua hai chân (ngay trên gối hoặc cổ chân), đứng rộng bằng hông, **hơi chùng gối và đẩy nhẹ hông ra sau** (tư thế nửa squat nhẹ), hai mũi chân luôn hướng thẳng về phía trước.
+  2. Giữ thân trên thẳng và dây luôn có độ căng nhẹ, bước ngang chân phải sang bên khoảng 20–30 cm, sau đó thu chân trái theo chậm rãi (không kéo sát hai chân làm chùng dây).
+  3. Đi đủ 10–12 bước sang phải rồi đổi chiều bước 10–12 bước ngược lại sang trái.
+- **Lỗi cần tránh**: Để đầu gối đổ chụm vào trong; xoay mũi chân chữ V ra ngoài; lắc lư thân trên theo từng bước.
+- **🔄 Thay thế không dụng cụ**: Xem [Standing Hip Hike](#23-standing-hip-hike).
+
+---
+
+## 25. Calf Raise
+![Calf Raise](./Calf%20Raise.gif)
+
+- **Dụng cụ**: Bodyweight (trên sàn phẳng hoặc đứng mũi chân lên mép bậc thang thấp để tăng biên độ).
+- **Nhóm cơ & Mục tiêu**: Bắp chân nông (**gastrocnemius** — khi thẳng gối), bắp chân sâu (**soleus** — khi hơi chùng gối) & gân **Achilles** — tăng sức chịu tải khi tăng pace và phòng ngừa đau ống đồng.
+- **Cách thực hiện**:
+  1. Đứng thẳng hai chân rộng bằng hông, có thể đặt nhẹ đầu ngón tay lên tường hoặc lưng ghế để giữ thăng bằng.
+  2. Đẩy mạnh mũi bàn chân để **kiễng gót lên cao hết mức có thể** trong 1 giây, dồn lực đều qua ngón cái và ngón trỏ chân (không lật cổ chân ra mép ngoài).
+  3. **Giữ tĩnh 2 giây** ở điểm cao nhất, sau đó **hạ gót xuống chậm rãi trong 3 giây** có kiểm soát.
+  4. Thực hiện **1 hiệp thẳng gối** (vào bắp chân trên) và **1 hiệp hơi chùng gối ~20°** (vào cơ soleus sâu rất quan trọng cho chạy đường dài).
+- **Lỗi cần tránh**: Nhún bật quá nhanh theo đà; lật cổ chân ra má ngoài khi kiễng lên; thả rơi gót chân tự do.

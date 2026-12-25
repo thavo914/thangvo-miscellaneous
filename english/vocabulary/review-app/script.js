@@ -1226,6 +1226,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                         const url = URL.parse(img.getAttribute('src'), base);
                         if (url?.origin === location.origin) img.src = url.href;
                     }
+                    enhanceExerciseGifs(docRenderedBody);
+                    const stopRunningTimer = typeof renderRunningWeek === 'function'
+                        ? renderRunningWeek({ path: docPath, body: docRenderedBody, onToggle: renderTOC })
+                        : null;
+                    if (stopRunningTimer) {
+                        const prevPause = pausePractice;
+                        pausePractice = () => { prevPause?.(); stopRunningTimer(); };
+                    }
                     if (practice.days.length) {
                         pausePractice = renderPractice({
                             practice, path: docPath, body: docRenderedBody, title,

@@ -1,0 +1,504 @@
+// Interactive workout view for running/maf-plan/week-*.md documents.
+// Parses the rendered Markdown DOM so weekly .md files stay the single source of truth.
+
+const RUNNING_DAYS = [
+    { key: 'mon', short: 'T2', full: 'Thứ Hai', re: /thứ\s*hai|\bt2\b/i },
+    { key: 'tue', short: 'T3', full: 'Thứ Ba', re: /thứ\s*ba|\bt3\b/i },
+    { key: 'wed', short: 'T4', full: 'Thứ Tư', re: /thứ\s*tư|\bt4\b/i },
+    { key: 'thu', short: 'T5', full: 'Thứ Năm', re: /thứ\s*năm|\bt5\b/i },
+    { key: 'fri', short: 'T6', full: 'Thứ Sáu', re: /thứ\s*sáu|\bt6\b/i },
+    { key: 'sat', short: 'T7', full: 'Thứ Bảy', re: /thứ\s*bảy|\bt7\b/i },
+    { key: 'sun', short: 'CN', full: 'Chủ Nhật', re: /chủ\s*nhật|\bcn\b/i }
+];
+
+// 1-to-1 bodyweight swaps for banded exercises (matching strength-guide.md)
+const BODYWEIGHT_SWAPS = {
+    1: { num: 14, name: 'Wall Angels', equipment: 'Bodyweight + Tường', reps: '1 hiệp × 10–12 lần (ép sát tường)', gif: 'Wall Angels.gif' },
+    3: { num: 15, name: 'Prone W-Raise', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 12–15 lần (giữ đỉnh 2s)', gif: 'Prone W-Raise.gif' },
+    4: { num: 16, name: 'Prone Lat Sweep (Swimmer)', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 10–12 lần (quét chậm 3s + giữ 2s)', gif: 'Prone Lat Sweep (Swimmer).gif' },
+    5: { num: 17, name: 'Prone Cobra Row', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 12–15 lần (giữ đỉnh 2–3s)', gif: 'Prone Cobra Row.gif' },
+    6: { num: 18, name: 'Reverse Snow Angels', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 10–12 lần (chậm 4s/lần)', gif: 'Reverse Snow Angels.gif' },
+    7: { num: 19, name: 'Side-Lying Hip Abduction', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 15 lần/bên (giữ đỉnh 2s)', gif: 'Side-Lying Hip Abduction.gif' },
+    9: { num: 20, name: 'Dead Bug (Hạ Chậm 3 Giây)', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 10 lần/bên (hạ chậm 3s)', gif: 'Dead Bug (Hạ Chậm 3 Giây).gif' },
+    10: { num: 21, name: 'Bird-Dog (Giữ Tĩnh 3 Giây)', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 10 lần/bên (giữ cứng 3–5s)', gif: 'Bird-Dog (Giữ Tĩnh 3 Giây).gif' },
+    11: { num: 22, name: 'Side Plank', equipment: 'Bodyweight (Thảm)', reps: '3 hiệp × 25–40 giây/bên', gif: 'Side Plank.gif' },
+    warmup_walk: { num: 23, name: 'Standing Hip Hike', equipment: 'Bodyweight', reps: '1 hiệp × 10 lần/bên (giữ đỉnh 1–2s)', gif: 'Standing Hip Hike.gif' }
+};
+
+let exerciseGuidesPromise = null;
+
+function loadExerciseGuides() {
+    if (!exerciseGuidesPromise) {
+        exerciseGuidesPromise = fetch('/api/document?path=running%2Fcross-training%2Fexercise-library.md')
+            .then(r => r.json())
+            .then(doc => {
+                const guides = {};
+                if (!doc?.success || !doc.html) return guides;
+                const tpl = document.createElement('div');
+                tpl.innerHTML = doc.html;
+                const nodes = [...tpl.children];
+                for (let i = 0; i < nodes.length; i++) {
+                    if (nodes[i].tagName !== 'H2') continue;
+                    const numMatch = nodes[i].textContent.trim().match(/^(\d+)\./);
+                    if (!numMatch) continue;
+                    const num = parseInt(numMatch[1], 10);
+                    const frag = document.createElement('div');
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        if (['H2', 'HR'].includes(nodes[j].tagName)) break;
+                        const clone = nodes[j].cloneNode(true);
+                        clone.querySelectorAll('img').forEach(img => {
+                            const p = img.closest('p');
+                            if (p && p.textContent.trim() === '') p.remove();
+                            else img.remove();
+                        });
+                        // Keep instructions concise: omit redundant "Dụng cụ" and "Thay thế" bullets
+                        clone.querySelectorAll(':scope > li').forEach(li => {
+                            if (/^(dụng cụ|thay thế cho|🔄 thay thế)/i.test(li.textContent.trim())) li.remove();
+                        });
+                        if (clone.textContent.trim()) frag.append(clone);
+                    }
+                    if (frag.innerHTML.trim()) guides[num] = frag.innerHTML;
+                }
+                return guides;
+            })
+            .catch(() => ({}));
+    }
+    return exerciseGuidesPromise;
+}
+
+function matchDayKeys(text) {
+    return RUNNING_DAYS.filter(d => d.re.test(text)).map(d => d.key);
+}
+
+function gifUrl(file) {
+    return file ? `/running/cross-training/${encodeURIComponent(file)}` : null;
+}
+
+function findExerciseInfo(cell) {
+    const map = typeof exerciseGifFiles === 'object' ? exerciseGifFiles : {};
+    const link = cell.querySelector('a[href]');
+    if (link) {
+        const href = link.getAttribute('href') || '';
+        const match = href.match(/exercise-library\.md#([^&#]+)/i) ||
+            href.match(/^#doc=running%2Fcross-training%2Fexercise-library\.md#([^&#]+)/i);
+        if (match) {
+            const anchor = decodeURIComponent(match[1]).toLowerCase();
+            const numMatch = anchor.match(/^(\d+)-/);
+            const num = numMatch ? parseInt(numMatch[1], 10) : null;
+            const file = map[anchor] || (num ? Object.entries(map).find(([k]) => k.startsWith(`${num}-`))?.[1] : null);
+            return { num, gif: gifUrl(file) };
+        }
+    }
+    const text = cell.textContent.toLowerCase();
+    for (const [anchor, file] of Object.entries(map)) {
+        const stem = file.replace(/\.gif$/i, '').toLowerCase();
+        if (text.includes(stem)) {
+            const numMatch = anchor.match(/^(\d+)-/);
+            return { num: numMatch ? parseInt(numMatch[1], 10) : null, gif: gifUrl(file) };
+        }
+    }
+    if (/bước ngang|lateral.*walk/i.test(text)) return { num: 24, gif: gifUrl('Lateral Band Walk.gif') };
+    if (/calf raise/i.test(text)) return { num: 25, gif: gifUrl('Calf Raise.gif') };
+    return { num: null, gif: null };
+}
+
+function playRestDoneBeep() {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+    } catch { /* ignore autoplay restrictions */ }
+}
+
+function loadRunningProgress(docPath) {
+    try {
+        const raw = localStorage.getItem(`running-workout:${docPath}`);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && typeof parsed === 'object' ? { runs: {}, sets: {}, bodyweight: false, ...parsed } : { runs: {}, sets: {}, bodyweight: false };
+    } catch {
+        return { runs: {}, sets: {}, bodyweight: false };
+    }
+}
+
+function saveRunningProgress(docPath, state) {
+    try {
+        localStorage.setItem(`running-workout:${docPath}`, JSON.stringify(state));
+    } catch { /* ignore quota errors */ }
+}
+
+function parseRunningWeek(body) {
+    const tables = [...body.querySelectorAll('.table-container > table')];
+    const overviewTable = tables.find(t => {
+        const rows = t.querySelectorAll('tbody tr');
+        return rows.length === 7 && rows[0].cells.length >= 6;
+    });
+    if (!overviewTable) return null;
+
+    const days = [...overviewTable.querySelectorAll('tbody tr')].map((row, idx) => {
+        const c = row.cells;
+        const dayText = c[0].textContent.trim();
+        const matched = matchDayKeys(dayText)[0] || RUNNING_DAYS[idx]?.key || `d${idx}`;
+        const meta = RUNNING_DAYS.find(d => d.key === matched) || RUNNING_DAYS[idx];
+        const dateMatch = dayText.match(/(\d{1,2}\/\d{1,2})/);
+        const sessionText = c[1].textContent.trim();
+        const distanceText = c[2].textContent.trim();
+        const isRest = /rest|nghỉ/i.test(sessionText) || distanceText === '—' || distanceText === '-';
+        return {
+            key: meta.key,
+            short: meta.short,
+            full: meta.full,
+            date: dateMatch ? dateMatch[1] : '',
+            session: sessionText,
+            distance: distanceText,
+            hrZone: c[3]?.textContent.trim() || '—',
+            pace: c[4]?.textContent.trim() || '—',
+            rpe: c[5]?.textContent.trim() || '—',
+            notes: c[6]?.textContent.trim() || '',
+            isRest,
+            runDetailHtml: '',
+            strength: null
+        };
+    });
+
+    const byKey = new Map(days.map(d => [d.key, d]));
+    const topCallout = body.querySelector('.callout');
+    const noteHtml = topCallout ? topCallout.outerHTML : '';
+
+    let section = '';
+    const children = [...body.children];
+    for (let i = 0; i < children.length; i++) {
+        const el = children[i];
+        if (el.tagName === 'H2') {
+            const t = el.textContent.toLowerCase();
+            if (t.includes('chi tiết từng buổi')) section = 'runs';
+            else if (t.includes('giáo án bổ trợ')) section = 'strength';
+            else section = '';
+            continue;
+        }
+        if (el.tagName !== 'H3') continue;
+
+        const headingClone = el.cloneNode(true);
+        headingClone.querySelectorAll('.header-anchor').forEach(a => a.remove());
+        const title = headingClone.textContent.trim();
+        const matchedKeys = matchDayKeys(title);
+        if (!matchedKeys.length) continue;
+
+        const block = [];
+        for (let j = i + 1; j < children.length; j++) {
+            if (['H2', 'H3', 'HR'].includes(children[j].tagName)) break;
+            block.push(children[j]);
+        }
+
+        if (section === 'runs') {
+            const html = block.map(n => n.outerHTML).join('');
+            for (const key of matchedKeys) {
+                if (byKey.has(key)) byKey.get(key).runDetailHtml = html;
+            }
+        } else if (section === 'strength') {
+            const tableNode = block.find(n => n.classList.contains('table-container'))?.querySelector('table');
+            if (!tableNode) continue;
+            const isOptional = /optional|tùy chọn/i.test(title);
+            const exercises = [...tableNode.querySelectorAll('tbody tr')].map(row => {
+                const cells = row.cells;
+                const stage = cells[0]?.textContent.trim() || '';
+                const nameCell = cells[1];
+                const nameText = nameCell?.textContent.trim() || '';
+                const equipment = cells[2]?.textContent.trim() || '';
+                const reps = cells[3]?.textContent.trim() || '';
+                const rest = cells[4]?.textContent.trim() || '';
+                const muscle = cells[5]?.textContent.trim() || '';
+                const setsMatch = reps.match(/(\d+)\s*hiệp/i);
+                const setsCount = setsMatch ? Math.min(6, Math.max(1, parseInt(setsMatch[1], 10))) : 1;
+                const restMatch = rest.match(/(\d+)\s*(?:giây|s\b)/i);
+                const restSeconds = restMatch ? parseInt(restMatch[1], 10) : 0;
+                const info = nameCell ? findExerciseInfo(nameCell) : { num: null, gif: null };
+                const isLateralWalk = /bước ngang/i.test(nameText);
+                return {
+                    stage, name: nameText, equipment, reps, rest, muscle,
+                    setsCount, restSeconds, num: info.num, gif: info.gif, isLateralWalk
+                };
+            });
+
+            const sessionData = { title, isOptional, exercises };
+            for (const key of matchedKeys) {
+                if (byKey.has(key)) byKey.get(key).strength = sessionData;
+            }
+        }
+    }
+
+    return { days, noteHtml };
+}
+
+function defaultSelectedDay(days) {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const todayStr = `${dd}/${mm}`;
+    const byDate = days.find(d => d.date === todayStr);
+    if (byDate) return byDate.key;
+    const jsDayToKey = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    const todayKey = jsDayToKey[now.getDay()];
+    return days.some(d => d.key === todayKey) ? todayKey : days[0].key;
+}
+
+function resolveExerciseForMode(ex, bodyweight) {
+    if (!bodyweight) return ex;
+    const swap = (ex.num && BODYWEIGHT_SWAPS[ex.num]) || (ex.isLateralWalk && BODYWEIGHT_SWAPS.warmup_walk);
+    if (!swap) return ex;
+    return {
+        ...ex,
+        num: swap.num,
+        name: swap.name,
+        equipment: swap.equipment,
+        reps: swap.reps,
+        gif: gifUrl(swap.gif),
+        swappedFrom: ex.name
+    };
+}
+
+function renderRunningWeek({ path, body, onToggle }) {
+    if (!/^running\/maf-plan\/week-.*\.md$/i.test(path)) return null;
+    const data = parseRunningWeek(body);
+    if (!data) return null;
+
+    const state = loadRunningProgress(path);
+    let selectedKey = defaultSelectedDay(data.days);
+    let showMarkdown = false;
+    let activeTimer = null;
+    let guidesCache = null;
+
+    const clearActiveTimer = () => {
+        if (!activeTimer) return;
+        clearInterval(activeTimer.interval);
+        activeTimer.btn.classList.remove('running');
+        activeTimer.btn.textContent = `⏱ ${activeTimer.seconds}s`;
+        activeTimer = null;
+    };
+
+    const sourceWrap = document.createElement('div');
+    sourceWrap.className = 'running-markdown-source';
+    while (body.firstChild) sourceWrap.append(body.firstChild);
+    sourceWrap.hidden = true;
+
+    const hub = document.createElement('section');
+    hub.className = 'running-hub';
+
+    const toggleMode = () => {
+        showMarkdown = !showMarkdown;
+        hub.querySelector('.running-interactive').hidden = showMarkdown;
+        sourceWrap.hidden = !showMarkdown;
+        const btn = hub.querySelector('.running-mode-btn');
+        btn.textContent = showMarkdown ? '✨ Chế độ Tập (Thẻ)' : '📄 Xem Markdown gốc';
+        if (onToggle) onToggle();
+    };
+
+    const isStrengthDone = day => {
+        if (!day.strength) return false;
+        const mainEx = day.strength.exercises.filter(ex => !/khởi động|xả cơ/i.test(ex.stage));
+        if (!mainEx.length) return false;
+        return day.strength.exercises.every((ex, exIdx) => {
+            if (/khởi động|xả cơ/i.test(ex.stage)) return true;
+            for (let s = 0; s < ex.setsCount; s++) {
+                if (!state.sets[`${day.key}:${exIdx}:${s}`]) return false;
+            }
+            return true;
+        });
+    };
+
+    const hydrateGuides = async () => {
+        if (!guidesCache) guidesCache = await loadExerciseGuides();
+        hub.querySelectorAll('.workout-guide[data-num]').forEach(el => {
+            const num = parseInt(el.dataset.num, 10);
+            const target = el.querySelector('.workout-guide-body');
+            if (target && guidesCache[num]) target.innerHTML = guidesCache[num];
+            else if (target) el.remove();
+        });
+    };
+
+    const render = () => {
+        clearActiveTimer();
+        const runDays = data.days.filter(d => !d.isRest);
+        const runsDone = runDays.filter(d => state.runs[d.key]).length;
+        const strengthDays = data.days.filter(d => d.strength);
+        const strengthDone = strengthDays.filter(isStrengthDone).length;
+        const day = data.days.find(d => d.key === selectedKey) || data.days[0];
+        const exercises = day.strength ? day.strength.exercises.map(ex => resolveExerciseForMode(ex, state.bodyweight)) : [];
+
+        hub.innerHTML = `
+            <div class="running-toolbar">
+                <div class="running-stats">
+                    <span class="run-stat-pill">🏃 Chạy: <strong>${runsDone}/${runDays.length}</strong></span>
+                    <span class="run-stat-pill">💪 Bổ trợ: <strong>${strengthDone}/${strengthDays.length}</strong></span>
+                </div>
+                <button type="button" class="running-mode-btn">${showMarkdown ? '✨ Chế độ Tập (Thẻ)' : '📄 Xem Markdown gốc'}</button>
+            </div>
+            <div class="running-interactive" ${showMarkdown ? 'hidden' : ''}>
+                ${data.noteHtml ? `<details class="running-note-toggle"><summary>📌 Ghi chú tuần này</summary>${data.noteHtml}</details>` : ''}
+                <div class="running-day-strip" role="tablist">
+                    ${data.days.map(d => {
+                        const done = (!d.isRest && state.runs[d.key]) || (d.isRest && d.strength && isStrengthDone(d));
+                        return `<button type="button" role="tab" class="day-pill ${d.key === day.key ? 'active' : ''} ${done ? 'done' : ''}" data-day="${d.key}" aria-selected="${d.key === day.key}">
+                            <span class="day-short">${escapeHtml(d.short)}</span>
+                            ${d.date ? `<span class="day-date">${escapeHtml(d.date)}</span>` : ''}
+                            <span class="day-tag">${d.isRest ? 'Nghỉ' : escapeHtml(d.distance.replace(/\s*✅/g, ''))}${d.strength ? ' · 💪' : ''}</span>
+                        </button>`;
+                    }).join('')}
+                </div>
+
+                <div class="running-day-card ${day.isRest ? 'is-rest' : ''}">
+                    <div class="run-card-head">
+                        <div>
+                            <div class="run-card-kicker">${escapeHtml(day.full)}${day.date ? ` · ${escapeHtml(day.date)}` : ''}</div>
+                            <h2 class="run-card-title">${escapeHtml(day.session)}</h2>
+                        </div>
+                        ${!day.isRest ? `
+                            <label class="run-done-check">
+                                <input type="checkbox" ${state.runs[day.key] ? 'checked' : ''}>
+                                <span>Đã chạy xong</span>
+                            </label>` : ''}
+                    </div>
+                    ${!day.isRest ? `
+                        <div class="run-metrics">
+                            <div class="run-metric"><span>Cự ly</span><strong>${escapeHtml(day.distance)}</strong></div>
+                            <div class="run-metric"><span>Nhịp tim</span><strong>${escapeHtml(day.hrZone)}</strong></div>
+                            <div class="run-metric"><span>Pace</span><strong>${escapeHtml(day.pace)}</strong></div>
+                            <div class="run-metric"><span>RPE</span><strong>${escapeHtml(day.rpe)}</strong></div>
+                        </div>` : ''}
+                    ${day.notes ? `<p class="run-card-note">${escapeHtml(day.notes)}</p>` : ''}
+                    ${day.runDetailHtml ? `<div class="run-card-details">${day.runDetailHtml}</div>` : ''}
+                </div>
+
+                ${day.strength ? `
+                    <div class="strength-section">
+                        <div class="strength-head">
+                            <div class="strength-head-title">
+                                <span class="strength-badge ${day.strength.isOptional ? 'optional' : 'core'}">
+                                    ${day.strength.isOptional ? '⭐ Optional' : '🔒 Buổi Chính'}
+                                </span>
+                                <h3>${escapeHtml(day.strength.title.replace(/^[^\p{L}\p{N}]+/u, ''))}</h3>
+                            </div>
+                            <button type="button" class="bw-toggle-btn ${state.bodyweight ? 'active' : ''}" aria-pressed="${state.bodyweight}">
+                                🧳 ${state.bodyweight ? 'Đang bật: Không dụng cụ' : 'Chế độ Không dụng cụ'}
+                            </button>
+                        </div>
+                        <div class="workout-grid">
+                            ${exercises.map((ex, exIdx) => `
+                                <article class="workout-card">
+                                    ${ex.gif ? `
+                                        <div class="workout-gif-wrap">
+                                            <img src="${ex.gif}" alt="${escapeHtml(ex.name)}" loading="lazy">
+                                        </div>` : ''}
+                                    <div class="workout-body">
+                                        <div class="workout-top">
+                                            <span class="workout-stage">${escapeHtml(ex.stage)}</span>
+                                            ${ex.equipment && ex.equipment !== '—' ? `<span class="workout-equip">${escapeHtml(ex.equipment)}</span>` : ''}
+                                        </div>
+                                        <h4 class="workout-name">${escapeHtml(ex.name)}</h4>
+                                        ${ex.swappedFrom ? `<div class="workout-swap-note">Thay cho: ${escapeHtml(ex.swappedFrom)}</div>` : ''}
+                                        <p class="workout-reps">${escapeHtml(ex.reps)}</p>
+                                        ${ex.muscle ? `<p class="workout-muscle">${escapeHtml(ex.muscle)}</p>` : ''}
+                                        ${ex.num ? `
+                                            <details class="workout-guide" data-num="${ex.num}">
+                                                <summary>📖 Hướng dẫn tập & lỗi cần tránh</summary>
+                                                <div class="workout-guide-body">Đang tải hướng dẫn...</div>
+                                            </details>` : ''}
+                                        <div class="workout-controls">
+                                            <div class="workout-sets">
+                                                ${Array.from({ length: ex.setsCount }, (_, s) => {
+                                                    const k = `${day.key}:${exIdx}:${s}`;
+                                                    const checked = Boolean(state.sets[k]);
+                                                    return `<button type="button" class="set-pill ${checked ? 'done' : ''}" data-set="${k}">H${s + 1}</button>`;
+                                                }).join('')}
+                                            </div>
+                                            ${ex.restSeconds > 0 ? `<button type="button" class="rest-timer-btn" data-sec="${ex.restSeconds}">⏱ ${ex.restSeconds}s</button>` : ''}
+                                        </div>
+                                    </div>
+                                </article>`).join('')}
+                        </div>
+                    </div>` : `
+                    <div class="strength-empty">
+                        <span>🧘 Hôm nay không có bài tập bổ trợ — tập trung chạy đúng nhịp tim & hồi phục.</span>
+                    </div>`}
+            </div>
+        `;
+
+        hub.querySelector('.running-mode-btn').onclick = toggleMode;
+        hub.querySelectorAll('.day-pill').forEach(btn => {
+            btn.onclick = () => {
+                selectedKey = btn.dataset.day;
+                render();
+            };
+        });
+        const bwBtn = hub.querySelector('.bw-toggle-btn');
+        if (bwBtn) {
+            bwBtn.onclick = () => {
+                state.bodyweight = !state.bodyweight;
+                saveRunningProgress(path, state);
+                render();
+            };
+        }
+        const runCheckbox = hub.querySelector('.run-done-check input');
+        if (runCheckbox) {
+            runCheckbox.onchange = e => {
+                state.runs[day.key] = e.target.checked;
+                saveRunningProgress(path, state);
+                render();
+            };
+        }
+        hub.querySelectorAll('.set-pill').forEach(btn => {
+            btn.onclick = () => {
+                const k = btn.dataset.set;
+                state.sets[k] = !state.sets[k];
+                saveRunningProgress(path, state);
+                btn.classList.toggle('done', state.sets[k]);
+                const doneCount = data.days.filter(d => d.strength).filter(isStrengthDone).length;
+                const stat = hub.querySelectorAll('.run-stat-pill strong')[1];
+                if (stat) stat.textContent = `${doneCount}/${strengthDays.length}`;
+            };
+        });
+        hub.querySelectorAll('.rest-timer-btn').forEach(btn => {
+            btn.onclick = () => {
+                const sec = parseInt(btn.dataset.sec, 10);
+                if (activeTimer && activeTimer.btn === btn) {
+                    clearActiveTimer();
+                    return;
+                }
+                clearActiveTimer();
+                let remain = sec;
+                btn.classList.add('running');
+                btn.textContent = `⏱ ${remain}s`;
+                const interval = setInterval(() => {
+                    remain -= 1;
+                    if (remain <= 0) {
+                        clearInterval(interval);
+                        activeTimer = null;
+                        btn.classList.remove('running');
+                        btn.textContent = '✅ Xong!';
+                        playRestDoneBeep();
+                        setTimeout(() => {
+                            if (btn.textContent === '✅ Xong!') btn.textContent = `⏱ ${sec}s`;
+                        }, 2500);
+                    } else {
+                        btn.textContent = `⏱ ${remain}s`;
+                    }
+                }, 1000);
+                activeTimer = { btn, seconds: sec, interval };
+            };
+        });
+        hydrateGuides();
+    };
+
+    render();
+    body.append(hub, sourceWrap);
+    return clearActiveTimer;
+}

@@ -48,6 +48,78 @@ function libraryTree(docs, current, reviewed, searching, practice) {
         + section('Chạy bộ', ['Overview', 'MAF Plan', 'Nutrition & Health', 'Workouts & Strength']);
 }
 
+const exerciseGifFiles = {
+    '1-mini-band-pull-apart': 'Mini-Band Pull-Apart.gif',
+    '2-scapular-push-up': 'Scapular Push-up.gif',
+    '3-banded-face-pull': 'Banded Face Pull.gif',
+    '4-banded-straight-arm-pulldown': 'Banded Straight-Arm Pulldown.gif',
+    '5-banded-standing-row': 'Banded Standing Row.gif',
+    '6-banded-bent-over-row': 'Banded Bent-Over Row.gif',
+    '7-mini-band-clamshell': 'Mini-band clamshell.gif',
+    '8-single-leg-glute-bridge': 'Single-Leg Glute Bridge.gif',
+    '9-supine-psoas-march': 'Supine Psoas March.gif',
+    '10-banded-pallof-press': 'Banded Pallof Press.gif',
+    '11-banded-side-bend': 'Banded Side Bend.gif',
+    '12-shoulder-tap-plank': 'Shoulder Tap Plank.gif',
+    '13-push-up-chuẩn-trục--hạ-chậm-3-giây': 'Push-Up.gif',
+    '14-wall-angels': 'Wall Angels.gif',
+    '15-prone-w-raise': 'Prone W-Raise.gif',
+    '16-prone-lat-sweep-swimmer': 'Prone Lat Sweep (Swimmer).gif',
+    '17-prone-cobra-row': 'Prone Cobra Row.gif',
+    '18-reverse-snow-angels': 'Reverse Snow Angels.gif',
+    '19-side-lying-hip-abduction': 'Side-Lying Hip Abduction.gif',
+    '20-dead-bug-hạ-chậm-3-giây': 'Dead Bug (Hạ Chậm 3 Giây).gif',
+    '21-bird-dog-giữ-tĩnh-3-giây': 'Bird-Dog (Giữ Tĩnh 3 Giây).gif',
+    '22-side-plank': 'Side Plank.gif',
+    '23-standing-hip-hike': 'Standing Hip Hike.gif',
+    '24-lateral-band-walk': 'Lateral Band Walk.gif',
+    '25-calf-raise': 'Calf Raise.gif'
+};
+
+function enhanceExerciseGifs(body) {
+    for (const link of body.querySelectorAll('a[href]')) {
+        const href = link.getAttribute('href') || '';
+        const match = href.match(/exercise-library\.md#([^&#]+)/i) || href.match(/^#doc=running%2Fcross-training%2Fexercise-library\.md#([^&#]+)/i);
+        if (!match) continue;
+        const anchor = decodeURIComponent(match[1]).toLowerCase();
+        const file = exerciseGifFiles[anchor];
+        if (!file || link.nextElementSibling?.classList.contains('exercise-gif-btn')) continue;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'exercise-gif-btn';
+        btn.textContent = 'GIF';
+        btn.title = `Xem GIF hướng dẫn: ${link.textContent.trim()}`;
+        btn.setAttribute('aria-expanded', 'false');
+
+        let card = null;
+        btn.onclick = event => {
+            event.preventDefault();
+            event.stopPropagation();
+            if (card) {
+                const open = card.hidden;
+                card.hidden = !open;
+                btn.classList.toggle('active', open);
+                btn.setAttribute('aria-expanded', String(open));
+                return;
+            }
+            card = document.createElement('div');
+            card.className = 'exercise-gif-card';
+            const img = document.createElement('img');
+            img.src = `/running/cross-training/${encodeURIComponent(file)}`;
+            img.alt = link.textContent.trim();
+            img.loading = 'lazy';
+            card.append(img);
+
+            const host = link.closest('td, li, p') || link.parentElement;
+            host.append(card);
+            btn.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+        };
+        link.after(' ', btn);
+    }
+}
+
 // Enhance the source table only when it still describes the five daily blocks.
 function renderDailyFlow(body) {
     const table = body.querySelector('.table-container');
