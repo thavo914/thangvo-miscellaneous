@@ -35,7 +35,8 @@ export function validateLesson(lesson, sources) {
   return lesson.passages.every((part, i) =>
     part?.id === i + 1 && nonempty(part.simple) && nonempty(part.chunked) &&
     (!/\bunless\b/i.test(sources[i]) || /\b(if|unless)\b/i.test(part.simple)) &&
-    (!/\b(might|may)\b/i.test(sources[i]) || !/\bwill\b/i.test(part.simple) || /\bwill\b/i.test(sources[i])) &&
+    (!/\b(might|may)\b/i.test(sources[i]) || !/\bwill\b/i.test(part.simple) ||
+      /\b(might|may)\b/i.test(part.simple) || /\bwill\b|'ll\b/i.test(sources[i])) &&
     Array.isArray(part.terms) && part.terms.every(term =>
       ['Idiom', 'B2'].includes(term?.kind) &&
       [term.quote, term.meaning, term.replacement, term.example].every(nonempty)));
@@ -68,6 +69,7 @@ export async function analyzeTranscript(ai, body, models) {
       return Response.json({ success: true, ...lesson }, { headers: { 'Cache-Control': 'no-store' } });
     } catch (err) {
       status = err.status;
+      console.warn('Transcript analysis failed', id, status || err.message);
       if (status === 401 || status === 403) break;
     }
   }
