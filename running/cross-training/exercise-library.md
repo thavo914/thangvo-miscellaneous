@@ -23,10 +23,10 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **15 bài tập bổ trợ ch�
 
 | Bài Tập | Vị Trí Đặt Dây | Tuần 1–2 (Làm quen / Ổn định) | Tuần 3–4+ (Tăng kháng lực) | Lưu Ý Thực Tế |
 |---------|----------------|-------------------------------|----------------------------|---------------|
-| **Khởi động Bước ngang** *(Lateral Walk)* | Trên gối *(hoặc cổ chân)* | 🩷 **Hồng (3 kg)** *(cổ chân)* hoặc ❤️ **Đỏ (5 kg)** *(trên gối)* | ❤️ **Đỏ (5 kg)** → 💙 **Xanh dương (9 kg)** | Làm nóng khớp hông & mông nhỡ — không cần dây nặng |
-| **Supine Psoas March** | Móc qua **2 lòng bàn chân** | 🩷 **Hồng (3 kg)** *(hoặc ❤️ **Đỏ 5 kg**)* | ❤️ **Đỏ (5 kg)** → 💙 **Xanh dương (9 kg)** | Đòn bẩy dài, bắt đầu nhẹ để lưng dưới không bị võng |
-| **Mini-Band Clamshell** | Ngay **trên đầu gối** | ❤️ **Đỏ (5 kg)** *(hoặc 💙 **Xanh dương 9 kg**)* | 💙 **Xanh dương (9 kg)** → 💚 **Xanh lá (13.6 kg)** | Nếu 12–15 lần chưa thấy nóng mông ngoài → lên Xanh dương |
-| **Mini-Band Pull-Apart** | Luồn **2 bàn tay** vào trong vòng dây | 🩷 **Hồng (3 kg)** | ❤️ **Đỏ (5 kg)** | Cơ vai sau nhỏ — ưu tiên ép bả vai, không dùng dây quá nặng |
+| **Khởi động Bước ngang** *(Lateral Walk)* | Trên gối *(hoặc cổ chân)* | 🩷 **Hồng (6.6 lbs)** *(cổ chân)* hoặc ❤️ **Đỏ (11 lbs)** *(trên gối)* | ❤️ **Đỏ (11 lbs)** → 💙 **Xanh dương (20 lbs)** | Làm nóng khớp hông & mông nhỡ — không cần dây nặng |
+| **Supine Psoas March** | Móc qua **2 lòng bàn chân** | 🩷 **Hồng (6.6 lbs)** *(hoặc ❤️ **Đỏ 11 lbs**)* | ❤️ **Đỏ (11 lbs)** → 💙 **Xanh dương (20 lbs)** | Đòn bẩy dài, bắt đầu nhẹ để lưng dưới không bị võng |
+| **Mini-Band Clamshell** | Ngay **trên đầu gối** | ❤️ **Đỏ (11 lbs)** *(hoặc 💙 **Xanh dương 20 lbs**)* | 💙 **Xanh dương (20 lbs)** → 💚 **Xanh lá (30 lbs)** | Nếu 12–15 lần chưa thấy nóng mông ngoài → lên Xanh dương |
+| **Mini-Band Pull-Apart** | Luồn **2 bàn tay** vào trong vòng dây | 🩷 **Hồng (6.6 lbs)** | ❤️ **Đỏ (11 lbs)** | Cơ vai sau nhỏ — ưu tiên ép bả vai, không dùng dây quá nặng |
 
 ---
 
@@ -65,7 +65,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **15 bài tập bổ trợ ch�
 ## 1. Mini-Band Pull-Apart
 ![Mini-Band Pull-Apart](./Mini-Band%20Pull-Apart.gif)
 
-- **Dụng cụ**: Mini-band Aolikes mức nhẹ (🩷 **Hồng 3 kg** hoặc ❤️ **Đỏ 5 kg**, không cần điểm neo).
+- **Dụng cụ**: Mini-band Aolikes mức nhẹ (🩷 **Hồng 6.6 lbs** hoặc ❤️ **Đỏ 11 lbs**, không cần điểm neo).
 - **Nhóm cơ & Mục tiêu**: Vai sau, cơ thang giữa/dưới — mở ngực, giải tỏa căng cổ vai trước khi chạy hoặc bơi.
 - **Cách thực hiện**:
   1. Đứng thẳng, luồn hai bàn tay vào trong vòng dây mini-band, đưa thẳng tay ra trước ngang tầm ngực/vai, giữ cổ tay thẳng.
@@ -383,7 +383,7 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **15 bài tập bổ trợ ch�
 ## 24. Lateral Band Walk
 ![Lateral Band Walk](./Lateral%20Band%20Walk.gif)
 
-- **Dụng cụ**: Mini-band Aolikes mức nhẹ–vừa (🩷 **Hồng 3 kg** đặt ở cổ chân hoặc ❤️ **Đỏ 5 kg** đặt ngay trên gối).
+- **Dụng cụ**: Mini-band Aolikes mức nhẹ–vừa (🩷 **Hồng 6.6 lbs** đặt ở cổ chân hoặc ❤️ **Đỏ 11 lbs** đặt ngay trên gối).
 - **Nhóm cơ & Mục tiêu**: Cơ mông nhỡ (**glute medius**) & khớp hông — làm nóng và kích hoạt cơ giữ ổn định khung chậu trước khi chạy hoặc tập sức mạnh.
 - **Cách thực hiện**:
   1. Luồn dây mini-band qua hai chân (ngay trên gối hoặc cổ chân), đứng rộng bằng hông, **hơi chùng gối và đẩy nhẹ hông ra sau** (tư thế nửa squat nhẹ), hai mũi chân luôn hướng thẳng về phía trước.
