@@ -671,16 +671,20 @@ button[data-quick-from]:enabled { background: var(--tint) }
 }
 @media (max-width: 760px) {
     :root { --bar: 110px; --pad: 17px }
-    .topbar-inner { flex-wrap: wrap; padding: 0 13px; gap: 0 }
+    .topbar-inner { flex-wrap: wrap; padding: 0 12px; gap: 0 }
     .brand-container, .topbar-actions { height: 54px }
-    .brand-container { font-size: 20px }
+    .brand-container { flex: 0 1 auto; min-width: 0; font-size: 18px; gap: 7px }
     .brand-container svg, .profile { width: 30px; height: 30px }
     .profile { display: grid }
+    .topbar-actions { gap: 6px; flex: 0 0 auto }
+    .streak-pill { display: none }
+    .pomodoro-pill { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px }
+    #theme-toggle { padding: 5px }
     .view-navigation { order: 3; width: 100%; height: 55px; gap: 0; justify-content: space-between }
     .nav-tab { flex: 1; padding: 3px 0; font-size: 11px; flex-direction: column; gap: 3px; white-space: nowrap }
     .nav-tab svg { display: block }
     .nav-tab > span:first-letter { text-transform: uppercase }
-    #tab-btn-editor { position: absolute; top: 9px; right: 91px; height: 36px; width: 36px; border: 0; border-radius: 8px }
+    #tab-btn-editor { position: absolute; top: 9px; right: 156px; height: 36px; width: 36px; border: 0; border-radius: 8px }
     #tab-btn-editor span, .long-label { display: none }
     #tab-btn-editor.active { background: var(--tint) }
     .reader-toolbar { min-height: 49px; gap: 0 }
@@ -1404,12 +1408,6 @@ button[data-quick-from]:enabled { background: var(--tint) }
     padding: 2px 6px;
 }
 .pomo-sound-btn:hover { color: var(--title) }
-@media (max-width: 560px) {
-    .practice-input-row { flex-wrap: wrap }
-    .practice-answer-input { flex: 1 1 180px }
-    .pomodoro-pill { padding: 0 8px; font-size: 12px }
-    .streak-pill { padding: 0 7px; font-size: 12px }
-}
 
 /* Voice-to-Text Mic Button in Practice Inputs */
 .practice-mic-btn {
@@ -1556,4 +1554,19 @@ button[data-quick-from]:enabled { background: var(--tint) }
 }
 .lesson-retell-actions .banner-action-btn:hover {
     color: #fff;
+}
+
+/* Mobile Responsive Overrides (kept last to win CSS cascade) */
+@media (max-width: 760px) {
+    .streak-pill { display: none }
+    .pomodoro-pill { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px }
+}
+@media (max-width: 560px) {
+    .practice-input-row { flex-wrap: wrap }
+    .practice-answer-input { flex: 1 1 180px }
+}
+@media (max-width: 420px) {
+    .brand-container { font-size: 15px; gap: 5px; letter-spacing: -0.5px }
+    .pomodoro-pill { padding: 0 6px; font-size: 11px }
+    #tab-btn-editor { right: 146px }
 }
