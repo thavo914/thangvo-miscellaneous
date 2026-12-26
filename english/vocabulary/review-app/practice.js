@@ -101,6 +101,7 @@ function createVoiceInputButton(inputEl, showToast) {
     };
     return btn;
 }
+window.createVoiceInputButton = createVoiceInputButton;
 
 // Export last week's analyzed transcripts, saved/forgotten FSRS cards, and Block 5 error logs
 // as a ready-to-use Markdown pack (english/week-<N>/weekly-source.md) for weekend lesson generation.

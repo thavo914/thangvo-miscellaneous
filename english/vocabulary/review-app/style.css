@@ -1487,3 +1487,73 @@ button[data-quick-from]:enabled { background: var(--tint) }
     color: var(--muted);
     text-align: center;
 }
+
+/* Storytelling Retell Box in Transcript Analyzer */
+.lesson-retell {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--side);
+}
+.lesson-retell > summary {
+    font-weight: 700;
+    color: var(--title);
+    cursor: pointer;
+}
+.lesson-retell-body {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.lesson-retell-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+.lesson-retell-textarea {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+.lesson-retell-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.lesson-retell-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.lesson-retell-actions button {
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--title);
+}
+.lesson-retell-actions button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.lesson-retell-actions .banner-action-btn {
+    border-color: var(--accent);
+    color: #fff;
+}
+.lesson-retell-actions .banner-action-btn:hover {
+    color: #fff;
+}

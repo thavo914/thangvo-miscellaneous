@@ -32,7 +32,7 @@ function transcriptBatches(text) {
     return batches;
 }
 
-function setupTranscript(showToast, study) {
+function setupTranscript(showToast, study, chat) {
     const get = name => document.getElementById(`lesson-${name}`);
     const input = get('input'), source = get('source'), results = get('results');
     const run = get('run'), stop = get('stop'), copy = get('copy'), status = get('status');
@@ -240,6 +240,59 @@ function setupTranscript(showToast, study) {
         }
         practice.append(element('strong', 'Thử trả lời bằng tiếng Anh'), element('p', lesson.question));
         section.append(practice);
+
+        // Storytelling Retell Box (3-4 sentences: Who/Where -> Problem -> Next Step -> My Take)
+        const retell = element('details', '', 'lesson-retell');
+        retell.append(element('summary', '🎬 Kể lại câu chuyện (3–4 câu · Storytelling)'));
+        const retellBody = element('div', '', 'lesson-retell-body');
+        retellBody.append(element('p', 'Cảnh 1 (Ai / Ở đâu) ➔ Cảnh 2 (Vấn đề / Nhu cầu) ➔ Cảnh 3 (Cách xử lý) ➔ (+ Câu 4: Cảm nhận của bạn)', 'subtitle'));
+
+        const inputRow = element('div', '', 'lesson-retell-input-row');
+        const textarea = element('textarea', '', 'lesson-retell-textarea');
+        textarea.rows = 3;
+        textarea.placeholder = 'Tự kể lại đoạn vừa nghe trong 3–4 câu tiếng Anh đơn giản (hoặc bấm 🎙️ để nói)...';
+        const draftKey = () => recordId ? `retell:${recordId}:${number}` : null;
+        const savedDraft = draftKey() ? localStorage.getItem(draftKey()) : '';
+        if (savedDraft) textarea.value = savedDraft;
+        textarea.oninput = () => {
+            const k = draftKey();
+            if (k) {
+                try { localStorage.setItem(k, textarea.value); } catch { /* ignore */ }
+            }
+        };
+        inputRow.append(textarea);
+        if (typeof window.createVoiceInputButton === 'function') {
+            inputRow.append(window.createVoiceInputButton(textarea, showToast));
+        }
+
+        const passageText = passages.join('\n').slice(0, 2600);
+        const phraseHint = lesson.phrases?.length ? `\nUseful phrases from this audio: ${lesson.phrases.join(', ')}` : '';
+
+        const actions = element('div', '', 'lesson-retell-actions');
+        const gradeBtn = element('button', '🤖 Chấm bài kể của tôi', 'banner-action-btn');
+        gradeBtn.type = 'button';
+        gradeBtn.onclick = () => {
+            const story = textarea.value.trim();
+            if (!story) {
+                showToast('Hãy gõ hoặc bấm 🎙️ kể lại 3–4 câu trước khi nhờ Gemini chấm.');
+                textarea.focus();
+                return;
+            }
+            window.recordStudyActivity?.('transcript-retell');
+            chat?.(`TOEIC / Audio Storytelling Retell Check (3–4 sentences).\n\nOriginal transcript excerpt:\n"""\n${passageText}\n"""\n\nMy retelling:\n"${story}"\n\nPlease review my retelling concisely:\n1. Story check: Did I capture Who/Where, Problem, and Next Step accurately?\n2. Fix: [Quick grammar/Vietlish fix, or "Natural!"]\n3. Native upgrade: [Rewrite my story into 3–4 short, natural spoken sentences with / breath chunks]`);
+        };
+
+        const modelBtn = element('button', '✨ AI tạo bài kể mẫu');
+        modelBtn.type = 'button';
+        modelBtn.onclick = () => {
+            chat?.(`Create a short Storytelling Model (3–4 simple spoken English sentences, B1–B2 Plain English) for the transcript below so I can shadow and practice retelling it like a short movie.\n\nFormat strictly as:\n1. **Scene 1 (Who & Where)**: ...\n2. **Scene 2 (Problem / Need)**: ...\n3. **Scene 3 (Next Step / Fix)**: ...\n4. **My Take (1-sentence personal reaction)**: ...\n\nThen give the full 4-sentence spoken version with \`/\` breath chunks (each sentence <= 16 words).${phraseHint}\n\nTranscript:\n"""\n${passageText}\n"""`);
+        };
+
+        actions.append(gradeBtn, modelBtn);
+        retellBody.append(inputRow, actions);
+        retell.append(retellBody);
+        section.append(retell);
+
         results.append(section);
         if (glossary.size) study.checkTranscript(number === 1);
     }
