@@ -1183,3 +1183,12 @@ button[data-quick-from]:enabled { background: var(--tint) }
     border-color: var(--accent, #08776b) !important;
     opacity: 1;
 }
+.lesson-tag.C1,
+.lesson-tag.C2 {
+    background: rgba(168, 85, 247, 0.16);
+    color: #c084fc;
+}
+.lesson-highlight.C1,
+.lesson-highlight.C2 {
+    border-bottom: 2px solid #a855f7;
+}
