@@ -84,6 +84,111 @@ async function handleAudio(request, env, ctx, user, id) {
   return fail(405, 'Method not allowed.');
 }
 
+async function handleIntervalsSync(env, url) {
+  const apiKey = (env.INTERVALS_API_KEY || '').trim();
+  if (!apiKey) {
+    return Response.json({
+      success: false,
+      unconfigured: true,
+      error: 'Chưa cấu hình INTERVALS_API_KEY trong Cloudflare Worker Secrets.'
+    }, { status: 503 });
+  }
+  const athleteId = (env.INTERVALS_ATHLETE_ID || '0').trim() || '0';
+  const days = Math.min(60, Math.max(7, Number(url.searchParams.get('days')) || 28));
+  const now = new Date();
+  const fmt = d => d.toISOString().slice(0, 10);
+  const newest = fmt(now);
+  const oldest = fmt(new Date(now.getTime() - days * 86400000));
+  const auth = `Basic ${btoa(`API_KEY:${apiKey}`)}`;
+  const headers = { Authorization: auth, Accept: 'application/json' };
+  const base = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`;
+
+  const [actRes, wellRes] = await Promise.all([
+    fetch(`${base}/activities?oldest=${oldest}&newest=${newest}`, { headers }),
+    fetch(`${base}/wellness?oldest=${oldest}&newest=${newest}`, { headers })
+  ]);
+
+  if (!actRes.ok) {
+    const detail = await actRes.text().catch(() => '');
+    return fail(actRes.status === 401 ? 401 : 502, `Intervals.icu API lỗi (${actRes.status}): ${detail.slice(0, 160)}`);
+  }
+
+  const rawActivities = await actRes.json().catch(() => []);
+  const rawWellness = wellRes.ok ? await wellRes.json().catch(() => []) : [];
+
+  const activities = (Array.isArray(rawActivities) ? rawActivities : [])
+    .filter(a => a && a.start_date_local)
+    .map(a => {
+      const type = String(a.type || '');
+      const isRun = /run/i.test(type);
+      const distanceM = Number(a.distance) || 0;
+      const movingSec = Number(a.moving_time) || Number(a.elapsed_time) || 0;
+      const distanceKm = Number((distanceM / 1000).toFixed(2));
+      const paceSecPerKm = isRun && distanceKm > 0.2 && movingSec > 0 ? Math.round(movingSec / distanceKm) : null;
+      let cadence = a.average_cadence != null ? Math.round(Number(a.average_cadence)) : null;
+      if (isRun && cadence && cadence < 120) cadence *= 2;
+      return {
+        id: String(a.id || ''),
+        date: String(a.start_date_local).slice(0, 10),
+        name: String(a.name || type || 'Activity'),
+        type,
+        isRun,
+        distanceKm,
+        movingSec,
+        paceSecPerKm,
+        avgHr: a.average_heartrate != null ? Math.round(Number(a.average_heartrate)) : null,
+        maxHr: a.max_heartrate != null ? Math.round(Number(a.max_heartrate)) : null,
+        cadence,
+        elevationGain: a.total_elevation_gain != null ? Math.round(Number(a.total_elevation_gain)) : null,
+        load: a.icu_training_load != null ? Math.round(Number(a.icu_training_load)) : null
+      };
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  const wellness = (Array.isArray(rawWellness) ? rawWellness : [])
+    .filter(w => w && w.id)
+    .map(w => ({
+      date: String(w.id).slice(0, 10),
+      hrv: w.hrv != null ? Math.round(Number(w.hrv)) : null,
+      restingHr: w.restingHR != null ? Math.round(Number(w.restingHR)) : null,
+      sleepSec: w.sleepSecs != null ? Number(w.sleepSecs) : null,
+      weight: w.weight != null ? Number(Number(w.weight).toFixed(1)) : null
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  // Current Monday -> Sunday week in UTC+7 (Vietnam)
+  const vnNow = new Date(Date.now() + 7 * 3600000);
+  const dow = vnNow.getUTCDay() || 7; // Mon=1..Sun=7
+  const mon = new Date(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate() - (dow - 1)));
+  const weekStart = mon.toISOString().slice(0, 10);
+  const last7Start = new Date(vnNow.getTime() - 6 * 86400000).toISOString().slice(0, 10);
+
+  const runs = activities.filter(a => a.isRun);
+  const weekKm = Number(runs.filter(r => r.date >= weekStart).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
+  const last7Km = Number(runs.filter(r => r.date >= last7Start).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
+  const mafRuns = runs.filter(r => r.avgHr && r.avgHr <= 149 && r.paceSecPerKm && r.distanceKm >= 3).slice(0, 6);
+  const mafAvgPaceSec = mafRuns.length
+    ? Math.round(mafRuns.reduce((s, r) => s + r.paceSecPerKm, 0) / mafRuns.length)
+    : null;
+
+  const hrvEntries = wellness.filter(w => w.hrv != null);
+  const latestHrv = hrvEntries[0]?.hrv ?? null;
+  const hrv7 = hrvEntries.slice(0, 7);
+  const avgHrv7 = hrv7.length ? Math.round(hrv7.reduce((s, w) => s + w.hrv, 0) / hrv7.length) : null;
+  const latestRhr = wellness.find(w => w.restingHr != null)?.restingHr ?? null;
+  const latestWeight = wellness.find(w => w.weight != null)?.weight ?? null;
+  const latestSleepSec = wellness.find(w => w.sleepSec != null)?.sleepSec ?? null;
+
+  return Response.json({
+    success: true,
+    syncedAt: new Date().toISOString(),
+    weekStart,
+    summary: { weekKm, last7Km, mafAvgPaceSec, latestHrv, avgHrv7, latestRhr, latestWeight, latestSleepSec },
+    activities: activities.slice(0, 15),
+    wellness: wellness.slice(0, 14)
+  }, { headers: { 'Cache-Control': 'no-store' } });
+}
+
 function validPath(file) {
   return typeof file === 'string' && file.length <= 512 &&
     /^(english|running)\/.+\.md$/.test(file) && !/[\\?#%\x00-\x1f]/.test(file) &&
@@ -173,6 +278,7 @@ async function route(request, env, ctx) {
     }
     if (path === '/api/documents' || path === '/api/stats') return listDocuments(env, url);
     if (path === '/api/document') return readDocument(env, url, url.searchParams.get('path'));
+    if (path === '/api/running/intervals') return handleIntervalsSync(env, url);
     if (path === '/api/gemini/status') return Response.json(geminiStatus(env.GEMINI_API_KEY));
     if (path === '/api/live' || path === '/live') {
       if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return fail(426, 'WebSocket required.');

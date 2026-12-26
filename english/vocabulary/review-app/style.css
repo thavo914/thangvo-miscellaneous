@@ -1556,10 +1556,84 @@ button[data-quick-from]:enabled { background: var(--tint) }
     color: #fff;
 }
 
+/* Garmin / Intervals.icu Live Sync Panel (Running Tab) */
+.intervals-panel {
+    margin: 18px 0 22px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--side);
+}
+.intervals-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.intervals-head h3 { margin: 0 0 2px; font-size: 1rem; color: var(--title) }
+.intervals-head small { color: var(--muted); font-size: 12.5px }
+.intervals-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.intervals-actions button {
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--title);
+}
+.intervals-actions .banner-action-btn { border-color: var(--accent); color: #fff }
+.intervals-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+.intervals-kpi {
+    padding: 12px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.intervals-kpi.good { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) }
+.intervals-kpi.warn { border-color: #d97706 }
+.intervals-kpi.bad { border-color: var(--red, #dc2626) }
+.ik-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em }
+.ik-val { font-size: 1.25rem; font-weight: 800; color: var(--title); font-variant-numeric: tabular-nums }
+.intervals-kpi small { font-size: 11.5px; color: var(--muted) }
+.intervals-activities { margin-top: 14px }
+.intervals-list-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px }
+.intervals-rows { display: flex; flex-direction: column; gap: 6px }
+.intervals-row {
+    display: grid;
+    grid-template-columns: 52px minmax(140px, 1.5fr) 115px 90px 115px;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+.ir-date { color: var(--muted); font-weight: 700; font-size: 12px }
+.ir-name { font-weight: 600; color: var(--title); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ir-stat { color: var(--ink); font-size: 12.5px }
+.ir-stat.hr-ok { color: var(--accent); font-weight: 700 }
+.ir-stat.hr-mid { color: #d97706; font-weight: 700 }
+.ir-stat.hr-high { color: var(--red, #dc2626); font-weight: 700 }
+
 /* Mobile Responsive Overrides (kept last to win CSS cascade) */
 @media (max-width: 760px) {
     .streak-pill { display: none }
     .pomodoro-pill { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px }
+    .intervals-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .intervals-row { grid-template-columns: 46px 1fr; gap: 4px 8px }
 }
 @media (max-width: 560px) {
     .practice-input-row { flex-wrap: wrap }

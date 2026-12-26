@@ -2277,6 +2277,7 @@ Your focus:
         plan, showToast, openView: () => switchView('vocab'), source: () => activeDocPath
     });
     setupTranscript(showToast, studyUI, prompt => prepareCoach(prompt, false));
+    setupIntervalsSync(showToast, prompt => prepareCoach(prompt, false));
 
     // Send Message to Gemini Chat API
     async function sendChatMessage() {

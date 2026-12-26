@@ -502,3 +502,143 @@ function renderRunningWeek({ path, body, onToggle }) {
     body.append(hub, sourceWrap);
     return clearActiveTimer;
 }
+
+// Live Garmin / Intervals.icu Sync Dashboard inside the Running tab
+function setupIntervalsSync(showToast, chat) {
+    const panel = document.getElementById('intervals-sync-panel');
+    if (!panel) return;
+    const syncBtn = document.getElementById('intervals-sync-btn');
+    const aiBtn = document.getElementById('intervals-ai-btn');
+    const statusEl = document.getElementById('intervals-status');
+    const kpisEl = document.getElementById('intervals-kpis');
+    const listEl = document.getElementById('intervals-activities');
+    const CACHE_KEY = 'stride:intervals:v1';
+    let currentData = null;
+
+    const fmtPace = sec => {
+        if (!sec || !Number.isFinite(sec)) return '—';
+        const m = Math.floor(sec / 60);
+        const s = Math.round(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}/km`;
+    };
+    const fmtDur = sec => {
+        if (!sec) return '—';
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        return h ? `${h}h${String(m).padStart(2, '0')}p` : `${m}p`;
+    };
+    const sportIcon = type => /run/i.test(type) ? '🏃' : /ride|cycl/i.test(type) ? '🚴' : /swim/i.test(type) ? '🏊' : '💪';
+
+    function render(data) {
+        if (!data || !data.summary) return;
+        currentData = data;
+        const s = data.summary;
+        const synced = data.syncedAt ? new Date(data.syncedAt).toLocaleString('vi-VN') : '';
+        statusEl.textContent = synced ? `Đồng bộ gần nhất: ${synced}` : 'Đã đồng bộ dữ liệu Garmin.';
+
+        let hrvTone = '';
+        let hrvHint = 'Chưa có HRV';
+        if (s.latestHrv != null) {
+            if (s.latestHrv >= 50) { hrvTone = 'good'; hrvHint = 'Balanced · Đủ chuẩn tập'; }
+            else if (s.latestHrv >= 45) { hrvTone = 'warn'; hrvHint = 'Low · Giảm nhẹ 2 hiệp'; }
+            else { hrvTone = 'bad'; hrvHint = 'Thấp · Ưu tiên hồi phục'; }
+        }
+
+        const sleepStr = s.latestSleepSec ? `${(s.latestSleepSec / 3600).toFixed(1)}h` : '—';
+        const weightStr = s.latestWeight != null ? `${s.latestWeight} kg` : '—';
+        const rhrStr = s.latestRhr != null ? `${s.latestRhr} bpm` : '—';
+
+        kpisEl.innerHTML = `
+            <div class="intervals-kpi">
+                <span class="ik-label">Chạy tuần này</span>
+                <strong class="ik-val">${s.weekKm} km</strong>
+                <small>7 ngày gần nhất: ${s.last7Km} km</small>
+            </div>
+            <div class="intervals-kpi ${hrvTone}">
+                <span class="ik-label">HRV mới nhất</span>
+                <strong class="ik-val">${s.latestHrv != null ? `${s.latestHrv} ms` : '—'}</strong>
+                <small>${s.avgHrv7 != null ? `TB 7 ngày: ${s.avgHrv7} ms · ` : ''}${hrvHint}</small>
+            </div>
+            <div class="intervals-kpi">
+                <span class="ik-label">MAF Pace (≤149 bpm)</span>
+                <strong class="ik-val">${fmtPace(s.mafAvgPaceSec)}</strong>
+                <small>Mục tiêu Checkpoint T4: ~6:25–6:35</small>
+            </div>
+            <div class="intervals-kpi">
+                <span class="ik-label">Cân nặng · RHR · Ngủ</span>
+                <strong class="ik-val">${weightStr}</strong>
+                <small>RHR: ${rhrStr} · Ngủ: ${sleepStr}</small>
+            </div>
+        `;
+        kpisEl.hidden = false;
+
+        const acts = Array.isArray(data.activities) ? data.activities.slice(0, 10) : [];
+        if (acts.length) {
+            listEl.innerHTML = `
+                <div class="intervals-list-head">Hoạt động gần đây (${acts.length})</div>
+                <div class="intervals-rows">
+                    ${acts.map(a => {
+                        const hrClass = a.isRun && a.avgHr ? (a.avgHr <= 147 ? 'hr-ok' : a.avgHr <= 152 ? 'hr-mid' : 'hr-high') : '';
+                        return `<div class="intervals-row">
+                            <span class="ir-date">${escapeHtml(a.date.slice(5).replace('-', '/'))}</span>
+                            <span class="ir-name">${sportIcon(a.type)} ${escapeHtml(a.name)}</span>
+                            <span class="ir-stat"><strong>${a.distanceKm} km</strong> · ${fmtDur(a.movingSec)}</span>
+                            <span class="ir-stat">${a.paceSecPerKm ? fmtPace(a.paceSecPerKm) : escapeHtml(a.type)}</span>
+                            <span class="ir-stat ${hrClass}">${a.avgHr != null ? `❤️ ${a.avgHr}` : '—'}${a.cadence ? ` · 👟 ${a.cadence}` : ''}</span>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+            listEl.hidden = false;
+        } else {
+            listEl.hidden = true;
+        }
+        aiBtn.hidden = false;
+    }
+
+    try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached) render(cached);
+    } catch { /* ignore */ }
+
+    syncBtn.onclick = async () => {
+        syncBtn.disabled = true;
+        syncBtn.textContent = '⏳ Đang đồng bộ...';
+        try {
+            const res = await fetch('/api/running/intervals?days=28');
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) {
+                if (data.unconfigured) {
+                    statusEl.textContent = 'Chưa đặt INTERVALS_API_KEY trong Cloudflare Worker Secrets.';
+                    showToast?.('Hãy thêm INTERVALS_API_KEY vào Cloudflare Secrets rồi thử lại.');
+                } else {
+                    statusEl.textContent = data.error || 'Không thể đồng bộ Intervals.icu.';
+                    showToast?.(data.error || 'Lỗi đồng bộ Intervals.icu.');
+                }
+                return;
+            }
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
+            render(data);
+            showToast?.(`Đã đồng bộ ${data.activities?.length || 0} hoạt động từ Garmin / Intervals.icu!`);
+        } catch (err) {
+            statusEl.textContent = `Lỗi kết nối: ${err.message}`;
+            showToast?.(`Lỗi kết nối Intervals.icu: ${err.message}`);
+        } finally {
+            syncBtn.disabled = false;
+            syncBtn.textContent = '🔄 Đồng bộ Garmin';
+        }
+    };
+
+    aiBtn.onclick = () => {
+        if (!currentData) return;
+        const s = currentData.summary;
+        const recent = (currentData.activities || []).slice(0, 7)
+            .map(a => `- ${a.date} | ${a.type} | ${a.distanceKm} km | ${a.paceSecPerKm ? fmtPace(a.paceSecPerKm) : fmtDur(a.movingSec)} | AvgHR: ${a.avgHr ?? 'N/A'} | Cadence: ${a.cadence ?? 'N/A'}`)
+            .join('\n');
+        const hrvLine = (currentData.wellness || []).slice(0, 7)
+            .filter(w => w.hrv != null)
+            .map(w => `${w.date}: ${w.hrv}ms`)
+            .join(', ');
+        chat?.(`Hãy đóng vai HLV chạy bộ MAF (trần nhịp tim 147 bpm, mục tiêu Half Marathon Sub-2:00 ~5:41/km vào 14/02/2027) và đánh giá nhanh dữ liệu Garmin/Intervals.icu vừa đồng bộ của tôi:\n\n- Chạy tuần này: ${s.weekKm} km (7 ngày gần nhất: ${s.last7Km} km)\n- MAF Pace (≤149 bpm): ${fmtPace(s.mafAvgPaceSec)}\n- HRV mới nhất: ${s.latestHrv ?? 'N/A'} ms (TB 7 ngày: ${s.avgHrv7 ?? 'N/A'} ms) [${hrvLine || 'N/A'}]\n- RHR: ${s.latestRhr ?? 'N/A'} bpm | Cân nặng: ${s.latestWeight ?? 'N/A'} kg\n\nHoạt động gần đây:\n${recent}\n\nNhận xét ngắn gọn 3 ý:\n1. Hiệu quả nền hiếu khí MAF & tải hiện tại\n2. Tình trạng hồi phục (HRV)\n3. Gợi ý cụ thể cho buổi chạy tiếp theo`);
+    };
+}
