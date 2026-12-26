@@ -569,6 +569,20 @@
                 <a id="dictation-link" href="https://dailydictation.com/exercises/toeic" target="_blank" rel="noopener noreferrer" class="banner-external-btn">Mở ở tab riêng ↗</a>
             </div>
         </div>
+        <section id="toeic-schedule" class="toeic-schedule" aria-label="Lịch nghe TOEIC hằng ngày">
+            <div class="toeic-sched-head">
+                <div>
+                    <h3>📋 Lịch TOEIC hôm nay (4 Chép + 4 Nghe lại)</h3>
+                    <small id="toeic-sched-meta">Đang tải lịch...</small>
+                </div>
+                <div class="toeic-sched-actions">
+                    <button type="button" id="toeic-sched-prev" title="Lùi về 2 bài trước">← Lùi</button>
+                    <select id="toeic-sched-jump" aria-label="Chọn bài bắt đầu hôm nay" title="Đổi mốc bài mới hôm nay"></select>
+                    <button type="button" id="toeic-sched-done" class="banner-action-btn">✅ Xong hôm nay (+2)</button>
+                </div>
+            </div>
+            <div id="toeic-sched-grid" class="toeic-sched-grid"></div>
+        </section>
         <div class="dictation-workspace">
             <iframe id="dictation-frame" title="DailyDictation TOEIC" referrerpolicy="no-referrer"></iframe>
             <aside class="dictation-notes" lang="vi">

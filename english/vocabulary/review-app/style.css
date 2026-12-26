@@ -1716,13 +1716,88 @@ button[data-quick-from]:enabled { background: var(--tint) }
 }
 .run-stretch-more:hover { text-decoration: underline }
 
+/* Daily TOEIC Schedule Panel in Listening Tab */
+.toeic-schedule {
+    margin: 14px 0 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--side);
+}
+.toeic-sched-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.toeic-sched-head h3 { margin: 0 0 2px; font-size: 0.98rem; color: var(--title) }
+.toeic-sched-head small { font-size: 12.5px; color: var(--muted) }
+.toeic-sched-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.toeic-sched-actions button,
+.toeic-sched-actions select {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--title);
+    cursor: pointer;
+}
+.toeic-sched-actions .banner-action-btn { border-color: var(--accent); color: #fff }
+.toeic-sched-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.toeic-sched-col {
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+.toeic-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: 8px;
+}
+.toeic-col-head small { font-weight: 600; color: var(--muted) }
+.toeic-chip-list { display: flex; flex-wrap: wrap; gap: 6px }
+.toeic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--side);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+}
+.toeic-chip input { width: 14px; height: 14px; accent-color: var(--accent); margin: 0 }
+.toeic-chip.checked {
+    background: var(--tint);
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: line-through;
+}
+.toeic-empty { color: var(--muted); font-size: 12px }
+
 /* Mobile Responsive Overrides (kept last to win CSS cascade) */
 @media (max-width: 760px) {
     .streak-pill { display: none }
     .pomodoro-pill { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px }
     .intervals-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .intervals-row { grid-template-columns: 46px 1fr; gap: 4px 8px }
-    .run-stretch-grid { grid-template-columns: 1fr }
+    .run-stretch-grid, .toeic-sched-grid { grid-template-columns: 1fr }
 }
 @media (max-width: 560px) {
     .practice-input-row { flex-wrap: wrap }

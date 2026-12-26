@@ -85,4 +85,116 @@ Transcript: ${answer.value.trim()}
 Show the core meaning, then split the transcript into short sound blocks with /. Point out one useful verb or time phrase. You only have text, so label possible listening causes as guesses. Ask me one follow-up question in English so I can reuse the phrase.`);
     };
     renderEntries();
+    setupToeicSchedule(showToast);
+}
+
+// Daily TOEIC Part 3 & 4 Scheduler (4 Dictation + 4 Listen-Only, 2 new free lessons/day)
+// Interleaved DailyDictation order: Conv 1-9 -> ST 1-9 -> Conv 11-19 -> ST 11-19 ... (skips Pro 10, 20, ...)
+function buildToeicFreeList() {
+    const list = [];
+    for (let block = 0; block < 30; block++) {
+        const base = block * 10;
+        for (let i = 1; i <= 9; i++) list.push(`Conversation ${base + i}`);
+        for (let i = 1; i <= 9; i++) list.push(`Short Talk ${base + i}`);
+    }
+    return list;
+}
+
+function setupToeicSchedule(showToast) {
+    const panel = document.getElementById('toeic-schedule');
+    if (!panel) return;
+    const metaEl = document.getElementById('toeic-sched-meta');
+    const gridEl = document.getElementById('toeic-sched-grid');
+    const prevBtn = document.getElementById('toeic-sched-prev');
+    const doneBtn = document.getElementById('toeic-sched-done');
+    const jumpSel = document.getElementById('toeic-sched-jump');
+
+    const FREE_LIST = buildToeicFreeList(); // 540 lessons; index 117 = Short Talk 61
+    const DEFAULT_IDX = 117;
+    const STORE_KEY = 'toeic:schedule';
+
+    const load = () => {
+        const saved = learningStore.get(STORE_KEY);
+        const nextIdx = typeof saved?.nextIdx === 'number' && saved.nextIdx >= 0 && saved.nextIdx < FREE_LIST.length
+            ? saved.nextIdx : DEFAULT_IDX;
+        const checked = saved?.checked && typeof saved.checked === 'object' ? { ...saved.checked } : {};
+        return { nextIdx, checked };
+    };
+
+    const state = load();
+    const save = () => learningStore.set(STORE_KEY, { nextIdx: state.nextIdx, checked: state.checked });
+
+    // Populate jump selector cleanly
+    jumpSel.innerHTML = FREE_LIST.map((name, idx) => `<option value="${idx}">${name}</option>`).join('');
+
+    function render() {
+        const idx = state.nextIdx;
+        const remaining = Math.max(0, FREE_LIST.length - idx);
+        const estDays = Math.ceil(remaining / 2);
+        const newItems = [idx, idx + 1].filter(i => i < FREE_LIST.length);
+        const reDictItems = [idx - 2, idx - 1].filter(i => i >= 0);
+        const listenItems = [idx - 6, idx - 5, idx - 4, idx - 3].filter(i => i >= 0);
+        const allIndices = [...newItems, ...reDictItems, ...listenItems];
+        const doneCount = allIndices.filter(i => state.checked[i]).length;
+
+        metaEl.textContent = `Tiến độ hôm nay: ${doneCount}/${allIndices.length} bài · Còn ${remaining}/${FREE_LIST.length} bài Free (~${estDays} ngày)`;
+        jumpSel.value = String(idx);
+        prevBtn.disabled = idx <= 0;
+        doneBtn.disabled = idx >= FREE_LIST.length - 1;
+
+        const renderGroup = (title, badge, indices) => `
+            <div class="toeic-sched-col">
+                <div class="toeic-col-head"><span>${title}</span><small>${badge}</small></div>
+                <div class="toeic-chip-list">
+                    ${indices.length ? indices.map(i => {
+                        const checked = Boolean(state.checked[i]);
+                        return `<label class="toeic-chip ${checked ? 'checked' : ''}">
+                            <input type="checkbox" data-idx="${i}" ${checked ? 'checked' : ''}>
+                            <span>${FREE_LIST[i]}</span>
+                        </label>`;
+                    }).join('') : '<small class="toeic-empty">—</small>'}
+                </div>
+            </div>
+        `;
+
+        gridEl.innerHTML =
+            renderGroup('✍️ Chép mới', 'Lần 1', newItems) +
+            renderGroup('✍️ Chép lại', 'Lần 2', reDictItems) +
+            renderGroup('🎧 Nghe lại không chữ', 'Lần 3 & 4', listenItems);
+
+        gridEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.onchange = () => {
+                const i = Number(cb.dataset.idx);
+                if (cb.checked) state.checked[i] = true;
+                else delete state.checked[i];
+                save();
+                render();
+            };
+        });
+    }
+
+    prevBtn.onclick = () => {
+        state.nextIdx = Math.max(0, state.nextIdx - 2);
+        state.checked = {};
+        save();
+        render();
+    };
+
+    doneBtn.onclick = () => {
+        state.nextIdx = Math.min(FREE_LIST.length - 1, state.nextIdx + 2);
+        state.checked = {};
+        save();
+        window.recordStudyActivity?.('toeic');
+        render();
+        showToast?.(`🎉 Xong lịch TOEIC hôm nay! Bài mới tiếp theo: ${FREE_LIST[state.nextIdx]}`);
+    };
+
+    jumpSel.onchange = () => {
+        state.nextIdx = Number(jumpSel.value);
+        state.checked = {};
+        save();
+        render();
+    };
+
+    render();
 }
