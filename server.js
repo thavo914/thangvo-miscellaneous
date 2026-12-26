@@ -237,6 +237,79 @@ app.get('/api/stats', (req, res) => {
 });
 
 app.get('/api/gemini/status', (req, res) => res.json(geminiStatus(process.env.GEMINI_API_KEY)));
+
+// Local dev audio storage (mirrors Cloudflare R2 with 30-day retention)
+const AUDIO_CACHE_DIR = path.join(__dirname, '.audio-cache');
+const AUDIO_RETENTION_DAYS = 30;
+const AUDIO_RETENTION_MS = AUDIO_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+const AUDIO_MAX_BYTES = 15 * 1024 * 1024;
+const AUDIO_CONTENT_TYPE = /^audio\/(mpeg|mp3|mp4|x-m4a|m4a|wav|webm|ogg)$/i;
+
+function pruneLocalAudio() {
+  if (!fs.existsSync(AUDIO_CACHE_DIR)) return;
+  const cutoff = Date.now() - AUDIO_RETENTION_MS;
+  for (const name of fs.readdirSync(AUDIO_CACHE_DIR)) {
+    const full = path.join(AUDIO_CACHE_DIR, name);
+    try {
+      if (fs.statSync(full).mtimeMs < cutoff) fs.unlinkSync(full);
+    } catch { /* ignore */ }
+  }
+}
+
+app.get('/api/transcript/audio/:id', (req, res) => {
+  const { id } = req.params;
+  if (!/^[0-9a-f]{64}$/.test(id)) return res.status(400).json({ success: false, error: 'Invalid audio ID.' });
+  const file = path.join(AUDIO_CACHE_DIR, id);
+  const metaFile = `${file}.json`;
+  if (!fs.existsSync(file)) return res.status(404).json({ success: false, error: 'Audio not found.' });
+  const stat = fs.statSync(file);
+  if (Date.now() - stat.mtimeMs > AUDIO_RETENTION_MS) {
+    try { fs.unlinkSync(file); if (fs.existsSync(metaFile)) fs.unlinkSync(metaFile); } catch { /* ignore */ }
+    return res.status(404).json({ success: false, error: 'Audio expired.' });
+  }
+  const contentType = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')).contentType : 'audio/mpeg';
+  res.setHeader('Content-Type', contentType);
+  res.setHeader('Accept-Ranges', 'bytes');
+  const range = req.headers.range;
+  if (range) {
+    const [startStr, endStr] = range.replace(/bytes=/, '').split('-');
+    const start = parseInt(startStr, 10) || 0;
+    const end = endStr ? Math.min(parseInt(endStr, 10), stat.size - 1) : stat.size - 1;
+    res.status(206);
+    res.setHeader('Content-Range', `bytes ${start}-${end}/${stat.size}`);
+    res.setHeader('Content-Length', end - start + 1);
+    return fs.createReadStream(file, { start, end }).pipe(res);
+  }
+  res.setHeader('Content-Length', stat.size);
+  fs.createReadStream(file).pipe(res);
+});
+
+app.put('/api/transcript/audio/:id', express.raw({ type: 'audio/*', limit: '15mb' }), (req, res) => {
+  const { id } = req.params;
+  if (!/^[0-9a-f]{64}$/.test(id)) return res.status(400).json({ success: false, error: 'Invalid audio ID.' });
+  const contentType = (req.headers['content-type'] || '').split(';')[0].trim();
+  if (!AUDIO_CONTENT_TYPE.test(contentType)) {
+    return res.status(415).json({ success: false, error: 'Chỉ hỗ trợ file âm thanh (MP3, M4A, WAV, OGG, WEBM).' });
+  }
+  if (!Buffer.isBuffer(req.body) || !req.body.length || req.body.length > AUDIO_MAX_BYTES) {
+    return res.status(413).json({ success: false, error: 'File âm thanh tối đa 15 MB.' });
+  }
+  fs.mkdirSync(AUDIO_CACHE_DIR, { recursive: true });
+  const file = path.join(AUDIO_CACHE_DIR, id);
+  fs.writeFileSync(file, req.body);
+  fs.writeFileSync(`${file}.json`, JSON.stringify({ contentType, uploadedAt: Date.now() }));
+  pruneLocalAudio();
+  res.json({ success: true, size: req.body.length, retentionDays: AUDIO_RETENTION_DAYS });
+});
+
+app.delete('/api/transcript/audio/:id', (req, res) => {
+  const { id } = req.params;
+  if (!/^[0-9a-f]{64}$/.test(id)) return res.status(400).json({ success: false, error: 'Invalid audio ID.' });
+  const file = path.join(AUDIO_CACHE_DIR, id);
+  try { if (fs.existsSync(file)) fs.unlinkSync(file); if (fs.existsSync(`${file}.json`)) fs.unlinkSync(`${file}.json`); } catch { /* ignore */ }
+  res.json({ success: true });
+});
+
 app.post(['/api/chat', '/api/chat/stream', '/api/transcript'], async (req, res) => {
   try {
     const result = req.path === '/api/transcript'

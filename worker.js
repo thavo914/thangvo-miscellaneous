@@ -4,6 +4,85 @@ import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js'
 import { study } from './study.js';
 
 const fail = (status, error) => Response.json({ success: false, error }, { status });
+const AUDIO_RETENTION_DAYS = 30;
+const AUDIO_RETENTION_MS = AUDIO_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+const AUDIO_MAX_BYTES = 15 * 1024 * 1024;
+const AUDIO_CONTENT_TYPE = /^audio\/(mpeg|mp3|mp4|x-m4a|m4a|wav|webm|ogg)$/i;
+
+function validAudioId(id) {
+  return typeof id === 'string' && /^[0-9a-f]{64}$/.test(id);
+}
+
+function audioKey(user, id) {
+  return `audio/${encodeURIComponent(user)}/${id}`;
+}
+
+async function pruneExpiredAudio(bucket) {
+  if (!bucket) return;
+  const cutoff = Date.now() - AUDIO_RETENTION_MS;
+  let cursor;
+  do {
+    const page = await bucket.list({ prefix: 'audio/', cursor, limit: 200 });
+    const expired = page.objects
+      .filter(obj => obj.uploaded && obj.uploaded.getTime() < cutoff)
+      .map(obj => obj.key);
+    if (expired.length) await bucket.delete(expired);
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+}
+
+async function handleAudio(request, env, ctx, user, id) {
+  if (!env.AUDIO) return fail(503, 'Audio storage (R2) is not configured.');
+  if (!validAudioId(id)) return fail(400, 'Invalid audio ID.');
+  const key = audioKey(user, id);
+
+  if (request.method === 'GET') {
+    const rangeHeader = request.headers.get('Range');
+    const object = await env.AUDIO.get(key, rangeHeader ? { range: request.headers } : undefined);
+    if (!object) return fail(404, 'Audio not found.');
+    if (object.uploaded && Date.now() - object.uploaded.getTime() > AUDIO_RETENTION_MS) {
+      ctx.waitUntil(env.AUDIO.delete(key));
+      return fail(404, 'Audio expired.');
+    }
+    const headers = new Headers();
+    object.writeHttpMetadata(headers);
+    if (!headers.get('Content-Type')) headers.set('Content-Type', 'audio/mpeg');
+    headers.set('Accept-Ranges', 'bytes');
+    headers.set('Cache-Control', 'private, max-age=3600');
+    if (object.range && rangeHeader) {
+      const { offset = 0, length = object.size - offset } = object.range;
+      headers.set('Content-Range', `bytes ${offset}-${offset + length - 1}/${object.size}`);
+      headers.set('Content-Length', String(length));
+      return new Response(object.body, { status: 206, headers });
+    }
+    headers.set('Content-Length', String(object.size));
+    return new Response(object.body, { status: 200, headers });
+  }
+
+  if (request.method === 'PUT') {
+    const contentType = (request.headers.get('Content-Type') || '').split(';')[0].trim();
+    if (!AUDIO_CONTENT_TYPE.test(contentType)) {
+      return fail(415, 'Chỉ hỗ trợ file âm thanh (MP3, M4A, WAV, OGG, WEBM).');
+    }
+    const length = Number(request.headers.get('Content-Length'));
+    if (!length || length > AUDIO_MAX_BYTES) {
+      return fail(413, 'File âm thanh tối đa 15 MB.');
+    }
+    await env.AUDIO.put(key, request.body, {
+      httpMetadata: { contentType },
+      customMetadata: { uploadedAt: String(Date.now()), user }
+    });
+    ctx.waitUntil(pruneExpiredAudio(env.AUDIO));
+    return Response.json({ success: true, size: length, retentionDays: AUDIO_RETENTION_DAYS });
+  }
+
+  if (request.method === 'DELETE') {
+    await env.AUDIO.delete(key);
+    return Response.json({ success: true });
+  }
+
+  return fail(405, 'Method not allowed.');
+}
 
 function validPath(file) {
   return typeof file === 'string' && file.length <= 512 &&
@@ -77,9 +156,13 @@ async function route(request, env, ctx) {
   const path = url.pathname;
   const origin = request.headers.get('Origin');
   if (origin && origin !== url.origin) return fail(403, 'Invalid origin.');
+  const user = request.headers.get('Cf-Access-Authenticated-User-Email') || 'personal';
+  if (path.startsWith('/api/transcript/audio/')) {
+    return handleAudio(request, env, ctx, user, path.slice('/api/transcript/audio/'.length));
+  }
   const studyRequest = (action, body = {}) => study(
     async (sql, ...args) => (await env.EDITS.prepare(sql).bind(...args).all()).results,
-    request.headers.get('Cf-Access-Authenticated-User-Email') || 'personal', action, body,
+    user, action, body,
     action === 'analyze' && env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }) : null
   );
   if (request.method === 'GET') {
@@ -137,5 +220,8 @@ export default {
       console.error('Miscellaneous request failed', new URL(request.url).pathname, error.name);
       return fail(500, 'Could not complete the request.');
     }
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pruneExpiredAudio(env.AUDIO));
   }
 };

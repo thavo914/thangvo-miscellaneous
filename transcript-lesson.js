@@ -45,8 +45,8 @@ export function validateLesson(lesson, sources) {
 export async function analyzeTranscript(ai, body, models) {
   const { passages, before = '', after = '' } = body || {};
   const fail = (status, error) => Response.json({ success: false, error }, { status });
-  if (!Array.isArray(passages) || !passages.length || passages.length > 30 ||
-      !passages.every(nonempty) || passages.join('').length > 2000 ||
+  if (!Array.isArray(passages) || !passages.length || passages.length > 80 ||
+      !passages.every(nonempty) || passages.join('').length > 6000 ||
       [before, after].some(value => typeof value !== 'string' || value.length > 300)) {
     return fail(400, 'Đoạn văn không hợp lệ. Hãy thử một đoạn ngắn hơn.');
   }
@@ -61,7 +61,7 @@ export async function analyzeTranscript(ai, body, models) {
         config: {
           systemInstruction: instructions,
           responseMimeType: 'application/json', responseJsonSchema: schema,
-          httpOptions: { timeout: 60000 }
+          httpOptions: { timeout: 90000 }
         }
       });
       const lesson = JSON.parse(response.text);

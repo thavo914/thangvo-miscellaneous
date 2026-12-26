@@ -13,6 +13,7 @@ dist/
 .wrangler/
 .dev.vars*
 study.sqlite*
+.audio-cache/
 
 # Editor / IDE configs
 .idea/

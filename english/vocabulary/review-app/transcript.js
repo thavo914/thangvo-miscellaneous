@@ -1,3 +1,8 @@
+const MAX_TRANSCRIPT_WORDS = 3000;
+const BATCH_MAX_CHARS = 5500;
+const BATCH_MAX_TURNS = 60;
+const AUDIO_MAX_BYTES = 15 * 1024 * 1024;
+
 // Keep dialogue turns intact. Adjacent caption lines often form a single sentence.
 function transcriptBatches(text) {
     const batches = [];
@@ -6,14 +11,14 @@ function transcriptBatches(text) {
     for (let turn of turns) {
         turn = turn.trim();
         while (turn) {
-            let end = Math.min(turn.length, 1800);
+            let end = Math.min(turn.length, BATCH_MAX_CHARS);
             if (end < turn.length) {
                 const head = turn.slice(0, end);
                 const sentence = Math.max(head.lastIndexOf('. '), head.lastIndexOf('? '), head.lastIndexOf('! '));
                 const boundary = Math.max(head.lastIndexOf('\n'), head.lastIndexOf(' '));
-                end = sentence > 900 ? sentence + 1 : boundary > 0 ? boundary : end;
+                end = sentence > 2000 ? sentence + 1 : boundary > 0 ? boundary : end;
             }
-            if (batch.length && (length + end > 1800 || batch.length === 30)) {
+            if (batch.length && (length + end > BATCH_MAX_CHARS || batch.length === BATCH_MAX_TURNS)) {
                 batches.push(batch);
                 batch = [];
                 length = 0;
@@ -33,7 +38,65 @@ function setupTranscript(showToast, study) {
     const run = get('run'), stop = get('stop'), copy = get('copy'), status = get('status');
     const sample = get('sample'), clear = get('clear');
     const history = get('history'), saved = get('saved'), filter = get('filter');
+    const audioFile = get('audio-file'), audioName = get('audio-name'), audioClear = get('audio-clear');
+    const audioBar = get('audio-bar'), audioPlayer = get('audio-player');
+    const audioBack = get('audio-back'), audioLoop = get('audio-loop'), audioDelete = get('audio-delete');
+    const speedBtns = [...document.querySelectorAll('.lesson-speed-btn')];
     let batches = [], completed = [], request, recordId, stored = 0, items = [];
+    let pendingAudio = null, previewUrl = null, overLimit = false;
+
+    function revokePreview() {
+        if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    }
+
+    function hideAudioPlayer() {
+        revokePreview();
+        audioPlayer.pause();
+        audioPlayer.removeAttribute('src');
+        audioPlayer.load();
+        audioBar.hidden = true;
+    }
+
+    function showAudioPlayer(src) {
+        audioPlayer.src = src;
+        audioPlayer.playbackRate = Number(speedBtns.find(b => b.classList.contains('active'))?.dataset.rate || 1);
+        audioPlayer.loop = audioLoop.getAttribute('aria-pressed') === 'true';
+        audioBar.hidden = false;
+    }
+
+    async function uploadAudio(id, file) {
+        if (!id || !file) return;
+        const type = file.type && file.type.startsWith('audio/') ? file.type : 'audio/mpeg';
+        const res = await fetch(`/api/transcript/audio/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': type },
+            body: file
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.error || 'Không tải lên được file âm thanh.');
+        pendingAudio = null;
+        audioFile.value = '';
+        audioName.textContent = `${file.name} (đã lưu R2 · 30 ngày)`;
+        audioClear.hidden = true;
+        revokePreview();
+        showAudioPlayer(`/api/transcript/audio/${id}?t=${Date.now()}`);
+    }
+
+    async function loadSavedAudio(id) {
+        if (!id) return hideAudioPlayer();
+        try {
+            const res = await fetch(`/api/transcript/audio/${id}`, { headers: { Range: 'bytes=0-0' } });
+            if (res.ok || res.status === 206) {
+                showAudioPlayer(`/api/transcript/audio/${id}`);
+                audioName.textContent = 'Đã đính kèm audio (lưu trên R2 · tự xóa sau 30 ngày)';
+                audioClear.hidden = true;
+            } else {
+                hideAudioPlayer();
+            }
+        } catch {
+            hideAudioPlayer();
+        }
+    }
 
     function element(tag, text, className) {
         const node = document.createElement(tag);
@@ -141,7 +204,7 @@ function setupTranscript(showToast, study) {
         const done = batches.length > 0 && completed.length === batches.length;
         input.readOnly = busy;
         run.hidden = busy || (done && stored === completed.length);
-        run.disabled = !batches.length;
+        run.disabled = !batches.length || overLimit;
         run.textContent = stored < completed.length ? 'Thử lưu lại' :
             completed.length ? 'Tiếp tục phân tích' : 'Phân tích với Gemini';
         stop.hidden = !busy;
@@ -159,11 +222,21 @@ function setupTranscript(showToast, study) {
         status.textContent = '';
         status.classList.remove('lesson-error');
         const words = input.value.match(/\S+/g)?.length || 0;
-        get('count').textContent = words ? `${words} từ · ${batches.length} phần` : '';
+        overLimit = words > MAX_TRANSCRIPT_WORDS;
+        get('count').textContent = words ? `${words.toLocaleString('vi-VN')} / ${MAX_TRANSCRIPT_WORDS.toLocaleString('vi-VN')} từ · ${batches.length} phần` : '';
+        if (overLimit) {
+            status.textContent = `Transcript đang có ${words.toLocaleString('vi-VN')} từ (tối đa ${MAX_TRANSCRIPT_WORDS.toLocaleString('vi-VN')} từ/bài). Hãy cắt nhỏ hơn trước khi phân tích.`;
+            status.classList.add('lesson-error');
+        }
+        if (!pendingAudio) hideAudioPlayer();
         updateControls();
     }
     function restore(record) {
         input.value = record.source;
+        pendingAudio = null;
+        audioFile.value = '';
+        audioName.textContent = '';
+        audioClear.hidden = true;
         reset();
         recordId = record.id;
         for (const { lesson, passages, part } of record.parts) {
@@ -173,6 +246,7 @@ function setupTranscript(showToast, study) {
         stored = completed.length;
         source.open = history.open = false;
         status.textContent = `Đã mở ${stored}/${record.total} phần đã lưu. Không gọi Gemini.`;
+        loadSavedAudio(record.id);
         updateControls();
     }
     function showHistory() {
@@ -198,7 +272,8 @@ function setupTranscript(showToast, study) {
                 if (request || !confirm('Xóa bản phân tích này khỏi lịch sử? Các thẻ từ vựng vẫn được giữ.')) return;
                 try {
                     await studyRequest('transcript-delete', { id: item.id });
-                    if (recordId === item.id) { reset(); source.open = true; }
+                    fetch(`/api/transcript/audio/${item.id}`, { method: 'DELETE' }).catch(() => {});
+                    if (recordId === item.id) { reset(); hideAudioPlayer(); source.open = true; }
                     items = items.filter(t => t.id !== item.id);
                     showHistory();
                 } catch (e) { showToast(e.message); }
@@ -235,8 +310,67 @@ M: Please keep me in the loop.`;
         reset();
         input.focus();
     };
+    audioFile.onchange = async () => {
+        const file = audioFile.files?.[0];
+        if (!file) return;
+        if (file.size > AUDIO_MAX_BYTES) {
+            audioFile.value = '';
+            return showToast('File âm thanh tối đa 15 MB. Hãy cắt đoạn ngắn hơn.');
+        }
+        pendingAudio = file;
+        audioName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+        audioClear.hidden = false;
+        revokePreview();
+        previewUrl = URL.createObjectURL(file);
+        showAudioPlayer(previewUrl);
+        if (recordId) {
+            try {
+                showToast('Đang tải file âm thanh lên R2…');
+                await uploadAudio(recordId, file);
+                showToast('Đã lưu file âm thanh (tự xóa sau 30 ngày).');
+            } catch (e) { showToast(e.message); }
+        }
+    };
+    audioClear.onclick = () => {
+        pendingAudio = null;
+        audioFile.value = '';
+        audioName.textContent = '';
+        audioClear.hidden = true;
+        if (!recordId) hideAudioPlayer();
+    };
+    audioBack.onclick = () => {
+        audioPlayer.currentTime = Math.max(0, (audioPlayer.currentTime || 0) - 5);
+    };
+    speedBtns.forEach(btn => {
+        btn.onclick = () => {
+            speedBtns.forEach(b => b.classList.toggle('active', b === btn));
+            audioPlayer.playbackRate = Number(btn.dataset.rate || 1);
+        };
+    });
+    audioLoop.onclick = () => {
+        const next = audioLoop.getAttribute('aria-pressed') !== 'true';
+        audioLoop.setAttribute('aria-pressed', String(next));
+        audioPlayer.loop = next;
+    };
+    audioDelete.onclick = async () => {
+        if (recordId) {
+            if (!confirm('Xóa file âm thanh đính kèm của bài này?')) return;
+            await fetch(`/api/transcript/audio/${recordId}`, { method: 'DELETE' }).catch(() => {});
+            showToast('Đã xóa file âm thanh.');
+        }
+        pendingAudio = null;
+        audioFile.value = '';
+        audioName.textContent = '';
+        audioClear.hidden = true;
+        hideAudioPlayer();
+    };
     clear.onclick = () => {
         input.value = '';
+        pendingAudio = null;
+        audioFile.value = '';
+        audioName.textContent = '';
+        audioClear.hidden = true;
+        hideAudioPlayer();
         reset();
         input.focus();
     };
@@ -268,8 +402,21 @@ M: Please keep me in the loop.`;
                 const digest = await crypto.subtle.digest('SHA-256', bytes);
                 const id = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, '0')).join('');
                 const existing = await savedTranscript(id);
-                if (existing.parts.length) restore(existing);
-                else recordId = id;
+                if (existing.parts.length) {
+                    const queued = pendingAudio;
+                    restore(existing);
+                    if (queued) {
+                        status.textContent = 'Đang tải file âm thanh đính kèm lên R2…';
+                        await uploadAudio(id, queued);
+                        status.textContent = 'Đã mở bản phân tích và lưu file âm thanh (tự xóa sau 30 ngày).';
+                    }
+                } else {
+                    recordId = id;
+                    if (pendingAudio) {
+                        status.textContent = 'Đang tải file âm thanh lên R2…';
+                        await uploadAudio(id, pendingAudio);
+                    }
+                }
                 if (completed.length === batches.length) return;
             }
             await saveParts();
