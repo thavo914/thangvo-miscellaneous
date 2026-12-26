@@ -84,7 +84,139 @@ async function handleAudio(request, env, ctx, user, id) {
   return fail(405, 'Method not allowed.');
 }
 
-async function handleIntervalsSync(env, url) {
+let runningTablesReady = false;
+async function ensureRunningTables(db) {
+  if (runningTablesReady || !db) return;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS running_activities (
+      user TEXT NOT NULL,
+      id TEXT NOT NULL,
+      date TEXT NOT NULL,
+      name TEXT NOT NULL,
+      type TEXT NOT NULL,
+      is_run INTEGER NOT NULL DEFAULT 0,
+      distance_km REAL NOT NULL DEFAULT 0,
+      moving_sec INTEGER NOT NULL DEFAULT 0,
+      pace_sec_per_km INTEGER,
+      avg_hr INTEGER,
+      max_hr INTEGER,
+      cadence INTEGER,
+      elevation_gain INTEGER,
+      load INTEGER,
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (user, id)
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS running_wellness (
+      user TEXT NOT NULL,
+      date TEXT NOT NULL,
+      hrv INTEGER,
+      resting_hr INTEGER,
+      sleep_sec INTEGER,
+      weight REAL,
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (user, date)
+    )`)
+  ]);
+  runningTablesReady = true;
+}
+
+function summarizeRunningData(activities, wellness, fallbackWeight = null) {
+  const vnNow = new Date(Date.now() + 7 * 3600000);
+  const dow = vnNow.getUTCDay() || 7;
+  const mon = new Date(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate() - (dow - 1)));
+  const weekStart = mon.toISOString().slice(0, 10);
+  const last7Start = new Date(vnNow.getTime() - 6 * 86400000).toISOString().slice(0, 10);
+
+  const runs = activities.filter(a => a.isRun);
+  const weekKm = Number(runs.filter(r => r.date >= weekStart).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
+  const last7Km = Number(runs.filter(r => r.date >= last7Start).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
+  const mafRuns = runs.filter(r => r.avgHr && r.avgHr <= 149 && r.paceSecPerKm && r.distanceKm >= 3).slice(0, 6);
+  const mafAvgPaceSec = mafRuns.length
+    ? Math.round(mafRuns.reduce((s, r) => s + r.paceSecPerKm, 0) / mafRuns.length)
+    : null;
+
+  // Last 6 Monday-Sunday weeks for bar chart
+  const weeklyTotals = [];
+  for (let w = 5; w >= 0; w--) {
+    const startD = new Date(mon.getTime() - w * 7 * 86400000);
+    const endD = new Date(startD.getTime() + 6 * 86400000);
+    const startStr = startD.toISOString().slice(0, 10);
+    const endStr = endD.toISOString().slice(0, 10);
+    const km = Number(runs.filter(r => r.date >= startStr && r.date <= endStr).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
+    weeklyTotals.push({ start: startStr, label: `${startStr.slice(8, 10)}/${startStr.slice(5, 7)}`, km });
+  }
+
+  const hrvEntries = wellness.filter(w => w.hrv != null);
+  const latestHrv = hrvEntries[0]?.hrv ?? null;
+  const hrv7 = hrvEntries.slice(0, 7);
+  const avgHrv7 = hrv7.length ? Math.round(hrv7.reduce((s, w) => s + w.hrv, 0) / hrv7.length) : null;
+  const latestRhr = wellness.find(w => w.restingHr != null)?.restingHr ?? null;
+  const latestWeight = wellness.find(w => w.weight != null)?.weight ?? fallbackWeight;
+  const latestSleepSec = wellness.find(w => w.sleepSec != null)?.sleepSec ?? null;
+
+  return {
+    weekStart,
+    weeklyTotals,
+    summary: { weekKm, last7Km, mafAvgPaceSec, latestHrv, avgHrv7, latestRhr, latestWeight, latestSleepSec }
+  };
+}
+
+async function readRunningFromDb(db, user, fallbackWeight = null) {
+  await ensureRunningTables(db);
+  const [actRows, wellRows] = await Promise.all([
+    db.prepare(`SELECT id, date, name, type, is_run, distance_km, moving_sec, pace_sec_per_km, avg_hr, max_hr, cadence, elevation_gain, load, updated_at
+      FROM running_activities WHERE user = ? ORDER BY date DESC, id DESC LIMIT 60`).bind(user).all(),
+    db.prepare(`SELECT date, hrv, resting_hr, sleep_sec, weight, updated_at
+      FROM running_wellness WHERE user = ? ORDER BY date DESC LIMIT 30`).bind(user).all()
+  ]);
+
+  const activities = (actRows.results || []).map(r => ({
+    id: r.id,
+    date: r.date,
+    name: r.name,
+    type: r.type,
+    isRun: Boolean(r.is_run),
+    distanceKm: Number(r.distance_km) || 0,
+    movingSec: Number(r.moving_sec) || 0,
+    paceSecPerKm: r.pace_sec_per_km ?? null,
+    avgHr: r.avg_hr ?? null,
+    maxHr: r.max_hr ?? null,
+    cadence: r.cadence ?? null,
+    elevationGain: r.elevation_gain ?? null,
+    load: r.load ?? null
+  }));
+  const wellness = (wellRows.results || []).map(r => ({
+    date: r.date,
+    hrv: r.hrv ?? null,
+    restingHr: r.resting_hr ?? null,
+    sleepSec: r.sleep_sec ?? null,
+    weight: r.weight != null ? Number(r.weight) : null
+  }));
+  const latestUpdated = Math.max(
+    0,
+    ...(actRows.results || []).map(r => Number(r.updated_at) || 0),
+    ...(wellRows.results || []).map(r => Number(r.updated_at) || 0)
+  );
+  const { weekStart, weeklyTotals, summary } = summarizeRunningData(activities, wellness, fallbackWeight);
+  return {
+    syncedAt: latestUpdated ? new Date(latestUpdated).toISOString() : null,
+    weekStart,
+    weeklyTotals,
+    summary,
+    activities: activities.slice(0, 15),
+    wellness: wellness.slice(0, 14)
+  };
+}
+
+async function handleIntervalsSync(env, url, user) {
+  const shouldSync = url.searchParams.get('sync') === '1';
+
+  // Default GET: read persisted history directly from D1 (fast, cross-device, resilient)
+  if (!shouldSync && env.EDITS) {
+    const stored = await readRunningFromDb(env.EDITS, user);
+    return Response.json({ success: true, fromDb: true, ...stored }, { headers: { 'Cache-Control': 'no-store' } });
+  }
+
   const apiKey = (env.INTERVALS_API_KEY || '').trim();
   if (!apiKey) {
     return Response.json({
@@ -94,7 +226,7 @@ async function handleIntervalsSync(env, url) {
     }, { status: 503 });
   }
   const athleteId = (env.INTERVALS_ATHLETE_ID || '0').trim() || '0';
-  const days = Math.min(60, Math.max(7, Number(url.searchParams.get('days')) || 28));
+  const days = Math.min(90, Math.max(7, Number(url.searchParams.get('days')) || 42));
   const now = new Date();
   const fmt = d => d.toISOString().slice(0, 10);
   const newest = fmt(now);
@@ -103,9 +235,10 @@ async function handleIntervalsSync(env, url) {
   const headers = { Authorization: auth, Accept: 'application/json' };
   const base = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`;
 
-  const [actRes, wellRes] = await Promise.all([
+  const [actRes, wellRes, athRes] = await Promise.all([
     fetch(`${base}/activities?oldest=${oldest}&newest=${newest}`, { headers }),
-    fetch(`${base}/wellness?oldest=${oldest}&newest=${newest}`, { headers })
+    fetch(`${base}/wellness?oldest=${oldest}&newest=${newest}`, { headers }),
+    fetch(base, { headers }).catch(() => null)
   ]);
 
   if (!actRes.ok) {
@@ -115,9 +248,11 @@ async function handleIntervalsSync(env, url) {
 
   const rawActivities = await actRes.json().catch(() => []);
   const rawWellness = wellRes.ok ? await wellRes.json().catch(() => []) : [];
+  const rawAthlete = athRes && athRes.ok ? await athRes.json().catch(() => null) : null;
+  const profileWeight = rawAthlete?.icu_weight != null ? Number(Number(rawAthlete.icu_weight).toFixed(1)) : null;
 
-  const activities = (Array.isArray(rawActivities) ? rawActivities : [])
-    .filter(a => a && a.start_date_local)
+  const parsedActivities = (Array.isArray(rawActivities) ? rawActivities : [])
+    .filter(a => a && a.id && a.start_date_local)
     .map(a => {
       const type = String(a.type || '');
       const isRun = /run/i.test(type);
@@ -128,7 +263,7 @@ async function handleIntervalsSync(env, url) {
       let cadence = a.average_cadence != null ? Math.round(Number(a.average_cadence)) : null;
       if (isRun && cadence && cadence < 120) cadence *= 2;
       return {
-        id: String(a.id || ''),
+        id: String(a.id),
         date: String(a.start_date_local).slice(0, 10),
         name: String(a.name || type || 'Activity'),
         type,
@@ -142,50 +277,84 @@ async function handleIntervalsSync(env, url) {
         elevationGain: a.total_elevation_gain != null ? Math.round(Number(a.total_elevation_gain)) : null,
         load: a.icu_training_load != null ? Math.round(Number(a.icu_training_load)) : null
       };
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
+    });
 
-  const wellness = (Array.isArray(rawWellness) ? rawWellness : [])
-    .filter(w => w && w.id)
+  const parsedWellness = (Array.isArray(rawWellness) ? rawWellness : [])
+    .filter(w => w && w.id && (w.hrv != null || w.restingHR != null || w.sleepSecs != null || w.weight != null))
     .map(w => ({
       date: String(w.id).slice(0, 10),
       hrv: w.hrv != null ? Math.round(Number(w.hrv)) : null,
       restingHr: w.restingHR != null ? Math.round(Number(w.restingHR)) : null,
-      sleepSec: w.sleepSecs != null ? Number(w.sleepSecs) : null,
+      sleepSec: w.sleepSecs != null ? Math.round(Number(w.sleepSecs)) : null,
       weight: w.weight != null ? Number(Number(w.weight).toFixed(1)) : null
-    }))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    }));
 
-  // Current Monday -> Sunday week in UTC+7 (Vietnam)
-  const vnNow = new Date(Date.now() + 7 * 3600000);
-  const dow = vnNow.getUTCDay() || 7; // Mon=1..Sun=7
-  const mon = new Date(Date.UTC(vnNow.getUTCFullYear(), vnNow.getUTCMonth(), vnNow.getUTCDate() - (dow - 1)));
-  const weekStart = mon.toISOString().slice(0, 10);
-  const last7Start = new Date(vnNow.getTime() - 6 * 86400000).toISOString().slice(0, 10);
+  // Upsert synced activities and wellness rows into Cloudflare D1
+  if (env.EDITS) {
+    await ensureRunningTables(env.EDITS);
+    const ts = Date.now();
+    const stmts = [];
+    for (const a of parsedActivities) {
+      stmts.push(env.EDITS.prepare(`
+        INSERT INTO running_activities
+          (user, id, date, name, type, is_run, distance_km, moving_sec, pace_sec_per_km, avg_hr, max_hr, cadence, elevation_gain, load, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(user, id) DO UPDATE SET
+          date = excluded.date,
+          name = excluded.name,
+          type = excluded.type,
+          is_run = excluded.is_run,
+          distance_km = excluded.distance_km,
+          moving_sec = excluded.moving_sec,
+          pace_sec_per_km = excluded.pace_sec_per_km,
+          avg_hr = excluded.avg_hr,
+          max_hr = excluded.max_hr,
+          cadence = excluded.cadence,
+          elevation_gain = excluded.elevation_gain,
+          load = excluded.load,
+          updated_at = excluded.updated_at
+      `).bind(
+        user, a.id, a.date, a.name, a.type, a.isRun ? 1 : 0,
+        a.distanceKm, a.movingSec, a.paceSecPerKm, a.avgHr, a.maxHr, a.cadence, a.elevationGain, a.load, ts
+      ));
+    }
+    for (const w of parsedWellness) {
+      stmts.push(env.EDITS.prepare(`
+        INSERT INTO running_wellness (user, date, hrv, resting_hr, sleep_sec, weight, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(user, date) DO UPDATE SET
+          hrv = COALESCE(excluded.hrv, running_wellness.hrv),
+          resting_hr = COALESCE(excluded.resting_hr, running_wellness.resting_hr),
+          sleep_sec = COALESCE(excluded.sleep_sec, running_wellness.sleep_sec),
+          weight = COALESCE(excluded.weight, running_wellness.weight),
+          updated_at = excluded.updated_at
+      `).bind(user, w.date, w.hrv, w.restingHr, w.sleepSec, w.weight, ts));
+    }
+    for (let i = 0; i < stmts.length; i += 50) {
+      await env.EDITS.batch(stmts.slice(i, i + 50));
+    }
 
-  const runs = activities.filter(a => a.isRun);
-  const weekKm = Number(runs.filter(r => r.date >= weekStart).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
-  const last7Km = Number(runs.filter(r => r.date >= last7Start).reduce((s, r) => s + r.distanceKm, 0).toFixed(1));
-  const mafRuns = runs.filter(r => r.avgHr && r.avgHr <= 149 && r.paceSecPerKm && r.distanceKm >= 3).slice(0, 6);
-  const mafAvgPaceSec = mafRuns.length
-    ? Math.round(mafRuns.reduce((s, r) => s + r.paceSecPerKm, 0) / mafRuns.length)
-    : null;
+    const stored = await readRunningFromDb(env.EDITS, user, profileWeight);
+    return Response.json({
+      success: true,
+      fromDb: false,
+      upserted: { activities: parsedActivities.length, wellness: parsedWellness.length },
+      ...stored
+    }, { headers: { 'Cache-Control': 'no-store' } });
+  }
 
-  const hrvEntries = wellness.filter(w => w.hrv != null);
-  const latestHrv = hrvEntries[0]?.hrv ?? null;
-  const hrv7 = hrvEntries.slice(0, 7);
-  const avgHrv7 = hrv7.length ? Math.round(hrv7.reduce((s, w) => s + w.hrv, 0) / hrv7.length) : null;
-  const latestRhr = wellness.find(w => w.restingHr != null)?.restingHr ?? null;
-  const latestWeight = wellness.find(w => w.weight != null)?.weight ?? null;
-  const latestSleepSec = wellness.find(w => w.sleepSec != null)?.sleepSec ?? null;
-
+  parsedActivities.sort((a, b) => b.date.localeCompare(a.date));
+  parsedWellness.sort((a, b) => b.date.localeCompare(a.date));
+  const { weekStart, weeklyTotals, summary } = summarizeRunningData(parsedActivities, parsedWellness, profileWeight);
   return Response.json({
     success: true,
+    fromDb: false,
     syncedAt: new Date().toISOString(),
     weekStart,
-    summary: { weekKm, last7Km, mafAvgPaceSec, latestHrv, avgHrv7, latestRhr, latestWeight, latestSleepSec },
-    activities: activities.slice(0, 15),
-    wellness: wellness.slice(0, 14)
+    weeklyTotals,
+    summary,
+    activities: parsedActivities.slice(0, 15),
+    wellness: parsedWellness.slice(0, 14)
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
@@ -278,7 +447,7 @@ async function route(request, env, ctx) {
     }
     if (path === '/api/documents' || path === '/api/stats') return listDocuments(env, url);
     if (path === '/api/document') return readDocument(env, url, url.searchParams.get('path'));
-    if (path === '/api/running/intervals') return handleIntervalsSync(env, url);
+    if (path === '/api/running/intervals') return handleIntervalsSync(env, url, user);
     if (path === '/api/gemini/status') return Response.json(geminiStatus(env.GEMINI_API_KEY));
     if (path === '/api/live' || path === '/live') {
       if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return fail(426, 'WebSocket required.');

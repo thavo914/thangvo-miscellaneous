@@ -582,6 +582,7 @@ function setupIntervalsSync(showToast, chat) {
     const aiBtn = document.getElementById('intervals-ai-btn');
     const statusEl = document.getElementById('intervals-status');
     const kpisEl = document.getElementById('intervals-kpis');
+    const chartsEl = document.getElementById('intervals-charts');
     const listEl = document.getElementById('intervals-activities');
     const CACHE_KEY = 'stride:intervals:v1';
     let currentData = null;
@@ -643,6 +644,81 @@ function setupIntervalsSync(showToast, chat) {
         `;
         kpisEl.hidden = false;
 
+        if (chartsEl) {
+            const hrvPts = (Array.isArray(data.wellness) ? data.wellness : [])
+                .filter(w => w.hrv != null)
+                .slice(0, 14)
+                .reverse();
+            const weeks = Array.isArray(data.weeklyTotals) ? data.weeklyTotals : [];
+            const cards = [];
+
+            if (hrvPts.length >= 2) {
+                const W = 320, H = 115, padL = 26, padR = 10, padT = 14, padB = 22;
+                const vals = hrvPts.map(p => p.hrv);
+                const minV = Math.min(30, ...vals) - 3;
+                const maxV = Math.max(60, ...vals) + 3;
+                const xOf = i => padL + (i / (hrvPts.length - 1)) * (W - padL - padR);
+                const yOf = v => padT + ((maxV - v) / (maxV - minV)) * (H - padT - padB);
+                const poly = hrvPts.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.hrv).toFixed(1)}`).join(' ');
+                const y50 = yOf(50).toFixed(1);
+                const y45 = yOf(45).toFixed(1);
+                const dots = hrvPts.map((p, i) => {
+                    const cx = xOf(i).toFixed(1), cy = yOf(p.hrv).toFixed(1);
+                    const fill = p.hrv >= 50 ? '#08776b' : p.hrv >= 45 ? '#d97706' : '#dc2626';
+                    return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${fill}"><title>${p.date}: ${p.hrv} ms</title></circle>`;
+                }).join('');
+                const firstLbl = hrvPts[0].date.slice(5).replace('-', '/');
+                const lastLbl = hrvPts.at(-1).date.slice(5).replace('-', '/');
+                cards.push(`
+                    <div class="intervals-chart-card">
+                        <div class="ic-head"><span>📈 HRV ${hrvPts.length} ngày gần nhất</span><small>Mốc 50ms / 45ms</small></div>
+                        <svg viewBox="0 0 ${W} ${H}" class="ic-svg" role="img" aria-label="Biểu đồ HRV">
+                            <line x1="${padL}" y1="${y50}" x2="${W - padR}" y2="${y50}" stroke="#08776b" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+                            <text x="2" y="${Number(y50) + 3}" font-size="9" fill="#08776b">50</text>
+                            <line x1="${padL}" y1="${y45}" x2="${W - padR}" y2="${y45}" stroke="#d97706" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+                            <text x="2" y="${Number(y45) + 3}" font-size="9" fill="#d97706">45</text>
+                            <polyline fill="none" stroke="var(--accent, #08776b)" stroke-width="2" points="${poly}"/>
+                            ${dots}
+                            <text x="${padL}" y="${H - 4}" font-size="9" fill="var(--muted, #888)">${firstLbl}</text>
+                            <text x="${W - padR}" y="${H - 4}" font-size="9" text-anchor="end" fill="var(--muted, #888)">${lastLbl}</text>
+                        </svg>
+                    </div>
+                `);
+            }
+
+            if (weeks.some(w => w.km > 0)) {
+                const W = 320, H = 115, padL = 8, padR = 8, padT = 18, padB = 22;
+                const maxKm = Math.max(10, ...weeks.map(w => w.km));
+                const slot = (W - padL - padR) / weeks.length;
+                const barW = Math.max(16, slot * 0.56);
+                const bars = weeks.map((w, i) => {
+                    const h = Math.max(2, (w.km / maxKm) * (H - padT - padB));
+                    const x = padL + i * slot + (slot - barW) / 2;
+                    const y = H - padB - h;
+                    const isCur = i === weeks.length - 1;
+                    return `
+                        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4"
+                              fill="${isCur ? '#08776b' : 'color-mix(in srgb, var(--accent, #08776b) 42%, transparent)'}"/>
+                        <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--title, #222)">${w.km}</text>
+                        <text x="${(x + barW / 2).toFixed(1)}" y="${H - 5}" font-size="9" text-anchor="middle" fill="var(--muted, #888)">${w.label}</text>
+                    `;
+                }).join('');
+                cards.push(`
+                    <div class="intervals-chart-card">
+                        <div class="ic-head"><span>📊 Km chạy 6 tuần gần nhất</span><small>T2 – CN</small></div>
+                        <svg viewBox="0 0 ${W} ${H}" class="ic-svg" role="img" aria-label="Biểu đồ km chạy theo tuần">${bars}</svg>
+                    </div>
+                `);
+            }
+
+            if (cards.length) {
+                chartsEl.innerHTML = cards.join('');
+                chartsEl.hidden = false;
+            } else {
+                chartsEl.hidden = true;
+            }
+        }
+
         const acts = Array.isArray(data.activities) ? data.activities.slice(0, 10) : [];
         if (acts.length) {
             listEl.innerHTML = `
@@ -672,11 +748,22 @@ function setupIntervalsSync(showToast, chat) {
         if (cached) render(cached);
     } catch { /* ignore */ }
 
+    // Load persisted D1 history immediately across devices (no external Intervals.icu call)
+    fetch('/api/running/intervals')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+            if (data?.success && (data.activities?.length || data.wellness?.length)) {
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
+                render(data);
+            }
+        })
+        .catch(() => {});
+
     syncBtn.onclick = async () => {
         syncBtn.disabled = true;
         syncBtn.textContent = '⏳ Đang đồng bộ...';
         try {
-            const res = await fetch('/api/running/intervals?days=28');
+            const res = await fetch('/api/running/intervals?sync=1&days=42');
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data.success) {
                 if (data.unconfigured) {
@@ -690,7 +777,10 @@ function setupIntervalsSync(showToast, chat) {
             }
             try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch { /* ignore */ }
             render(data);
-            showToast?.(`Đã đồng bộ ${data.activities?.length || 0} hoạt động từ Garmin / Intervals.icu!`);
+            const up = data.upserted;
+            showToast?.(up
+                ? `Đã đồng bộ & lưu D1 (${up.activities} buổi tập, ${up.wellness} ngày sức khỏe)!`
+                : `Đã đồng bộ ${data.activities?.length || 0} hoạt động từ Garmin / Intervals.icu!`);
         } catch (err) {
             statusEl.textContent = `Lỗi kết nối: ${err.message}`;
             showToast?.(`Lỗi kết nối Intervals.icu: ${err.message}`);

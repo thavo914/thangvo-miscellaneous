@@ -1606,6 +1606,32 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .ik-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em }
 .ik-val { font-size: 1.25rem; font-weight: 800; color: var(--title); font-variant-numeric: tabular-nums }
 .intervals-kpi small { font-size: 11.5px; color: var(--muted) }
+.intervals-charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.intervals-charts[hidden],
+.intervals-kpis[hidden],
+.intervals-activities[hidden] { display: none }
+.intervals-chart-card {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+.ic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: 6px;
+}
+.ic-head small { font-weight: 600; color: var(--muted); font-size: 11px }
+.ic-svg { width: 100%; height: auto; display: block }
 .intervals-activities { margin-top: 14px }
 .intervals-list-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px }
 .intervals-rows { display: flex; flex-direction: column; gap: 6px }
@@ -1797,7 +1823,7 @@ button[data-quick-from]:enabled { background: var(--tint) }
     .pomodoro-pill { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px }
     .intervals-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .intervals-row { grid-template-columns: 46px 1fr; gap: 4px 8px }
-    .run-stretch-grid, .toeic-sched-grid { grid-template-columns: 1fr }
+    .run-stretch-grid, .toeic-sched-grid, .intervals-charts { grid-template-columns: 1fr }
 }
 @media (max-width: 560px) {
     .practice-input-row { flex-wrap: wrap }
