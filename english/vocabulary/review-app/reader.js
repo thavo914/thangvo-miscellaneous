@@ -73,7 +73,18 @@ const exerciseGifFiles = {
     '22-side-plank': 'Side Plank.gif',
     '23-standing-hip-hike': 'Standing Hip Hike.gif',
     '24-lateral-band-walk': 'Lateral Band Walk.gif',
-    '25-calf-raise': 'Calf Raise.gif'
+    '25-calf-raise': 'Calf Raise.gif',
+    '26-heel-to-toe-walks': 'Heel-to-Toe Walks.gif',
+    '27-front-to-back-leg-swings': 'Front-to-Back Leg Swings.gif',
+    '28-side-to-side-leg-swings': 'Side-to-Side Leg Swings.gif',
+    '29-walking-lunge-with-twist': 'Walking Lunge with Twist.gif',
+    '30-high-knees-and-butt-kicks': 'High Knees and Butt Kicks.gif',
+    '31-wall-calf-stretch-straight-knee': 'Wall Calf Stretch (Straight Knee).gif',
+    '32-wall-calf-stretch-bent-knee': 'Wall Calf Stretch (Bent Knee).gif',
+    '33-standing-quad-stretch': 'Standing Quad Stretch.gif',
+    '34-standing-hamstring-stretch': 'Standing Hamstring Stretch.gif',
+    '35-kneeling-hip-flexor-stretch': 'Kneeling Hip Flexor Stretch.gif',
+    '36-figure-4-glute-stretch': 'Figure-4 Glute Stretch.gif'
 };
 
 function enhanceExerciseGifs(body) {

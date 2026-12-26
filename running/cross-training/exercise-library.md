@@ -405,3 +405,144 @@ Tài liệu tổng hợp kỹ thuật chuẩn cho **15 bài tập bổ trợ ch�
   3. **Giữ tĩnh 2 giây** ở điểm cao nhất, sau đó **hạ gót xuống chậm rãi trong 3 giây** có kiểm soát.
   4. Thực hiện **1 hiệp thẳng gối** (vào bắp chân trên) và **1 hiệp hơi chùng gối ~20°** (vào cơ soleus sâu rất quan trọng cho chạy đường dài).
 - **Lỗi cần tránh**: Nhún bật quá nhanh theo đà; lật cổ chân ra má ngoài khi kiễng lên; thả rơi gót chân tự do.
+
+---
+
+## 26. Heel-to-Toe Walks
+![Heel-to-Toe Walks](./Heel-to-Toe%20Walks.gif)
+
+- **Dụng cụ**: Bodyweight *(Khởi động động trước chạy)*.
+- **Nhóm cơ & Mục tiêu**: Khớp cổ chân, cơ ống đồng trước (**tibialis anterior**), bắp chân & gân **Achilles** — làm nóng cổ chân và giảm cứng bắp chân ở những km đầu tiên.
+- **Cách thực hiện**:
+  1. Đứng thẳng, mắt nhìn về trước, hai tay đánh nhẹ giữ thăng bằng.
+  2. Bước tiến về trước **10–12 bước** chậm rãi theo nhịp: **đặt gót chân xuống trước ➔ lăn đều qua lòng bàn chân ➔ đẩy mạnh lên kiễng cao mũi chân** rồi chuyển bước chân còn lại.
+- **Lỗi cần tránh**: Bước quá vội làm mất nhịp lăn bàn chân; thả rơi gót mạnh xuống mặt đường; gù lưng nhìn xuống chân.
+
+---
+
+## 27. Front-to-Back Leg Swings
+![Front-to-Back Leg Swings](./Front-to-Back%20Leg%20Swings.gif)
+
+- **Dụng cụ**: Bodyweight + Tường/Cột vịn *(Khởi động động trước chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ gấp hông (**hip flexors**), gân kheo (**hamstrings**) & cơ mông — làm nóng trực tiếp chuyển động vung chân trước–sau của sải chạy.
+- **Cách thực hiện**:
+  1. Đứng nghiêng cạnh tường/cột, đặt một tay vịn giữ thăng bằng, giữ thân trên thẳng và bụng siết nhẹ.
+  2. Giữ gối chân lăng tương đối thẳng (hơi mềm), **đá lăng chân nhịp nhàng về phía trước và ra sau** như con lắc, tăng dần biên độ một cách tự nhiên.
+  3. Thực hiện **10 lần/chân** rồi đổi bên.
+- **Lỗi cần tránh**: Ưỡn võng lưng dưới hoặc gập gù thân trên theo đà đá chân; đá giật quá mạnh khi cơ chưa nóng.
+
+---
+
+## 28. Side-to-Side Leg Swings
+![Side-to-Side Leg Swings](./Side-to-Side%20Leg%20Swings.gif)
+
+- **Dụng cụ**: Bodyweight + Tường/Cột vịn *(Khởi động động trước chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ khép đùi trong (**adductors**), cơ mông nhỡ (**glute medius**) & khớp hông — mở khớp hông theo mặt phẳng ngang và ổn định khung chậu.
+- **Cách thực hiện**:
+  1. Đứng quay mặt vào tường/cột, đặt hai tay lên tường ngang vai, hơi ngả nhẹ người về trước.
+  2. Nhấc nhẹ một chân lên và **đá lăng ngang sang trái – phải** qua trước mặt chân trụ một cách mềm mại.
+  3. Thực hiện **10 lần/chân** rồi đổi bên.
+- **Lỗi cần tránh**: Xoay vặn cả thắt lưng và vai theo chân lăng; khóa cứng đầu gối chân trụ.
+
+---
+
+## 29. Walking Lunge with Twist
+![Walking Lunge with Twist](./Walking%20Lunge%20with%20Twist.gif)
+
+- **Dụng cụ**: Bodyweight *(Khởi động động trước chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ gấp hông, đùi trước (**quads**), cơ mông & độ linh hoạt cột sống ngực — đánh thức toàn bộ chuỗi vận động trước khi chạy.
+- **Cách thực hiện**:
+  1. Bước dài chân phải về trước, hạ hông xuống tư thế chùng gối (**lunge**) sao cho gối trước thẳng hàng cổ chân, gối sau hạ thấp gần chạm đất.
+  2. Giữ thân trên thẳng, **xoay nhẹ thân trên sang bên chân trước (bên phải)** để kéo giãn sâu cơ gấp hông bên trái và mở cột sống ngực.
+  3. Xoay về giữa, đạp gót chân trước đứng lên bước tiếp chân trái. Lặp lại **5–6 bước/bên**.
+- **Lỗi cần tránh**: Đổ gối trước quá mũi chân hoặc sụp gối vào trong; gù lưng khi xoay thân.
+
+---
+
+## 30. High Knees and Butt Kicks
+![High Knees and Butt Kicks](./High%20Knees%20and%20Butt%20Kicks.gif)
+
+- **Dụng cụ**: Bodyweight *(Khởi động động trước chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ gập hông, gân kheo, bắp chân & hệ thần kinh cơ — tăng nhẹ nhịp tim và kích hoạt guồng chân (**cadence**) gọn gàng.
+- **Cách thực hiện**:
+  1. Chạy nâng gối nhẹ tại chỗ trong **10–15 giây**: tiếp đất bằng nửa bàn chân trước thật êm, đánh tay nhịp nhàng góc 90°.
+  2. Chuyển sang **gót chạm mông nhẹ (Butt Kicks)** trong **10–15 giây**: giữ đùi thẳng tương đối, gập nhanh gót chân lên sát mông, nhịp chân nhẹ và gọn.
+- **Lỗi cần tránh**: Giậm gót mạnh xuống mặt đường; chạy quá nhanh làm nhịp tim vọt cao trước khi bắt đầu buổi MAF.
+
+---
+
+## 31. Wall Calf Stretch (Straight Knee)
+![Wall Calf Stretch (Straight Knee)](./Wall%20Calf%20Stretch%20(Straight%20Knee).gif)
+
+- **Dụng cụ**: Bodyweight + Tường *(Giãn cơ tĩnh sau chạy)*.
+- **Nhóm cơ & Mục tiêu**: Bắp chân nông (**gastrocnemius**) — giải tỏa căng cứng bắp chân ngay sau khi chạy.
+- **Cách thực hiện**:
+  1. Đứng quay mặt vào tường, chống hai tay lên tường ngang vai. Bước một chân lùi ra sau khoảng 50–70 cm, mũi hai bàn chân hướng thẳng về phía tường.
+  2. **Giữ đầu gối chân sau thẳng hoàn toàn** và **ép chặt gót chân sau xuống sàn**, từ từ đẩy hông và chùng gối chân trước về phía tường đến khi thấy căng êm dọc phần trên bắp chân sau.
+  3. Giữ tĩnh **30 giây/bên**, hít thở chậm đều rồi đổi chân.
+- **Lỗi cần tránh**: Nhấc gót chân sau khỏi mặt đất; xoay mũi bàn chân sau mở chữ V ra ngoài.
+
+---
+
+## 32. Wall Calf Stretch (Bent Knee)
+![Wall Calf Stretch (Bent Knee)](./Wall%20Calf%20Stretch%20(Bent%20Knee).gif)
+
+- **Dụng cụ**: Bodyweight + Tường *(Giãn cơ tĩnh sau chạy)*.
+- **Nhóm cơ & Mục tiêu**: Bắp chân sâu (**soleus**) & gân **Achilles** — nhóm cơ chịu tải lớn nhất trong chạy đường dài và dễ gây đau ống đồng/Achilles nếu bị bó cứng.
+- **Cách thực hiện**:
+  1. Từ tư thế tựa tường như bài 31, thu chân sau tiến lại gần tường hơn một chút (cách chân trước khoảng 30–40 cm).
+  2. **Giữ chặt gót chân sau dính xuống sàn**, đồng thời **hơi chùng đầu gối chân sau** và hạ thấp trọng tâm nhẹ xuống đến khi thấy căng êm ở vùng **thấp phía dưới bắp chân / sát gân Achilles**.
+  3. Giữ tĩnh **30 giây/bên**, thở đều rồi đổi chân.
+- **Lỗi cần tránh**: Nhấc gót chân sau lên khi chùng gối; ép quá mạnh gây đau nhói gân Achilles.
+
+---
+
+## 33. Standing Quad Stretch
+![Standing Quad Stretch](./Standing%20Quad%20Stretch.gif)
+
+- **Dụng cụ**: Bodyweight + Tường/Cột vịn *(Giãn cơ tĩnh sau chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ đùi trước (**quadriceps**) — giảm mỏi đùi và giảm lực kéo lên khớp gối sau buổi chạy dài hoặc đổ dốc.
+- **Cách thực hiện**:
+  1. Đứng thẳng, một tay vịn nhẹ tường để giữ thăng bằng. Co một chân ra sau, dùng tay cùng bên nắm lấy cổ chân kéo nhẹ gót về phía mông.
+  2. **Giữ hai đầu gối sát gần nhau** (không banh gối ra ngoài), siết nhẹ mông và **đẩy nhẹ hông về phía trước** để cảm nhận căng đều dọc mặt trước đùi.
+  3. Giữ tĩnh **30–45 giây/bên** rồi đổi chân.
+- **Lỗi cần tránh**: Ưỡn võng thắt lưng; để đầu gối chân kéo bị hướng ra ngoài hoặc đưa ra trước quá xa.
+
+---
+
+## 34. Standing Hamstring Stretch
+![Standing Hamstring Stretch](./Standing%20Hamstring%20Stretch.gif)
+
+- **Dụng cụ**: Bodyweight *(Giãn cơ tĩnh sau chạy)*.
+- **Nhóm cơ & Mục tiêu**: Gân kheo (**hamstrings**) — kéo giãn mặt sau đùi và giảm áp lực kéo xuống lưng dưới.
+- **Cách thực hiện**:
+  1. Đứng thẳng, bước chân phải lên trước khoảng 1 bàn chân, **đặt gót chân xuống sàn và dựng mũi chân hướng lên trần** (gối chân trước thẳng hoặc hơi mềm nhẹ).
+  2. Hơi chùng gối chân trụ phía sau, **giữ lưng thẳng**, chống hai tay lên đùi chân trụ (hoặc hông) rồi **gập người nhẹ từ khớp hông** về phía trước cho đến khi thấy căng êm mặt sau đùi phải.
+  3. Giữ tĩnh **30–45 giây/bên**, thở chậm rồi đổi chân.
+- **Lỗi cần tránh**: Cố cúi gù lưng chạm mũi chân (làm giãn lưng dưới thay vì gân kheo); tì tay đè trực tiếp lên khớp gối chân trước.
+
+---
+
+## 35. Kneeling Hip Flexor Stretch
+![Kneeling Hip Flexor Stretch](./Kneeling%20Hip%20Flexor%20Stretch.gif)
+
+- **Dụng cụ**: Bodyweight (trên thảm hoặc khăn lót gối) *(Giãn cơ tĩnh sau chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ gấp hông (**psoas / hip flexors**) — giải tỏa tình trạng bó cứng mặt trước hông do chạy bộ kết hợp ngồi làm việc nhiều.
+- **Cách thực hiện**:
+  1. Vào tư thế quỳ một gối (**half-kneeling**): gối trái chạm thảm, bàn chân phải đặt phía trước tạo góc 90° ở cả hai gối, thân trên giữ thẳng.
+  2. **Siết chặt cơ mông bên chân quỳ (bên trái)** và cuộn nhẹ xương chậu ra sau (không ưỡn lưng), sau đó trượt nhẹ hông về trước vài cm đến khi thấy căng sâu ở mặt trước đùi trên/hông trái.
+  3. Giữ tĩnh **45 giây/bên** *(có thể giơ tay trái thẳng lên cao để tăng độ giãn)* rồi đổi bên.
+- **Lỗi cần tránh**: Lao người về trước quá sâu nhưng lại ưỡn võng lưng dưới (mất tác dụng vào cơ gấp hông).
+
+---
+
+## 36. Figure-4 Glute Stretch
+![Figure-4 Glute Stretch](./Figure-4%20Glute%20Stretch.gif)
+
+- **Dụng cụ**: Bodyweight (trên thảm hoặc đứng vịn tường) *(Giãn cơ tĩnh sau chạy)*.
+- **Nhóm cơ & Mục tiêu**: Cơ mông lớn, mông nhỡ (**glutes**) & cơ hình lê (**piriformis**) — xả căng cơ mông sau khi chạy dài và phòng đau dây thần kinh tọa/đau hông ngoài.
+- **Cách thực hiện**:
+  1. Nằm ngửa trên thảm, gập hai gối đặt bàn chân trên sàn *(hoặc đứng vịn tường)*. Đặt cổ chân phải gác ngang lên ngay trên đầu gối trái tạo thành hình **số 4**.
+  2. Luồn hai tay ôm lấy mặt sau đùi trái và **kéo nhẹ đùi trái về phía ngực**, đồng thời giữ đầu và lưng dưới áp êm trên thảm.
+  3. Giữ tĩnh **45 giây/bên**, thở chậm đều rồi đổi chân.
+- **Lỗi cần tránh**: Nhấc bổng vai/đầu lên gồng cổ khi kéo chân; kéo quá mạnh làm đau khớp gối bên chân gác.

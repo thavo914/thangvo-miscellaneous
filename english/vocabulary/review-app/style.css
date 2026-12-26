@@ -1628,12 +1628,101 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .ir-stat.hr-mid { color: #d97706; font-weight: 700 }
 .ir-stat.hr-high { color: var(--red, #dc2626); font-weight: 700 }
 
+/* Pre-Run Warm-up & Post-Run Stretching Checklists inside Run Cards */
+.run-stretch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.run-stretch-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    padding: 10px 12px;
+}
+.run-stretch-box > summary {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--title);
+    cursor: pointer;
+}
+.run-stretch-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.run-stretch-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--line);
+}
+.run-stretch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.run-stretch-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.stretch-gif-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 210px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    margin: 2px auto 0;
+}
+.run-stretch-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    flex: 1 1 auto;
+}
+.run-stretch-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent);
+}
+.run-stretch-item span {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+.run-stretch-item small {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+.run-stretch-more {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+.run-stretch-more:hover { text-decoration: underline }
+
 /* Mobile Responsive Overrides (kept last to win CSS cascade) */
 @media (max-width: 760px) {
     .streak-pill { display: none }
     .pomodoro-pill { height: 30px; padding: 0 8px; font-size: 11.5px; gap: 4px }
     .intervals-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .intervals-row { grid-template-columns: 46px 1fr; gap: 4px 8px }
+    .run-stretch-grid { grid-template-columns: 1fr }
 }
 @media (max-width: 560px) {
     .practice-input-row { flex-wrap: wrap }

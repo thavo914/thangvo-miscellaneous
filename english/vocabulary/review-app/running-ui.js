@@ -11,6 +11,23 @@ const RUNNING_DAYS = [
     { key: 'sun', short: 'CN', full: 'Chủ Nhật', re: /chủ\s*nhật|\bcn\b/i }
 ];
 
+const PRE_RUN_WARMUP = [
+    { name: 'Đi bộ chuyển gót–mũi chân (Heel-to-Toe Walks)', detail: '30s · 10–12 bước lăn gót lên kiễng mũi chân', sec: 30, gif: 'Heel-to-Toe Walks.gif' },
+    { name: 'Đá lăng chân trước–sau (Leg Swings)', detail: '10 lần/chân · làm nóng hông & gân kheo', gif: 'Front-to-Back Leg Swings.gif' },
+    { name: 'Đá lăng chân ngang (Side Leg Swings)', detail: '10 lần/chân · mở khớp hông & mông nhỡ', gif: 'Side-to-Side Leg Swings.gif' },
+    { name: 'Bước chùng xoay thân (Walking Lunge + Twist)', detail: '5–6 bước/bên · mở hông & cột sống', gif: 'Walking Lunge with Twist.gif' },
+    { name: 'Nâng gối nhẹ / Gót chạm mông tại chỗ', detail: '25s nhẹ nhàng · đánh thức cadence', sec: 25, gif: 'High Knees and Butt Kicks.gif' }
+];
+
+const POST_RUN_STRETCH = [
+    { name: 'Giãn bắp chân tựa tường (Thẳng gối)', detail: '30s/bên · bắp chân nông (Gastrocnemius)', sec: 30 },
+    { name: 'Giãn bắp chân tựa tường (Chùng gối sau)', detail: '30s/bên · bắp chân sâu (Soleus) & gân Achilles', sec: 30, gif: 'Wall Calf Stretch (Bent Knee).gif' },
+    { name: 'Giãn cơ đùi trước (Standing Quad Stretch)', detail: '35s/bên · giữ 2 gối sát nhau, đẩy nhẹ hông', sec: 35, gif: 'Standing Quad Stretch.gif' },
+    { name: 'Giãn gân kheo đứng (Hamstring Stretch)', detail: '35s/bên · lưng thẳng, gập từ khớp hông', sec: 35, gif: 'Standing Hamstring Stretch.gif' },
+    { name: 'Giãn cơ gấp hông quỳ 1 gối (Hip Flexor)', detail: '45s/bên · siết nhẹ mông bên chân quỳ', sec: 45, gif: 'Kneeling Hip Flexor Stretch.gif' },
+    { name: 'Giãn mông & cơ hình lê (Figure-4 Glute)', detail: '45s/bên · xả căng cơ mông sau chạy', sec: 45, gif: 'Figure-4 Glute Stretch.gif' }
+];
+
 // 1-to-1 bodyweight swaps for banded exercises (matching strength-guide.md)
 const BODYWEIGHT_SWAPS = {
     1: { num: 14, name: 'Wall Angels', equipment: 'Bodyweight + Tường', reps: '1 hiệp × 10–12 lần (ép sát tường)', gif: 'Wall Angels.gif' },
@@ -376,6 +393,42 @@ function renderRunningWeek({ path, body, onToggle }) {
                         </div>` : ''}
                     ${day.notes ? `<p class="run-card-note">${escapeHtml(day.notes)}</p>` : ''}
                     ${day.runDetailHtml ? `<div class="run-card-details">${day.runDetailHtml}</div>` : ''}
+                    ${!day.isRest ? `
+                        <div class="run-stretch-grid">
+                            <details class="run-stretch-box">
+                                <summary>🔥 Khởi động động trước chạy (5p)</summary>
+                                <ul class="run-stretch-list">
+                                    ${PRE_RUN_WARMUP.map(item => `
+                                        <li class="run-stretch-item">
+                                            <div class="run-stretch-row">
+                                                <label><input type="checkbox"> <span><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.detail)}</small></span></label>
+                                                <div class="run-stretch-btns">
+                                                    ${item.gif ? `<button type="button" class="exercise-gif-btn stretch-gif-btn" data-gif="${escapeHtml(item.gif)}" aria-expanded="false">GIF</button>` : ''}
+                                                    ${item.sec ? `<button type="button" class="rest-timer-btn" data-sec="${item.sec}">⏱ ${item.sec}s</button>` : ''}
+                                                </div>
+                                            </div>
+                                            ${item.gif ? `<div class="stretch-gif-preview" hidden></div>` : ''}
+                                        </li>`).join('')}
+                                </ul>
+                            </details>
+                            <details class="run-stretch-box">
+                                <summary>🧊 Giãn cơ tĩnh sau chạy (5–8p)</summary>
+                                <ul class="run-stretch-list">
+                                    ${POST_RUN_STRETCH.map(item => `
+                                        <li class="run-stretch-item">
+                                            <div class="run-stretch-row">
+                                                <label><input type="checkbox"> <span><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.detail)}</small></span></label>
+                                                <div class="run-stretch-btns">
+                                                    ${item.gif ? `<button type="button" class="exercise-gif-btn stretch-gif-btn" data-gif="${escapeHtml(item.gif)}" aria-expanded="false">GIF</button>` : ''}
+                                                    ${item.sec ? `<button type="button" class="rest-timer-btn" data-sec="${item.sec}">⏱ ${item.sec}s</button>` : ''}
+                                                </div>
+                                            </div>
+                                            ${item.gif ? `<div class="stretch-gif-preview" hidden></div>` : ''}
+                                        </li>`).join('')}
+                                </ul>
+                                <a class="run-stretch-more" href="#doc=running%2Fmobility-routine.md">Xem hướng dẫn chi tiết &amp; bài phục hồi 15p →</a>
+                            </details>
+                        </div>` : ''}
                 </div>
 
                 ${day.strength ? `
@@ -464,6 +517,24 @@ function renderRunningWeek({ path, body, onToggle }) {
                 const doneCount = data.days.filter(d => d.strength).filter(isStrengthDone).length;
                 const stat = hub.querySelectorAll('.run-stat-pill strong')[1];
                 if (stat) stat.textContent = `${doneCount}/${strengthDays.length}`;
+            };
+        });
+        hub.querySelectorAll('.stretch-gif-btn').forEach(btn => {
+            btn.onclick = () => {
+                const item = btn.closest('.run-stretch-item');
+                const preview = item?.querySelector('.stretch-gif-preview');
+                if (!preview) return;
+                const open = preview.hidden;
+                if (open && !preview.childElementCount) {
+                    const img = document.createElement('img');
+                    img.src = gifUrl(btn.dataset.gif);
+                    img.alt = btn.dataset.gif.replace(/\.gif$/i, '');
+                    img.loading = 'lazy';
+                    preview.append(img);
+                }
+                preview.hidden = !open;
+                btn.setAttribute('aria-expanded', String(open));
+                btn.classList.toggle('open', open);
             };
         });
         hub.querySelectorAll('.rest-timer-btn').forEach(btn => {
