@@ -1192,3 +1192,298 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .lesson-highlight.C2 {
     border-bottom: 2px solid #a855f7;
 }
+
+/* Interactive Answer Inputs in Daily Practice (Tier 1, Tier 2, Block 3) */
+.practice-input-row {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0 6px;
+    align-items: center;
+}
+.practice-answer-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.93rem;
+}
+.practice-answer-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.practice-ai-btn {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.practice-ai-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.chat-reply-row { margin: 8px 0 4px }
+.tier2-review-bar { margin-top: 8px; justify-content: flex-end }
+.switch-input-row { margin: 8px 0 4px }
+
+/* Global Pomodoro Timer Pill & Floating Popover */
+.pomodoro-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--side);
+    color: var(--title);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+}
+.pomodoro-pill:hover { border-color: var(--accent); color: var(--accent) }
+.pomodoro-pill.running {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.pomodoro-pill.running.is-break {
+    background: #d97706;
+    border-color: #d97706;
+    color: #fff;
+}
+.pomodoro-popover {
+    position: fixed;
+    top: 64px;
+    right: 16px;
+    z-index: 1200;
+    width: min(310px, calc(100vw - 24px));
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+.pomo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.pomo-head-right { display: flex; align-items: center; gap: 8px }
+.pomo-badge {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: var(--side);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+}
+.pomo-close-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+.pomo-close-btn:hover { background: var(--side); color: var(--title) }
+.pomo-modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--side);
+    border: 1px solid var(--line);
+    margin-bottom: 8px;
+}
+.pomo-mode-btn {
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+.pomo-mode-btn.active {
+    background: var(--paper);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.pomo-presets {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+.pomo-preset-btn {
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--side);
+    color: var(--muted);
+    cursor: pointer;
+}
+.pomo-preset-btn.active {
+    background: var(--tint);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.pomo-clock {
+    text-align: center;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--title);
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0 10px;
+}
+.pomo-progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--side);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+.pomo-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width .35s linear;
+}
+.pomo-controls {
+    display: flex;
+    gap: 6px;
+}
+.pomo-controls button {
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--side);
+    color: var(--title);
+}
+.pomo-controls #pomo-start { flex: 1 1 auto; border-color: var(--accent) }
+.pomo-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: flex-end;
+}
+.pomo-sound-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+}
+.pomo-sound-btn:hover { color: var(--title) }
+@media (max-width: 560px) {
+    .practice-input-row { flex-wrap: wrap }
+    .practice-answer-input { flex: 1 1 180px }
+    .pomodoro-pill { padding: 0 8px; font-size: 12px }
+    .streak-pill { padding: 0 7px; font-size: 12px }
+}
+
+/* Voice-to-Text Mic Button in Practice Inputs */
+.practice-mic-btn {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--title);
+    font-size: 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.practice-mic-btn:hover { border-color: var(--accent); color: var(--accent) }
+.practice-mic-btn.listening {
+    background: var(--red, #dc2626);
+    border-color: var(--red, #dc2626);
+    color: #fff;
+}
+
+/* Daily Streak Pill & Pomodoro Session Tags */
+.streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--side);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+.streak-pill.active-today {
+    border-color: #ea580c;
+    color: #ea580c;
+    background: color-mix(in srgb, #ea580c 12%, var(--paper));
+}
+.pomo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+.pomo-tag-btn {
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--side);
+    color: var(--muted);
+    cursor: pointer;
+}
+.pomo-tag-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.pomo-breakdown {
+    margin-top: 9px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--side);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+}

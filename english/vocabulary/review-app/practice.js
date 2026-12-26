@@ -28,6 +28,80 @@ function speakPracticeText(text, rate = 0.95) {
     } catch { /* ignore speech synthesis errors */ }
 }
 
+let activePracticeRecognition = null;
+function createVoiceInputButton(inputEl, showToast) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'practice-mic-btn';
+    btn.textContent = '🎙️';
+    btn.title = 'Nói tiếng Anh để điền tự động (Voice-to-Text)';
+    btn.setAttribute('aria-label', 'Nói tiếng Anh để điền câu trả lời');
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+        btn.onclick = () => showToast?.('Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome hoặc Edge).');
+        return btn;
+    }
+
+    let recognition = null;
+    const stop = () => {
+        if (recognition) {
+            try { recognition.stop(); } catch { /* ignore */ }
+            recognition = null;
+        }
+        btn.classList.remove('listening');
+        btn.textContent = '🎙️';
+    };
+
+    btn.onclick = () => {
+        if (recognition) {
+            stop();
+            return;
+        }
+        if (activePracticeRecognition && activePracticeRecognition !== stop) {
+            activePracticeRecognition();
+        }
+        try {
+            recognition = new SpeechRec();
+            recognition.lang = 'en-US';
+            recognition.interimResults = true;
+            recognition.continuous = false;
+            const prefix = inputEl.value.trim();
+
+            recognition.onstart = () => {
+                btn.classList.add('listening');
+                btn.textContent = '⏹';
+                activePracticeRecognition = stop;
+            };
+            recognition.onresult = event => {
+                let transcript = '';
+                for (let i = 0; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                transcript = transcript.trim();
+                inputEl.value = prefix ? `${prefix} ${transcript}` : transcript;
+                inputEl.dispatchEvent(new Event('input'));
+            };
+            recognition.onerror = event => {
+                if (event.error !== 'no-speech' && event.error !== 'aborted') {
+                    showToast?.(`Không nhận được giọng nói (${event.error}). Hãy kiểm tra micro.`);
+                }
+                stop();
+            };
+            recognition.onend = () => {
+                if (activePracticeRecognition === stop) activePracticeRecognition = null;
+                stop();
+                inputEl.focus();
+            };
+            recognition.start();
+        } catch {
+            stop();
+            showToast?.('Không thể khởi động micro. Hãy cấp quyền micro cho trình duyệt.');
+        }
+    };
+    return btn;
+}
+
 // Export last week's analyzed transcripts, saved/forgotten FSRS cards, and Block 5 error logs
 // as a ready-to-use Markdown pack (english/week-<N>/weekly-source.md) for weekend lesson generation.
 async function exportWeeklySource(week, showToast) {
@@ -176,7 +250,7 @@ async function exportWeeklySource(week, showToast) {
 }
 
 // Enhance Block 2 into sub-tabs: Target Bank, 3-Second Flashcard Deck, Chat-Bubble Tier 2, AI Roleplay
-function enhanceActiveReflexBlock(block) {
+function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
     const h3s = [...block.querySelectorAll(':scope > h3')];
     if (h3s.length < 2) return;
 
@@ -236,6 +310,7 @@ function enhanceActiveReflexBlock(block) {
             let revealed = false;
             let countdown = null;
             const scores = new Map();
+            const drafts = new Map();
 
             const stopCountdown = () => {
                 if (countdown) { clearInterval(countdown); countdown = null; }
@@ -246,9 +321,11 @@ function enhanceActiveReflexBlock(block) {
                 const fastCount = [...scores.values()].filter(v => v === 'fast').length;
                 const slowCount = [...scores.values()].filter(v => v === 'slow').length;
                 const promptHtml = promptItems[idx].innerHTML;
+                const promptPlain = promptItems[idx].textContent.trim();
                 const answerHtml = answerItems[idx].innerHTML;
-                const answerPlain = answerItems[idx].textContent;
+                const answerPlain = answerItems[idx].textContent.trim();
                 const curRating = scores.get(idx);
+                const curDraft = drafts.get(idx) || '';
 
                 deck.innerHTML = `
                     <div class="flash-top">
@@ -258,6 +335,10 @@ function enhanceActiveReflexBlock(block) {
                     <div class="flash-card">
                         <div class="flash-kicker">Bật phản xạ tiếng Anh trong 3 giây</div>
                         <div class="flash-prompt">${promptHtml}</div>
+                        <div class="practice-input-row">
+                            <input type="text" class="practice-answer-input flash-answer-input" placeholder="Gõ nhanh câu tiếng Anh của bạn rồi nhấn Enter..." autocomplete="off">
+                            <button type="button" class="practice-ai-btn flash-ai-btn" title="Gửi câu bạn gõ lên Gemini để chấm nhanh">🤖 Chấm AI</button>
+                        </div>
                         <div class="flash-timer-bar"><div class="flash-timer-fill"></div></div>
                         <div class="flash-actions">
                             <button type="button" class="flash-cd-btn">⏱ Đếm 3s</button>
@@ -280,6 +361,29 @@ function enhanceActiveReflexBlock(block) {
                         <button type="button" class="flash-next" ${idx === promptItems.length - 1 ? 'disabled' : ''}>Câu tiếp →</button>
                     </div>
                 `;
+
+                const answerInput = deck.querySelector('.flash-answer-input');
+                answerInput.value = curDraft;
+                answerInput.after(createVoiceInputButton(answerInput, showToast));
+                answerInput.oninput = () => drafts.set(idx, answerInput.value);
+                answerInput.onkeydown = e => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        stopCountdown();
+                        revealed = true;
+                        deck.querySelector('.flash-answer').hidden = false;
+                        deck.querySelector('.flash-reveal-btn').textContent = '🙈 Ẩn đáp án';
+                    }
+                };
+                deck.querySelector('.flash-ai-btn').onclick = () => {
+                    const userAns = answerInput.value.trim();
+                    if (!userAns) {
+                        showToast?.('Hãy gõ câu tiếng Anh của bạn trước khi nhờ Gemini chấm.');
+                        answerInput.focus();
+                        return;
+                    }
+                    chat?.(`Quick-Fire Check (3-second reflex).\nVietnamese prompt: ${promptPlain}\nModel answer: ${answerPlain}\nMy English answer: "${userAns}"\n\nPlease review my answer in 2 short lines:\n1. Fix: [Grammar/Vietlish fix, or "Natural!"]\n2. Native upgrade: [1 concise spoken version with / breath chunks]`);
+                };
 
                 const fill = deck.querySelector('.flash-timer-fill');
                 const cdBtn = deck.querySelector('.flash-cd-btn');
@@ -356,14 +460,30 @@ function enhanceActiveReflexBlock(block) {
                 if (isYou) {
                     const ans = modelAnswers[youIndex++];
                     bubble.innerHTML = `
-                        <div class="chat-speaker">🗣️ Bạn (Nói theo từ khóa)</div>
+                        <div class="chat-speaker">🗣️ Bạn (Nói hoặc gõ theo từ khóa)</div>
                         <div class="chat-cues">${contentHtml}</div>
+                        <div class="practice-input-row chat-reply-row">
+                            <input type="text" class="practice-answer-input chat-reply-input" placeholder="Gõ câu trả lời tiếng Anh của bạn cho lượt này..." autocomplete="off">
+                        </div>
                         ${ans ? `
                             <details class="chat-turn-hint">
                                 <summary>👁 Xem gợi ý lượt này</summary>
                                 <div class="chat-hint-body">${ans.innerHTML}</div>
                             </details>` : ''}
                     `;
+                    const replyInput = bubble.querySelector('.chat-reply-input');
+                    const hintEl = bubble.querySelector('.chat-turn-hint');
+                    if (replyInput) {
+                        replyInput.after(createVoiceInputButton(replyInput, showToast));
+                    }
+                    if (replyInput && hintEl) {
+                        replyInput.onkeydown = e => {
+                            if (e.key === 'Enter') {
+                                e.preventDefault();
+                                hintEl.open = true;
+                            }
+                        };
+                    }
                 } else {
                     const partnerText = bodyClone.textContent.replace(/^\s*:\s*/, '').trim();
                     bubble.innerHTML = `
@@ -377,6 +497,36 @@ function enhanceActiveReflexBlock(block) {
                 }
                 chatWrap.append(bubble);
             }
+            const reviewBar = document.createElement('div');
+            reviewBar.className = 'practice-actions tier2-review-bar';
+            const gradeBtn = document.createElement('button');
+            gradeBtn.type = 'button';
+            gradeBtn.className = 'banner-action-btn';
+            gradeBtn.textContent = '🤖 Chấm cả hội thoại với Gemini';
+            gradeBtn.onclick = () => {
+                const lines = [];
+                let hasAnyInput = false;
+                for (const b of chatWrap.querySelectorAll('.chat-turn')) {
+                    if (b.classList.contains('is-you')) {
+                        const cues = b.querySelector('.chat-cues')?.textContent.trim() || '';
+                        const typed = b.querySelector('.chat-reply-input')?.value.trim() || '';
+                        if (typed) hasAnyInput = true;
+                        lines.push(`YOU (cues: ${cues}): ${typed || '(skipped)'}`);
+                    } else {
+                        const sp = b.querySelector('.chat-speaker')?.textContent.trim() || 'Partner';
+                        const msg = b.querySelector('.chat-msg')?.textContent.trim() || '';
+                        lines.push(`${sp}: ${msg}`);
+                    }
+                }
+                if (!hasAnyInput) {
+                    showToast?.('Hãy gõ ít nhất 1 lượt trả lời của bạn trước khi chấm hội thoại.');
+                    chatWrap.querySelector('.chat-reply-input')?.focus();
+                    return;
+                }
+                chat?.(`Keyword-Cue Workplace Dialogue Review.\nHere is the conversation with my typed replies:\n\n${lines.join('\n')}\n\nPlease review each of my turns concisely:\n- Turn N Fix: [Grammar/naturalness fix, or "Natural!"]\n- Native upgrade: [1 concise spoken version with / breath chunks]`);
+            };
+            reviewBar.append(gradeBtn);
+            chatWrap.append(reviewBar);
             ul.replaceWith(chatWrap);
             if (details && modelAnswers.length) details.hidden = true;
         }
@@ -406,8 +556,8 @@ function enhanceActiveReflexBlock(block) {
     selectTab(0);
 }
 
-// Enhance Block 3 Two-Way Switching Drills with per-item reveal buttons
-function enhanceSwitchingBlock(block) {
+// Enhance Block 3 Two-Way Switching Drills with interactive input + per-item reveal buttons
+function enhanceSwitchingBlock(block, { chat, showToast } = {}) {
     const details = block.querySelector(':scope > details');
     if (!details) return;
     const promptLists = [...block.querySelectorAll(':scope > ol')];
@@ -422,6 +572,22 @@ function enhanceSwitchingBlock(block) {
         enhanced = true;
         pList.classList.add('switch-drill-list');
         pItems.forEach((li, i) => {
+            const promptText = li.textContent.trim();
+            const answerText = aItems[i].textContent.trim();
+
+            const inputRow = document.createElement('div');
+            inputRow.className = 'practice-input-row switch-input-row';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'practice-answer-input switch-answer-input';
+            input.placeholder = 'Gõ cách nói B1 đơn giản hơn rồi nhấn Enter...';
+            input.autocomplete = 'off';
+            const aiBtn = document.createElement('button');
+            aiBtn.type = 'button';
+            aiBtn.className = 'practice-ai-btn switch-ai-btn';
+            aiBtn.textContent = '🤖 Chấm AI';
+            aiBtn.title = 'Nhờ Gemini chấm câu bạn vừa viết';
+
             const ansWrap = document.createElement('details');
             ansWrap.className = 'switch-reveal';
             const sum = document.createElement('summary');
@@ -433,10 +599,28 @@ function enhanceSwitchingBlock(block) {
             tts.type = 'button';
             tts.className = 'practice-tts-btn';
             tts.textContent = '🔊 Nghe';
-            tts.onclick = () => speakPracticeText(aItems[i].textContent);
+            tts.onclick = () => speakPracticeText(answerText);
             body.append(' ', tts);
             ansWrap.append(sum, body);
-            li.append(ansWrap);
+
+            input.onkeydown = e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    ansWrap.open = true;
+                }
+            };
+            aiBtn.onclick = () => {
+                const userAns = input.value.trim();
+                if (!userAns) {
+                    showToast?.('Hãy gõ cách diễn đạt của bạn trước khi nhờ Gemini chấm.');
+                    input.focus();
+                    return;
+                }
+                chat?.(`Plain English Switching Check.\nOriginal prompt: ${promptText}\nSuggested B1 switch: ${answerText}\nMy B1 rewrite: "${userAns}"\n\nPlease review in 2 short lines:\n1. Fix: [Is it clear & natural Plain English?]\n2. Native upgrade: [1 concise everyday version with / breath chunks]`);
+            };
+
+            inputRow.append(input, createVoiceInputButton(input, showToast), aiBtn);
+            li.append(inputRow, ansWrap);
         });
     });
     if (enhanced) details.hidden = true;
@@ -644,9 +828,10 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
             li.prepend(cb, ' ');
         }
     }
-    if (blocks[1]) enhanceActiveReflexBlock(blocks[1]);
-    if (blocks[2]) enhanceSwitchingBlock(blocks[2]);
-    const stopRecorder = blocks[3] ? enhanceSpeakingBlock(blocks[3]) : null;
+    if (blocks[1]) enhanceActiveReflexBlock(blocks[1], { chat, showToast });
+    if (blocks[2]) enhanceSwitchingBlock(blocks[2], { chat, showToast });
+    const speakingBlock = blocks.find(b => [...b.querySelectorAll('blockquote p')].some(p => /must-use/i.test(p.textContent))) || blocks[3];
+    const stopRecorder = speakingBlock ? enhanceSpeakingBlock(speakingBlock) : null;
 
     const review = element('div', '', 'practice-actions session-review');
     const reviewLink = element('a', 'Ôn thẻ đến hạn · FSRS');
@@ -821,6 +1006,7 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         if (state.done.includes(i)) state.done = state.done.filter(n => n !== i);
         else {
             state.done.push(i);
+            window.recordStudyActivity?.('practice');
             const target = blocks.findIndex((_, n) => n > i && !state.done.includes(n));
             if (target !== -1) return select(target);
         }

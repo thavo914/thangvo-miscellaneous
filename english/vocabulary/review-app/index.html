@@ -21,6 +21,7 @@
     <script src="reader.js" defer></script>
     <script src="running-ui.js" defer></script>
     <script src="practice.js" defer></script>
+    <script src="pomodoro.js" defer></script>
     <script src="study-ui.js" defer></script>
     <script src="script.js" defer></script>
 </head>
@@ -103,6 +104,11 @@
             </nav>
 
             <div class="topbar-actions">
+                <span id="streak-pill" class="streak-pill" title="Chuỗi ngày học liên tiếp">🔥 <strong id="streak-pill-count">0</strong></span>
+                <button type="button" id="pomodoro-toggle" class="pomodoro-pill" aria-expanded="false" aria-controls="pomodoro-popover" title="Đồng hồ Pomodoro tập trung">
+                    <span class="pomo-pill-icon" aria-hidden="true">🍅</span>
+                    <span id="pomodoro-pill-time">25:00</span>
+                </button>
                 <button id="theme-toggle" aria-label="Đổi giao diện sáng tối" title="Đổi giao diện sáng tối">
                     <svg class="icon moon" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 0 1-11-11A9 9 0 1 0 20.5 14Z"/></svg>
                     <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
@@ -1176,6 +1182,45 @@
             </div>
         </div>
     </div>
+
+    <!-- Floating Pomodoro Timer Popover -->
+    <aside id="pomodoro-popover" class="pomodoro-popover" hidden aria-label="Đồng hồ Pomodoro">
+        <div class="pomo-head">
+            <strong>🍅 Pomodoro</strong>
+            <div class="pomo-head-right">
+                <span class="pomo-badge">🔥 <strong id="pomo-streak-count">0 ngày</strong> · <strong id="pomo-today-count">0 phiên</strong></span>
+                <button type="button" id="pomo-close" class="pomo-close-btn" aria-label="Đóng">✕</button>
+            </div>
+        </div>
+        <div class="pomo-modes" role="group" aria-label="Chế độ Pomodoro">
+            <button type="button" class="pomo-mode-btn active" data-mode="focus">Tập trung</button>
+            <button type="button" class="pomo-mode-btn" data-mode="short">Nghỉ ngắn</button>
+            <button type="button" class="pomo-mode-btn" data-mode="long">Nghỉ dài</button>
+        </div>
+        <div id="pomo-tags" class="pomo-tags" role="group" aria-label="Nhãn phiên học">
+            <button type="button" class="pomo-tag-btn active" data-tag="TOEIC">TOEIC</button>
+            <button type="button" class="pomo-tag-btn" data-tag="Speaking">Speaking</button>
+            <button type="button" class="pomo-tag-btn" data-tag="Vocab">Vocab</button>
+            <button type="button" class="pomo-tag-btn" data-tag="Work">Work</button>
+        </div>
+        <div id="pomo-focus-presets" class="pomo-presets" aria-label="Thời lượng tập trung">
+            <button type="button" class="pomo-preset-btn" data-mins="15">15p</button>
+            <button type="button" class="pomo-preset-btn active" data-mins="25">25p</button>
+            <button type="button" class="pomo-preset-btn" data-mins="30">30p</button>
+            <button type="button" class="pomo-preset-btn" data-mins="45">45p</button>
+        </div>
+        <div id="pomo-clock" class="pomo-clock">25:00</div>
+        <div class="pomo-progress-bar"><div id="pomo-progress-fill" class="pomo-progress-fill"></div></div>
+        <div class="pomo-controls">
+            <button type="button" id="pomo-start" class="primary-btn">▶ Bắt đầu</button>
+            <button type="button" id="pomo-reset" title="Đặt lại đồng hồ">↻ Đặt lại</button>
+            <button type="button" id="pomo-skip" title="Chuyển nhanh sang nghỉ / tập trung">⏭</button>
+        </div>
+        <div id="pomo-tag-breakdown" class="pomo-breakdown" hidden></div>
+        <div class="pomo-footer">
+            <button type="button" id="pomo-sound" class="pomo-sound-btn" aria-pressed="true">🔔 Âm báo: Bật</button>
+        </div>
+    </aside>
 
     <!-- Toast Notification for Actions -->
     <div id="app-toast" class="app-toast" role="alert" aria-live="polite"></div>
