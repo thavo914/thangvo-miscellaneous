@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from 'cf/config';
+import { bindings, defineConfig, triggers } from 'cf/config';
 
 export default defineConfig({
   worker: {
@@ -9,7 +9,7 @@ export default defineConfig({
     workersDev: true,
     previewUrls: false,
     assets: { runWorkerFirst: ['/api/*', '/_library/*'] },
-    triggers: { crons: ['0 3 * * *'] },
+    triggers: [triggers.scheduled({ schedule: '0 3 * * *' })],
     env: {
       ASSETS: bindings.assets(),
       EDITS: bindings.d1({ id: 'a555be9c-3db9-4d65-8378-cf13017db3c4' }),
