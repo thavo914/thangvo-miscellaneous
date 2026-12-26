@@ -9,6 +9,7 @@ export default defineConfig({
     workersDev: true,
     previewUrls: false,
     assets: { runWorkerFirst: ['/api/*', '/_library/*'] },
+    placement: { mode: 'targeted', region: 'gcp:asia-southeast1' },
     triggers: [triggers.scheduled({ schedule: '0 3 * * *' })],
     env: {
       ASSETS: bindings.assets(),

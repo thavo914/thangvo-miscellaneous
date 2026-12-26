@@ -127,7 +127,8 @@ export async function analyzeTranscript(ai, body, models) {
       return Response.json({ success: true, ...lesson }, { headers: { 'Cache-Control': 'no-store' } });
     } catch (err) {
       status = err.status;
-      const reason = err.status ? `HTTP ${err.status}` : (err.message || 'unknown');
+      const detail = String(err.message || '').replace(/\s+/g, ' ').slice(0, 180);
+      const reason = [err.status && `HTTP ${err.status}`, detail].filter(Boolean).join(' - ') || 'unknown';
       reasons.push(`${id}: ${reason}`);
       console.warn('Transcript analysis failed', id, reason);
       if (status === 401 || status === 403) break;
