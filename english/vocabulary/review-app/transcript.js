@@ -38,12 +38,48 @@ function setupTranscript(showToast, study) {
     const run = get('run'), stop = get('stop'), copy = get('copy'), status = get('status');
     const sample = get('sample'), clear = get('clear');
     const history = get('history'), saved = get('saved'), filter = get('filter');
+    const customTitle = get('custom-title');
     const audioFile = get('audio-file'), audioName = get('audio-name'), audioClear = get('audio-clear');
     const audioBar = get('audio-bar'), audioPlayer = get('audio-player');
-    const audioBack = get('audio-back'), audioLoop = get('audio-loop'), audioDelete = get('audio-delete');
+    const audioBack = get('audio-back'), audioFwd = get('audio-fwd'), audioAb = get('audio-ab');
+    const audioRepeat = get('audio-repeat'), audioPlayCount = get('audio-playcount'), audioDelete = get('audio-delete');
+    const audioVolume = get('audio-volume'), audioVolLabel = get('audio-vol-label');
     const speedBtns = [...document.querySelectorAll('.lesson-speed-btn')];
+    const STEP_LABELS = ['C1', 'C2', 'N1', 'N2'];
+    const STEP_TITLES = ['Chép lần 1', 'Chép lần 2', 'Nghe lại lần 1', 'Nghe lại lần 2'];
+    const savedVol = Number(localStorage.getItem('lesson_audio_vol'));
+    if (!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
+        audioVolume.value = String(savedVol);
+        audioVolLabel.textContent = `${Math.round(savedVol * 100)}%`;
+        audioPlayer.volume = savedVol;
+    }
     let batches = [], completed = [], request, recordId, stored = 0, items = [];
-    let pendingAudio = null, previewUrl = null, overLimit = false;
+    let pendingAudio = null, previewUrl = null, overLimit = false, playCount = 1;
+    let loopA = null, loopB = null;
+
+    function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function resetABLoop() {
+        loopA = loopB = null;
+        audioAb.textContent = 'A–B';
+        audioAb.setAttribute('aria-pressed', 'false');
+    }
+
+    function updateRepeatBadge() {
+        const target = Number(audioRepeat.value || 1);
+        if (target === 0) audioPlayCount.textContent = 'Đang lặp vô hạn';
+        else if (target > 1) audioPlayCount.textContent = `Lượt ${playCount}/${target}`;
+        else audioPlayCount.textContent = '';
+    }
+
+    function saveCustomTitle(id) {
+        if (!id) return;
+        const val = customTitle.value.trim();
+        learningStore.set(`title:${id}`, val || null);
+    }
 
     function revokePreview() {
         if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
@@ -51,6 +87,7 @@ function setupTranscript(showToast, study) {
 
     function hideAudioPlayer() {
         revokePreview();
+        resetABLoop();
         audioPlayer.pause();
         audioPlayer.removeAttribute('src');
         audioPlayer.load();
@@ -58,9 +95,13 @@ function setupTranscript(showToast, study) {
     }
 
     function showAudioPlayer(src) {
+        resetABLoop();
         audioPlayer.src = src;
         audioPlayer.playbackRate = Number(speedBtns.find(b => b.classList.contains('active'))?.dataset.rate || 1);
-        audioPlayer.loop = audioLoop.getAttribute('aria-pressed') === 'true';
+        audioPlayer.volume = Number(audioVolume.value ?? 1);
+        audioPlayer.loop = Number(audioRepeat.value || 1) === 0;
+        playCount = 1;
+        updateRepeatBadge();
         audioBar.hidden = false;
     }
 
@@ -74,12 +115,14 @@ function setupTranscript(showToast, study) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.success) throw new Error(data.error || 'Không tải lên được file âm thanh.');
+        learningStore.set(`has_audio:${id}`, true);
         pendingAudio = null;
         audioFile.value = '';
         audioName.textContent = `${file.name} (đã lưu R2 · 30 ngày)`;
         audioClear.hidden = true;
         revokePreview();
         showAudioPlayer(`/api/transcript/audio/${id}?t=${Date.now()}`);
+        if (history.open) showHistory();
     }
 
     async function loadSavedAudio(id) {
@@ -87,10 +130,12 @@ function setupTranscript(showToast, study) {
         try {
             const res = await fetch(`/api/transcript/audio/${id}`, { headers: { Range: 'bytes=0-0' } });
             if (res.ok || res.status === 206) {
+                learningStore.set(`has_audio:${id}`, true);
                 showAudioPlayer(`/api/transcript/audio/${id}`);
                 audioName.textContent = 'Đã đính kèm audio (lưu trên R2 · tự xóa sau 30 ngày)';
                 audioClear.hidden = true;
             } else {
+                learningStore.set(`has_audio:${id}`, null);
                 hideAudioPlayer();
             }
         } catch {
@@ -244,6 +289,7 @@ function setupTranscript(showToast, study) {
             completed.push(lesson);
         }
         stored = completed.length;
+        customTitle.value = learningStore.get(`title:${record.id}`) || '';
         source.open = history.open = false;
         status.textContent = `Đã mở ${stored}/${record.total} phần đã lưu. Không gọi Gemini.`;
         loadSavedAudio(record.id);
@@ -252,9 +298,12 @@ function setupTranscript(showToast, study) {
     function showHistory() {
         saved.replaceChildren();
         const query = filter.value.trim().toLowerCase();
-        for (const item of items.filter(t => t.title.toLowerCase().includes(query))) {
-            const row = element('div');
-            const open = element('button', item.title);
+        for (const item of items) {
+            const displayTitle = learningStore.get(`title:${item.id}`) || item.title;
+            if (query && !displayTitle.toLowerCase().includes(query) && !item.title.toLowerCase().includes(query)) continue;
+            const row = element('div', '', 'lesson-history-row');
+            const hasAudio = !!learningStore.get(`has_audio:${item.id}`);
+            const open = element('button', `${hasAudio ? '🎵 ' : ''}${displayTitle}`);
             open.append(element('small', `${new Date(item.updated).toLocaleString('vi-VN')} · ${item.saved}/${item.total} phần`));
             open.onclick = async () => {
                 if (request) return;
@@ -267,18 +316,37 @@ function setupTranscript(showToast, study) {
                 } catch (e) { showToast(e.message); }
                 finally { request = null; updateControls(); }
             };
+            const steps = element('div', '', 'lesson-step-group');
+            STEP_LABELS.forEach((label, idx) => {
+                const key = `tstep:${item.id}:${idx}`;
+                const btn = element('button', label, 'lesson-step-btn');
+                btn.type = 'button';
+                btn.title = STEP_TITLES[idx];
+                const active = !!learningStore.get(key);
+                btn.setAttribute('aria-pressed', String(active));
+                btn.onclick = event => {
+                    event.stopPropagation();
+                    const next = btn.getAttribute('aria-pressed') !== 'true';
+                    btn.setAttribute('aria-pressed', String(next));
+                    learningStore.set(key, next ? true : null);
+                };
+                steps.append(btn);
+            });
             const remove = element('button', 'Xóa', 'danger');
             remove.onclick = async () => {
                 if (request || !confirm('Xóa bản phân tích này khỏi lịch sử? Các thẻ từ vựng vẫn được giữ.')) return;
                 try {
                     await studyRequest('transcript-delete', { id: item.id });
+                    learningStore.set(`title:${item.id}`, null);
+                    learningStore.set(`has_audio:${item.id}`, null);
+                    for (let idx = 0; idx < 4; idx++) learningStore.set(`tstep:${item.id}:${idx}`, null);
                     fetch(`/api/transcript/audio/${item.id}`, { method: 'DELETE' }).catch(() => {});
-                    if (recordId === item.id) { reset(); hideAudioPlayer(); source.open = true; }
+                    if (recordId === item.id) { customTitle.value = ''; reset(); hideAudioPlayer(); source.open = true; }
                     items = items.filter(t => t.id !== item.id);
                     showHistory();
                 } catch (e) { showToast(e.message); }
             };
-            row.append(open, remove);
+            row.append(open, steps, remove);
             saved.append(row);
         }
         if (!saved.childElementCount) saved.textContent = items.length ? 'Không tìm thấy transcript.' : 'Chưa có bản phân tích nào.';
@@ -341,21 +409,89 @@ M: Please keep me in the loop.`;
     audioBack.onclick = () => {
         audioPlayer.currentTime = Math.max(0, (audioPlayer.currentTime || 0) - 5);
     };
+    audioFwd.onclick = () => {
+        const dur = Number.isFinite(audioPlayer.duration) ? audioPlayer.duration : Infinity;
+        audioPlayer.currentTime = Math.min(dur, (audioPlayer.currentTime || 0) + 5);
+    };
+    audioAb.onclick = () => {
+        if (loopA === null) {
+            loopA = audioPlayer.currentTime || 0;
+            audioAb.textContent = `A: ${fmtTime(loopA)} → B?`;
+            audioAb.setAttribute('aria-pressed', 'true');
+        } else if (loopB === null) {
+            const now = audioPlayer.currentTime || 0;
+            if (Math.abs(now - loopA) < 0.5) return showToast('Hãy phát thêm ít nhất 1 giây rồi bấm đặt điểm B.');
+            loopB = Math.max(loopA, now);
+            loopA = Math.min(loopA, now);
+            audioAb.textContent = `🔁 ${fmtTime(loopA)}–${fmtTime(loopB)}`;
+            audioPlayer.currentTime = loopA;
+            audioPlayer.play().catch(() => {});
+        } else {
+            resetABLoop();
+        }
+    };
+    audioPlayer.ontimeupdate = () => {
+        if (loopA !== null && loopB !== null && audioPlayer.currentTime >= loopB) {
+            audioPlayer.currentTime = loopA;
+        }
+    };
+    document.addEventListener('keydown', event => {
+        if (audioBar.hidden || !audioPlayer.src || !event.altKey) return;
+        if (event.code === 'Space') {
+            event.preventDefault();
+            if (audioPlayer.paused) audioPlayer.play().catch(() => {});
+            else audioPlayer.pause();
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            audioBack.click();
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            audioFwd.click();
+        }
+    });
     speedBtns.forEach(btn => {
         btn.onclick = () => {
             speedBtns.forEach(b => b.classList.toggle('active', b === btn));
             audioPlayer.playbackRate = Number(btn.dataset.rate || 1);
         };
     });
-    audioLoop.onclick = () => {
-        const next = audioLoop.getAttribute('aria-pressed') !== 'true';
-        audioLoop.setAttribute('aria-pressed', String(next));
-        audioPlayer.loop = next;
+    customTitle.oninput = () => {
+        if (recordId) {
+            saveCustomTitle(recordId);
+            if (history.open) showHistory();
+        }
+    };
+    audioVolume.oninput = () => {
+        const vol = Number(audioVolume.value);
+        audioPlayer.volume = vol;
+        audioVolLabel.textContent = `${Math.round(vol * 100)}%`;
+        try { localStorage.setItem('lesson_audio_vol', String(vol)); } catch { /* ignore */ }
+    };
+    audioRepeat.onchange = () => {
+        const target = Number(audioRepeat.value || 1);
+        audioPlayer.loop = target === 0;
+        playCount = 1;
+        updateRepeatBadge();
+    };
+    audioPlayer.onended = () => {
+        const target = Number(audioRepeat.value || 1);
+        if (target === 0) return;
+        if (playCount < target) {
+            playCount++;
+            updateRepeatBadge();
+            audioPlayer.currentTime = 0;
+            audioPlayer.play().catch(() => {});
+        } else {
+            playCount = 1;
+            updateRepeatBadge();
+        }
     };
     audioDelete.onclick = async () => {
         if (recordId) {
             if (!confirm('Xóa file âm thanh đính kèm của bài này?')) return;
             await fetch(`/api/transcript/audio/${recordId}`, { method: 'DELETE' }).catch(() => {});
+            learningStore.set(`has_audio:${recordId}`, null);
+            if (history.open) showHistory();
             showToast('Đã xóa file âm thanh.');
         }
         pendingAudio = null;
@@ -366,6 +502,7 @@ M: Please keep me in the loop.`;
     };
     clear.onclick = () => {
         input.value = '';
+        customTitle.value = '';
         pendingAudio = null;
         audioFile.value = '';
         audioName.textContent = '';
@@ -404,7 +541,9 @@ M: Please keep me in the loop.`;
                 const existing = await savedTranscript(id);
                 if (existing.parts.length) {
                     const queued = pendingAudio;
+                    const typedTitle = customTitle.value.trim();
                     restore(existing);
+                    if (typedTitle) { customTitle.value = typedTitle; saveCustomTitle(id); }
                     if (queued) {
                         status.textContent = 'Đang tải file âm thanh đính kèm lên R2…';
                         await uploadAudio(id, queued);
@@ -412,6 +551,7 @@ M: Please keep me in the loop.`;
                     }
                 } else {
                     recordId = id;
+                    saveCustomTitle(id);
                     if (pendingAudio) {
                         status.textContent = 'Đang tải file âm thanh lên R2…';
                         await uploadAudio(id, pendingAudio);

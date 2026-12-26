@@ -14,6 +14,9 @@ function validProgress({ key, value } = {}) {
     case 'dict': return name.trim() && (value === null || (typeof value === 'string' && value.length <= 600));
     case 'block': return /^\d+:english\/.+\.md$/.test(name) && (value === true || value === null);
     case 'notes': return /^english\/.+\.md$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 32000));
+    case 'title': return /^[a-f0-9]{64}$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 160));
+    case 'has_audio': return /^[a-f0-9]{64}$/.test(name) && (value === true || value === null);
+    case 'tstep': return /^[a-f0-9]{64}:[0-3]$/.test(name) && (value === true || value === null);
     case 'day': return /^english\/.+\.md$/.test(name) && positive(value?.total) && value.total <= 30 &&
       Number.isInteger(value.index) && value.index >= 0 && value.index < value.total &&
       (value.until == null || Number.isSafeInteger(value.until)) &&
@@ -72,8 +75,8 @@ export async function learning(query, owner, action, body, now) {
     return json({ success: true });
   }
   if (action !== 'transcript-save' || !positive(part) || !positive(total) || part > total ||
-      !Array.isArray(passages) || !passages.length || passages.length > 30 ||
-      !passages.every(s => typeof s === 'string' && s.trim()) || passages.join('').length > 2000 ||
+      !Array.isArray(passages) || !passages.length || passages.length > 80 ||
+      !passages.every(s => typeof s === 'string' && s.trim()) || passages.join('').length > 6000 ||
       !validateLesson(lesson, passages) || (part === 1 && (typeof source !== 'string' || !source.trim() ||
       await digest(source) !== id))) return invalid();
   // Never replace a paid result on retry, and do not leave gaps after deletion.
