@@ -17,6 +17,15 @@ function validProgress({ key, value } = {}) {
     case 'title': return /^[a-f0-9]{64}$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 160));
     case 'has_audio': return /^[a-f0-9]{64}$/.test(name) && (value === true || value === null);
     case 'tstep': return /^[a-f0-9]{64}:[0-3]$/.test(name) && (value === true || value === null);
+    case 'tmeta': return /^[a-f0-9]{64}$/.test(name) && (value === null || (
+      value && (value.cat === 'toeic' || value.cat === 'other') &&
+      (value.lesson == null || (typeof value.lesson === 'string' && value.lesson.length <= 60))
+    ));
+    case 'toeic': return name === 'schedule' && (value === null || (
+      value && Number.isInteger(value.nextIdx) && value.nextIdx >= 0 && value.nextIdx <= 1000 &&
+      value.checked && typeof value.checked === 'object' &&
+      Object.entries(value.checked).every(([k, v]) => /^\d+$/.test(k) && v === true)
+    ));
     case 'day': return /^english\/.+\.md$/.test(name) && positive(value?.total) && value.total <= 30 &&
       Number.isInteger(value.index) && value.index >= 0 && value.index < value.total &&
       (value.until == null || Number.isSafeInteger(value.until)) &&

@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai/web';
 import { analyzeDoc, renderMarkdown } from './markdown.js';
-import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js';
+import { chat, connectVoice, geminiStatus, transcribeAudio, transcriptLesson } from './gemini.js';
 import { study } from './study.js';
 
 const fail = (status, error) => Response.json({ success: false, error }, { status });
@@ -358,6 +358,177 @@ async function handleIntervalsSync(env, url, user) {
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+async function handlePronunciation(request, env) {
+  const apiKey = (env.AZURE_SPEECH_KEY || '').trim();
+  if (!apiKey) {
+    return Response.json({
+      success: false,
+      unconfigured: true,
+      error: 'Chưa cấu hình AZURE_SPEECH_KEY và AZURE_SPEECH_REGION trong Cloudflare Secrets.'
+    }, { status: 503 });
+  }
+  const region = (env.AZURE_SPEECH_REGION || 'southeastasia').trim().toLowerCase();
+  if (!/^[a-z0-9-]+$/.test(region)) return fail(500, 'AZURE_SPEECH_REGION không hợp lệ.');
+
+  let referenceText = '';
+  try {
+    referenceText = decodeURIComponent(request.headers.get('X-Reference-Text') || '').trim();
+  } catch {
+    return fail(400, 'Đoạn văn mẫu không hợp lệ.');
+  }
+  if (!referenceText || referenceText.length > 1500) {
+    return fail(400, 'Hãy nhập đoạn văn tiếng Anh từ 1 đến 1500 ký tự.');
+  }
+
+  const len = Number(request.headers.get('Content-Length') || 0);
+  if (len > 4 * 1024 * 1024) return fail(413, 'File ghi âm tối đa 4 MB (~45 giây).');
+  const wavBuffer = await request.arrayBuffer();
+  if (!wavBuffer.byteLength || wavBuffer.byteLength > 4 * 1024 * 1024) {
+    return fail(400, 'Đoạn ghi âm trống hoặc quá dài.');
+  }
+
+  const paHeader = toBase64Utf8(JSON.stringify({
+    ReferenceText: referenceText,
+    GradingSystem: 'HundredMark',
+    Granularity: 'Phoneme',
+    Dimension: 'Comprehensive',
+    EnableMiscue: true,
+    EnableProsodyAssessment: true
+  }));
+
+  const endpoint = `https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Ocp-Apim-Subscription-Key': apiKey,
+      'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000',
+      Accept: 'application/json',
+      'Pronunciation-Assessment': paHeader
+    },
+    body: wavBuffer
+  });
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    const msg = res.status === 401 || res.status === 403
+      ? 'Azure Speech Key hoặc Region không đúng. Hãy kiểm tra lại AZURE_SPEECH_KEY / AZURE_SPEECH_REGION.'
+      : `Azure Speech lỗi (${res.status}): ${detail.slice(0, 160)}`;
+    return fail(res.status === 401 || res.status === 403 ? 401 : 502, msg);
+  }
+
+  const data = await res.json().catch(() => null);
+  const best = data?.NBest?.[0];
+  if (!best) {
+    return Response.json({
+      success: false,
+      error: data?.RecognitionStatus === 'NoMatch' || data?.RecognitionStatus === 'InitialSilenceTimeout'
+        ? 'Không nghe rõ giọng nói tiếng Anh trong đoạn ghi âm. Hãy thử nói rõ và gần micro hơn.'
+        : `Azure không nhận diện được đoạn nói (${data?.RecognitionStatus || 'Unknown'}).`
+    }, { status: 422 });
+  }
+
+  const pa = best.PronunciationAssessment || best;
+  const round = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : null);
+  const words = (Array.isArray(best.Words) ? best.Words : []).map(w => {
+    const wpa = w.PronunciationAssessment || w;
+    const phonemes = (Array.isArray(w.Phonemes) ? w.Phonemes : []).map(p => {
+      const ppa = p.PronunciationAssessment || p;
+      return {
+        phoneme: String(p.Phoneme || ''),
+        score: round(ppa.AccuracyScore)
+      };
+    });
+    return {
+      word: String(w.Word || ''),
+      score: round(wpa.AccuracyScore),
+      errorType: String(wpa.ErrorType || 'None'),
+      phonemes
+    };
+  });
+
+  return Response.json({
+    success: true,
+    overall: round(pa.PronScore ?? pa.AccuracyScore),
+    accuracy: round(pa.AccuracyScore),
+    fluency: round(pa.FluencyScore),
+    completeness: round(pa.CompletenessScore),
+    prosody: round(pa.ProsodyScore),
+    recognized: String(best.Display || best.Lexical || ''),
+    words
+  }, { headers: { 'Cache-Control': 'no-store' } });
+}
+
+const AZURE_TTS_VOICES = new Set([
+  'en-US-JennyNeural',
+  'en-US-GuyNeural',
+  'en-US-AriaNeural',
+  'en-GB-SoniaNeural',
+  'en-GB-RyanNeural',
+  'en-AU-NatashaNeural'
+]);
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+async function handleAzureTts(env, body) {
+  const apiKey = (env.AZURE_SPEECH_KEY || '').trim();
+  if (!apiKey) {
+    return Response.json({
+      success: false,
+      unconfigured: true,
+      error: 'Chưa cấu hình AZURE_SPEECH_KEY trong Cloudflare Secrets.'
+    }, { status: 503 });
+  }
+  const region = (env.AZURE_SPEECH_REGION || 'southeastasia').trim().toLowerCase();
+  if (!/^[a-z0-9-]+$/.test(region)) return fail(500, 'AZURE_SPEECH_REGION không hợp lệ.');
+
+  const text = typeof body?.text === 'string' ? body.text.trim() : '';
+  if (!text || text.length > 1500) return fail(400, 'Đoạn văn cần đọc phải từ 1 đến 1500 ký tự.');
+  const voice = AZURE_TTS_VOICES.has(body?.voice) ? body.voice : 'en-US-JennyNeural';
+  const lang = voice.slice(0, 5);
+  const rateNum = Number(body?.rate);
+  const ratePct = Number.isFinite(rateNum) && rateNum >= 0.7 && rateNum <= 1.3
+    ? `${Math.round((rateNum - 1) * 100)}%`
+    : '0%';
+
+  const ssml = `<speak version='1.0' xml:lang='${lang}'><voice name='${voice}'><prosody rate='${ratePct}'>${escapeXml(text)}</prosody></voice></speak>`;
+  const endpoint = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Ocp-Apim-Subscription-Key': apiKey,
+      'Content-Type': 'application/ssml+xml',
+      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+      'User-Agent': 'miscellaneous-study-app'
+    },
+    body: ssml
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    return fail(res.status === 401 || res.status === 403 ? 401 : 502, `Azure TTS lỗi (${res.status}): ${detail.slice(0, 140)}`);
+  }
+  return new Response(res.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'audio/mpeg',
+      'Cache-Control': 'private, max-age=3600'
+    }
+  });
+}
+
 function validPath(file) {
   return typeof file === 'string' && file.length <= 512 &&
     /^(english|running)\/.+\.md$/.test(file) && !/[\\?#%\x00-\x1f]/.test(file) &&
@@ -434,6 +605,23 @@ async function route(request, env, ctx) {
   if (path.startsWith('/api/transcript/audio/')) {
     return handleAudio(request, env, ctx, user, path.slice('/api/transcript/audio/'.length));
   }
+  if (request.method === 'POST' && path === '/api/transcribe') {
+    if (!env.GEMINI_API_KEY) return fail(503, 'Gemini chưa được cấu hình.');
+    const contentType = (request.headers.get('Content-Type') || 'audio/webm').split(';')[0].trim();
+    if (!/^audio\/(webm|ogg|mp4|x-m4a|m4a|mpeg|mp3|wav)$/i.test(contentType)) {
+      return fail(415, 'Định dạng audio không được hỗ trợ.');
+    }
+    const len = Number(request.headers.get('Content-Length') || 0);
+    if (len > 6 * 1024 * 1024) return fail(413, 'Đoạn ghi âm tối đa 6 MB.');
+    const buf = await request.arrayBuffer();
+    if (!buf.byteLength || buf.byteLength > 6 * 1024 * 1024) {
+      return fail(400, 'Đoạn ghi âm trống hoặc quá dài (tối đa 6 MB).');
+    }
+    return transcribeAudio(new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }), buf, contentType);
+  }
+  if (request.method === 'POST' && path === '/api/pronunciation') {
+    return handlePronunciation(request, env);
+  }
   const studyRequest = (action, body = {}) => study(
     async (sql, ...args) => (await env.EDITS.prepare(sql).bind(...args).all()).results,
     user, action, body,
@@ -477,6 +665,9 @@ async function route(request, env, ctx) {
     }
     if (path === '/api/document/create' || path === '/api/document/save') {
       return writeDocument(env, url, body, path.endsWith('/create'));
+    }
+    if (path === '/api/tts') {
+      return handleAzureTts(env, body);
     }
     if (path === '/api/chat' || path === '/api/chat/stream' || path === '/api/transcript') {
       if (!env.GEMINI_API_KEY) return fail(503, 'Gemini is not configured.');

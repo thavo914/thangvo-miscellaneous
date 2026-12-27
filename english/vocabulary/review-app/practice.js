@@ -28,75 +28,133 @@ function speakPracticeText(text, rate = 0.95) {
     } catch { /* ignore speech synthesis errors */ }
 }
 
-let activePracticeRecognition = null;
+let activePracticeRecorderStop = null;
+function pickRecorderMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    return candidates.find(t => MediaRecorder.isTypeSupported?.(t)) || '';
+}
+
 function createVoiceInputButton(inputEl, showToast) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'practice-mic-btn';
     btn.textContent = '🎙️';
-    btn.title = 'Nói tiếng Anh để điền tự động (Voice-to-Text)';
-    btn.setAttribute('aria-label', 'Nói tiếng Anh để điền câu trả lời');
+    btn.title = 'Ghi âm giọng nói & chuyển thành chữ bằng Gemini Audio';
+    btn.setAttribute('aria-label', 'Ghi âm giọng nói tiếng Anh');
 
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-        btn.onclick = () => showToast?.('Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome hoặc Edge).');
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        btn.onclick = () => showToast?.('Trình duyệt này không hỗ trợ ghi âm micro.');
         return btn;
     }
 
-    let recognition = null;
-    const stop = () => {
-        if (recognition) {
-            try { recognition.stop(); } catch { /* ignore */ }
-            recognition = null;
+    let recorder = null;
+    let stream = null;
+    let chunks = [];
+    let tickId = null;
+    let busy = false;
+
+    const cleanupStream = () => {
+        if (tickId) { clearInterval(tickId); tickId = null; }
+        if (stream) {
+            stream.getTracks().forEach(t => t.stop());
+            stream = null;
         }
-        btn.classList.remove('listening');
+        if (activePracticeRecorderStop === stopRecording) activePracticeRecorderStop = null;
+    };
+
+    const resetBtn = () => {
+        btn.classList.remove('listening', 'transcribing');
+        btn.disabled = false;
         btn.textContent = '🎙️';
     };
 
-    btn.onclick = () => {
-        if (recognition) {
-            stop();
+    const stopRecording = () => {
+        if (recorder && recorder.state !== 'inactive') {
+            try { recorder.stop(); } catch { /* ignore */ }
+        } else {
+            cleanupStream();
+            resetBtn();
+        }
+    };
+
+    btn.onclick = async () => {
+        if (busy) return;
+        if (recorder && recorder.state === 'recording') {
+            stopRecording();
             return;
         }
-        if (activePracticeRecognition && activePracticeRecognition !== stop) {
-            activePracticeRecognition();
+        if (activePracticeRecorderStop && activePracticeRecorderStop !== stopRecording) {
+            activePracticeRecorderStop();
         }
         try {
-            recognition = new SpeechRec();
-            recognition.lang = 'en-US';
-            recognition.interimResults = true;
-            recognition.continuous = false;
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mimeType = pickRecorderMime();
+            recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+            chunks = [];
+            const startedAt = Date.now();
             const prefix = inputEl.value.trim();
 
-            recognition.onstart = () => {
-                btn.classList.add('listening');
-                btn.textContent = '⏹';
-                activePracticeRecognition = stop;
-            };
-            recognition.onresult = event => {
-                let transcript = '';
-                for (let i = 0; i < event.results.length; i++) {
-                    transcript += event.results[i][0].transcript;
+            recorder.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+            recorder.onstop = async () => {
+                const recordedMime = recorder?.mimeType || mimeType || 'audio/webm';
+                recorder = null;
+                cleanupStream();
+                if (!chunks.length) {
+                    resetBtn();
+                    return;
                 }
-                transcript = transcript.trim();
-                inputEl.value = prefix ? `${prefix} ${transcript}` : transcript;
-                inputEl.dispatchEvent(new Event('input'));
-            };
-            recognition.onerror = event => {
-                if (event.error !== 'no-speech' && event.error !== 'aborted') {
-                    showToast?.(`Không nhận được giọng nói (${event.error}). Hãy kiểm tra micro.`);
+                const blob = new Blob(chunks, { type: recordedMime });
+                chunks = [];
+                if (blob.size < 800) {
+                    resetBtn();
+                    showToast?.('Đoạn ghi âm quá ngắn. Hãy giữ nói thêm một chút rồi bấm dừng.');
+                    return;
                 }
-                stop();
+                busy = true;
+                btn.classList.remove('listening');
+                btn.classList.add('transcribing');
+                btn.disabled = true;
+                btn.textContent = '⏳';
+                try {
+                    const res = await fetch('/api/transcribe', {
+                        method: 'POST',
+                        headers: { 'Content-Type': (blob.type || 'audio/webm').split(';')[0] },
+                        body: blob
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.success) {
+                        throw new Error(data.error || 'Không thể chuyển giọng nói thành chữ.');
+                    }
+                    const text = (data.text || '').trim();
+                    if (!text) {
+                        showToast?.('Không nghe rõ lời nói. Hãy thử ghi âm lại gần micro hơn.');
+                    } else {
+                        inputEl.value = prefix ? `${prefix} ${text}` : text;
+                        inputEl.dispatchEvent(new Event('input'));
+                        inputEl.focus();
+                    }
+                } catch (err) {
+                    showToast?.(err.message || 'Lỗi nhận diện giọng nói.');
+                } finally {
+                    busy = false;
+                    resetBtn();
+                }
             };
-            recognition.onend = () => {
-                if (activePracticeRecognition === stop) activePracticeRecognition = null;
-                stop();
-                inputEl.focus();
-            };
-            recognition.start();
+
+            recorder.start();
+            activePracticeRecorderStop = stopRecording;
+            btn.classList.add('listening');
+            btn.textContent = '⏹ 0s';
+            tickId = setInterval(() => {
+                const sec = Math.floor((Date.now() - startedAt) / 1000);
+                btn.textContent = `⏹ ${sec}s`;
+                if (sec >= 90) stopRecording();
+            }, 500);
         } catch {
-            stop();
-            showToast?.('Không thể khởi động micro. Hãy cấp quyền micro cho trình duyệt.');
+            cleanupStream();
+            resetBtn();
+            showToast?.('Không truy cập được micro. Hãy cấp quyền micro cho trình duyệt.');
         }
     };
     return btn;

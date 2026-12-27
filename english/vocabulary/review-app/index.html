@@ -66,6 +66,15 @@
                     </svg>
                     <span><span class="long-label">Luyện </span>nghe</span>
                 </button>
+                <button type="button" id="tab-btn-transcript" class="nav-tab">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                        <line x1="8" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                    <span>Transcript</span>
+                </button>
                 <button type="button" id="tab-btn-chat" class="nav-tab">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
@@ -608,38 +617,82 @@
 
     <section id="view-transcript" class="view-panel" aria-labelledby="lesson-title">
         <div class="app-container lesson-desk">
-            <button class="lesson-back" data-open="dictation">← Luyện nghe</button>
-            <h1 id="lesson-title">Phân tích transcript</h1>
-            <p class="subtitle">Dán hội thoại TOEIC hoặc lời thoại YouTube. Bôi đen cụm bất kỳ trong ô nhập hoặc kết quả phân tích để lưu vào kho từ vựng.</p>
-            <details id="lesson-history">
-                <summary>Lịch sử phân tích · Mở lại không gọi Gemini</summary>
-                <input type="search" id="lesson-filter" placeholder="Tìm theo phần mở đầu…" aria-label="Tìm transcript">
-                <div id="lesson-saved"></div>
-            </details>
-            <div class="lesson-title-row">
-                <input type="text" id="lesson-custom-title" maxlength="160" placeholder="Đặt tiêu đề cho bài (VD: TOEIC ST 61 · Flight Delay, YouTube Busyness P1)…" aria-label="Tiêu đề transcript">
-            </div>
-            <details id="lesson-source" open>
-                <summary>Hội thoại gốc <span id="lesson-count"></span></summary>
-                <textarea id="lesson-input" rows="8" lang="en" aria-label="English transcript" spellcheck="false"
-                    placeholder="A: Can we still meet the deadline?&#10;B: It depends on when the shipment arrives."></textarea>
-                <div class="lesson-tools">
-                    <button id="lesson-sample">Dùng ví dụ TOEIC</button>
-                    <button type="button" data-quick-from="lesson-input" disabled>＋ Lưu cụm đã chọn</button>
-                    <button id="lesson-clear" disabled>Xóa nội dung</button>
+            <div class="lesson-page-head">
+                <div>
+                    <h1 id="lesson-title">Transcript &amp; Audio</h1>
+                    <p class="subtitle">Kho bài nghe TOEIC đang học &amp; Podcast/YouTube. Bấm ▶ nghe ngay hoặc mở phân tích chi tiết.</p>
                 </div>
-            </details>
-            <div class="practice-actions lesson-controls">
-                <button class="banner-action-btn" id="lesson-run" disabled>Phân tích với Gemini</button>
-                <button id="lesson-stop" hidden>Dừng</button>
-                <button id="lesson-copy" hidden>Sao chép bản đơn giản</button>
-                <label class="lesson-audio-label" for="lesson-audio-file">🎵 Đính kèm MP3 (tùy chọn · 30 ngày)</label>
-                <input type="file" id="lesson-audio-file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/wav,audio/ogg,audio/webm" hidden>
-                <span id="lesson-audio-name" class="lesson-audio-name"></span>
-                <button type="button" id="lesson-audio-clear" hidden>Bỏ file</button>
-                <span id="lesson-status" role="status"></span>
+                <button type="button" id="lesson-new-btn" class="banner-action-btn">＋ Thêm bài mới</button>
             </div>
+
+            <!-- Always-visible Categorized Transcript & Audio Library -->
+            <section id="lesson-library" class="lesson-library" aria-label="Kho Transcript và Audio">
+                <div class="lesson-lib-top">
+                    <div class="lesson-cat-tabs" role="tablist" aria-label="Phân loại nguồn audio">
+                        <button type="button" class="lesson-cat-tab active" data-cat="toeic" role="tab" aria-selected="true">🎯 TOEIC đang học <span class="cat-count" id="cat-count-toeic">0</span></button>
+                        <button type="button" class="lesson-cat-tab" data-cat="other" role="tab" aria-selected="false">🎙️ Nguồn khác <span class="cat-count" id="cat-count-other">0</span></button>
+                        <button type="button" class="lesson-cat-tab" data-cat="all" role="tab" aria-selected="false">Tất cả <span class="cat-count" id="cat-count-all">0</span></button>
+                    </div>
+                    <div class="lesson-lib-controls">
+                        <input type="search" id="lesson-filter" placeholder="Tìm tiêu đề, mã bài TOEIC…" aria-label="Tìm transcript">
+                        <button type="button" id="lesson-audio-only" class="lesson-pill-toggle" aria-pressed="false" title="Chỉ hiện bài có đính kèm audio">🎵 Có Audio</button>
+                        <button type="button" id="lesson-playlist-btn" class="lesson-pill-toggle" aria-pressed="false" title="Phát lần lượt toàn bộ audio trong danh sách đang lọc">▶ Phát nối tiếp</button>
+                    </div>
+                </div>
+                <div id="lesson-saved" class="lesson-saved-list">Đang tải danh sách…</div>
+            </section>
+
+            <!-- Collapsible Composer for Adding / Analyzing a Transcript -->
+            <section id="lesson-composer" class="lesson-composer" hidden aria-label="Thêm hoặc phân tích transcript">
+                <div class="lesson-composer-head">
+                    <strong>✍️ Thêm / Phân tích bài mới</strong>
+                    <button type="button" id="lesson-composer-close" class="lesson-composer-close" aria-label="Thu gọn">Thu gọn ▴</button>
+                </div>
+                <div class="lesson-meta-row">
+                    <div class="lesson-cat-picker" role="group" aria-label="Chọn loại bài">
+                        <button type="button" class="lesson-cat-pick active" data-pick="toeic">🎯 TOEIC đang học</button>
+                        <button type="button" class="lesson-cat-pick" data-pick="other">🎙️ Nguồn khác (YouTube / Podcast)</button>
+                    </div>
+                    <div id="lesson-toeic-picker" class="lesson-toeic-picker">
+                        <select id="lesson-toeic-select" aria-label="Gắn mã bài TOEIC">
+                            <option value="">— Gắn bài TOEIC (tùy chọn) —</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="lesson-title-row">
+                    <input type="text" id="lesson-custom-title" maxlength="160" placeholder="Đặt tiêu đề cho bài (VD: Short Talk 61 · Flight Delay, YouTube Busyness P1)…" aria-label="Tiêu đề transcript">
+                </div>
+                <details id="lesson-source" open>
+                    <summary>Hội thoại gốc <span id="lesson-count"></span></summary>
+                    <textarea id="lesson-input" rows="7" lang="en" aria-label="English transcript" spellcheck="false"
+                        placeholder="A: Can we still meet the deadline?&#10;B: It depends on when the shipment arrives."></textarea>
+                    <div class="lesson-tools">
+                        <button id="lesson-sample">Dùng ví dụ TOEIC</button>
+                        <button type="button" data-quick-from="lesson-input" disabled>＋ Lưu cụm đã chọn</button>
+                        <button id="lesson-clear" disabled>Xóa nội dung</button>
+                    </div>
+                </details>
+                <div class="practice-actions lesson-controls">
+                    <button class="banner-action-btn" id="lesson-run" disabled>Phân tích với Gemini</button>
+                    <button id="lesson-stop" hidden>Dừng</button>
+                    <button id="lesson-copy" hidden>Sao chép bản đơn giản</button>
+                    <label class="lesson-audio-label" for="lesson-audio-file">🎵 Đính kèm MP3 (30 ngày)</label>
+                    <input type="file" id="lesson-audio-file" accept="audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/wav,audio/ogg,audio/webm" hidden>
+                    <span id="lesson-audio-name" class="lesson-audio-name"></span>
+                    <button type="button" id="lesson-audio-clear" hidden>Bỏ file</button>
+                    <span id="lesson-status" role="status"></span>
+                </div>
+            </section>
+
+            <!-- Upgraded Sticky Audio Player Bar -->
             <div id="lesson-audio-bar" class="lesson-audio-bar" hidden>
+                <div class="lesson-audio-top">
+                    <span id="lesson-audio-now" class="lesson-audio-now">🎵 Đang phát…</span>
+                    <div class="lesson-audio-top-btns">
+                        <button type="button" id="lesson-audio-next" hidden title="Chuyển sang bài tiếp theo trong playlist">⏭ Bài tiếp</button>
+                        <button type="button" id="lesson-blind-toggle" aria-pressed="false" title="Ẩn chữ để luyện nghe mù (N1/N2)">🙈 Ẩn chữ</button>
+                    </div>
+                </div>
                 <audio id="lesson-audio-player" controls preload="metadata"></audio>
                 <div class="lesson-audio-actions">
                     <button type="button" id="lesson-audio-back" title="Lùi 5 giây (Alt + ←)">↺ −5s</button>
@@ -1033,6 +1086,48 @@
                 <button id="practice-return">← Buổi luyện hằng ngày</button>
                 <p class="subtitle">Bấm mic để bắt đầu. Gemini sẽ đóng vai theo bài bạn vừa chọn.</p>
             </div>
+
+            <!-- Custom-Text Pronunciation Assessment (Azure AI Speech) -->
+            <details id="pron-panel" class="pron-panel" open>
+                <summary>🎯 Luyện phát âm theo đoạn văn · Azure AI Speech (Chấm từng âm vị)</summary>
+                <div class="pron-body">
+                    <p class="subtitle">Dán 1–4 câu tiếng Anh bất kỳ (từ TOEIC, Daily Practice hoặc công việc), bấm nghe mẫu rồi đọc to để Azure chấm điểm từng từ &amp; từng âm vị.</p>
+                    <textarea id="pron-text" class="pron-textarea" rows="3" maxlength="1500" lang="en"
+                        placeholder="Long story short, last night's job was delayed due to an upstream schema change, so I'll send you an update first thing tomorrow."></textarea>
+                    <div class="pron-toolbar">
+                        <select id="pron-voice" class="pron-select" aria-label="Chọn giọng đọc mẫu chuẩn">
+                            <option value="en-US-JennyNeural">🇺🇸 Jenny (US · Nữ)</option>
+                            <option value="en-US-GuyNeural">🇺🇸 Guy (US · Nam)</option>
+                            <option value="en-US-AriaNeural">🇺🇸 Aria (US · Podcast)</option>
+                            <option value="en-GB-SoniaNeural">🇬🇧 Sonia (UK · Nữ)</option>
+                            <option value="en-GB-RyanNeural">🇬🇧 Ryan (UK · Nam)</option>
+                            <option value="en-AU-NatashaNeural">🇦🇺 Natasha (AU · Nữ)</option>
+                        </select>
+                        <select id="pron-rate" class="pron-select" aria-label="Tốc độ đọc mẫu">
+                            <option value="0.85">0.85×</option>
+                            <option value="1" selected>1.0×</option>
+                            <option value="1.1">1.1×</option>
+                        </select>
+                        <button type="button" id="pron-listen-btn">🔊 Nghe giọng chuẩn</button>
+                        <button type="button" id="pron-sample-btn">📋 Đổi câu mẫu</button>
+                        <button type="button" id="pron-record-btn" class="banner-action-btn">🎙️ Bắt đầu đọc</button>
+                        <span id="pron-clock" class="pron-clock">00:00</span>
+                        <span id="pron-status" class="pron-status" role="status"></span>
+                    </div>
+                    <div id="pron-compare-audio" class="pron-compare-audio" hidden>
+                        <div id="pron-model-wrap" class="pron-audio-box" hidden>
+                            <span id="pron-model-label" class="pron-audio-label">🎧 Giọng chuẩn (Azure Neural)</span>
+                            <audio id="pron-model-audio" class="pron-playback" controls></audio>
+                        </div>
+                        <div id="pron-user-wrap" class="pron-audio-box" hidden>
+                            <span class="pron-audio-label">🎙️ Bản bạn tự đọc</span>
+                            <audio id="pron-playback" class="pron-playback" controls></audio>
+                        </div>
+                    </div>
+                    <div id="pron-result" class="pron-result" hidden></div>
+                </div>
+            </details>
+
             <section id="speaking-workshop" aria-label="Luyện giao tiếp công sở">
                 <div class="speaking-heading">
                     <h1>Tiếng Anh công sở</h1>

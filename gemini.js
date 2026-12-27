@@ -11,6 +11,54 @@ export function transcriptLesson(ai, body) {
   return analyzeTranscript(ai, body, [models[1], models[0]]);
 }
 
+function bytesToBase64(bytes) {
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+export async function transcribeAudio(ai, buffer, mimeType = 'audio/webm') {
+  const bytes = new Uint8Array(buffer);
+  if (!bytes.length) {
+    return Response.json({ success: false, error: 'Đoạn ghi âm trống.' }, { status: 400 });
+  }
+  const cleanMime = String(mimeType || 'audio/webm').split(';')[0].trim().toLowerCase();
+  const base64 = bytesToBase64(bytes);
+  const prompt = 'Transcribe the spoken audio verbatim into clean text with natural punctuation (preserve the exact language spoken, whether English or Vietnamese). Keep the speaker\'s exact words (do NOT fix grammar mistakes and do NOT add any notes or labels). If there is no clear speech, reply with an empty string.';
+  const contents = [{
+    role: 'user',
+    parts: [
+      { inlineData: { mimeType: cleanMime, data: base64 } },
+      { text: prompt }
+    ]
+  }];
+
+  let lastStatus;
+  let lastMsg = '';
+  for (const m of [models[0], models[1]]) {
+    try {
+      const result = await ai.models.generateContent({
+        model: m.id,
+        contents,
+        config: { temperature: 0, httpOptions: { timeout: 30000 } }
+      });
+      const text = (result.text || '').trim();
+      return Response.json({ success: true, text, model: m.id });
+    } catch (err) {
+      lastStatus = err?.status;
+      lastMsg = err?.message || '';
+      console.warn('Gemini transcribe failed', m.id, lastStatus, lastMsg);
+    }
+  }
+  const error = lastStatus === 429
+    ? 'Gemini đã chạm giới hạn lượt gọi. Hãy thử lại sau ít phút.'
+    : `Không thể chuyển giọng nói thành văn bản (${lastStatus || 'lỗi mạng'}).`;
+  return Response.json({ success: false, error }, { status: lastStatus === 429 ? 429 : 502 });
+}
+
 export function geminiStatus(key) {
   return {
     success: true, available: Boolean(key?.trim()),

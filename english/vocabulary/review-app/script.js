@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const tabBtnVocab = document.getElementById('tab-btn-vocab');
     const tabBtnRunning = document.getElementById('tab-btn-running');
     const tabBtnDictation = document.getElementById('tab-btn-dictation');
+    const tabBtnTranscript = document.getElementById('tab-btn-transcript');
     const tabBtnChat = document.getElementById('tab-btn-chat');
     const tabBtnVoice = document.getElementById('tab-btn-voice');
 
@@ -84,6 +85,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return path === practice.today ? 'practice' : `doc=${encodeURIComponent(path)}`;
     }
 
+    let transcriptUI = null;
     function switchView(viewName, path) {
         // Deactivate all
         document.querySelectorAll('.nav-tab.active, .view-panel.active').forEach(el => el.classList.remove('active'));
@@ -94,9 +96,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             window.location.hash = 'vocab';
             studyUI.open();
         } else if (viewName === 'transcript') {
-            tabBtnDictation.classList.add('active');
+            (tabBtnTranscript || tabBtnDictation)?.classList.add('active');
             document.getElementById('view-transcript').classList.add('active');
             window.location.hash = 'transcript';
+            transcriptUI?.open?.();
         } else if (viewName === 'dictation') {
             tabBtnDictation.classList.add('active');
             viewDictation.classList.add('active');
@@ -148,6 +151,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     tabBtnVocab?.addEventListener('click', () => switchView('vocab'));
     tabBtnRunning?.addEventListener('click', () => switchView('running'));
     tabBtnDictation.addEventListener('click', () => switchView('dictation'));
+    tabBtnTranscript?.addEventListener('click', () => switchView('transcript'));
     tabBtnChat?.addEventListener('click', () => switchView('chat'));
     tabBtnVoice?.addEventListener('click', () => switchView('voice'));
     btnQuickSwitchReader?.addEventListener('click', () => switchView('reader'));
@@ -2276,7 +2280,7 @@ Your focus:
     const studyUI = setupStudy({
         plan, showToast, openView: () => switchView('vocab'), source: () => activeDocPath
     });
-    setupTranscript(showToast, studyUI, prompt => prepareCoach(prompt, false));
+    transcriptUI = setupTranscript(showToast, studyUI, prompt => prepareCoach(prompt, false));
     setupIntervalsSync(showToast, prompt => prepareCoach(prompt, false));
 
     // Send Message to Gemini Chat API
@@ -2550,6 +2554,18 @@ Your focus:
         },
         showToast
     });
+    setupPronunciationCoach({ chat: prompt => prepareCoach(prompt, false), showToast });
+    if (typeof window.createVoiceInputButton === 'function') {
+        if (chatInputTextarea) {
+            const sendBtn = document.getElementById('btn-chat-send');
+            if (sendBtn) sendBtn.before(window.createVoiceInputButton(chatInputTextarea, showToast));
+        }
+        const voiceTextInput = document.getElementById('voice-text-input');
+        const voiceSendBtn = document.getElementById('btn-voice-text-send');
+        if (voiceTextInput && voiceSendBtn) {
+            voiceSendBtn.before(window.createVoiceInputButton(voiceTextInput, showToast));
+        }
+    }
 
     // Live Scenario Prompt Definitions
     const VOICE_SCENARIOS = {
