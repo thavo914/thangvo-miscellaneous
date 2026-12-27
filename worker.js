@@ -399,6 +399,7 @@ async function handlePronunciation(request, env) {
     GradingSystem: 'HundredMark',
     Granularity: 'Phoneme',
     Dimension: 'Comprehensive',
+    PhonemeAlphabet: 'IPA',
     EnableMiscue: true,
     EnableProsodyAssessment: true
   }));
