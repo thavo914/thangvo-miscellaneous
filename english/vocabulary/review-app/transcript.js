@@ -275,7 +275,7 @@ function setupTranscript(showToast, study, chat) {
         learningStore.set(`has_audio:${id}`, true);
         pendingAudio = null;
         audioFile.value = '';
-        audioName.textContent = `${file.name} (đã lưu R2 · 30 ngày)`;
+        audioName.textContent = `${file.name} (đã lưu R2 · 90 ngày)`;
         audioClear.hidden = true;
         revokePreview();
         showAudioPlayer(`/api/transcript/audio/${id}?t=${Date.now()}`, customTitle.value.trim() || file.name, id);
@@ -289,7 +289,7 @@ function setupTranscript(showToast, study, chat) {
             if (res.ok || res.status === 206) {
                 learningStore.set(`has_audio:${id}`, true);
                 showAudioPlayer(`/api/transcript/audio/${id}`, title, id);
-                audioName.textContent = 'Đã đính kèm audio (lưu trên R2 · tự xóa sau 30 ngày)';
+                audioName.textContent = 'Đã đính kèm audio (lưu trên R2 · tự xóa sau 90 ngày)';
                 audioClear.hidden = true;
             } else {
                 learningStore.set(`has_audio:${id}`, null);
@@ -798,7 +798,7 @@ M: Please keep me in the loop.`;
             try {
                 showToast('Đang tải file âm thanh lên R2…');
                 await uploadAudio(recordId, file);
-                showToast('Đã lưu file âm thanh (tự xóa sau 30 ngày).');
+                showToast('Đã lưu file âm thanh (tự xóa sau 90 ngày).');
             } catch (e) { showToast(e.message); }
         }
     };
@@ -970,7 +970,7 @@ M: Please keep me in the loop.`;
                     if (queued) {
                         status.textContent = 'Đang tải file âm thanh đính kèm lên R2…';
                         await uploadAudio(id, queued);
-                        status.textContent = 'Đã mở bản phân tích và lưu file âm thanh (tự xóa sau 30 ngày).';
+                        status.textContent = 'Đã mở bản phân tích và lưu file âm thanh (tự xóa sau 90 ngày).';
                     }
                     refreshLibrary();
                 } else {

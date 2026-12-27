@@ -240,7 +240,7 @@ app.get('/api/gemini/status', (req, res) => res.json(geminiStatus(process.env.GE
 
 // Local dev audio storage (mirrors Cloudflare R2 with 30-day retention)
 const AUDIO_CACHE_DIR = path.join(__dirname, '.audio-cache');
-const AUDIO_RETENTION_DAYS = 30;
+const AUDIO_RETENTION_DAYS = 90;
 const AUDIO_RETENTION_MS = AUDIO_RETENTION_DAYS * 24 * 60 * 60 * 1000;
 const AUDIO_MAX_BYTES = 15 * 1024 * 1024;
 const AUDIO_CONTENT_TYPE = /^audio\/(mpeg|mp3|mp4|x-m4a|m4a|wav|webm|ogg)$/i;
