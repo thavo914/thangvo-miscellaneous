@@ -11,7 +11,7 @@ COPY package.json ./
 RUN npm install --omit=dev
 
 # Copy application files
-COPY server.js markdown.js gemini.js transcript-lesson.js study.js study-notes.js learning.js ./
+COPY server.js markdown.js gemini.js transcript-lesson.js study.js study-notes.js study-deck.js study-format.js learning.js ./
 COPY migrations/ ./migrations/
 COPY english/ ./english/
 COPY running/ ./running/

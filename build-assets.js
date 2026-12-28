@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderMarkdown } from './markdown.js';
-import { buildNoteDeck } from './study-notes.js';
+import { buildStudyDeck } from './study-deck.js';
 
 // Keep the repository, .env and the vocabulary database outside the asset tree.
 export async function buildAssets() {
@@ -19,6 +19,7 @@ export async function buildAssets() {
       const file = path.join(entry.parentPath, entry.name).split(path.sep).join('/');
       if (file.split('/').some(part => part.startsWith('.') || part === 'node_modules')) continue;
       if (/^running\/cross-training\/[^/]+\.gif$/i.test(file) ||
+          /^english\/vocabulary\/reviews\/(?:classification-proposals|duplicate-proposals)\.json$/.test(file) ||
           file === 'english/b2-roadmap/workplace-speaking.json') {
         fs.mkdirSync(path.dirname(`${output}/${file}`), { recursive: true });
         fs.copyFileSync(file, `${output}/${file}`);
@@ -34,7 +35,7 @@ export async function buildAssets() {
     }
   }
   fs.writeFileSync(`${output}/_library/index.json`, JSON.stringify(documents));
-  fs.writeFileSync(`${output}/_library/deck.json`, JSON.stringify(buildNoteDeck()));
+  fs.writeFileSync(`${output}/_library/deck.json`, JSON.stringify(buildStudyDeck()));
   console.log(`Miscellaneous: ${documents.length} documents`);
   return output;
 }

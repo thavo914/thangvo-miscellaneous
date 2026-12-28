@@ -192,7 +192,10 @@ const learningStore = (() => {
             dictation: active.filter(row => row.key.startsWith('dict:')).map(row => ({
                 answer: row.key.slice(5), attempt: row.value, updated: row.updated
             })),
-            transcripts, vocabulary: { original: vocabData, notes, cards: study.cards, states: study.states, reviews }
+            transcripts, vocabulary: {
+                original: vocabData, notes: notes.filter(card => card.id.startsWith('note:')), deck: notes,
+                cards: study.cards, states: study.states, reviews
+            }
         };
         const link = document.createElement('a');
         link.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));

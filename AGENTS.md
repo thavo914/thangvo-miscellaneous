@@ -11,3 +11,11 @@ When generating, modifying, or discussing English learning materials, lesson pla
 ## 2. Git & Version Control Rules
 - **Do Not Auto-Commit or Auto-Push**: Never automatically commit changes (`git commit`) or push to remote repositories (`git push`) without explicit permission from the user.
 - **Working Tree Only**: Keep all new files and modifications in the local working directory. Only stage, commit, or push when the user explicitly instructs you to do so.
+
+## 3. Production Deployment Rules
+- **GitHub `main` → CI/CD → Cloudflare** is the required production deployment path. After testing, obtain permission to commit and push to `main`, then let the existing repository-connected pipeline deploy.
+- **No direct production deployment** from a local session: do not run `cf deploy`, `cf deploy --prebuilt`, `npm run deploy`, Wrangler deployment, or dashboard uploads unless the user explicitly authorizes an exception for that deployment.
+- Local builds, tests, previews, and `cf deploy --dry-run` are allowed; they must not change production traffic.
+- Verify the pipeline result before reporting that production has been updated. A successful Git push alone is not proof of a successful deployment.
+- If CI/CD fails or its configuration is unclear, inspect and repair the pipeline or ask the user. Never silently fall back to a direct CLI deployment or create a competing deployment pipeline.
+- Production database migrations/backfills are separate data operations, not a substitute for CI/CD. Obtain explicit authorization for their scope, back up affected data, and verify the result.

@@ -109,7 +109,7 @@ export function noteCards(text, file) {
     if (!Array.isArray(review) || !review.length) throw Error(`Invalid review list: ${file}`);
     const explicit = new Set();
     for (const row of review) {
-      if (!row || !['grammar', 'vocab'].includes(row.type) ||
+      if (!row || !['grammar', 'vocab', 'structure'].includes(row.type) ||
           !['term', 'meaning', 'sentence'].every(k => typeof row[k] === 'string' && row[k].trim()) ||
           row.term.length > 180 || row.sentence.length > 2000 || !normalize(row.term) ||
           !normalize(row.sentence).includes(normalize(row.term)) ||

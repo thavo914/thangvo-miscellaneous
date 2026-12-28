@@ -5,6 +5,8 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
+    "study:audit": "node scripts/study-maintenance.mjs audit",
+    "study:enrich": "node --env-file-if-exists=.env scripts/study-maintenance.mjs enrich",
     "study:check": "node --input-type=module -e \"import {buildNoteDeck} from './study-notes.js';const cards=buildNoteDeck(); console.log(new Set(cards.map(c=>c.source)).size,'notes,',cards.length,'cards,',cards.filter(c=>c.type==='grammar').length,'grammar')\"",
     "dev": "node --env-file-if-exists=.env server.js --local",
     "build": "cf build",

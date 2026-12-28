@@ -1,0 +1,744 @@
+{
+  "status": "Read-only candidates, not a deletion list.",
+  "privateCardsExcluded": true,
+  "note": "Only exact term + meaning + source sentence are duplicate candidates. Same word or slot frame is not a deletion instruction.",
+  "exactDuplicates": [],
+  "repeatedTerms": [
+    [
+      {
+        "id": "note:week-19/notes/vocab-cost-effective.md:cost-effective",
+        "term": "cost-effective",
+        "type": "vocab",
+        "meaning": "tiết kiệm chi phí / mang lại hiệu quả kinh tế cao",
+        "sentence": "Migrating our old data warehouse to Snowflake turned out to be much more cost-effective because we only pay for the compute we actually use.",
+        "source": "english/week-19/notes/vocab-cost-effective.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/pattern-action-look-into-cost-effective-suppliers.md:cost-effective",
+        "term": "cost-effective",
+        "type": "vocab",
+        "meaning": "Tối ưu chi phí / hiệu quả kinh tế cao (từ chuẩn vàng trong mua sắm suppliers và tối ưu đám mây FinOps).",
+        "sentence": "I can also look into more cost-effective suppliers.",
+        "source": "english/week-27/notes/pattern-action-look-into-cost-effective-suppliers.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-20/notes/grammar-would-in-daily-communication.md:would",
+        "term": "would",
+        "type": "grammar",
+        "meaning": "Cách dùng trợ động từ \"would\" như một thói quen phản xạ tự nhiên giúp nói tiếng Anh mềm mại, tinh tế, lịch thiệp và chuẩn xác như người bản xứ",
+        "sentence": "That would make sense.",
+        "source": "english/week-20/notes/grammar-would-in-daily-communication.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/grammar-modal-should-expectation-vs-will-would.md:would",
+        "term": "would",
+        "type": "grammar",
+        "meaning": "Giả định (Câu điều kiện) · Chỉ dùng cho tình huống giả định (nếu... thì...), không dùng để báo giờ tới thực tế",
+        "sentence": "If there were no traffic, I would be there in 10 minutes.",
+        "source": "english/week-29/notes/grammar-modal-should-expectation-vs-will-would.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-21/notes/grammar-preposition-by-vs-at-the-end-of.md:by 5:00 pm",
+        "term": "by 5:00 PM",
+        "type": "grammar",
+        "meaning": "Xong trước hoặc muộn nhất là 5:00 chiều (gửi lúc 3h, 4h đều được).",
+        "sentence": "",
+        "source": "english/week-21/notes/grammar-preposition-by-vs-at-the-end-of.md",
+        "private": false
+      },
+      {
+        "id": "note:week-21/notes/grammar-prepositions-in-on-at.md:by 5:00 pm",
+        "term": "by 5:00 PM",
+        "type": "grammar",
+        "meaning": "Chậm nhất là 5 giờ chiều; hành động phải xong trước hoặc đúng mốc này.",
+        "sentence": "",
+        "source": "english/week-21/notes/grammar-prepositions-in-on-at.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-21/notes/grammar-preposition-by-vs-at-the-end-of.md:at 5:00 pm",
+        "term": "at 5:00 PM",
+        "type": "grammar",
+        "meaning": "Đúng boong 5:00 chiều hành động mới xảy ra (\"The daily sync starts at 5:00 PM\").",
+        "sentence": "The daily sync starts at 5:00 PM",
+        "source": "english/week-21/notes/grammar-preposition-by-vs-at-the-end-of.md",
+        "private": false
+      },
+      {
+        "id": "note:week-21/notes/grammar-prepositions-in-on-at.md:at 5:00 pm",
+        "term": "at 5:00 PM",
+        "type": "grammar",
+        "meaning": "Đúng vào lúc 5 giờ chiều.",
+        "sentence": "The company announcement starts at 5:00 PM.",
+        "source": "english/week-21/notes/grammar-prepositions-in-on-at.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-21/notes/grammar-prepositions-in-on-at.md:in",
+        "term": "in",
+        "type": "grammar",
+        "meaning": "Cẩm nang 5 giới từ cốt lõi trong công việc và đời sống: in, on, at, by, from – từ vị trí, thời gian đến tác nhân chi trả và luồng dữ liệu",
+        "sentence": "The event this year will be held in Salt Lake City, Utah.",
+        "source": "english/week-21/notes/grammar-prepositions-in-on-at.md",
+        "private": false
+      },
+      {
+        "id": "note:week-26/notes/grammar-preposition-chain-of-for-in-at.md:in",
+        "term": "in",
+        "type": "vocab",
+        "meaning": "Cách nhận biết và xâu chuỗi chính xác 4 giới từ cốt lõi of – for – in – at trong cùng một câu công sở tự nhiên, kèm so sánh trực quan in the office vs at the office.",
+        "sentence": "Today's the last day of training for the new phone system in the office.",
+        "source": "english/week-26/notes/grammar-preposition-chain-of-for-in-at.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/grammar-preposition-degree-certification-in-field.md:in",
+        "term": "in",
+        "type": "grammar",
+        "meaning": "Giới từ dùng sau các danh từ chỉ bằng cấp hoặc chuyên môn.",
+        "sentence": "She has a degree in nutrition.",
+        "source": "english/week-29/notes/grammar-preposition-degree-certification-in-field.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-21/notes/grammar-prepositions-in-on-at.md:on",
+        "term": "on",
+        "type": "grammar",
+        "meaning": "Cẩm nang 5 giới từ cốt lõi trong công việc và đời sống: in, on, at, by, from – từ vị trí, thời gian đến tác nhân chi trả và luồng dữ liệu",
+        "sentence": "I commented on your implementation in the pull request.",
+        "source": "english/week-21/notes/grammar-prepositions-in-on-at.md",
+        "private": false
+      },
+      {
+        "id": "note:week-23/notes/idiom-hospitality-on-the-house-and-payment-phrases.md:on",
+        "term": "ON",
+        "type": "grammar",
+        "meaning": "Nắm vững thành ngữ dịch vụ kinh điển \"on the house\" - quán mời/cửa hàng bao, và giải mã nguyên lý vì sao giới từ \"ON\" luôn dùng để chỉ người/bên chịu chi phí hóa đơn \"on me\", \"on the company dime\", ứng dụng từ quầy cà phê đến các khoản cloud credit miễn phí",
+        "sentence": "on the house",
+        "source": "english/week-23/notes/idiom-hospitality-on-the-house-and-payment-phrases.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-21/notes/grammar-prepositions-in-on-at.md:at",
+        "term": "at",
+        "type": "grammar",
+        "meaning": "Cẩm nang 5 giới từ cốt lõi trong công việc và đời sống: in, on, at, by, from – từ vị trí, thời gian đến tác nhân chi trả và luồng dữ liệu",
+        "sentence": "Reach me at 555-0199",
+        "source": "english/week-21/notes/grammar-prepositions-in-on-at.md",
+        "private": false
+      },
+      {
+        "id": "note:week-26/notes/grammar-preposition-chain-of-for-in-at.md:at",
+        "term": "at",
+        "type": "vocab",
+        "meaning": "Cách nhận biết và xâu chuỗi chính xác 4 giới từ cốt lõi of – for – in – at trong cùng một câu công sở tự nhiên, kèm so sánh trực quan in the office vs at the office.",
+        "sentence": "I'll be at the office until 6 P.M.",
+        "source": "english/week-26/notes/grammar-preposition-chain-of-for-in-at.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-21/notes/phrase-each-and-every-one-of-you.md:every",
+        "term": "every",
+        "type": "vocab",
+        "meaning": "Tập trung vào tính toàn bộ, trọn vẹn (Totality).",
+        "sentence": "Each and every one of you has contributed to our team's success.",
+        "source": "english/week-21/notes/phrase-each-and-every-one-of-you.md",
+        "private": false
+      },
+      {
+        "id": "note:week-24/notes/grammar-quantifiers-determiners-singular-vs-plural-any-all-some.md:every",
+        "term": "every",
+        "type": "grammar",
+        "meaning": "Cẩm nang dứt điểm cách chia danh từ số ít vs số nhiều sau các lượng từ Any, All, Some, Each, Every, No; giải mã vì sao cả \"any technical issue\" và \"any technical issues\" đều đúng nhưng khác nhau về sắc thái nhấn mạnh \"dù chỉ một lỗi nhỏ nhất\" so với \"các lỗi nói chung\"",
+        "sentence": "Every developer is responsible for testing their own code.",
+        "source": "english/week-24/notes/grammar-quantifiers-determiners-singular-vs-plural-any-all-some.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-come-to-a-result-within-48-hours.md:come to an agreement",
+        "term": "come to an agreement",
+        "type": "vocab",
+        "meaning": "Đi đến thỏa thuận chung",
+        "sentence": "",
+        "source": "english/week-22/notes/pattern-come-to-a-result-within-48-hours.md",
+        "private": false
+      },
+      {
+        "id": "note:week-23/notes/collocation-come-to-an-agreement-and-take-over.md:come to an agreement",
+        "term": "Come to an Agreement",
+        "type": "vocab",
+        "meaning": "Làm chủ cụm từ \"come to an agreement\" - đi đến thỏa thuận/đồng thuận sau đàm phán và cụm động từ \"take over\" - tiếp quản, thâu tóm công ty hoặc nhận chuyển giao dự án/ca trực, kết hợp các phản xạ khẩu ngữ gọn gàng trong công việc hàng ngày",
+        "sentence": "come to an agreement",
+        "source": "english/week-23/notes/collocation-come-to-an-agreement-and-take-over.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-do-you-think-will-come-before-then.md:between now and then",
+        "term": "between now and then",
+        "type": "vocab",
+        "meaning": "Từ giờ cho tới lúc đó (\"If anything comes up between now and then\").",
+        "sentence": "If anything comes up between now and then",
+        "source": "english/week-22/notes/pattern-do-you-think-will-come-before-then.md",
+        "private": false
+      },
+      {
+        "id": "note:week-22/notes/pattern-if-anything-comes-up-between-now-and-then.md:between now and then",
+        "term": "Between Now and Then",
+        "type": "vocab",
+        "meaning": "Mẫu câu dự phòng lịch thiệp trong công sở và đối tác: \"Nếu có vấn đề gì phát sinh từ giờ tới lúc đó, hãy báo cho chúng tôi biết\", kết hợp phân biệt rạch ròi giữa \"between now and then\" và \"now and then\"",
+        "sentence": "between now and then",
+        "source": "english/week-22/notes/pattern-if-anything-comes-up-between-now-and-then.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-recommend-account-tier-taxes-bookkeeping.md:recommend",
+        "term": "Recommend",
+        "type": "vocab",
+        "meaning": "Đề xuất hoặc khuyên chọn điều mình cho là phù hợp.",
+        "sentence": "recommend you to",
+        "source": "english/week-22/notes/pattern-recommend-account-tier-taxes-bookkeeping.md",
+        "private": false
+      },
+      {
+        "id": "note:week-24/notes/grammar-refer-vs-recommend-vs-suggest.md:recommend",
+        "term": "RECOMMEND",
+        "type": "vocab",
+        "meaning": "Bản đồ phân biệt dứt điểm bộ ba động từ định hướng \"refer\" (chuyển tuyến/chuyển tiếp chính thức) vs \"recommend\" (khuyên dùng dựa trên chất lượng) vs \"suggest\" (gợi ý nhẹ nhàng), giải mã cấu trúc chuyển viện \"refer you to...\", và bẫy ngữ pháp kinh điển tuyệt đối không dùng \"suggest/recommend someone to do\"",
+        "sentence": "I recommend Memorial Hospital; their service is excellent.",
+        "source": "english/week-24/notes/grammar-refer-vs-recommend-vs-suggest.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-sometime-tomorrow-afternoon-and-variations.md:sometime",
+        "term": "Sometime",
+        "type": "vocab",
+        "meaning": "Chuyên sâu trạng từ chỉ mốc thời gian ước lượng \"sometime\", phân biệt bộ ba dễ nhầm \"sometime - sometimes - some time\" và các cách diễn đạt tương đương trong thông báo tiến độ giao hàng",
+        "sentence": "Let's grab a coffee sometime.",
+        "source": "english/week-22/notes/pattern-sometime-tomorrow-afternoon-and-variations.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/grammar-some-time-vs-sometime-vs-sometimes.md:sometime",
+        "term": "sometime",
+        "type": "vocab",
+        "meaning": "Một lúc nào đó (chưa chốt giờ/ngày cụ thể)",
+        "sentence": "Let's grab coffee sometime next week!",
+        "source": "english/week-27/notes/grammar-some-time-vs-sometime-vs-sometimes.md",
+        "private": false
+      },
+      {
+        "id": "note:week-30/notes/grammar-sometime-vs-sometimes.md:sometime",
+        "term": "sometime",
+        "type": "vocab",
+        "meaning": "Phân biệt rõ sometime [lúc nào đó], sometimes [thỉnh thoảng], và some time [một khoảng thời gian].",
+        "sentence": "Are you available to come to my office sometime today?",
+        "source": "english/week-30/notes/grammar-sometime-vs-sometimes.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-sometime-tomorrow-afternoon-and-variations.md:sometimes",
+        "term": "Sometimes",
+        "type": "vocab",
+        "meaning": "Chuyên sâu trạng từ chỉ mốc thời gian ước lượng \"sometime\", phân biệt bộ ba dễ nhầm \"sometime - sometimes - some time\" và các cách diễn đạt tương đương trong thông báo tiến độ giao hàng",
+        "sentence": "Sometimes I work from home on Fridays.",
+        "source": "english/week-22/notes/pattern-sometime-tomorrow-afternoon-and-variations.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/grammar-some-time-vs-sometime-vs-sometimes.md:sometimes",
+        "term": "sometimes",
+        "type": "vocab",
+        "meaning": "Thỉnh thoảng, đôi khi",
+        "sentence": "Sometimes I work from a coffee shop.",
+        "source": "english/week-27/notes/grammar-some-time-vs-sometime-vs-sometimes.md",
+        "private": false
+      },
+      {
+        "id": "note:week-30/notes/grammar-sometime-vs-sometimes.md:sometimes",
+        "term": "sometimes",
+        "type": "vocab",
+        "meaning": "Phân biệt rõ sometime [lúc nào đó], sometimes [thỉnh thoảng], và some time [một khoảng thời gian].",
+        "sentence": "Sometimes the Spark job slows down during peak hours.",
+        "source": "english/week-30/notes/grammar-sometime-vs-sometimes.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-sometime-tomorrow-afternoon-and-variations.md:some time",
+        "term": "Some Time",
+        "type": "vocab",
+        "meaning": "Chuyên sâu trạng từ chỉ mốc thời gian ước lượng \"sometime\", phân biệt bộ ba dễ nhầm \"sometime - sometimes - some time\" và các cách diễn đạt tương đương trong thông báo tiến độ giao hàng",
+        "sentence": "I need some time to review the contract.",
+        "source": "english/week-22/notes/pattern-sometime-tomorrow-afternoon-and-variations.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/grammar-some-time-vs-sometime-vs-sometimes.md:some time",
+        "term": "some time",
+        "type": "vocab",
+        "meaning": "Một khoảng thời gian / chút thời gian rảnh",
+        "sentence": "Mr. Arnette has some time on Monday.",
+        "source": "english/week-27/notes/grammar-some-time-vs-sometime-vs-sometimes.md",
+        "private": false
+      },
+      {
+        "id": "note:week-30/notes/grammar-sometime-vs-sometimes.md:some time",
+        "term": "some time",
+        "type": "vocab",
+        "meaning": "Phân biệt rõ sometime [lúc nào đó], sometimes [thỉnh thoảng], và some time [một khoảng thời gian].",
+        "sentence": "It'll take some time to backfill the table.",
+        "source": "english/week-30/notes/grammar-sometime-vs-sometimes.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/pattern-there-was-no-way-traffic-jam.md:traffic jam",
+        "term": "Traffic Jam",
+        "type": "vocab",
+        "meaning": "Mẫu câu diễn giải tình thế bất khả kháng: \"Không, nhưng anh ấy có nói là hoàn toàn không có cách nào để đi vòng tránh vụ kẹt xe vì chỉ có duy nhất một làn đường mở\"",
+        "sentence": "the traffic jam",
+        "source": "english/week-22/notes/pattern-there-was-no-way-traffic-jam.md",
+        "private": false
+      },
+      {
+        "id": "note:week-24/notes/pattern-present-perfect-continuous-ive-been-trying-and-vocabulary-jam.md:traffic jam",
+        "term": "traffic jam",
+        "type": "vocab",
+        "meaning": "Vụ tắc đường, kẹt xe.",
+        "sentence": "I was late because I got stuck in a massive traffic jam on Highway 1.",
+        "source": "english/week-24/notes/pattern-present-perfect-continuous-ive-been-trying-and-vocabulary-jam.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/phrasal-verb-look-over-and-synonyms.md:look over",
+        "term": "look over",
+        "type": "vocab",
+        "meaning": "⚡ Xem qua, rà soát tổng thể",
+        "sentence": "The manager will look over the forms.",
+        "source": "english/week-22/notes/phrasal-verb-look-over-and-synonyms.md",
+        "private": false
+      },
+      {
+        "id": "note:week-28/notes/vocab-phrasal-verbs-look-master-map.md:look over",
+        "term": "look over",
+        "type": "vocab",
+        "meaning": "Hệ thống hóa toàn bộ các cụm động từ với look thông dụng nhất theo 4 nhóm thực tế để phản xạ đúng ngay lập tức.",
+        "sentence": "Could you look over my SQL script before I run it?",
+        "source": "english/week-28/notes/vocab-phrasal-verbs-look-master-map.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/phrasal-verbs-with-get-high-yield.md:get",
+        "term": "GET",
+        "type": "vocab",
+        "meaning": "Cẩm nang toàn diện về Cụm động từ (Phrasal Verbs) với GET trong công việc: từ \"get hold of a copy\" đến truyền tải thông điệp \"get the message across\" và xử lý điểm nghẽn \"get around\"",
+        "sentence": "get hold of a copy",
+        "source": "english/week-22/notes/phrasal-verbs-with-get-high-yield.md",
+        "private": false
+      },
+      {
+        "id": "note:week-22/notes/vocabulary-functional-variations-of-get.md:get",
+        "term": "GET",
+        "type": "vocab",
+        "meaning": "Cẩm nang toàn diện về động từ \"tắc kè hoa\" GET trong giao tiếp: từ nhận báo giá nhanh \"get a quick quote\" đến các cấu trúc biến đổi trạng thái, di chuyển và sai khiến",
+        "sentence": "Well, I'll have to call our usual private shuttle service and get a quick quote.",
+        "source": "english/week-22/notes/vocabulary-functional-variations-of-get.md",
+        "private": false
+      },
+      {
+        "id": "note:week-24/notes/grammar-causative-construction-mastery-guide.md:get",
+        "term": "GET",
+        "type": "grammar",
+        "meaning": "Cẩm nang toàn diện về Thể truyền khiến & Nhờ bảo Causative Construction, ma trận phân biệt bộ 5 động từ Have/Get/Make/Let/Help ở thể chủ động và bị động, bẫy có To hay không có To, và bài tập phản xạ 3 giây",
+        "sentence": "Let's get this bug fixed.",
+        "source": "english/week-24/notes/grammar-causative-construction-mastery-guide.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-22/notes/vocabulary-approval-denial-word-families.md:approval",
+        "term": "Approval",
+        "type": "vocab",
+        "meaning": "Chuyên sâu thuật ngữ quyết định hồ sơ hành chính & họ từ vựng: \"Approval\" (phê duyệt) & \"Denial\" (từ chối/bác đơn), biến thể danh-động-tính và phân biệt với decline/reject/refuse",
+        "sentence": "You will receive an approval via email.",
+        "source": "english/week-22/notes/vocabulary-approval-denial-word-families.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-clearance-approval-permission-green-light.md:approval",
+        "term": "approval",
+        "type": "vocab",
+        "meaning": "Hiểu đúng clearance (quyền thông qua bảo mật) và các từ thay thế B1–B2 gọn nhẹ khi giao tiếp hàng ngày ở công ty.",
+        "sentence": "I need security's approval (or sign-off) before I can export customer data.",
+        "source": "english/week-29/notes/vocab-plain-english-clearance-approval-permission-green-light.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-23/notes/collocation-lined-up-one-after-another.md:back-to-back",
+        "term": "back-to-back",
+        "type": "vocab",
+        "meaning": "Liền tù tì, không có thời gian nghỉ giữa chừng (thường dùng cho thời gian/sự kiện).",
+        "sentence": "I have back-to-back meetings all afternoon.",
+        "source": "english/week-23/notes/collocation-lined-up-one-after-another.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-schedule-packed-booked-swamped-full.md:back-to-back",
+        "term": "back-to-back",
+        "type": "vocab",
+        "meaning": "B2 — Họp/lịch nối đuôi nhau liên tục",
+        "sentence": "I have back-to-back meetings all morning.",
+        "source": "english/week-29/notes/vocab-schedule-packed-booked-swamped-full.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-23/notes/pattern-looks-like-youll-be-driving-future-continuous.md:hit the road",
+        "term": "hit the road",
+        "type": "vocab",
+        "meaning": "Khởi hành lên đường (\"What time do you hit the road tomorrow?\").",
+        "sentence": "What time do you hit the road tomorrow?",
+        "source": "english/week-23/notes/pattern-looks-like-youll-be-driving-future-continuous.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/idiom-social-bumped-into-hit-the-road.md:hit the road",
+        "term": "hit the road",
+        "type": "vocab",
+        "meaning": "Bày tỏ niềm vui khi tình cờ gặp ai đó và chào tạm biệt tự nhiên để lên đường.",
+        "sentence": "I should probably hit the road.",
+        "source": "english/week-27/notes/idiom-social-bumped-into-hit-the-road.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-23/notes/vocabulary-coffee-orders-and-partitive-measure-of.md:of",
+        "term": "OF",
+        "type": "grammar",
+        "meaning": "Nắm vững trọn bộ từ vựng và công thức gọi đồ uống chuẩn người bản xứ - cà phê decaf, shot espresso, lần nhấn si-rô, sữa hạt, kem tươi - cùng nguyên lý ngữ pháp cốt lõi của giới từ \"OF\" trong cụm danh từ chỉ đơn vị đo lường/chứa đựng, kết nối nhịp nhàng sang các thuật ngữ kỹ thuật dữ liệu",
+        "sentence": "Well, I ordered a large iced decaf latte, with one shot of espresso, four pumps of caramel syrup, soy milk, and extra whipped cream on top.",
+        "source": "english/week-23/notes/vocabulary-coffee-orders-and-partitive-measure-of.md",
+        "private": false
+      },
+      {
+        "id": "note:week-26/notes/grammar-preposition-chain-of-for-in-at.md:of",
+        "term": "of",
+        "type": "vocab",
+        "meaning": "Cách nhận biết và xâu chuỗi chính xác 4 giới từ cốt lõi of – for – in – at trong cùng một câu công sở tự nhiên, kèm so sánh trực quan in the office vs at the office.",
+        "sentence": "Today's the last day of training for the new phone system in the office.",
+        "source": "english/week-26/notes/grammar-preposition-chain-of-for-in-at.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-25/notes/pattern-nominal-what-clause-suited-for.md:what",
+        "term": "What",
+        "type": "vocab",
+        "meaning": "Phân tích cấu trúc mệnh đề danh từ \"I believe that is what your proposal was suited for\", giải mã đại từ ghép what và giới từ for đặt cuối câu, phân biệt be suited for vs be suited to, và bài tập phản xạ 3 giây",
+        "sentence": "I believe that is what your proposal was suited for.",
+        "source": "english/week-25/notes/pattern-nominal-what-clause-suited-for.md",
+        "private": false
+      },
+      {
+        "id": "note:week-26/notes/pattern-emphasis-whats-frustrating-carve-out-lingering-guilt.md:what",
+        "term": "What",
+        "type": "structure",
+        "meaning": "Làm chủ mẫu câu nhấn mạnh sự bực bội What's particularly frustrating for me is that..., trợ động từ nhấn mạnh do, và các cụm carve out downtime, lingering sense of guilt, something worthwhile, kèm bài tập Chunking.",
+        "sentence": "",
+        "source": "english/week-26/notes/pattern-emphasis-whats-frustrating-carve-out-lingering-guilt.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-26/notes/idiom-emotion-get-caught-up-in-the-moment.md:get caught up in the moment",
+        "term": "Get caught up in the moment",
+        "type": "vocab",
+        "meaning": "Làm chủ cụm get caught up in the moment, các cách nói ngắn gọn tự nhiên hơn như get carried away, cùng bộ chunk công việc và bài tập Chunking.",
+        "sentence": "",
+        "source": "english/week-26/notes/idiom-emotion-get-caught-up-in-the-moment.md",
+        "private": false
+      },
+      {
+        "id": "note:week-28/notes/idiom-get-caught-up-in-the-moment-lose-sight-of.md:get caught up in the moment",
+        "term": "get caught up in the moment",
+        "type": "vocab",
+        "meaning": "Bị cuốn theo cảm xúc nhất thời, không còn bình tĩnh.",
+        "sentence": "During a heated architecture debate, it's easy to get caught up in the moment and lose sight of shipping a simple, reliable pipeline.",
+        "source": "english/week-28/notes/idiom-get-caught-up-in-the-moment-lose-sight-of.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-26/notes/pattern-habit-hour-to-spare-immediate-instinct-knock-off.md:will",
+        "term": "will",
+        "type": "grammar",
+        "meaning": "Làm chủ bộ 4 cụm nói cực tự nhiên về thói quen công việc hour to spare, immediate instinct, knock off my to-do list, embrace the opportunity, kèm bài tập Chunking.",
+        "sentence": "",
+        "source": "english/week-26/notes/pattern-habit-hour-to-spare-immediate-instinct-knock-off.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/grammar-modal-should-expectation-vs-will-would.md:will",
+        "term": "will",
+        "type": "grammar",
+        "meaning": "Khẳng định chắc chắn (100%) · Khi bạn cam kết hoặc biết chắc chắn",
+        "sentence": "I will be there at 9 AM.",
+        "source": "english/week-29/notes/grammar-modal-should-expectation-vs-will-would.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-26/notes/pattern-schedule-status-running-on-time-scheduled-departure.md:on time",
+        "term": "on time",
+        "type": "vocab",
+        "meaning": "Đúng giờ theo lịch đã định (không sớm không muộn, khớp timetable).",
+        "sentence": "As a reminder, bus 208 from Richmond to Burnaby is running on time, with a scheduled departure at 9 A.M.",
+        "source": "english/week-26/notes/pattern-schedule-status-running-on-time-scheduled-departure.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/pattern-deadline-get-them-done-in-time.md:on time",
+        "term": "on time",
+        "type": "vocab",
+        "meaning": "Đúng giờ theo lịch cố định (\"The 9 AM standup started on time.\" / \"The train arrived on time.\").",
+        "sentence": "The 9 AM standup started on time.",
+        "source": "english/week-27/notes/pattern-deadline-get-them-done-in-time.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-26/notes/pattern-schedule-status-running-on-time-scheduled-departure.md:in time",
+        "term": "in time",
+        "type": "vocab",
+        "meaning": "Vừa kịp lúc (trước khi một sự kiện xấu xảy ra hoặc trước khi hết hạn).",
+        "sentence": "We arrived at Gate B2 just in time before boarding closed.",
+        "source": "english/week-26/notes/pattern-schedule-status-running-on-time-scheduled-departure.md",
+        "private": false
+      },
+      {
+        "id": "note:week-27/notes/pattern-deadline-get-them-done-in-time.md:in time",
+        "term": "in time",
+        "type": "vocab",
+        "meaning": "Kịp lúc, trước khi hết hạn / trước khi quá muộn (\"get them done in time\" = làm xong kịp trước deadline thứ Sáu).",
+        "sentence": "and I'm worried I'm not going to get them done in time.",
+        "source": "english/week-27/notes/pattern-deadline-get-them-done-in-time.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-27/notes/pattern-workplace-touch-base-hand-things-over.md:touch base",
+        "term": "touch base",
+        "type": "vocab",
+        "meaning": "Hẹn trao đổi nhanh để bàn giao công việc một cách tự nhiên kiểu dân kỹ thuật với have [O] pulled up, touch base, và hand things over.",
+        "sentence": "I'll have the dashboard pulled up and touch base to hand things over.",
+        "source": "english/week-27/notes/pattern-workplace-touch-base-hand-things-over.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-touch-base-check-in-catch-up-sync-up.md:touch base",
+        "term": "touch base",
+        "type": "vocab",
+        "meaning": "Trao đổi nhanh 5–10p (không phải họp dài). Cấu trúc: touch base (with someone) (on/about something).",
+        "sentence": "Let's touch base on Thursday once the dashboard is ready.",
+        "source": "english/week-29/notes/vocab-plain-english-touch-base-check-in-catch-up-sync-up.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-28/notes/idiom-blow-things-out-of-proportion-overreact.md:blow things out of proportion",
+        "term": "blow things out of proportion",
+        "type": "vocab",
+        "meaning": "Thổi phồng sự việc quá mức thực tế, làm chuyện bé xé ra to.",
+        "sentence": "People blow things out of proportion.",
+        "source": "english/week-28/notes/idiom-blow-things-out-of-proportion-overreact.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-blow-things-out-of-proportion.md:blow things out of proportion",
+        "term": "blow things out of proportion",
+        "type": "vocab",
+        "meaning": "Làm quá mọi chuyện lên, \"chuyện bé xé ra to\" — phản ứng hoặc lo lắng quá mức so với mức độ nghiêm trọng thật sự.",
+        "sentence": "It's just a minor display bug— let's not blow things out of proportion before we check the logs.",
+        "source": "english/week-29/notes/vocab-plain-english-blow-things-out-of-proportion.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-28/notes/idiom-blow-things-out-of-proportion-overreact.md:overreact",
+        "term": "overreact",
+        "type": "vocab",
+        "meaning": "Phản ứng thái quá, lo lắng hoặc tức giận quá mức cần thiết.",
+        "sentence": "Let's not overreact.",
+        "source": "english/week-28/notes/idiom-blow-things-out-of-proportion-overreact.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-blow-things-out-of-proportion.md:overreact",
+        "term": "overreact",
+        "type": "vocab",
+        "meaning": "B1 — Ngắn gọn, trực diện nhất",
+        "sentence": "Don't overreact— it's only a staging alert.",
+        "source": "english/week-29/notes/vocab-plain-english-blow-things-out-of-proportion.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-28/notes/idiom-financial-situation-a-toss-up.md:a toss-up",
+        "term": "a toss-up",
+        "type": "vocab",
+        "meaning": "Nêu khéo khó khăn tài chính (is not in a good financial situation) và kết luận khả năng thành công vẫn đang 50/50 chưa ngã ngũ (it's really a toss-up).",
+        "sentence": "so it's really a toss-up.",
+        "source": "english/week-28/notes/idiom-financial-situation-a-toss-up.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-a-toss-up-fifty-fifty-up-in-the-air.md:a toss-up",
+        "term": "a toss-up",
+        "type": "vocab",
+        "meaning": "Khả năng 50/50 như tung đồng xu; dùng với between A and B khi so sánh 2 lựa chọn ngang ngửa.",
+        "sentence": "It's a toss-up between BigQuery and Snowflake for our use case.",
+        "source": "english/week-29/notes/vocab-plain-english-a-toss-up-fifty-fifty-up-in-the-air.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-28/notes/vocab-policy-incentives-tax-rebates-look-into.md:incentives",
+        "term": "incentives",
+        "type": "vocab",
+        "meaning": "Nhắc tới chính sách ưu đãi/hoàn thuế (incentives, tax rebates) và đề xuất tìm hiểu thêm (look into that).",
+        "sentence": "Oh! I heard that the government offers incentives like tax rebates to companies using alternative energy.",
+        "source": "english/week-28/notes/vocab-policy-incentives-tax-rebates-look-into.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-incentives-perks-credits-bonuses.md:incentives",
+        "term": "incentives",
+        "type": "vocab",
+        "meaning": "Ưu đãi đưa ra để khuyến khích ai đó làm gì (thuế, chính sách, thưởng hiệu suất).",
+        "sentence": "The government offers tax incentives to companies using solar power.",
+        "source": "english/week-29/notes/vocab-plain-english-incentives-perks-credits-bonuses.md",
+        "private": false
+      }
+    ],
+    [
+      {
+        "id": "note:week-28/notes/vocab-policy-incentives-tax-rebates-look-into.md:tax rebates",
+        "term": "tax rebates",
+        "type": "vocab",
+        "meaning": "Nhắc tới chính sách ưu đãi/hoàn thuế (incentives, tax rebates) và đề xuất tìm hiểu thêm (look into that).",
+        "sentence": "Oh! I heard that the government offers incentives like tax rebates to companies using alternative energy.",
+        "source": "english/week-28/notes/vocab-policy-incentives-tax-rebates-look-into.md",
+        "private": false
+      },
+      {
+        "id": "note:week-29/notes/vocab-plain-english-tax-rebates-refunds-breaks.md:tax rebates",
+        "term": "tax rebates",
+        "type": "vocab",
+        "meaning": "Hoàn thuế khuyến khích: Đóng/chi tiền trước rồi nhà nước hoàn lại sau (lắp điện mặt trời, xe điện).",
+        "sentence": "Companies using solar power can get tax rebates from the government.",
+        "source": "english/week-29/notes/vocab-plain-english-tax-rebates-refunds-breaks.md",
+        "private": false
+      }
+    ]
+  ],
+  "similarFrames": [
+    [
+      {
+        "id": "note:week-21/notes/phrasal-verb-hook-up.md:hook [it / something] up",
+        "term": "hook [it / something] up",
+        "type": "structure",
+        "meaning": "Lắp ráp/cắm dây/cài đặt thiết bị máy móc cho hoạt động; kết nối hệ thống dữ liệu; hoặc bắn/chia sẻ cho ai đó món hời, tài nguyên, liên hệ",
+        "sentence": "Can you hook me up with the admin contact for this AWS account?",
+        "source": "english/week-21/notes/phrasal-verb-hook-up.md",
+        "private": false
+      },
+      {
+        "id": "note:week-21/notes/phrasal-verb-hook-up.md:hook [someone] up",
+        "term": "hook [someone] up",
+        "type": "structure",
+        "meaning": "Lắp ráp/cắm dây/cài đặt thiết bị máy móc cho hoạt động; kết nối hệ thống dữ liệu; hoặc bắn/chia sẻ cho ai đó món hời, tài nguyên, liên hệ",
+        "sentence": "Can you hook me up with the admin contact for this AWS account?",
+        "source": "english/week-21/notes/phrasal-verb-hook-up.md",
+        "private": false
+      }
+    ]
+  ],
+  "broadTargets": [
+    {
+      "id": "note:week-26/notes/idiom-loyalty-through-good-times-and-bad-move-down-dream-of.md:he's been with us through the good times and the bad, and now he's ready to move down to florida and have the life we all dream of",
+      "term": "He's been with us through the good times and the bad, and now he's ready to move down to Florida and have the life we all dream of.",
+      "type": "structure",
+      "meaning": "Làm chủ chuỗi cụm tri ân cực tự nhiên has been with us through the good times and the bad, hiểu quy tắc địa lý move down to / move up to, và cấu trúc the life we all dream of, kèm bài tập Chunking.",
+      "sentence": "He's been with us through the good times and the bad, and now he's ready to move down to Florida and have the life we all dream of.",
+      "source": "english/week-26/notes/idiom-loyalty-through-good-times-and-bad-move-down-dream-of.md",
+      "private": false
+    },
+    {
+      "id": "note:week-26/notes/pattern-workplace-schedule-is-packed-sense-of-purpose-indispensable.md:if your schedule is packed and people are constantly demanding your time and attention, it can give you this sense of purpose and make you feel indispensable",
+      "term": "If your schedule is packed and people are constantly demanding your time and attention, it can give you this sense of purpose and make you feel indispensable.",
+      "type": "structure",
+      "meaning": "Làm chủ 3 cụm công sở đắt giá schedule is packed, sense of purpose, make you feel indispensable, kèm bài tập Chunking.",
+      "sentence": "If your schedule is packed and people are constantly demanding your time and attention, it can give you this sense of purpose and make you feel indispensable.",
+      "source": "english/week-26/notes/pattern-workplace-schedule-is-packed-sense-of-purpose-indispensable.md",
+      "private": false
+    },
+    {
+      "id": "note:week-28/notes/grammar-verb-patterns-svo-must-practice.md:# 🔥 must-practice grammar: verb patterns & linear s - v - o sentence building",
+      "term": "# 🔥 Must-Practice Grammar: Verb Patterns & Linear S - V - O Sentence Building",
+      "type": "grammar",
+      "meaning": "Nguyên tắc xây dựng câu bằng cách ghép động từ với các thành phần bổ trợ (to V, V-ing, O) cố định.",
+      "sentence": "",
+      "source": "english/week-28/notes/grammar-verb-patterns-svo-must-practice.md",
+      "private": false
+    }
+  ]
+}

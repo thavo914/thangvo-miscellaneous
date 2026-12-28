@@ -344,6 +344,10 @@ button[data-quick-from]:enabled { background: var(--tint) }
 #study-progress::-moz-progress-bar { background: var(--accent) }
 .study-prompt { flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 14px }
 .study-prompt span { padding: 4px 10px; color: var(--accent); background: var(--tint); border-radius: 8px; font-weight: 600 }
+.study-card-actions { margin-left: auto; gap: 6px }
+.study-card-actions button, .study-row summary > button { min-height: 36px; border: 1px solid var(--line); padding: 6px 10px }
+.study-row summary > button { float: right; margin: 0 0 4px 8px }
+.study-restore { color: var(--accent); background: var(--tint) }
 .study-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 }
 .study-choices button { text-align: left; justify-content: start; padding: 12px; border: 1px solid var(--line); font-size: 15px; gap: 12px }
 .study-choices button span { min-width: 0 }
@@ -357,6 +361,11 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .study-choices :is(.correct,.incorrect) strong { display: flex; justify-content: center; gap: 3px; width: 38px }
 .study-listen { color: var(--accent); padding: 5px 9px }
 .study-answer details { margin-block: 8px; font-size: 14px }
+.study-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px }
+.study-card-tags span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; color: var(--accent); font-size: 12px }
+.study-required { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px }
+.study-required label:first-child, .study-required label:last-child { grid-column: 1 / -1 }
+#study-editor .study-required select { display: block; width: 100%; margin-top: 6px }
 .study-answer summary { cursor: pointer; color: var(--accent) }
 .study-rating { font-size: 14px; font-weight: 600 }
 .study-reveal { min-height: 42px; font-size: 15px }

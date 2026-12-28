@@ -462,6 +462,7 @@
                 <button data-study="today">Hôm nay</button>
                 <button data-study="grammar">Ngữ pháp</button>
                 <button data-study="library">Kho thẻ</button>
+                <button data-study="trash">Đã xóa</button>
                 <button data-study="stats">Thống kê</button>
             </nav>
             <div id="study-status" role="status"></div>
@@ -496,6 +497,7 @@
                     <select id="study-type" aria-label="Loại thẻ">
                         <option value="vocab">Từ vựng</option>
                         <option value="grammar">Ngữ pháp</option>
+                        <option value="structure">Cấu trúc câu</option>
                     </select>
                 </div>
                 <div id="study-matches" class="practice-actions"></div>
@@ -525,11 +527,17 @@
                         <option value="">Tất cả loại thẻ</option>
                         <option value="vocab">Từ vựng</option>
                         <option value="grammar">Ngữ pháp</option>
+                        <option value="structure">Cấu trúc câu</option>
+                    </select>
+                    <select id="study-cefr" aria-label="Lọc theo CEFR">
+                        <option value="">Tất cả Level</option>
+                        <option>A1</option><option>A2</option><option>B1</option>
+                        <option>B2</option><option>C1</option><option>C2</option>
                     </select>
                 </div>
                 <div id="study-list"></div>
                 <details class="study-legacy">
-                <summary>Tra cứu bộ flashcard gốc</summary>
+                <summary>Tra cứu bản gốc · Kho thẻ phía trên là bản đã chuẩn hóa</summary>
             <div class="vocab-banner">
                 <div class="banner-content">
                     <span id="global-stats-badge"></span>

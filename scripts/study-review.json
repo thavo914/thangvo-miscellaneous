@@ -1,0 +1,171 @@
+{
+  "public:note:week-29/notes/grammar-duration-two-hours-long-vs-two-hour-class.md:a two-hour class": {
+    "type": "vocab",
+    "kind": "Cụm danh từ",
+    "meaning": "Một buổi học kéo dài hai giờ.",
+    "plain": "A class that lasts for two hours.",
+    "level": "B1",
+    "example": "We have / a two-hour class / on Friday."
+  },
+  "public:note:week-21/notes/grammar-prepositions-in-on-at.md:by 5:00 pm": {
+    "meaning": "Chậm nhất là 5 giờ chiều; hành động phải xong trước hoặc đúng mốc này."
+  },
+  "public:note:week-21/notes/grammar-prepositions-in-on-at.md:until 5:00 pm": {
+    "meaning": "Liên tục cho tới 5 giờ chiều, rồi kết thúc tại mốc đó."
+  },
+  "public:note:week-21/notes/grammar-prepositions-in-on-at.md:at 5:00 pm": {
+    "meaning": "Đúng vào lúc 5 giờ chiều."
+  },
+  "public:note:week-21/notes/pattern-learned-so-much.md:more so much": {
+    "type": "grammar",
+    "kind": "Ngữ pháp · Lỗi cần sửa",
+    "meaning": "Không dùng more so much; dùng so much hoặc so much more tùy nghĩa.",
+    "plain": "Use so much for a large amount, or so much more for a much greater amount.",
+    "level": "B1",
+    "example": "I learned / so much more / than I expected."
+  },
+  "public:note:week-22/notes/collocation-run-a-business-and-alternatives.md:run a script / run a query": {
+    "meaning": "Thực thi một đoạn mã hoặc chạy một câu lệnh truy vấn.",
+    "example": "Please run a query / to check / the latest totals."
+  },
+  "public:note:week-22/notes/collocation-run-a-business-and-alternatives.md:run tests / run a pipeline": {
+    "meaning": "Chạy bộ kiểm thử hoặc thực thi luồng xử lý dữ liệu.",
+    "example": "We run tests / before deploying / each new version."
+  },
+  "public:note:week-22/notes/collocation-run-a-business-and-alternatives.md:run out of memory / resources": {
+    "meaning": "Dùng hết bộ nhớ hoặc tài nguyên đang có.",
+    "plain": "Use all the available memory or resources.",
+    "example": "The server may / run out of memory / during peak traffic."
+  },
+  "public:note:week-22/notes/grammar-that-is-good-news-uncountable.md:a good news": {
+    "type": "grammar",
+    "kind": "Ngữ pháp · Lỗi cần sửa",
+    "meaning": "News không đếm được: dùng good news, không thêm a.",
+    "plain": "Say good news, or a piece of good news when counting one item.",
+    "level": "A2",
+    "example": "That is / good news / for our team."
+  },
+  "public:note:week-22/notes/pattern-filled-out-correctly-the-first-time.md:in the first time": {
+    "type": "grammar",
+    "kind": "Ngữ pháp · Lỗi cần sửa",
+    "meaning": "Trong nghĩa ngay lần đầu, dùng the first time, không thêm in.",
+    "plain": "Use the first time without in when something succeeds on the first attempt.",
+    "level": "A2",
+    "example": "We filled it out / correctly / the first time."
+  },
+  "public:note:week-22/notes/pattern-recommend-account-tier-taxes-bookkeeping.md:recommend": {
+    "meaning": "Đề xuất hoặc khuyên chọn điều mình cho là phù hợp.",
+    "plain": "Suggest a good option or course of action.",
+    "example": "I recommend / checking the totals / before we submit."
+  },
+  "public:note:week-24/notes/grammar-quantifiers-determiners-singular-vs-plural-any-all-some.md:no": {
+    "meaning": "Không có; đứng trước danh từ để chỉ số lượng bằng không."
+  },
+  "public:note:week-28/notes/pattern-pr-recently-featured-from-until-vs-to.md:to 8 pm": {
+    "meaning": "Đến 8 giờ tối; chỉ điểm kết thúc trong khoảng from ... to ..."
+  },
+  "public:note:week-29/notes/vocab-admin-turn-in-a-copy-make-a-copy.md:into": {
+    "type": "grammar",
+    "kind": "Giới từ",
+    "meaning": "Trong turn A into B, into chỉ sự biến đổi A thành B; khác turn it in to là nộp cho ai.",
+    "plain": "With turn, into means changing something into a different thing.",
+    "level": "B1",
+    "example": "We can turn / this empty room / into an office."
+  },
+  "public:note:week-23/notes/idiom-ups-and-downs-and-shared-context-as-you-all-know.md:as you all know,": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Như mọi người đều biết; mở đầu thông tin chung người nghe đã biết.",
+    "plain": "Introduce something that everyone listening already knows.",
+    "level": "B1",
+    "example": "As you all know, / we are moving offices / next month."
+  },
+  "public:note:week-24/notes/grammar-substitute-pronouns-the-one-vs-the-ones.md:...like the ones in your case": {
+    "type": "grammar",
+    "kind": "Ngữ pháp",
+    "meaning": "Giống những cái trong trường hợp của bạn; the ones thay danh từ đếm được số nhiều.",
+    "plain": "Refer back to particular plural items without repeating the noun.",
+    "level": "B1",
+    "example": "We need more tests, / like the ones / in your case."
+  },
+  "public:note:week-24/notes/idiom-customer-reassurance-be-in-good-hands.md:i'm sure you will be in good hands": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Tôi tin bạn sẽ được người đáng tin cậy, có chuyên môn hỗ trợ tốt.",
+    "plain": "Reassure someone that capable people will look after them.",
+    "level": "B2",
+    "example": "I'm sure / you will be in good hands / with our team."
+  },
+  "public:note:week-24/notes/vocabulary-memorial-hospital-and-discourse-marker-to-be-honest.md:i prefer the memorial hospital, to be honest": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Thành thật mà nói, tôi thích bệnh viện Memorial hơn; mẫu nêu sở thích thật lòng.",
+    "plain": "State your preference frankly but politely.",
+    "level": "B1",
+    "example": "I prefer / the Memorial Hospital, / to be honest."
+  },
+  "public:note:week-25/notes/grammar-modal-wont-refusal-it-just-wont-power-on.md:it doesn't power on": {
+    "type": "grammar",
+    "kind": "Ngữ pháp",
+    "meaning": "Thiết bị không lên nguồn; mô tả trung tính sự việc không hoạt động.",
+    "plain": "State neutrally that a device does not switch on.",
+    "level": "A2",
+    "example": "When I press / the button, / it doesn't power on."
+  },
+  "public:note:week-25/notes/grammar-modal-wont-refusal-it-just-wont-power-on.md:it can't power on": {
+    "type": "grammar",
+    "kind": "Ngữ pháp",
+    "meaning": "Thiết bị không thể lên nguồn vì thiếu khả năng hoặc điều kiện cần.",
+    "plain": "The device is unable to switch on.",
+    "level": "A2",
+    "example": "Without a battery, / it can't power on."
+  },
+  "public:note:week-26/notes/pattern-diplomacy-know-what-you-mean-although-i-wonder-if.md:yeah, i know exactly what you mean. although i wonder if some of it is simply because": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Công nhận ý người khác trước khi nhẹ nhàng đề xuất một cách giải thích khác.",
+    "plain": "Acknowledge the other person's point before offering another possible explanation.",
+    "level": "B2",
+    "example": "I know / what you mean, / but perhaps / the deadline matters too."
+  },
+  "public:note:week-27/notes/pattern-hiring-ideally-open-to-the-apprenticeship.md:ideally..., based on... however, if..., [s] would be open to": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Nêu phương án lý tưởng rồi cho biết sẵn lòng cân nhắc phương án dự phòng.",
+    "plain": "Present a preferred plan and a fallback you would consider.",
+    "level": "B2",
+    "example": "Ideally, / we'd start Friday, / but we're open to / starting Monday."
+  },
+  "public:note:week-27/notes/pattern-hiring-wanted-to-let-you-know-move-forward.md:i wanted to let you know that you passed the assessment and we would like to move forward in the recruitment process": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Thông báo lịch sự rằng ứng viên đã đạt bài đánh giá và được đi tiếp.",
+    "plain": "Politely tell a candidate they passed and can proceed to the next stage.",
+    "level": "B1",
+    "example": "I wanted to / let you know / you passed the assessment."
+  },
+  "public:note:week-29/notes/pattern-appreciation-thanks-to-all-of-your-hard-work.md:thanks to all of your hard work on [x], it was a huge success": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Nhờ công sức của mọi người mà công việc đã thành công.",
+    "plain": "Thank people by saying their effort made something successful.",
+    "level": "B1",
+    "example": "Thanks to / your hard work, / the project / was a success."
+  },
+  "public:old:21": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Cần một quá trình chuẩn bị tâm lý để nhập vai người nghiêm khắc.",
+    "plain": "It takes mental preparation to act as the strict or unsympathetic person.",
+    "level": "C1",
+    "example": "It takes / some mental preparation / to play the bad guy."
+  },
+  "public:old:46": {
+    "type": "structure",
+    "kind": "Cấu trúc câu",
+    "meaning": "Dường như không còn khát khao chiến thắng mạnh mẽ như trước.",
+    "plain": "They appear less determined to win than they used to be.",
+    "level": "B2",
+    "example": "They don't seem / to have / that same hunger to win."
+  }
+}

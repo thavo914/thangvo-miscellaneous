@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 import fs from 'fs';
 import { DatabaseSync } from 'node:sqlite';
 import { study } from './study.js';
-import { buildNoteDeck } from './study-notes.js';
+import { buildStudyDeck } from './study-deck.js';
 import { analyzeDoc, renderMarkdown } from './markdown.js';
 import { WebSocketServer } from 'ws';
 import { GoogleGenAI } from '@google/genai';
@@ -58,7 +58,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 let studyDb;
-app.get('/api/study/deck', (req, res) => res.json(buildNoteDeck(__dirname)));
+app.get('/api/study/deck', (req, res) => res.json(buildStudyDeck(__dirname)));
 app.get('/api/study', serveStudy);
 app.post('/api/study/:action', serveStudy);
 async function serveStudy(req, res) {
