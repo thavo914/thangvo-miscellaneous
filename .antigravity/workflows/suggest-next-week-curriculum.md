@@ -1,127 +1,49 @@
 ---
-description: Propose and preview a cohesive curriculum blueprint for the upcoming week BEFORE generating lessons with /generate-weekly-ai-practice. Uses exported weekly data from the web app (weekly-source.md: last week's analyzed transcripts, saved/forgotten FSRS cards, and error logs) instead of legacy notes/.
+description: Propose next week's text/chat-first Output 50m curriculum from actual exported FSRS cards, transcripts and errors.
 ---
 
-# Workflow: /suggest-next-week-curriculum (or /propose-next-week-curriculum)
+# /suggest-next-week-curriculum
 
-> [!IMPORTANT]
-> **🎯 PRE-GENERATION CURRICULUM BLUEPRINT & ENRICHMENT ENGINE**
-> - **When to Run**: Run this workflow on the weekend **AFTER** exporting `english/week-<N>/weekly-source.md` from the web app (`📦 Xuất dữ liệu tuần`) and **BEFORE** invoking `/generate-weekly-ai-practice`.
-> - **Core Objective**: Analyze last week's exported web data in `english/week-<N>/weekly-source.md` (analyzed transcripts, saved & forgotten FSRS cards, and recent Block 5 error logs; fallback to `notes/` only for legacy weeks) alongside [roadmap-12-weeks.md](../../english/b2-roadmap/roadmap-12-weeks.md) and [error-log.md](../../english/b2-roadmap/error-log.md), and design **5 unified daily active-output sessions (Text + Gemini Live Voice)** following the exact 5-block order: **Error Warm-up (2m) ➔ Active Reflex (15m) ➔ Vocab Switching B2–C1 ↔ Daily (15m) ➔ Linearthinking Speaking & Sparring (15m) ➔ Error Log Wrap-up (3m)** (*keep Shadowing separate*).
-> - **Plain English & Functional Self-Explanation (CRITICAL)**: All proposed additions must strictly adhere to [english/AGENTS.md](../../english/AGENTS.md).
->   - Prioritize natural, high-frequency spoken English for daily workplace syncs, coffee talk, and engineering teamwork.
->   - Strictly avoid show-off words (*utilize, facilitate, commence*), empty corporate buzzwords (*bring to the table, synergy, go above and beyond*), and stiff academic bloat.
->   - Keep formulas breath-friendly (12–20 words on average).
->   - **Mandatory Sound-Block Chunking & 3-Tier Anti-Translation Progression**: Apply [chunk-text-and-lessons.md](./chunk-text-and-lessons.md) and [linearthinking.md](./linearthinking.md) across all days: *Tier 1 (5–6 natural Vietnamese Quick-Fire drills)* ➔ *Tier 2 (English Keyword-Cue Dialogue, NO full Vietnamese & NO duplicates from Tier 1)* ➔ *Tier 3 (100% English Text/Gemini Live Roleplay + Analytical Sparring)*.
-> - **Git Rules**: Keep all generated files and proposals in the local working tree only. **Do not auto-commit or auto-push** without explicit user permission.
+## Sources and scope
 
----
+Read [blueprint](../../english/docs/daily-output-50m-blueprint.md), [English rules](../../english/AGENTS.md),
+[roadmap](../../english/b2-roadmap/roadmap-12-weeks.md), [error log](../../english/b2-roadmap/error-log.md),
+and [registry](../../english/lesson-registry.md).
 
-## 🛠️ Step-by-Step Execution Guide
+1. Use the user-specified teaching week, not ISO calendar week or the largest folder.
+2. Read `english/week-<N>/weekly-source.md`: actual FSRS cards, analyzed transcripts, five-field error rows and slow cards.
+3. Never use static `notes/` as a substitute for the export. If data is absent, state the gap.
+4. Rank real recorded error groups when enough data exists; otherwise choose two Active groups as labeled curriculum priorities.
+5. For a multiweek request, label future packs **prewritten**, not data-adapted. Preserve the baseline export.
+6. Include the learner's Monday date and Vietnam timezone; account for year boundaries.
 
-### Step 1: Detect Target Week & Audit Weekly Source Data
-1. Identify the upcoming week folder:
-   - Check `english/` to find existing `week-<N>` directories and determine the next target week `<N>`.
-2. Read the exported source pack:
-   - Open and read `english/week-<N>/weekly-source.md` (exported from the web app via `📦 Xuất dữ liệu tuần` — containing last week's analyzed dialogues/transcripts, `terms` (`Idiom`/`B2`), `phrases`, saved/forgotten `study_cards`, and Block 5 error logs).
-   - *(Legacy fallback: if `weekly-source.md` does not exist yet, check `english/week-<N>/notes/` or ask the user to export `weekly-source.md` from the web app.)*
-3. Check the 12-Week Roadmap & Error Log:
-   - Read [roadmap-12-weeks.md](../../english/b2-roadmap/roadmap-12-weeks.md) to tag the exact **Phase & Roadmap Week**.
-   - Read [error-log.md](../../english/b2-roadmap/error-log.md) and select **2 `🔴 Active` error groups** as the week's **Target Error-Log Focus**.
-4. Check the Registry Anti-Duplication Guard:
-   - Review [lesson-registry.md](../../english/lesson-registry.md) for the **last 3 generated weeks** to avoid repeating recent topics or formulas.
+## Proposal
 
----
+Create `english/week-<N>/curriculum-proposal.md` with:
 
-### Step 2: Thematic Clustering & 50-Minute Block Mapping (Prime → Practice → Produce)
-Cluster the staged user notes across **Day 1 – Day 5** so that **every single day** follows the 50-minute active-output flow (usable seamlessly in **Text Chat OR Verbal Voice**, with Shadowing kept separate):
+- weekly workplace topic and phase, plus practical everyday contexts;
+- source provenance, gaps, six or fewer target chunks/day, and two error priorities;
+- five daily scenarios, alternating everyday roleplay Days 1/3/5 and technical roleplay Days 2/4;
+- three previous-session relay chunks/day, with a labeled initial seed if no prior session is available;
+- genuinely new dialogue/reasoning contexts, while deliberately reusing FSRS chunks for retention;
+- explicit prewritten/adapted status, never fabricated completion or measured error rates.
 
-* **Block 1 — Error Warm-up (2m)**: 2 spoken sentences targeting yesterday's slips in `error-log.md`.
-* **Block 2 — Active Reflex (15m)**: Quick Level 1 phrase warm-up → **Level 3** Everyday/Workplace Roleplay (100% English, 24h staggered relay).
-* **Block 3 — Vocab Switching: B2–C1 ↔ Daily (15m)**: Select **3–4 tougher B2–C1 items** from `week-<N>/notes/` each day — practice (1) explaining in Plain English, (2) downshifting to an effortless B1 everyday fallback, and (3) upgrading a B1 workplace sentence to B2–C1.
-* **Block 4 — Linearthinking Speaking & Sparring (15m)**: Open-ended workplace/daily question requiring **Linearthinking** (`Direct Answer ➔ Reason/Trade-off ➔ Example ➔ Outcome`) spoken/recorded in 60–90s, forcing 2–3 **Must-Use** chunks from Blocks 2 & 3.
-* **Block 5 — Error Log Wrap-up (3m)**: Log 2–3 mistakes caught today into `error-log.md`.
-* **Topic Balance**: Aim for ~50% real-world daily life/personal decisions & ~50% practical Data Engineering/workplace trade-offs (anchored directly in `week-<N>/notes/`).
+## Mandatory daily budget
 
----
+| Level | Minutes | Deliverable |
+|---|---:|---|
+| Easy | 10 | 1A fresh error-correction production 3m; 1B six–eight one-sentence answers 7m, half everyday/half technical |
+| Medium | 15 | 2A three–four questions with 2–3 sentence answers and a B1 fallback 6m; 2B English keyword-cue chat 9m |
+| Hard | 20 | 3A one 4–6 sentence Linearthinking answer 8m; 3B six–eight learner turns with prior-session chunks 12m |
+| Wrap-up | 5 | At most three real errors: original, correction, group, retry chunk, new/repeated |
 
-### Step 3: Curriculum Enrichment & Expansion
-The user's notes are Priority 1, but they may not fill all 5–7 target phrase/chunk slots per day across the 5-day cycle.
+Everything is doable by typing silently. Speech/recording/Live is optional. Keep `/` chunked models and plain, natural
+B1–B2 answers. Do not invent C1 vocabulary just to label a register upgrade. Input (TOEIC, transcript analysis, FSRS) is separate.
 
-**Enrichment Guidelines**:
-1. **Fill Missing Gaps**: Propose complementary, high-yield words and expressions that naturally connect with the user's staged notes.
-2. **Level Calibration**: Keep vocabulary within natural **B1–B2 conversational range**.
-3. **Functional Utility**: Choose expressions that engineers and working professionals actually use in daily English (Slack messages, standup updates, PR discussions, casual banter).
-4. **Contrast & Nuance**: Include common pitfalls and Vietlish traps for newly suggested items.
+## Handoff
 
-*Example of Natural Pairings*:
-- If user noted `throw money down the drain` & `a money pit` $\rightarrow$ Add complementary FinOps expressions: `cost-effective`, `scale down`, `tighten our budget`, `cut down on unnecessary compute`.
-- If user noted `I think I can make that work` $\rightarrow$ Add complementary negotiation phrases: `as long as`, `push back on`, `meet halfway`, `bandwidth`.
-- If user noted `It's your call` $\rightarrow$ Add complementary delegation terms: `leave it to you`, `weigh the trade-offs`, `good call`.
-
----
-
-### Step 4: Generate the Interactive Curriculum Proposal Blueprint
-
-Create a comprehensive proposal file at:
-```
-english/week-<N>/curriculum-proposal.md
-```
-Present the proposal clearly using the standard blueprint format:
-
-```markdown
-# 📋 Week <N> Curriculum Proposal & Exercise Blueprint
-
-> **Target Week**: Week <N>  
-> **Roadmap Phase**: Phase [1/2/3] – Week [X]/12 ([Phase Name])  
-> **Target Error-Log Focus**: [e.g., E1 Verb Patterns + E3 Past Tense & `must've + V3`]  
-> **Weekly Must-Use Checklist (5–7 Core Chunks)**: `[Chunk 1]`, `[Chunk 2]`, `[Chunk 3]`, `[Chunk 4]`, `[Chunk 5]`  
-> **Status**: 🟡 Proposed / Awaiting User Approval  
-> **Topic 1 (Days 1–3)**: [e.g. Workplace Flexibility, Polite Boundaries & Team Collaboration]  
-> **Topic 2 (Days 4–5)**: [e.g. Cloud Cost Optimization, Capacity Planning & System Reliability]  
-
----
-
-## 📑 1. Weekly Mapping Overview (50m/Day Active-Output Flow | Shadowing Separate)
-
-| Day | User-Staged Notes (Priority 1) | Block 2: Active Reflex Roleplay (15m) | Block 3: Vocab Switching B2–C1 ↔ Daily (15m) | Block 4: Linearthinking Speaking & Sparring (15m) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Day 1** | • `[User Note 1]`<br>• `[User Note 2]` | [Everyday / Workplace Scenario] | `[B2–C1 Item 1 ↔ B1]`<br>`[B2–C1 Item 2 ↔ B1]` | [Analytical / Trade-off Question] |
-| **Day 2** | • `[User Note 3]`<br>• `[User Note 4]` | [Everyday / Workplace Scenario] | `[B2–C1 Item 3 ↔ B1]`<br>`[B2–C1 Item 4 ↔ B1]` | [Analytical / Trade-off Question] |
-| **Day 3** | • `[User Note 5]`<br>• `[User Note 6]` | [Everyday / Workplace Scenario] | `[B2–C1 Item 5 ↔ B1]`<br>`[B2–C1 Item 6 ↔ B1]` | [Analytical / Trade-off Question] |
-| **Day 4** | • `[User Tech Note 1]`<br>• `[User Tech Note 2]` | [Quick Tech/Office Sync Scenario] | `[B2–C1 Item 7 ↔ B1]`<br>`[B2–C1 Item 8 ↔ B1]` | [Engineering Trade-off / Root-Cause Question] |
-| **Day 5** | • `[User Tech Note 3]`<br>• `[User Note 4]` | [Social / Wrap-up Scenario] | `[B2–C1 Item 9 ↔ B1]`<br>`[Review Mix]` | [Decision / Reflection Question] |
-
----
-
-## 💡 2. Detailed Breakdown of Newly Suggested Additions
-
-### A. General Workplace Expressions (Days 1–3):
-* **`[Expression 1]`**: [Meaning in Plain English + Vietnamese]. Why it complements `[User Note X]`.
-* **`[Expression 2]`**: [Meaning in Plain English + Vietnamese]. Common pitfall / Vietlish trap.
-
-### B. Technical & Data Engineering Collocations (Days 4–5):
-* **`[Tech Expression 1]`**: [Meaning + Engineering application].
-* **`[Tech Expression 2]`**: [Meaning + Engineering application].
-
----
-
-## 🎙️💬 3. Unified AI Practice Preview (2-Line Inline Feedback Loop)
-
-* **How It Runs**: Every day works identically for **Text Chat OR Verbal Voice** with immediate 2-line feedback (`Fix` + `Native upgrade` with `/` chunks) after every turn.
-* **Sample Everyday Triggers**: [2 quick highlights from Days 1–5]
-* **Sample Analytical Pushbacks ("What if...?")**: [2 quick highlights from Days 1–5]
-```
-
----
-
-### Step 5: Present Summary to User & Handoff
-1. Display a concise executive summary in chat with a clickable link to `[curriculum-proposal.md](file:///...)`.
-2. Highlight:
-   - Which staged notes are assigned to which days.
-   - The paired **Everyday Roleplay** + **Analytical Question** for each day.
-   - Any key newly suggested B1–B2 chunks added for balance.
-3. Solicit user feedback:
-   - Ask if the user wants to swap any topic, adjust difficulty, or add personal situations.
-   - Once approved, guide the user to run **`/generate-weekly-ai-practice week-<N>`**.
-4. **Remember Git Rules**: Keep all files in the working tree without committing or pushing.
+- If the user has only requested a proposal, present it and request approval before generating.
+- If the user explicitly asked to apply the blueprint and create lessons, proceed with the scoped pack.
+- Follow [generation workflow](generate-weekly-ai-practice.md) for exact Markdown/UI contracts.
+- Keep all work local; do not stage, commit, push or deploy without permission.
+- After the week, export real data and revise the next pack. Do not claim future packs already contain future activity.

@@ -59,7 +59,7 @@ function mergeStudyCards(seeds, changes, states = {}) {
     return { deck, aliases };
 }
 
-function setupStudy({ plan, showToast, openView, source }) {
+function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => null }) {
     const validation = import('/card-validation.js');
     const get = id => document.getElementById(`study-${id}`);
     const view = document.getElementById('view-vocabulary');
@@ -85,6 +85,7 @@ function setupStudy({ plan, showToast, openView, source }) {
     let editing, drafts = [], draftSource, requestId = 0, turn = 0, pageIndex = 0, pending = false, refreshTimer;
     let sessionDone = 0, freeCard, speech;
     let duplicateAliases = new Map();
+    let editorOrigin = null;
 
     function node(tag, text, className) {
         const n = document.createElement(tag);
@@ -168,6 +169,8 @@ function setupStudy({ plan, showToast, openView, source }) {
     }
     tabs.forEach(t => t.onclick = () => {
         if (pending) return;
+        editorOrigin = null;
+        get('return').hidden = true;
         if (t.dataset.study === 'trash') {
             get('search').value = get('kind').value = get('filter').value = get('cefr').value = '';
             pageIndex = 0;
@@ -588,6 +591,7 @@ function setupStudy({ plan, showToast, openView, source }) {
         if (page === 'trash') out.append(node('p', 'Thẻ đã gỡ không xuất hiện trong lượt ôn. Khôi phục sẽ giữ lại lịch sử và lịch FSRS trước đó.', 'subtitle'));
         for (const c of filtered.slice(pageIndex * size, (pageIndex + 1) * size)) {
             const detail = node('details', '', 'study-row');
+            detail.dataset.cardId = c.id;
             const heading = node('summary');
             const schedule = fresh(c) ? 'Chưa học' : due(c) ? 'Đến hạn' : new Date(data.states[c.id].due).toLocaleDateString('vi-VN');
             heading.append(node('strong', c.term), node('small', ` · ${types[c.type]} · ${c.level || 'Chưa có Level'} · ${origin(c)} · ${schedule}`));
@@ -689,6 +693,23 @@ function setupStudy({ plan, showToast, openView, source }) {
         addTerms([term]);
     };
     function editor(card, original = '', seed = null) {
+        if (card && !editorOrigin && page !== 'editor') {
+            const previous = page, scrollTop = view.scrollTop, scrollLeft = view.scrollLeft;
+            const openIds = [...get('list').querySelectorAll('.study-row[open]')].map(row => row.dataset.cardId);
+            const scheduled = !freeCard;
+            editorOrigin = {
+                label: previous === 'library' ? '← Quay lại Kho thẻ' : '← Quay lại phần đang học',
+                restore() {
+                    display(previous);
+                    if (card && ['today', 'grammar'].includes(previous)) {
+                        const current = deck.find(c => c.id === card.id);
+                        if (current) showQuestion(current, scheduled);
+                    }
+                    for (const row of get('list').querySelectorAll('.study-row')) row.open = openIds.includes(row.dataset.cardId);
+                    requestAnimationFrame(() => { view.scrollTop = scrollTop; view.scrollLeft = scrollLeft; });
+                }
+            };
+        }
         editing = card;
         get('matches').replaceChildren();
         draftSource = card?.source || seed?.source || 'Cá nhân';
@@ -699,7 +720,23 @@ function setupStudy({ plan, showToast, openView, source }) {
         get('form-title').textContent = card ? 'Sửa thẻ' : 'Thêm thẻ';
         display('editor');
         redraw();
+        get('return').hidden = !editorOrigin;
+        get('return').textContent = editorOrigin?.label || '';
     }
+    function returnFromEditor() {
+        const origin = editorOrigin;
+        editorOrigin = null;
+        get('return').hidden = true;
+        editing = null;
+        drafts = [];
+        // Do not leave the hidden vocabulary panel in editor mode after returning.
+        if (origin) {
+            page = 'library';
+            origin.restore();
+        } else display('library');
+    }
+    get('return').href = '#';
+    get('return').onclick = event => { event.preventDefault(); if (!get('save').disabled) returnFromEditor(); };
     function ready() {
         if (input.value.trim() && !addTerms(type.value === 'vocab' ? input.value.split(/[,;\n]/) : [input.value])) return false;
         if (!drafts.length) { message('Thêm ít nhất một cụm từ.'); return false; }
@@ -767,19 +804,19 @@ function setupStudy({ plan, showToast, openView, source }) {
         get('save').disabled = true;
         try {
             await api('save', { cards });
-            showToast(`Đã lưu ${cards.length} thẻ.`);
-            get('search').value = get('kind').value = get('filter').value = get('cefr').value = '';
-            pageIndex = 0;
-            page = 'library';
-            await load();
+            let refreshed = true;
+            try { await load({ quiet: true }); } catch { refreshed = false; }
+            returnFromEditor();
+            showToast(refreshed ? `Đã lưu ${cards.length} thẻ.` : 'Đã lưu thẻ. Kho thẻ sẽ cập nhật khi tải lại kết nối.');
         } catch (e) { message(e); }
         finally { get('save').disabled = false; }
     };
-    get('add').onclick = () => editor();
-    get('cancel').onclick = () => display('library');
+    get('add').onclick = () => { editorOrigin = null; editor(); };
+    get('cancel').onclick = () => { if (!get('save').disabled) returnFromEditor(); };
 
     function capture(original, term, seed) {
         if (page === 'editor' && (sentence.value || drafts.length) && !confirm('Thay nội dung thẻ đang soạn?')) return;
+        editorOrigin = rememberOrigin();
         openView();
         editor(null, original, { ...seed, term });
         type.value = seed?.type || 'vocab';
@@ -818,6 +855,7 @@ function setupStudy({ plan, showToast, openView, source }) {
     }
     function editTranscriptCard(matches, span, original, short) {
         if (page === 'editor' && (sentence.value || drafts.length) && !confirm('Thay nội dung thẻ đang soạn?')) return;
+        editorOrigin = rememberOrigin();
         const selected = (original && matches.find(c => norm(c.sentence) === norm(original))) ||
             matches.find(c => norm(c.sentence) === norm(span.sentence)) ||
             matches.find(c => norm(c.sentence) === norm(short)) || matches[0];
@@ -997,7 +1035,7 @@ function setupStudy({ plan, showToast, openView, source }) {
         };
     });
     for (const id of ['reader-scroll-area', 'view-transcript']) {
-        document.getElementById(id).addEventListener('scroll', () => save.hidden = true);
+        document.getElementById(id).addEventListener('scroll', () => save.hidden = true, { capture: true });
     }
     window.addEventListener('hashchange', () => save.hidden = true);
     return { open: () => {

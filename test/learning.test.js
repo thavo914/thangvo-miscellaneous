@@ -65,3 +65,27 @@ test('backup contains each review, not only the last FSRS state, and isolates ow
   assert.deepEqual(rows.map(r => r.rating), [3, 4]);
   assert.deepEqual((await (await call('review-log', { after: rows[0].cursor })).json()).rows, rows.slice(1));
 });
+
+test('Output drafts and slow cards sync privately, validate bounds and retain existing notes and review schedules', async t => {
+  const call = setup(t);
+  const { scope } = await (await call('progress')).json();
+  const path = 'english/week-30/practice/day1-ai-practice.md';
+  await call('rate', { id: 'user:output', rep: 0, rating: 3 });
+  const before = (await (await call('list')).json()).states;
+  const changes = [
+    { key: `notes:${path}`, value: '| I plan go | I plan on going | E1 | plan on | 🆕 Mới |' },
+    { key: `draft:output-0:${path}`, value: 'I plan on checking the logs.' },
+    { key: `draft:reflex-2:${path}`, value: 'We have the logs on hand.' },
+    { key: `slow:2:${path}`, value: 'Can we investigate without more logs?' }
+  ];
+  assert.equal((await call('sync', { scope, changes })).status, 200);
+  assert.equal((await (await call('progress')).json()).rows.length, 4);
+  assert.deepEqual((await (await call('progress', {}, 'other')).json()).rows, []);
+  for (const change of [
+    { key: `draft:output-0:${path}`, value: 'x'.repeat(16001) },
+    { key: `slow:2:${path}`, value: {} },
+    { key: 'draft:output-0:../../private.txt', value: 'no' }
+  ]) assert.equal((await call('sync', { scope, changes: [change] })).status, 400);
+  await call('sync', { scope, changes: [{ key: `slow:2:${path}`, value: null }] });
+  assert.deepEqual((await (await call('list')).json()).states, before);
+});

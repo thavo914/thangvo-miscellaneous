@@ -1,130 +1,139 @@
-# Day 1 · Báo Cáo Tiến Độ & Delay Ngắn Gọn
+# Week 30 — Day 1: Báo tiến độ và đổi giờ hẹn
 
-> **Chủ đề tuần**: Topic 1 — **Work Updates** · **Mục tiêu hôm nay**: Cập nhật tình trạng công việc, báo lý do delay và đề xuất mốc xong mới rõ ràng trong standup / Slack.
+> **2026-12-28 · Work Updates** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.
+> **Cụm đích:** `plan on + V-ing` · `due to` · `on hand` · `In that case` · `for another three days` · `That makes sense`
+> **Ôn chéo buổi trước:** `plan on + V-ing` · `for another three days` · `That makes sense` — cầu nối từ nguồn đã có, chưa có bản ghi Day 5 thực tế.
+> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.
 
-## Block 1: Error Warm-up (2 mins)
-
-Nói to **2 câu ngắn** sửa nhanh lỗi từ thẻ FSRS tuần vừa rồi:
-1. **`plan on + V-ing`**: ❌ *I plan on go there.* ➔ ✅ *"I **plan on finishing** the backfill today."*
-2. **`for another [N] days`**: ❌ *Stay for other three days.* ➔ ✅ *"We need to keep the old table **for another three days**."*
-
-## Block 2: Active Reflex (15 mins)
+## Block 1: 🟢 Cấp 1 — Dễ (10 mins)
 
 ### Target Bank
 
-1. **`long story short`** — Tóm lại là *(dùng để chốt ý nhanh trong standup)*.  
-   *VD: "Long-story-short, / the-pipeline-is-back / and-running-fine."*
-2. **`due to [Noun]`** — Bởi vì, do *(nêu nguyên nhân ngắn gọn)*.  
-   *VD: "The-report-was-delayed / due-to / a-schema-change."*
-3. **`first thing tomorrow`** — Việc đầu tiên vào sáng mai *(chốt mốc ETA rõ ràng)*.  
-   *VD: "I'll-send-you-the-update / first-thing-tomorrow."*
-4. **`on hand`** — Có sẵn ngay lúc này *(dữ liệu, tài liệu, người hỗ trợ)*.  
-   *VD: "I-have-the-latest-numbers / on-hand / if-you-need-them."*
-5. **`In that case` / `That makes sense`** — Nếu vậy thì / Nghe hợp lý đấy *(phản hồi tự nhiên khi chốt hướng xử lý)*.  
-   *VD: "That-makes-sense. / In-that-case, / let's-hold-off / until-Friday."*
+Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.
 
-### Tier 1: Quick-Fire (3s)
+1. **`plan on + V-ing`** — dự định làm gì. *I plan on / visiting my parents / after my Saturday morning run.*
+2. **`due to`** — do, bởi vì + danh từ. *My delivery is late / due to heavy rain / near the local warehouse.*
+3. **`on hand`** — có sẵn để dùng. *We have enough rice / and vegetables on hand / for dinner tonight.*
+4. **`In that case`** — nếu vậy thì. *In that case, / let's sit inside / and order some coffee while we wait.*
+5. **`for another three days`** — thêm ba ngày nữa. *I can keep / the borrowed bike / for another three days before returning it.*
+6. **`That makes sense`** — nghe hợp lý. *That makes sense, / so let's leave early / and have breakfast near the station.*
 
-1. Tóm lại là job chạy đêm qua bị lỗi do phía nguồn đổi cấu trúc bảng.
-2. Mình có sẵn số liệu mới nhất ở đây rồi, cần thì mình gửi qua Slack liền nhé.
-3. Nghe hợp lý đấy. Nếu vậy thì mình giữ lại bảng cũ thêm 3 ngày nữa cho chắc ăn.
-4. Sáng mai việc đầu tiên mình làm là kiểm tra lại báo cáo rồi nhắn cho bạn.
-5. Mình dự định dọn sạch mấy bảng log cũ vào chiều nay.
+### 1A. Sửa lỗi chủ đích (3 mins)
+
+Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
+
+1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
+2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-1. "Long story short, / last night's job failed / due to an upstream schema change."
-2. "I have the latest numbers on hand, / so I can Slack them over / right now."
-3. "That makes sense. / In that case, / let's keep the old table / for another three days."
-4. "I'll check the report / first thing tomorrow / and ping you."
-5. "I plan on cleaning up / the old log tables / this afternoon."
+- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
+- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
 
 </details>
 
-### Tier 2: Keyword-Cue Dialogue
+### 1B. Trả lời câu hỏi ngắn (7 mins)
 
-*Tình huống: Standup sáng với Tech Lead — báo cáo ngắn về 1 job bị chậm và chốt hướng xử lý.*
+Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.
 
-- **Tech Lead:** "Morning! How's the daily revenue pipeline looking today?"
-- **YOU:** `[long story short / delayed / due to / upstream schema change / fixing now]`
-- **Tech Lead:** "Got it. Do we have yesterday's numbers ready for the 10 AM sync?"
-- **YOU:** `[happen to have / backup numbers / on hand / send over on Slack]`
-- **Tech Lead:** "Awesome, that saves us. Should we keep the fallback job running this week?"
-- **YOU:** `[that makes sense / in that case / keep it / for another three days / check first thing tomorrow]`
+1. **Đời thường:** What are you planning for the weekend? → dùng `plan on + V-ing`.
+2. **Công việc:** Why is the report late? → dùng `due to`.
+3. **Đời thường:** Can we cook without going shopping? → dùng `on hand`.
+4. **Công việc:** The new table is not ready. What now? → dùng `In that case`.
+5. **Đời thường:** When do you need to return the borrowed bike? → dùng `for another three days`.
+6. **Công việc:** Should we test on a small sample first? → dùng `That makes sense`.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>✅ Hai cách dùng để so sánh</summary>
 
-- **YOU (1):** "Long story short, it's delayed due to an upstream schema change, and I'm fixing it now."
-- **YOU (2):** "Yeah, I actually happen to have yesterday's backup numbers on hand—I'll send them over on Slack."
-- **YOU (3):** "That makes sense. In that case, let's keep it running for another three days, and I'll check the logs first thing tomorrow."
+1. **Đời thường:** I plan on / visiting my parents / after my Saturday morning run.<br>**Kỹ thuật:** I plan on / checking the failed batch / after our team meeting.
+2. **Đời thường:** My delivery is late / due to heavy rain / near the local warehouse.<br>**Kỹ thuật:** The report is late / due to a failed upload / from our supplier.
+3. **Đời thường:** We have enough rice / and vegetables on hand / for dinner tonight.<br>**Kỹ thuật:** We have enough logs / on hand to check / the failed upload now.
+4. **Đời thường:** In that case, / let's sit inside / and order some coffee while we wait.<br>**Kỹ thuật:** In that case, / let's use yesterday's snapshot / and clearly label its date.
+5. **Đời thường:** I can keep / the borrowed bike / for another three days before returning it.<br>**Kỹ thuật:** We'll keep / the old table available / for another three days during the migration.
+6. **Đời thường:** That makes sense, / so let's leave early / and have breakfast near the station.<br>**Kỹ thuật:** That makes sense, / so let's test a small sample / before running the full batch.
 
 </details>
 
-### Tier 3: Roleplay AI
+## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
 
-*Tình huống (100% Tiếng Anh — bấm chạy thẳng trong Gemini Chat hoặc Luyện nói):* Cập nhật nhanh với Tech Lead trong buổi standup sáng về tiến độ tuần này, 1 sự cố nhỏ vừa xảy ra và mốc hoàn thành mới.
+### 2A. Mở rộng và đổi sắc thái (6 mins)
+
+Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
+
+1. Why are you moving dinner rather than canceling it?
+2. Why is the daily report late, and what can Finance use now?
+3. Explain “due to a delayed upload” to a friend without technical terms.
+
+### 2B. Hội thoại theo từ khóa (9 mins)
+
+Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của bạn). Mỗi lượt bạn gõ 2–3 câu ngắn từ **3–5 cue tiếng Anh**, không dịch từ một câu tiếng Việt có sẵn. Sau vòng đầu, đổi một chi tiết và làm lại.
+
+- **Partner:** Can we still meet for dinner at six?
+- **YOU:** `[plan / work late / seven instead]`
+- **Partner:** Is your report delayed again?
+- **YOU:** `[due to / late file / nearly done]`
+- **Partner:** Should we cancel if you need more time?
+- **YOU:** `[In that case / message by six / keep booking]`
+
+<details>
+<summary>✅ Gợi ý sau khi tự trả lời</summary>
+
+- **YOU (1):** I plan on / finishing work at six. Could we meet / at seven instead?
+- **YOU (2):** It's late / due to a missing file. We have the file now, / so I'm checking it.
+- **YOU (3):** In that case, / I'll message you by six. Please keep / the booking for now.
+
+</details>
+
+## Block 3: 🔴 Cấp 3 — Khó (20 mins)
+
+### 3A. Trả lời theo Linearthinking (8 mins)
+
+**Question:** Should you promise a completion time when the final data file has not arrived?
+
+> **Must-Use:** `plan on + V-ing` · `on hand` · `In that case`
+
+Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.
+
+<details>
+<summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
+
+I wouldn't promise / a fixed completion time yet. The missing file / is outside our control. If it stays late, / we have yesterday's snapshot / on hand. In that case, / I plan on / labeling the report as provisional. I'll confirm / a revised completion time / once the file arrives.
+
+</details>
+
+**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+
+### 3B. Đấu tập Gemini Chat (12 mins)
+
+**Bối cảnh đời thường:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.
 
 ```text
-Act as my Tech Lead in our quick 5-minute morning standup. I am a Data Engineer giving my daily work update. I may type or speak via voice.
-Goal: Run a natural, practical 5–6 turn standup where I update my progress, explain a small delay, and confirm next steps using phrases like "long story short", "due to", "on hand", "first thing tomorrow", "that makes sense", or "in that case".
-Rules:
-- Speak in plain, everyday workplace English (1–2 short sentences per turn).
-- After EACH of my replies, give a 2-line review:
-  1. Fix: [Quick grammar/Vietlish fix, or "Natural!"]
-  2. Native upgrade: [1 shorter version with / breath chunks]
-- If there was a clear mistake, ask me to say the fixed sentence once, then immediately continue the standup.
-Start now by greeting me and asking for my update.
+Act as a friend arranging dinner while my work is running late. Offer an earlier table, then ask what happens if I miss the new time.
+Use text chat by default. Voice is optional only if I choose it.
+Run seven learner turns in natural B1–B2 English. Recycle these previous-session chunks: plan on + V-ing; for another three days; That makes sense.
+This week's workplace topic is Work Updates. Prioritize E1 and E2 errors, but do not invent mistakes.
+Ask one short question at a time. Include one “What if...?” challenge and one request to explain a phrase simply.
+After each reply, give exactly two short feedback lines:
+Fix: correct at most two meaningful errors, or write “Natural!”
+Native upgrade: one short natural version with / breath chunks.
+Then ask the next question. If there is a clear error, have me retry once before continuing.
+Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.
+After seven learner turns, stop and identify at most three real recurring errors for my log.
+Start with one opening question now.
 ```
 
-## Block 3: Plain English Switching (10 mins)
+## Block 4: 📝 Chốt lỗi (5 mins)
 
-Tập đổi nhanh 3 cụm B2/C1 sang cách nói B1 đơn giản để lúc báo cáo không bao giờ bị khựng:
-1. **`meet your requirements`** ➔ Nói đơn giản bằng B1 như thế nào?
-2. **`long-term assignments`** ➔ Nói đơn giản bằng B1 như thế nào?
-3. **`defending your point of view`** ➔ Nói đơn giản bằng B1 như thế nào?
+Ghi **2–3 lỗi có thật** từ bài vừa gõ hoặc phản hồi Fix. Không có lỗi rõ thì ghi “không có lỗi nổi bật”, không tự tạo lịch sử sai. Chọn một cụm 🐢 Chậm để đặt câu mới ở buổi kế tiếp.
 
-<details>
-<summary>✅ Gợi ý chuyển đổi</summary>
+| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |
+|---|---|---|---|---|
+| | | | | |
 
-1. `meet your requirements` ➔ **"fit what you need"** *(VD: "This table fits what the marketing team needs.")*
-2. `long-term assignments` ➔ **"long projects"** *(VD: "I'm working on two long projects this quarter.")*
-3. `defending your point of view` ➔ **"explaining why I think so"** *(VD: "I'm just explaining why I think this fix is safer.")*
+Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ; có thể thêm dòng thủ công. Cuối tuần bấm **📦 Xuất dữ liệu tuần**: kiểm tra lỗi lặp, cụm chậm, transcript và thẻ mới trước khi điều chỉnh tuần sau. Chỉ nâng trạng thái lỗi sau bằng chứng thực tế.
 
-</details>
-
-## Block 4: O-R-E-O Speaking (15 mins)
-
-> **Must-Use**: `long story short` · `due to` · `first thing tomorrow`
-
-**Câu hỏi phân tích (Ghi âm 60–90s hoặc đấu phản xạ AI):** *"When a task is going to be delayed, is it better to flag it early before you know the exact fix, or wait until you have a full solution?"*
-
-- **O (Opinion):** Nêu quan điểm thẳng trong 1 câu ngắn (`S – V – O`).
-- **R (Reason):** Nêu lý do (`because / due to / so the team can plan`).
-- **E (Example):** Kể 1 ví dụ thật trong công việc kỹ thuật.
-- **O (Outcome):** Chốt 1 câu kết luận ngắn (`Long story short...`).
-
-```text
-Act as my Engineering Manager chatting 1-on-1. Ask me: "When a task is going to be delayed, is it better to flag it early before you know the exact fix, or wait until you have a full solution?" I may reply in text or voice.
-Rules:
-- Coach me across 4–5 turns using O-R-E-O (Opinion -> Reason -> Example -> Outcome) with 1–2 realistic "What if..." pushbacks (e.g., "What if flagging too early makes stakeholders panic?").
-- After EACH reply, give a 2-line review (1. Fix, 2. Native upgrade with / chunks), then immediately ask the next question.
-Start with Question 1 now.
-```
-
-<details>
-<summary>✅ Bài mẫu O-R-E-O (4 câu gọn)</summary>
-
-*"I-always-prefer / flagging-a-delay-early, / even-before-I-have-the-full-fix. / That-way, / the-team-isn't-surprised / and-can-adjust-their-plans. / For-example, / when-a-job-fails / due-to-a-schema-change, / I-tell-my-lead-right-away / and-promise-an-update / first-thing-tomorrow. / Long-story-short, / early-updates / build-much-more-trust / than-last-minute-excuses."*
-
-</details>
-
-## Block 5: Quick Wrap-up (3 mins)
-
-Ghi nhanh 2–3 lỗi cần nhớ cho buổi Warm-up ngày mai:
-
-| Câu mình nói | Cách nói tự nhiên hơn (`/`) |
-|---|---|
-| | |
-| | |
+**Ngày bận:** 10 phút Cấp 1 + 15 phút Cấp 2 + 3 phút ghi lỗi ≈ 28 phút; không đánh dấu Cấp 3 đã hoàn thành nếu bỏ qua.
+**Input riêng:** 4 bài nghe + 4 bài chép chính tả TOEIC, phân tích transcript và FSRS đến hạn; không tính vào 50 phút Output.

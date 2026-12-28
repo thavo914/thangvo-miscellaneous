@@ -1058,7 +1058,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const data = await res.json();
             if (data.success && Array.isArray(data.documents)) {
                 allDocuments = data.documents;
-                practice = practiceCalendar(allDocuments, (await plan.catch(() => null))?.currentWeek);
+                const config = await plan.catch(() => null);
+                practice = practiceCalendar(allDocuments, config?.currentWeek, config?.practiceSchedule);
                 for (const option of libraryFilter.options) {
                     const category = categories[option.value];
                     const count = allDocuments.filter(doc => !category || doc.category === category).length;
@@ -2277,8 +2278,42 @@ Your focus:
         chatInputTextarea.dispatchEvent(new Event('input'));
     }
     setupDictation(prompt => prepareCoach(prompt, false), showToast);
+    function rememberStudyOrigin() {
+        const panel = document.querySelector('.view-panel.active');
+        if (!panel || panel === viewVocab) return null;
+        const hash = window.location.hash;
+        const path = activeDocPath;
+        const positions = [panel, ...panel.querySelectorAll('*')]
+            .filter(el => el === panel || el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
+            .map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+        const focus = document.activeElement;
+        const selection = window.getSelection();
+        const range = selection?.rangeCount && panel.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : null;
+        const viewName = panel.id === 'view-transcript' ? 'transcript' : panel.id === 'view-dictation' ? 'dictation' : 'reader';
+        return {
+            label: viewName === 'transcript' ? '← Quay lại transcript' : viewName === 'dictation' ? '← Quay lại luyện nghe' : '← Quay lại bài đọc',
+            restore() {
+                switchView(viewName, viewName === 'reader' ? path : undefined);
+                if (window.location.hash !== hash) window.location.hash = hash;
+                requestAnimationFrame(() => {
+                    if (!panel.classList.contains('active')) return;
+                    if (focus?.isConnected && panel.contains(focus)) focus.focus({ preventScroll: true });
+                    if (range?.startContainer.isConnected && range.endContainer.isConnected) {
+                        const current = window.getSelection();
+                        current.removeAllRanges();
+                        current.addRange(range);
+                    }
+                    for (const { el, top, left } of positions) if (el.isConnected) {
+                        el.scrollTop = top;
+                        el.scrollLeft = left;
+                    }
+                });
+            }
+        };
+    }
     const studyUI = setupStudy({
-        plan, showToast, openView: () => switchView('vocab'), source: () => activeDocPath
+        plan, showToast, openView: () => switchView('vocab'), source: () => activeDocPath,
+        rememberOrigin: rememberStudyOrigin
     });
     transcriptUI = setupTranscript(showToast, studyUI, prompt => prepareCoach(prompt, false));
     setupIntervalsSync(showToast, prompt => prepareCoach(prompt, false));

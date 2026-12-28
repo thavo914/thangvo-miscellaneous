@@ -1,130 +1,139 @@
-# Day 3 · Báo Sự Cố Phát Sinh & Kiểm Tra Lỗi
+# Week 30 — Day 3: Báo việc phát sinh, không đổ lỗi
 
-> **Chủ đề tuần**: Topic 1 — **Work Updates** · **Mục tiêu hôm nay**: Báo sự cố bất ngờ, báo việc chưa làm được do thiếu dữ liệu/quyền, và nhờ đồng nghiệp kiểm tra cùng *(ôn lại cụm Day 1–2)*.
+> **2026-12-30 · Work Updates** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.
+> **Cụm đích:** `happen to` · `long story short` · `due to` · `past simple + finished time` · `tell someone not to + verb` · `In that case`
+> **Ôn chéo buổi trước:** `take place` · `talk it over` · `arrangements` — Day D−1 → Day D.
+> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.
 
-## Block 1: Error Warm-up (2 mins)
-
-Nói to **2 câu ngắn** ôn lại lỗi thẻ FSRS:
-1. **`reserve` (Verb) vs `reservation` (Noun)**: ❌ *I will reservation a room.* ➔ ✅ *"I'll **reserve** a meeting room for 2 p.m."*
-2. **`long-term` (tính từ không có `-s`)**: ❌ *long-terms assignments* ➔ ✅ *"He's handling two **long-term** projects."*
-
-## Block 2: Active Reflex (15 mins)
+## Block 1: 🟢 Cấp 1 — Dễ (10 mins)
 
 ### Target Bank
 
-1. **`happen to [V0]`** — Tình cờ có / tình cờ biết *(dùng để hỏi khéo hoặc báo có sẵn thông tin)*.  
-   *VD: "Do-you-happen-to-have / the-API-logs?"*
-2. **`unable to [V0]`** — Chưa thể làm được *(lịch sự, rõ ràng khi báo blocker)*.  
-   *VD: "I'm-unable-to-run-the-job / without-the-missing-file."*
-3. **`do a quick inspection` / `check`** — Kiểm tra kỹ lại *(hệ thống, dữ liệu, thiết bị)*.  
-   *VD: "We-need-a-quick-inspection / before-we-push-live."*
-4. **`by any chance`** — Có khi nào / tình cờ *(làm mềm câu hỏi nhờ đồng nghiệp)*.  
-   *VD: "By-any-chance, / did-you-update-that-table?"*
-5. **`That's a bummer`** — Tiếc quá / xui thật *(phản hồi tự nhiên khi nghe tin sự cố nhỏ)*.  
-   *VD: "Oh, / that's-a-bummer— / let's-fix-it-together."*
+Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.
 
-### Tier 1: Quick-Fire (3s)
+1. **`happen to`** — tình cờ có hoặc biết. *I happen to have / a spare charger / that you can borrow this afternoon.*
+2. **`long story short`** — tóm lại; dùng khi thực sự cần tóm tắt. *Long story short, / I missed the last bus / and took a taxi home.*
+3. **`due to`** — do, bởi vì + danh từ. *My delivery is late / due to heavy rain / near the local warehouse.*
+4. **`past simple + finished time`** — quá khứ đơn với thời gian đã kết thúc. *I returned / the faulty headphones yesterday / and asked the shop for a replacement.*
+5. **`tell someone not to + verb`** — bảo ai đừng làm gì. *I'll tell him / not to take that road / because the river has flooded it.*
+6. **`In that case`** — nếu vậy thì. *In that case, / let's sit inside / and order some coffee while we wait.*
 
-1. Tình cờ bạn có lưu lại file log lỗi sáng nay không?
-2. Hiện tại mình chưa thể chạy báo cáo vì thiếu mất hóa đơn từ bên kế toán.
-3. Tụi mình cần kiểm tra kỹ dữ liệu một lượt trước khi gửi khách hàng.
-4. Có khi nào hôm qua bạn vô tình đổi tên cột này không?
-5. Tiếc thật, tự dưng mạng lag đúng lúc mình đang chạy test.
+### 1A. Sửa lỗi chủ đích (3 mins)
+
+Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
+
+1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
+2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-1. "Do you happen to have / the error logs / from this morning?"
-2. "I'm unable to run the report / because we're missing / the receipts from Finance."
-3. "We need a quick inspection / of the data / before sending it out."
-4. "By any chance, / did you rename / this column yesterday?"
-5. "That's a bummer— / the network lagged / right during my test."
+- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
+- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
 
 </details>
 
-### Tier 2: Keyword-Cue Dialogue
+### 1B. Trả lời câu hỏi ngắn (7 mins)
 
-*Tình huống: Báo lỗi thiếu dữ liệu với đồng nghiệp backend giữa buổi chiều.*
+Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.
 
-- **Backend Dev:** "Hey, did the staging sync finish okay?"
-- **YOU:** `[bummer / unable to finish / due to / missing fields / raw table]`
-- **Backend Dev:** "Wait, really? We didn't touch that table today."
-- **YOU:** `[by any chance / happen to know / who updated it / yesterday]`
-- **Backend Dev:** "Oh, maybe Alex ran a migration script. Want me to look?"
-- **YOU:** `[yes please / quick inspection / talk it over / once you find out]`
+1. **Đời thường:** Can you help me find a phone charger? → dùng `happen to`.
+2. **Công việc:** What happened to the overnight batch? → dùng `long story short`.
+3. **Đời thường:** Why is your delivery late? → dùng `due to`.
+4. **Công việc:** When did you request access? → dùng `past simple + finished time`.
+5. **Đời thường:** Your friend wants to take a flooded road. What will you say? → dùng `tell someone not to + verb`.
+6. **Công việc:** The new table is not ready. What now? → dùng `In that case`.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>✅ Hai cách dùng để so sánh</summary>
 
-- **YOU (1):** "It's a bit of a bummer—I'm unable to finish the sync due to missing fields in the raw table."
-- **YOU (2):** "By any chance, do you happen to know who updated it yesterday?"
-- **YOU (3):** "Yes, please! If you can do a quick inspection, we can talk it over once you find out."
+1. **Đời thường:** I happen to have / a spare charger / that you can borrow this afternoon.<br>**Kỹ thuật:** I happen to have / a sample file / that shows the same error.
+2. **Đời thường:** Long story short, / I missed the last bus / and took a taxi home.<br>**Kỹ thuật:** Long story short, / the upload failed / and we restored yesterday's verified snapshot.
+3. **Đời thường:** My delivery is late / due to heavy rain / near the local warehouse.<br>**Kỹ thuật:** The report is late / due to a failed upload / from our supplier.
+4. **Đời thường:** I returned / the faulty headphones yesterday / and asked the shop for a replacement.<br>**Kỹ thuật:** I submitted / the access request on Monday / and followed up again this morning.
+5. **Đời thường:** I'll tell him / not to take that road / because the river has flooded it.<br>**Kỹ thuật:** I'll tell the team / not to rerun the batch / until we finish checking.
+6. **Đời thường:** In that case, / let's sit inside / and order some coffee while we wait.<br>**Kỹ thuật:** In that case, / let's use yesterday's snapshot / and clearly label its date.
 
 </details>
 
-### Tier 3: Roleplay AI
+## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
 
-*Tình huống (100% Tiếng Anh — dùng trong Gemini Chat hoặc Luyện nói):* Báo blocker với đồng nghiệp Backend khi job dữ liệu bị kẹt, hỏi dò nguyên nhân khéo léo và chốt bước kiểm tra *(tái sử dụng cụm Day 1–3)*.
+### 2A. Mở rộng và đổi sắc thái (6 mins)
+
+Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
+
+1. Why would you contact a shop before returning an item?
+2. What did you verify before reporting the upload failure?
+3. Explain “the supplier file is invalid” without blaming the supplier.
+
+### 2B. Hội thoại theo từ khóa (9 mins)
+
+Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của bạn). Mỗi lượt bạn gõ 2–3 câu ngắn từ **3–5 cue tiếng Anh**, không dịch từ một câu tiếng Việt có sẵn. Sau vòng đầu, đổi một chi tiết và làm lại.
+
+- **Partner:** Your parcel arrived, but the box is damaged. Can you collect it?
+- **YOU:** `[happen to / photo / check first]`
+- **Partner:** The item looks fine. Do you still want to complain?
+- **YOU:** `[long story short / packaging / document]`
+- **Partner:** Should I throw the box away?
+- **YOU:** `[tell / not to / keep evidence]`
+
+<details>
+<summary>✅ Gợi ý sau khi tự trả lời</summary>
+
+- **YOU (1):** I happen to have / the delivery photo. Could you check / whether the item is damaged too?
+- **YOU (2):** Long story short, / the packaging was damaged. I'd still like / to document it.
+- **YOU (3):** Please keep it / for now. I'll tell the shop / not to close the case yet.
+
+</details>
+
+## Block 3: 🔴 Cấp 3 — Khó (20 mins)
+
+### 3A. Trả lời theo Linearthinking (8 mins)
+
+**Question:** How can you report an incident clearly when you have not confirmed its cause?
+
+> **Must-Use:** `happen to` · `long story short` · `In that case`
+
+Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.
+
+<details>
+<summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
+
+I'd separate / the facts / from our current guess. The upload failed / at eight this morning. I happen to have / a sample that reproduces the error. Long story short, / we can investigate / without changing production. In that case, / I'll share the findings / before naming a cause.
+
+</details>
+
+**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+
+### 3B. Đấu tập Gemini Chat (12 mins)
+
+**Bối cảnh đời thường:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.
 
 ```text
-Act as my Backend Engineer teammate. I am a Data Engineer pinging you because my staging sync is blocked by missing fields. I may type or speak via voice.
-Goal: Run a realistic 5–6 turn troubleshooting update where I naturally use phrases from Days 1–3 ("long story short", "unable to", "due to", "by any chance", "happen to", "bummer", "inspection", "talk it over").
-Rules:
-- Speak in plain, everyday engineering English (1–2 short sentences per turn).
-- After EACH of my replies, give a 2-line review:
-  1. Fix: [Quick grammar/Vietlish fix, or "Natural!"]
-  2. Native upgrade: [1 shorter version with / breath chunks]
-- If there was a clear mistake, ask me to repeat the fixed sentence once, then immediately continue.
-Start now by asking how the staging sync went.
+Act as a shop assistant handling a damaged delivery. Ask for evidence, offer a replacement, then explain that collection may be delayed.
+Use text chat by default. Voice is optional only if I choose it.
+Run seven learner turns in natural B1–B2 English. Recycle these previous-session chunks: take place; talk it over; arrangements.
+This week's workplace topic is Work Updates. Prioritize E1 and E2 errors, but do not invent mistakes.
+Ask one short question at a time. Include one “What if...?” challenge and one request to explain a phrase simply.
+After each reply, give exactly two short feedback lines:
+Fix: correct at most two meaningful errors, or write “Natural!”
+Native upgrade: one short natural version with / breath chunks.
+Then ask the next question. If there is a clear error, have me retry once before continuing.
+Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.
+After seven learner turns, stop and identify at most three real recurring errors for my log.
+Start with one opening question now.
 ```
 
-## Block 3: Plain English Switching (10 mins)
+## Block 4: 📝 Chốt lỗi (5 mins)
 
-Tập đổi nhanh 3 cụm B2/C1 sang cách nói B1 đơn giản:
-1. **`unable to process`** ➔ Nói đơn giản bằng B1 như thế nào?
-2. **`thorough inspection`** ➔ Nói đơn giản bằng B1 như thế nào?
-3. **`unforeseen issue`** ➔ Nói đơn giản bằng B1 như thế nào?
+Ghi **2–3 lỗi có thật** từ bài vừa gõ hoặc phản hồi Fix. Không có lỗi rõ thì ghi “không có lỗi nổi bật”, không tự tạo lịch sử sai. Chọn một cụm 🐢 Chậm để đặt câu mới ở buổi kế tiếp.
 
-<details>
-<summary>✅ Gợi ý chuyển đổi</summary>
+| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |
+|---|---|---|---|---|
+| | | | | |
 
-1. `unable to process` ➔ **"can't run / can't finish"** *(VD: "We can't run the job right now.")*
-2. `thorough inspection` ➔ **"careful check"** *(VD: "Let's do a careful check before lunch.")*
-3. `unforeseen issue` ➔ **"surprise problem"** *(VD: "We hit a surprise problem this morning.")*
+Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ; có thể thêm dòng thủ công. Cuối tuần bấm **📦 Xuất dữ liệu tuần**: kiểm tra lỗi lặp, cụm chậm, transcript và thẻ mới trước khi điều chỉnh tuần sau. Chỉ nâng trạng thái lỗi sau bằng chứng thực tế.
 
-</details>
-
-## Block 4: O-R-E-O Speaking (15 mins)
-
-> **Must-Use**: `unable to` · `by any chance` · `long story short`
-
-**Câu hỏi phân tích (Ghi âm 60–90s hoặc đấu phản xạ AI):** *"When you're blocked by another team's bug, how long should you debug it yourself before asking them for help?"*
-
-- **O (Opinion):** Chốt mốc thời gian rõ ràng trong 1 câu ngắn (`S – V – O`).
-- **R (Reason):** Nêu lý do (`because wasting half a day...`).
-- **E (Example):** Kể 1 ví dụ thật khi gặp lỗi bảng/API.
-- **O (Outcome):** Chốt 1 câu kết luận ngắn (`Long story short...`).
-
-```text
-Act as my Senior Engineer teammate. Ask me: "When you're blocked by another team's bug, how long should you debug it yourself before reaching out?" I may reply in text or voice.
-Rules:
-- Coach me across 4–5 turns using O-R-E-O (Opinion -> Reason -> Example -> Outcome) with 1–2 pushbacks (e.g., "What if asking too early interrupts their deep work?").
-- After EACH reply, give a 2-line review (1. Fix, 2. Native upgrade with / chunks), then immediately ask the next question.
-Start with Question 1 now.
-```
-
-<details>
-<summary>✅ Bài mẫu O-R-E-O (4 câu gọn)</summary>
-
-*"I-usually-spend / about-thirty-minutes / checking-the-logs-myself / before-reaching-out. / That-way, / I-don't-interrupt-people / with-easy-questions, / but-I-also-don't-waste / half-a-day. / For-example, / if-I'm-unable-to-run-a-job, / I-check-the-error-first / and-then-ask, / 'By-any-chance, / did-this-table-change?' / Long-story-short, / thirty-minutes / is-the-right-balance."*
-
-</details>
-
-## Block 5: Quick Wrap-up (3 mins)
-
-Ghi nhanh 2–3 lỗi cần nhớ cho buổi Warm-up ngày mai:
-
-| Câu mình nói | Cách nói tự nhiên hơn (`/`) |
-|---|---|
-| | |
-| | |
+**Ngày bận:** 10 phút Cấp 1 + 15 phút Cấp 2 + 3 phút ghi lỗi ≈ 28 phút; không đánh dấu Cấp 3 đã hoàn thành nếu bỏ qua.
+**Input riêng:** 4 bài nghe + 4 bài chép chính tả TOEIC, phân tích transcript và FSRS đến hạn; không tính vào 50 phút Output.

@@ -1,130 +1,139 @@
-# Day 4 · Cập Nhật Kết Quả Tốt & Xin Nghỉ / Bàn Giao
+# Week 30 — Day 4: Cập nhật kết quả và bàn giao
 
-> **Chủ đề tuần**: Topic 1 — **Work Updates** · **Mục tiêu hôm nay**: Báo tin hoàn thành tốt, thông báo nghỉ phép cá nhân và chốt bàn giao gọn gàng *(ôn lại cụm Day 1–3)*.
+> **2026-12-31 · Work Updates** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.
+> **Cụm đích:** `meet your requirements` · `for another three days` · `arrangements` · `That makes sense` · `on hand` · `before + present simple`
+> **Ôn chéo buổi trước:** `happen to` · `long story short` · `due to` — Day D−1 → Day D.
+> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.
 
-## Block 1: Error Warm-up (2 mins)
-
-Nói to **2 câu ngắn** ôn lại lỗi thẻ FSRS & `sometime` vs `sometimes`:
-1. **`sometime` vs `sometimes`**: ❌ *Let's sync sometimes next week.* ➔ ✅ *"Let's sync **sometime** next week."*
-2. **`for another [N] days`**: ❌ *Stay for other two days.* ➔ ✅ *"I'll be out **for another two days**."*
-
-## Block 2: Active Reflex (15 mins)
+## Block 1: 🟢 Cấp 1 — Dễ (10 mins)
 
 ### Target Bank
 
-1. **`meet your requirements`** — Đáp ứng đúng yêu cầu *(khi bàn giao báo cáo / tính năng)*.  
-   *VD: "The-new-dashboard / meets-all-of-your-requirements."*
-2. **`on a personal day`** — Đang nghỉ phép việc riêng *(báo lịch nghỉ ngắn gọn)*.  
-   *VD: "Just-a-heads-up, / I'm-on-a-personal-day / this-Friday."*
-3. **`came highly recommended`** — Được đánh giá rất cao / giới thiệu uy tín *(dùng khi đề xuất tool hoặc ứng viên)*.  
-   *VD: "This-monitoring-tool / came-highly-recommended / by-the-Infra-team."*
-4. **`for another [N] days`** — Thêm [N] ngày nữa *(gia hạn thời gian theo dõi/chạy song song)*.  
-   *VD: "Let's-monitor-the-job / for-another-three-days."*
-5. **`sometime [next week]`** — Một lúc nào đó trong [tuần tới] *(hẹn nhẹ nhàng chưa chốt giờ cứng)*.  
-   *VD: "Let's-review-the-results / sometime-next-week."*
+Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.
 
-### Tier 1: Quick-Fire (3s)
+1. **`meet your requirements`** — đáp ứng yêu cầu của bạn. *This room should / meet your requirements / because it has a desk and reliable Wi-Fi.*
+2. **`for another three days`** — thêm ba ngày nữa. *I can keep / the borrowed bike / for another three days before returning it.*
+3. **`arrangements`** — việc thu xếp cụ thể. *I've made arrangements / for an early taxi / so we won't miss our flight.*
+4. **`That makes sense`** — nghe hợp lý. *That makes sense, / so let's leave early / and have breakfast near the station.*
+5. **`on hand`** — có sẵn để dùng. *We have enough rice / and vegetables on hand / for dinner tonight.*
+6. **`before + present simple`** — mệnh đề thời gian tương lai không dùng will. *I'll check / the final price / before I agree to pay for the repair.*
 
-1. Dashboard mới đã chạy xong và đáp ứng đủ mọi yêu cầu của team Marketing rồi.
-2. Nhắn trước cho bạn biết là thứ Sáu tuần này mình xin nghỉ phép việc riêng nhé.
-3. Công cụ giám sát dữ liệu này được team hạ tầng khen và giới thiệu nhiệt tình lắm.
-4. Tụi mình cứ để hệ thống chạy theo dõi thêm ba ngày nữa rồi hẳn tắt bản cũ.
-5. Tuần sau lúc nào tiện tụi mình ngồi xem lại kết quả đợt tối ưu này nhé.
+### 1A. Sửa lỗi chủ đích (3 mins)
+
+Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
+
+1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
+2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-1. "The new dashboard is live / and meets all of Marketing's requirements."
-2. "Just a heads-up, / I'll be on a personal day / this Friday."
-3. "This monitoring tool / came highly recommended / by the Infra team."
-4. "Let's keep watching the job / for another three days / before turning off the old one."
-5. "Let's review the results / sometime next week / when you're free."
+- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
+- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
 
 </details>
 
-### Tier 2: Keyword-Cue Dialogue
+### 1B. Trả lời câu hỏi ngắn (7 mins)
 
-*Tình huống: Cập nhật kết quả chạy thử nghiệm thành công với sếp trước khi bạn xin nghỉ thứ Sáu.*
+Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.
 
-- **Manager:** "Hey, how did the new dashboard rollout go with the Marketing team?"
-- **YOU:** `[great news / meets all their requirements / monitor / for another three days]`
-- **Manager:** "Awesome work! Are we using that new alerting plugin you mentioned?"
-- **YOU:** `[yes / came highly recommended / Infra team / works smoothly]`
-- **Manager:** "Love it. Anything I should know before the end of the week?"
-- **YOU:** `[on a personal day / Friday / made arrangements / on hand / review sometime next week]`
+1. **Đời thường:** Is this room suitable for my stay? → dùng `meet your requirements`.
+2. **Công việc:** When will we remove the old table? → dùng `for another three days`.
+3. **Đời thường:** Have you sorted out your airport transport? → dùng `arrangements`.
+4. **Công việc:** Should we test on a small sample first? → dùng `That makes sense`.
+5. **Đời thường:** Can we cook without going shopping? → dùng `on hand`.
+6. **Công việc:** When will you publish the replacement table? → dùng `before + present simple`.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>✅ Hai cách dùng để so sánh</summary>
 
-- **YOU (1):** "Great news—it meets all of their requirements. We'll just monitor it for another three days."
-- **YOU (2):** "Yes, it came highly recommended by the Infra team, and it's working smoothly."
-- **YOU (3):** "Just a heads-up, I'll be on a personal day this Friday. I've already made arrangements with Nam, and we can review the numbers sometime next week."
+1. **Đời thường:** This room should / meet your requirements / because it has a desk and reliable Wi-Fi.<br>**Kỹ thuật:** This report should / meet your requirements / because it includes daily totals by region.
+2. **Đời thường:** I can keep / the borrowed bike / for another three days before returning it.<br>**Kỹ thuật:** We'll keep / the old table available / for another three days during the migration.
+3. **Đời thường:** I've made arrangements / for an early taxi / so we won't miss our flight.<br>**Kỹ thuật:** I've made arrangements / for Linh to check / the dashboard while I'm away.
+4. **Đời thường:** That makes sense, / so let's leave early / and have breakfast near the station.<br>**Kỹ thuật:** That makes sense, / so let's test a small sample / before running the full batch.
+5. **Đời thường:** We have enough rice / and vegetables on hand / for dinner tonight.<br>**Kỹ thuật:** We have enough logs / on hand to check / the failed upload now.
+6. **Đời thường:** I'll check / the final price / before I agree to pay for the repair.<br>**Kỹ thuật:** I'll compare / the row counts / before I publish the replacement table for Finance.
 
 </details>
 
-### Tier 3: Roleplay AI
+## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
 
-*Tình huống (100% Tiếng Anh — dùng trong Gemini Chat hoặc Luyện nói):* Báo cáo kết quả thành công của dự án tuần này với Manager, nhắc nhẹ lịch nghỉ phép thứ Sáu và xác nhận đã thu xếp bàn giao *(ôn lại cụm Day 1–4)*.
+### 2A. Mở rộng và đổi sắc thái (6 mins)
+
+Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
+
+1. Why should a handover include checks rather than just a link?
+2. Why would you keep a borrowed item for three more days?
+3. Explain “the report meets the acceptance criteria” in everyday English.
+
+### 2B. Hội thoại theo từ khóa (9 mins)
+
+Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạn). Mỗi lượt bạn gõ 2–3 câu ngắn từ **3–5 cue tiếng Anh**, không dịch từ một câu tiếng Việt có sẵn. Sau vòng đầu, đổi một chi tiết và làm lại.
+
+- **Partner:** Can I remove the old table after this release?
+- **YOU:** `[another three days / compare / totals]`
+- **Partner:** Will the new export work for Finance?
+- **YOU:** `[meet your requirements / daily / region]`
+- **Partner:** Who checks it while you are off?
+- **YOU:** `[arrangements / Linh / checklist]`
+
+<details>
+<summary>✅ Gợi ý sau khi tự trả lời</summary>
+
+- **YOU (1):** Let's keep it / for another three days. We still need / to compare the totals.
+- **YOU (2):** It should / meet your requirements. It includes / daily totals by region.
+- **YOU (3):** I've made arrangements / for Linh to check it. She has / the checklist on hand.
+
+</details>
+
+## Block 3: 🔴 Cấp 3 — Khó (20 mins)
+
+### 3A. Trả lời theo Linearthinking (8 mins)
+
+**Question:** What should you include in a handover before taking a day off?
+
+> **Must-Use:** `meet your requirements` · `for another three days` · `arrangements`
+
+Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.
+
+<details>
+<summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
+
+I'd hand over / the current status / and the next check. The report should / meet your requirements / after today's comparison. We'll keep the old table / for another three days. I've made arrangements / for Linh to monitor / the first run. She has the recovery steps / on hand / if the totals differ.
+
+</details>
+
+**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+
+### 3B. Đấu tập Gemini Chat (12 mins)
+
+**Bối cảnh kỹ thuật:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.
 
 ```text
-Act as my Engineering Manager in a brief Thursday afternoon check-in. I am a Data Engineer sharing good progress, mentioning a Friday personal day, and confirming my handover. I may type or speak via voice.
-Goal: Run a natural 5–6 turn update where I reuse phrases from Days 1–4 ("meets your requirements", "came highly recommended", "for another three days", "on a personal day", "made arrangements", "sometime next week", "that makes sense").
-Rules:
-- Speak in plain, everyday workplace English (1–2 short sentences per turn).
-- After EACH of my replies, give a 2-line review:
-  1. Fix: [Quick grammar/Vietlish fix, or "Natural!"]
-  2. Native upgrade: [1 shorter version with / breath chunks]
-- If there was a clear mistake, ask me to repeat the fixed sentence once, then immediately continue.
-Start now by asking how the rollout went this week.
+Act as a teammate receiving my handover. Ask which result is verified, who owns the next check, and when we can remove the old table.
+Use text chat by default. Voice is optional only if I choose it.
+Run seven learner turns in natural B1–B2 English. Recycle these previous-session chunks: happen to; long story short; due to.
+This week's workplace topic is Work Updates. Prioritize E1 and E2 errors, but do not invent mistakes.
+Ask one short question at a time. Include one “What if...?” challenge and one request to explain a phrase simply.
+After each reply, give exactly two short feedback lines:
+Fix: correct at most two meaningful errors, or write “Natural!”
+Native upgrade: one short natural version with / breath chunks.
+Then ask the next question. If there is a clear error, have me retry once before continuing.
+Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.
+After seven learner turns, stop and identify at most three real recurring errors for my log.
+Start with one opening question now.
 ```
 
-## Block 3: Plain English Switching (10 mins)
+## Block 4: 📝 Chốt lỗi (5 mins)
 
-Tập đổi nhanh 3 cụm B2/C1 sang cách nói B1 đơn giản:
-1. **`came highly recommended`** ➔ Nói đơn giản bằng B1 như thế nào?
-2. **`sold itself`** ➔ Nói đơn giản bằng B1 như thế nào?
-3. **`move-in ready`** *(hoặc **`production-ready`**)* ➔ Nói đơn giản bằng B1 như thế nào?
+Ghi **2–3 lỗi có thật** từ bài vừa gõ hoặc phản hồi Fix. Không có lỗi rõ thì ghi “không có lỗi nổi bật”, không tự tạo lịch sử sai. Chọn một cụm 🐢 Chậm để đặt câu mới ở buổi kế tiếp.
 
-<details>
-<summary>✅ Gợi ý chuyển đổi</summary>
+| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |
+|---|---|---|---|---|
+| | | | | |
 
-1. `came highly recommended` ➔ **"a lot of people praised it"** *(VD: "The Infra team really praised this tool.")*
-2. `sold itself` ➔ **"was easy to agree on"** *(VD: "Once they saw the speed, the tool was easy to agree on.")*
-3. `production-ready` ➔ **"ready to go live"** *(VD: "The pipeline is ready to go live today.")*
+Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ; có thể thêm dòng thủ công. Cuối tuần bấm **📦 Xuất dữ liệu tuần**: kiểm tra lỗi lặp, cụm chậm, transcript và thẻ mới trước khi điều chỉnh tuần sau. Chỉ nâng trạng thái lỗi sau bằng chứng thực tế.
 
-</details>
-
-## Block 4: O-R-E-O Speaking (15 mins)
-
-> **Must-Use**: `on a personal day` · `made arrangements` · `that makes sense`
-
-**Câu hỏi phân tích (Ghi âm 60–90s hoặc đấu phản xạ AI):** *"Before taking a day off in the middle of a busy week, what are the most important things to communicate so your team doesn't get stuck?"*
-
-- **O (Opinion):** Chốt 2 việc quan trọng nhất trong 1 câu ngắn (`S – V – O`).
-- **R (Reason):** Giải thích vì sao (`because clear handovers...`).
-- **E (Example):** Kể 1 ví dụ thật trước khi nghỉ phép.
-- **O (Outcome):** Chốt 1 câu kết quả (`That way, I can actually switch off...`).
-
-```text
-Act as my Engineering Manager chatting about healthy time-off habits. Ask me: "Before taking a day off during a busy week, what should an engineer communicate so the team doesn't get stuck?" I may reply in text or voice.
-Rules:
-- Coach me across 4–5 turns using O-R-E-O (Opinion -> Reason -> Example -> Outcome) with 1–2 pushbacks (e.g., "What if an urgent bug hits while you're on a personal day?").
-- After EACH reply, give a 2-line review (1. Fix, 2. Native upgrade with / chunks), then immediately ask the next question.
-Start with Question 1 now.
-```
-
-<details>
-<summary>✅ Bài mẫu O-R-E-O (4 câu gọn)</summary>
-
-*"Before-taking-a-personal-day, / I-always-share-two-things: / my-task-status / and-who-is-covering-for-me. / When-people-know / where-the-docs-are, / nobody-gets-blocked. / For-example, / before-I-take-Friday-off, / I-make-arrangements-with-a-teammate / and-leave-the-links-on-hand. / That-way, / I-can-truly-switch-off / without-worrying."*
-
-</details>
-
-## Block 5: Quick Wrap-up (3 mins)
-
-Ghi nhanh 2–3 lỗi cần nhớ cho buổi Warm-up ngày mai:
-
-| Câu mình nói | Cách nói tự nhiên hơn (`/`) |
-|---|---|
-| | |
-| | |
+**Ngày bận:** 10 phút Cấp 1 + 15 phút Cấp 2 + 3 phút ghi lỗi ≈ 28 phút; không đánh dấu Cấp 3 đã hoàn thành nếu bỏ qua.
+**Input riêng:** 4 bài nghe + 4 bài chép chính tả TOEIC, phân tích transcript và FSRS đến hạn; không tính vào 50 phút Output.

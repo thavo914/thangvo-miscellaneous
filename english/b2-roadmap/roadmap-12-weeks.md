@@ -1,9 +1,9 @@
 # 🗺️ 12-Week B1+ → Solid B2 Workplace English Roadmap
 
 > **Goal**: Build solid, confident **B2 workplace English** (meetings, technical trade-offs, polite pushback, and everyday flow) using **Plain English**, **Linearthinking + O-R-E-O**, **Sound-Block Chunking (`/`)**, and **Deep Topic Repetition** (1 core workplace topic/week).  
-> **Active Output Time**: **50–60 minutes/day** (Mon–Fri; light ~25m Tier 3 wrap-up on Sat).  
+> **Active Output Time**: **50 minutes/day**, text/chat first (Mon–Fri; optional 30m review on Sat). Applied from **Week 30 · Monday 2026-12-28**. See [current blueprint](../docs/daily-output-50m-blueprint.md).
 > **Daily Input Stream (Separate from Active Output)**:
-> - **TOEIC Part 3 & 4 Dictation (Bắt buộc 7 ngày/tuần — kể cả Chủ Nhật)**: *DailyDictation* xếp xen kẽ cụm 10 bài (`Conv 61–69 ➔ ST 61–69`, bỏ bài Pro `10, 20...`). Tốc độ **2 bài mới/ngày** theo nhịp `2 Chép + 2 Nghe lại` (**4 bài chép + 4 bài nghe lại/ngày**, ~25–30p; còn **423 bài Free ≈ 7 tháng**; lọc tối đa 3–4 cụm thực dụng/ngày vào `notes/`).
+> - **TOEIC Part 3 & 4 Dictation (Bắt buộc 7 ngày/tuần — kể cả Chủ Nhật)**: *DailyDictation* xếp xen kẽ cụm 10 bài (`Conv 61–69 ➔ ST 61–69`, bỏ bài Pro `10, 20...`). Tốc độ **2 bài mới/ngày** theo nhịp `2 Chép + 2 Nghe lại` (**4 bài chép + 4 bài nghe lại/ngày**, ~25–30p; mốc kế hoạch cũ: **423 bài Free ≈ 7 tháng**). Lưu cụm cần ôn vào thẻ FSRS, giữ phân tích trong Transcript; cuối tuần xuất `weekly-source.md`, không lấy `notes/` tĩnh làm nguồn Output.
 >   - **Lịch chuyển giao bắt đầu từ Chủ Nhật (27/12/2026):**
 >     - **CN 27/12:** Chép mới `ST 61, ST 62` *(bỏ Conv 70)* · Chép lại `Conv 68, Conv 69` · Nghe lại `Conv 64–67`
 >     - **T2 28/12:** Chép mới `ST 63, ST 64` · Chép lại `ST 61, ST 62` · Nghe lại `Conv 66–69`
@@ -14,20 +14,21 @@
 
 ---
 
-## 1. Daily Active-Output Flow (50–60 Mins | Unified Text + Verbal)
+## 1. Daily Active-Output Flow (50 Mins | Text/Chat First)
 
 **Core Anti-Translation & Repetition Principles:**
-- **Deep Topic Loop**: Lock **1 core workplace topic/week** and repeat it across 5 days: `Học mẫu câu ➔ Tự đặt câu ➔ Nói thành tiếng ➔ Sửa lỗi ➔ Luyện lại ngay câu vừa sửa`.
-- **3-Tier Anti-Translation Progression**: *Tier 1 (Natural VN Quick-Fire)* ➔ *Tier 2 (English Keyword-Cue Dialogue `[...]`, NO full VN)* ➔ *Tier 3 (100% EN AI Chat/Voice, 24h Staggered Relay `Day D-1 ➔ Day D`)*.
+- **Deep Topic Loop**: One core workplace topic/week, plus practical everyday situations. Produce first → compare → fix → retry. Existing FSRS targets may recur intentionally.
+- **3-Level Progression**: one direct sentence → 2–3 sentences and English keyword-cue dialogue → 4–6 sentence Linearthinking answer and unscripted chat. Default is silent typing at work, not compulsory speaking.
 - **2-Line Inline Feedback**: After every AI turn ➔ `1. Fix` + `2. Native upgrade` (`/` breath chunks) ➔ immediately retry or continue.
 
 | Block | Time | Activity | Core Objective |
 | :--- | :---: | :--- | :--- |
-| **1. Error Warm-up** | **2–3 min** | Make 2 quick spoken sentences fixing yesterday's mistakes from `error-log.md` (Verb Patterns, `Wh-` Noun Clauses, Plurals/Tenses). | Turn on your error radar *before* speaking so mistakes don't repeat. |
-| **2. Tiers 1 & 2 Bridge (Today's Topic)** | **10–12 min** | Sound-Block Warm-up (5–7 chunks) ➔ **Tier 1** (5–6 natural VN Quick-Fire prompts) ➔ **Tier 2** (4–6 turn English **Keyword-Cue** Mini-Dialogue `[...]`, zero full VN). | Build direct English sentence assembly without getting stuck for ideas or translating word-by-word. |
-| **3. Tier 3A — Everyday & Workplace Roleplay (24h Stagger)** | **15–20 min** | **100% English** Text/Voice roleplay on **yesterday's (`Day D-1`)** targets & this week's locked workplace topic (6–8 turns + **Retry corrected sentences aloud**). | Turn passive phrases from TOEIC/notes into effortless spoken reflexes. |
-| **4. Tier 3B — Analytical & Reasoning Sparring (`O-R-E-O`)** | **15–20 min** | **100% English** sparring (5–6 deep turns: *Open ➔ "What if...?" Pushback ➔ Final Call*) using **Linearthinking + O-R-E-O** (*Opinion ➔ Reason/Trade-off ➔ Example ➔ Outcome*) + B2–C1 ↔ B1 Plain-English switching. | Stay structured, clear, and calm on complex analytical questions inspired by High Level Listening & Data Engineering work. |
-| **5. Error Log & Seed Wrap-up** | **3–5 min** | Log 2–3 recurring mistakes into `error-log.md` and save top upgrades to seed next week's `notes/`. | Lock in fixes for tomorrow's Block 1 warm-up and weekend generation. |
+| **1. Easy** | **10 min** | 1A: 2–3 fresh sentences correcting real error patterns (3m). 1B: six–eight one-sentence answers, half everyday and half technical (7m). | Produce short clear answers before revealing models. |
+| **2. Medium** | **15 min** | 2A: three–four questions, 2–3 sentences each, including B1 fallback (6m). 2B: English-only keyword-cue dialogue (9m). | Answer directly, then give a reason or detail. |
+| **3. Hard** | **20 min** | 3A: one 4–6 sentence Linearthinking response (8m). 3B: six–eight learner turns with Gemini Chat or a partner (12m). | Direct answer → reason/trade-off → example → next action; reuse previous-session chunks. |
+| **4. Error wrap-up** | **5 min** | Save 2–3 real errors in five fields and revisit slow cards. | Feed the next session and weekly export; never fabricate mistakes. |
+
+**Sources:** exported FSRS cards + preceding-week analyzed transcripts + actual error logs. Missing sources must be disclosed. Weeks 31–33 are prewritten until fresh exports replace the baseline. Busy day: **10 + 15 + 3 = 28m**. Day 6: optional 30m slow-card review and stress test. Sound-block `/` models remain available, with speech/recording optional.
 
 ---
 
@@ -45,7 +46,7 @@
 ### Phase 2: Workplace & Technical Mastery (Weeks 5–8 → `Week 32 – Week 35`)
 - **Primary Goal**: Master high-stakes engineering & stakeholder topics through weekly Deep Topic Repetition (Topics 3–6).
 - **Focus**:
-  - Run Blocks 3 & 4 almost entirely in **100% English (Text/Voice)** with mandatory **Retry-after-Fix** loops.
+  - Run **3A & 3B** in English (text first, voice optional), with **Retry-after-Fix** for genuine errors.
   - Cover Topics 3–6: **Solutions**, **Team Discussions**, **Negotiating**, and **Client / Stakeholder Communication**.
   - Stretch **O-R-E-O** answers to **1–2 minutes** smoothly using `/` breath chunks and real-time B2–C1 ↔ B1 register switching.
 - **Expected Outcome**: Deliver a clear 1–2 minute technical update, proposal, or polite pushback without translating in your head.
@@ -65,11 +66,11 @@
 | Roadmap Week | Repo Folder | Phase | Weekly Locked Topic / Focus | Status |
 | :---: | :--- | :--- | :--- | :---: |
 | **1** | `week-28` | Phase 1 | Foundation Error Cleanup (Verb Patterns, `Wh-` Clauses, `that` Keep vs. Drop) | ✅ Done |
-| **2** | `week-29` | Phase 1 | Foundation Error Cleanup + B2–C1 ↔ Daily Switching (Active Week) | 🟡 In Progress |
-| **3** | `week-30` | Phase 1 | **Topic 1 — Work Updates** *(Báo cáo tiến độ, thông báo sự cố & cập nhật kết quả)* | ⬜ Pending |
-| **4** | `week-31` | Phase 1 | **Topic 2 — Asking & Clarifying** *(Đặt câu hỏi, xác nhận yêu cầu + Phase 1 Checkpoint)* | ⬜ Pending |
-| **5** | `week-32` | Phase 2 | **Topic 3 — Solutions** *(Phân tích nguyên nhân, đề xuất giải pháp & trade-offs — O-R-E-O)* | ⬜ Pending |
-| **6** | `week-33` | Phase 2 | **Topic 4 — Team Discussions** *(Đóng góp ý kiến, đồng tình & phản biện lịch sự)* | ⬜ Pending |
+| **2** | `week-29` | Phase 1 | Foundation Error Cleanup + B2–C1 ↔ Daily Switching | Lịch trước; giữ lịch sử |
+| **3** | `week-30` | Phase 1 | **Work Updates** · 28/12/2026–03/01/2027 · E1 + E2 | 🟡 Active · Output 50m |
+| **4** | `week-31` | Phase 1 | **Asking & Clarifying** · 04–10/01/2027 · E2 + E4 | 📝 Soạn trước; chờ nguồn tuần 30 |
+| **5** | `week-32` | Phase 2 | **Solutions** · 11–17/01/2027 · E1 + E3 | 📝 Soạn trước; chờ nguồn tuần 31 |
+| **6** | `week-33` | Phase 2 | **Team Discussions** · 18–24/01/2027 · E1 + E4 | 📝 Soạn trước; chờ nguồn tuần 32 |
 | **7** | `week-34` | Phase 2 | **Topic 5 — Negotiating** *(Thương lượng deadline, khối lượng công việc, ngân sách)* | ⬜ Pending |
 | **8** | `week-35` | Phase 2 | **Topic 6 — Client / Stakeholder Communication** *(Phản hồi yêu cầu, xử lý phàn nàn + Phase 2 Checkpoint)* | ⬜ Pending |
 | **9** | `week-36` | Phase 3 | **Topic 7 — Small Talk** *(Bắt chuyện đồng nghiệp, giờ nghỉ, tạo kết nối tự nhiên)* | ⬜ Pending |

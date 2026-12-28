@@ -625,6 +625,40 @@
     </section>
 
     <section id="view-transcript" class="view-panel" aria-labelledby="lesson-title">
+        <!-- The audio dock is outside the transcript's scrolling region. -->
+        <div id="lesson-audio-bar" class="lesson-audio-bar" hidden>
+            <div class="lesson-audio-top">
+                <span id="lesson-audio-now" class="lesson-audio-now">🎵 Đang phát…</span>
+                <div class="lesson-audio-top-btns">
+                    <button type="button" id="lesson-audio-next" hidden title="Chuyển sang bài tiếp theo trong playlist">⏭ Bài tiếp</button>
+                    <button type="button" id="lesson-blind-toggle" aria-pressed="false" title="Ẩn chữ để luyện nghe mù (N1/N2)">🙈 Ẩn chữ</button>
+                </div>
+            </div>
+            <audio id="lesson-audio-player" controls preload="metadata"></audio>
+            <div class="lesson-audio-actions">
+                <button type="button" id="lesson-audio-back" title="Lùi 5 giây (Alt + ←)">↺ −5s</button>
+                <button type="button" id="lesson-audio-fwd" title="Tiến 5 giây (Alt + →)">↻ +5s</button>
+                <button type="button" id="lesson-audio-ab" aria-pressed="false" title="Lặp đoạn A–B">A–B</button>
+                <button type="button" class="lesson-speed-btn" data-rate="0.85">0.85×</button>
+                <button type="button" class="lesson-speed-btn active" data-rate="1">1.0×</button>
+                <button type="button" class="lesson-speed-btn" data-rate="1.15">1.15×</button>
+                <select id="lesson-audio-repeat" class="lesson-audio-repeat" aria-label="Chế độ lặp audio">
+                    <option value="1">Phát 1 lần</option>
+                    <option value="2">Lặp 2 lần</option>
+                    <option value="3">Lặp 3 lần</option>
+                    <option value="5">Lặp 5 lần</option>
+                    <option value="0">🔁 Lặp vô hạn</option>
+                </select>
+                <span id="lesson-audio-playcount" class="lesson-audio-playcount"></span>
+                <label class="lesson-audio-vol" title="Âm lượng">
+                    <span aria-hidden="true">🔊</span>
+                    <input type="range" id="lesson-audio-volume" min="0" max="1" step="0.05" value="1" aria-label="Âm lượng audio">
+                    <span id="lesson-audio-vol-label">100%</span>
+                </label>
+                <button type="button" id="lesson-audio-delete" class="danger">Xóa audio</button>
+            </div>
+        </div>
+        <div id="lesson-scroll" class="lesson-scroll">
         <div class="app-container lesson-desk">
             <div class="lesson-page-head">
                 <div>
@@ -693,40 +727,8 @@
                 </div>
             </section>
 
-            <!-- Upgraded Sticky Audio Player Bar -->
-            <div id="lesson-audio-bar" class="lesson-audio-bar" hidden>
-                <div class="lesson-audio-top">
-                    <span id="lesson-audio-now" class="lesson-audio-now">🎵 Đang phát…</span>
-                    <div class="lesson-audio-top-btns">
-                        <button type="button" id="lesson-audio-next" hidden title="Chuyển sang bài tiếp theo trong playlist">⏭ Bài tiếp</button>
-                        <button type="button" id="lesson-blind-toggle" aria-pressed="false" title="Ẩn chữ để luyện nghe mù (N1/N2)">🙈 Ẩn chữ</button>
-                    </div>
-                </div>
-                <audio id="lesson-audio-player" controls preload="metadata"></audio>
-                <div class="lesson-audio-actions">
-                    <button type="button" id="lesson-audio-back" title="Lùi 5 giây (Alt + ←)">↺ −5s</button>
-                    <button type="button" id="lesson-audio-fwd" title="Tiến 5 giây (Alt + →)">↻ +5s</button>
-                    <button type="button" id="lesson-audio-ab" aria-pressed="false" title="Lặp đoạn A–B">A–B</button>
-                    <button type="button" class="lesson-speed-btn" data-rate="0.85">0.85×</button>
-                    <button type="button" class="lesson-speed-btn active" data-rate="1">1.0×</button>
-                    <button type="button" class="lesson-speed-btn" data-rate="1.15">1.15×</button>
-                    <select id="lesson-audio-repeat" class="lesson-audio-repeat" aria-label="Chế độ lặp audio">
-                        <option value="1">Phát 1 lần</option>
-                        <option value="2">Lặp 2 lần</option>
-                        <option value="3">Lặp 3 lần</option>
-                        <option value="5">Lặp 5 lần</option>
-                        <option value="0">🔁 Lặp vô hạn</option>
-                    </select>
-                    <span id="lesson-audio-playcount" class="lesson-audio-playcount"></span>
-                    <label class="lesson-audio-vol" title="Âm lượng">
-                        <span aria-hidden="true">🔊</span>
-                        <input type="range" id="lesson-audio-volume" min="0" max="1" step="0.05" value="1" aria-label="Âm lượng audio">
-                        <span id="lesson-audio-vol-label">100%</span>
-                    </label>
-                    <button type="button" id="lesson-audio-delete" class="danger">Xóa audio</button>
-                </div>
-            </div>
             <div id="lesson-results"></div>
+        </div>
         </div>
     </section>
 

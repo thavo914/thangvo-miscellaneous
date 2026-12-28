@@ -91,6 +91,7 @@ function setupTranscript(showToast, study, chat) {
     let batches = [], completed = [], request, recordId, stored = 0, items = [];
     let reanalysisJob;
     let pendingAudio = null, previewUrl = null, overLimit = false, playCount = 1;
+    let audioLoadVersion = 0;
     let loopA = null, loopB = null;
     let activeCat = 'toeic';
     let composerCat = 'toeic';
@@ -214,6 +215,7 @@ function setupTranscript(showToast, study, chat) {
     }
 
     function hideAudioPlayer() {
+        audioLoadVersion++;
         revokePreview();
         resetABLoop();
         stopPlaylist();
@@ -226,6 +228,7 @@ function setupTranscript(showToast, study, chat) {
     }
 
     function showAudioPlayer(src, title = '', id = null) {
+        audioLoadVersion++;
         resetABLoop();
         playingId = id;
         audioPlayer.src = src;
@@ -248,8 +251,11 @@ function setupTranscript(showToast, study, chat) {
             return;
         }
         const src = `/api/transcript/audio/${item.id}`;
+        const version = ++audioLoadVersion;
         try {
             const probe = await fetch(src, { headers: { Range: 'bytes=0-0' } });
+            await probe.body?.cancel();
+            if (version !== audioLoadVersion) return;
             if (!probe.ok && probe.status !== 206) {
                 learningStore.set(`has_audio:${item.id}`, null);
                 showHistory();
@@ -259,7 +265,7 @@ function setupTranscript(showToast, study, chat) {
             showAudioPlayer(src, title, item.id);
             if (autoPlay) audioPlayer.play().catch(() => {});
         } catch {
-            showToast('Không thể phát audio lúc này.');
+            if (version === audioLoadVersion) showToast('Không thể phát audio lúc này.');
         }
     }
 
@@ -285,8 +291,10 @@ function setupTranscript(showToast, study, chat) {
 
     async function loadSavedAudio(id, title = '') {
         if (!id) return hideAudioPlayer();
+        const version = ++audioLoadVersion;
         try {
             const res = await fetch(`/api/transcript/audio/${id}`, { headers: { Range: 'bytes=0-0' } });
+            if (version !== audioLoadVersion) return;
             if (res.ok || res.status === 206) {
                 learningStore.set(`has_audio:${id}`, true);
                 showAudioPlayer(`/api/transcript/audio/${id}`, title, id);
@@ -297,7 +305,7 @@ function setupTranscript(showToast, study, chat) {
                 if (playingId === id) hideAudioPlayer();
             }
         } catch {
-            if (playingId === id) hideAudioPlayer();
+            if (version === audioLoadVersion && playingId === id) hideAudioPlayer();
         }
     }
 

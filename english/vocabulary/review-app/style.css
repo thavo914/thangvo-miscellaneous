@@ -472,6 +472,8 @@ button[data-quick-from]:enabled { background: var(--tint) }
 #dictation-saved button:last-child { flex: none; color: var(--red) }
 
 /* Transcript comparison */
+#view-transcript.active { display: flex; flex-direction: column; overflow: clip; }
+.lesson-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overflow-anchor: none; }
 .lesson-desk { max-width: 1110px; overflow-wrap: anywhere }
 .lesson-desk [hidden] { display: none }
 .lesson-back { padding: 5px 0; color: var(--accent); margin-bottom: 9px }
@@ -1057,7 +1059,7 @@ button[data-quick-from]:enabled { background: var(--tint) }
 
 /* Block 5 Quick Error Form */
 .error-quick-form {
-    display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px;
     margin: 14px 0 8px; align-items: center;
 }
 @media (max-width: 720px) {
@@ -1095,19 +1097,26 @@ button[data-quick-from]:enabled { background: var(--tint) }
     opacity: 0.85;
 }
 .lesson-audio-bar {
-    position: sticky;
-    top: 4rem;
-    z-index: 15;
+    position: relative;
+    flex: 0 0 auto;
+    z-index: 2;
+    width: calc(100% - 2 * var(--pad));
+    max-width: calc(1110px - 2 * var(--pad));
+    max-height: 45dvh;
+    overflow: auto;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     padding: 0.75rem 0.9rem;
-    margin: 0.75rem 0 1rem;
+    margin: 10px auto 0;
     border-radius: 12px;
-    border: 1px solid var(--border-color, rgba(128, 128, 128, 0.3));
-    background: var(--surface-card, var(--bg-secondary, #161b22));
+    border: 1px solid var(--line);
+    background: var(--paper);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
+.output-writing { width: 100%; min-height: 150px; resize: vertical; }
+.session-week select { max-width: 100%; }
+.lesson-audio-bar[hidden], .lesson-audio-bar [hidden] { display: none; }
 .lesson-audio-bar audio {
     width: 100%;
     height: 36px;

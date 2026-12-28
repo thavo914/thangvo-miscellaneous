@@ -135,12 +135,14 @@ Whenever the user completes a practice exercise, multi-turn role-play, daily spe
 ## 9. 12-Week B2 Roadmap, Error Log & 50-Minute Active-Output Flow
 Whenever generating weekly proposals (`/suggest-next-week-curriculum`), daily AI practice packs (`/generate-weekly-ai-practice`), or coaching sessions:
 - **Source of Truth**: Always read [roadmap-12-weeks.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/roadmap-12-weeks.md) (for the active Phase) and [error-log.md](file:///c:/Users/adm.thangvm/personal-repos/thangvo-miscellaneous/english/b2-roadmap/error-log.md) (for `🔴 Active` foundation errors to drill).
-- **Mandatory 50-Minute Block Order (Prime → Practice → Produce)**:
-  1. **Error Warm-up (2m)**: 2 spoken sentences fixing yesterday's `error-log.md` slips.
-  2. **Active Reflex (15m)**: English Daily (quick Level 1 → Level 3, 100% English 24h staggered relay).
-  3. **Vocab Switching (15m)**: B2–C1 ↔ Daily Plain English two-way paraphrasing using `notes/` (downshift to B1 fallback + upgrade to B2–C1 workplace).
-  4. **Linearthinking Speaking (15m)**: 60–90s spoken/recorded response (`Direct Answer → Reason/Trade-off → Example → Outcome`) forcing 2–3 **Must-Use** chunks from Blocks 2 & 3.
-  5. **Error Log Wrap-up (3m)**: Log 2–3 mistakes caught today into `error-log.md`.
+- **Current specification (from Week 30, Monday 2026-12-28):** [daily-output-50m-blueprint.md](docs/daily-output-50m-blueprint.md). This replaces the legacy five-block speaking-first plan for new lessons.
+- **Mandatory Output order, text/chat first:** Easy 10m (1A error production 3m + 1B six–eight one-sentence answers 7m) → Medium 15m (2A three–four answers of 2–3 sentences 6m + 2B keyword-cue dialogue 9m) → Hard 20m (3A one 4–6 sentence Linearthinking answer 8m + 3B six–eight learner chat turns 12m) → Error wrap-up 5m.
+- **Office-friendly:** every required task can be typed silently. Speech, recordings, TTS, and Gemini Live are optional, never prerequisites.
+- **Sources:** current exported FSRS cards, analyzed transcripts from the preceding week, and genuine personal error logs. Do not use static `notes/` as the input source. If a source is missing, state the gap; label authored additions. Never invent future user activity, transcript content, FSRS results, or errors.
+- **Balance:** half the Easy prompts are everyday situations; half are technical/workplace. Medium/Hard roleplay is everyday on Days 1/3/5 and technical on Days 2/4. Technical weekly topics still follow the roadmap.
+- **Relay:** reuse 3–4 chunks from the previous learning session; distinguish overnight 24h review from the longer Friday-to-Monday gap. Repetition is intentional; use fresh dialogue and analytical contexts.
+- **Errors:** capture 2–3 real errors using five fields (original, correction, group, chunk, new/repeated). Export measured counts and slow cards for the next week; do not automatically mark errors Cleared.
+- **Busy day:** Easy 10m + Medium 15m + error log 3m ≈ 28m. Saturday optional 30m review; Sunday no required Output.
 - **Shadowing Separation**: Do **not** include Shadowing inside the 50-minute active-output plan; the learner practices Shadowing separately.
 
 

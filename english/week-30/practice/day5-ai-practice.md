@@ -1,131 +1,139 @@
-# Day 5 · Tổng Hợp Weekly Sync (Không Nhìn Gợi Ý)
+# Week 30 — Day 5: Tóm tắt tuần và giữ lịch cá nhân
 
-> **Chủ đề tuần**: Topic 1 — **Work Updates** · **Mục tiêu hôm nay**: Tự tin chạy trọn 1 buổi **Weekly Sync** (báo tiến độ ➔ báo sự cố/delay ➔ đề xuất lịch bàn thêm ➔ chốt kết quả) bằng toàn bộ cụm đã lặp suốt Day 1–4.
+> **2027-01-01 · Work Updates** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.
+> **Cụm đích:** `long story short` · `plan on + V-ing` · `talk it over` · `In that case` · `meet your requirements` · `even though + clause`
+> **Ôn chéo buổi trước:** `meet your requirements` · `for another three days` · `arrangements` — Day D−1 → Day D.
+> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.
 
-## Block 1: Error Warm-up (2 mins)
-
-Nói to **2 câu ngắn** rà lại lỗi nền tảng cả tuần:
-1. **`Verb Pattern`**: ❌ *I plan on finish this.* ➔ ✅ *"I **plan on finishing** this first thing tomorrow."*
-2. **`Wh-` Noun Clause (không đảo)**: ❌ *Tell me when will the deploy take place.* ➔ ✅ *"Tell me **when the deploy will take place**."*
-
-## Block 2: Active Reflex (15 mins)
+## Block 1: 🟢 Cấp 1 — Dễ (10 mins)
 
 ### Target Bank
 
-*(Ôn tổng hợp 5 cụm "xương sống" của chủ đề **Work Updates** cả tuần — nói không cần nhìn nghĩa!)*
-1. **`long story short`** — Chốt nhanh kết luận mở đầu.  
-   *VD: "Long-story-short, / the-migration-is-done / and-meets-requirements."*
-2. **`due to [Noun]`** & **`unable to [V0]`** — Nêu rõ blocker và nguyên nhân.  
-   *VD: "We-were-unable-to-run-it / due-to-missing-data."*
-3. **`talk it over`** & **`schedule a time`** — Chủ động hẹn chốt phương án.  
-   *VD: "Let's-schedule-a-time / to-talk-it-over / first-thing-tomorrow."*
-4. **`on hand`** & **`make arrangements`** — Chứng minh bạn đã chuẩn bị sẵn sàng.  
-   *VD: "I-have-the-logs-on-hand / and-made-arrangements / with-QA."*
-5. **`That makes sense. In that case...`** — Phản hồi tự nhiên & chốt hành động tiếp theo.  
-   *VD: "That-makes-sense. / In-that-case, / we'll-monitor-it / for-another-three-days."*
+Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.
 
-### Tier 1: Quick-Fire (3s)
+1. **`long story short`** — tóm lại; dùng khi thực sự cần tóm tắt. *Long story short, / I missed the last bus / and took a taxi home.*
+2. **`plan on + V-ing`** — dự định làm gì. *I plan on / visiting my parents / after my Saturday morning run.*
+3. **`talk it over`** — bàn kỹ trước khi quyết định. *I'd like to / talk it over with my family / before booking the trip.*
+4. **`In that case`** — nếu vậy thì. *In that case, / let's sit inside / and order some coffee while we wait.*
+5. **`meet your requirements`** — đáp ứng yêu cầu của bạn. *This room should / meet your requirements / because it has a desk and reliable Wi-Fi.*
+6. **`even though + clause`** — mặc dù; không thêm but cho cùng liên từ. *Even though / the weather is good, / I'm resting because my legs still feel tired.*
 
-1. Tóm lại là tuần này team mình đã đẩy xong pipeline mới và chạy rất ổn.
-2. Hôm thứ Tư tụi mình không chạy được báo cáo do thiếu dữ liệu từ bên đối tác.
-3. Mình có sẵn số liệu so sánh ở đây rồi, cần thì tụi mình ngồi bàn kỹ thêm sau buổi họp.
-4. Nghe hợp lý đấy. Nếu vậy thì buổi release sẽ diễn ra vào sáng thứ Hai nhé.
-5. Nhắc nhẹ là thứ Sáu tuần sau mình nghỉ phép việc riêng, mình đã thu xếp người hỗ trợ rồi.
+### 1A. Sửa lỗi chủ đích (3 mins)
+
+Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
+
+1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
+2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-1. "Long story short, / we shipped the new pipeline this week / and it's running smoothly."
-2. "On Wednesday, / we were unable to run the report / due to missing partner data."
-3. "I have the comparison numbers on hand— / we can talk it over / after the call."
-4. "That makes sense. / In that case, / the release will take place / Monday morning."
-5. "Quick heads-up, I'm on a personal day next Friday, / and I've already made arrangements / for coverage."
+- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
+- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
 
 </details>
 
-### Tier 2: Keyword-Cue Dialogue
+### 1B. Trả lời câu hỏi ngắn (7 mins)
 
-*Tình huống: Buổi Weekly Sync chiều Thứ Sáu với sếp & PM — báo cáo trọn gói cả tuần.*
+Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.
 
-- **Manager:** "Alright, let's hear your weekly update—how did the data project go?"
-- **YOU:** `[long story short / meets requirements / small delay Wednesday / due to / missing fields]`
-- **PM:** "Glad it's fixed! Are we good to turn off the legacy tables today?"
-- **YOU:** `[rather monitor / for another three days / quick inspection / first thing Monday]`
-- **Manager:** "Sounds smart. Anything else before we wrap up?"
-- **YOU:** `[by any chance / schedule a time / sometime next week / talk over / next sprint]`
+1. **Đời thường:** Did you manage to get home? → dùng `long story short`.
+2. **Công việc:** What will you work on after lunch? → dùng `plan on + V-ing`.
+3. **Đời thường:** Are you ready to book the holiday? → dùng `talk it over`.
+4. **Công việc:** The new table is not ready. What now? → dùng `In that case`.
+5. **Đời thường:** Is this room suitable for my stay? → dùng `meet your requirements`.
+6. **Công việc:** Why are you delaying the release after tests passed? → dùng `even though + clause`.
 
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>✅ Hai cách dùng để so sánh</summary>
 
-- **YOU (1):** "Long story short, the rollout meets all requirements. We hit a small delay on Wednesday due to missing fields, but it's fixed now."
-- **YOU (2):** "I'd rather monitor it for another three days and do a quick inspection first thing Monday."
-- **YOU (3):** "By any chance, could we schedule a time sometime next week to talk over the next sprint?"
+1. **Đời thường:** Long story short, / I missed the last bus / and took a taxi home.<br>**Kỹ thuật:** Long story short, / the upload failed / and we restored yesterday's verified snapshot.
+2. **Đời thường:** I plan on / visiting my parents / after my Saturday morning run.<br>**Kỹ thuật:** I plan on / checking the failed batch / after our team meeting.
+3. **Đời thường:** I'd like to / talk it over with my family / before booking the trip.<br>**Kỹ thuật:** Let's talk it over / with the team / before we approve the new design.
+4. **Đời thường:** In that case, / let's sit inside / and order some coffee while we wait.<br>**Kỹ thuật:** In that case, / let's use yesterday's snapshot / and clearly label its date.
+5. **Đời thường:** This room should / meet your requirements / because it has a desk and reliable Wi-Fi.<br>**Kỹ thuật:** This report should / meet your requirements / because it includes daily totals by region.
+6. **Đời thường:** Even though / the weather is good, / I'm resting because my legs still feel tired.<br>**Kỹ thuật:** Even though / the tests passed, / we still need to check the production settings.
 
 </details>
 
-### Tier 3: Roleplay AI
+## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
 
-*Tình huống (100% Tiếng Anh — dùng trong Gemini Chat hoặc Luyện nói):* **Weekly Sync tổng hợp** với Manager & PM — báo cáo toàn bộ tiến độ, 1 sự cố nhỏ đã xử lý, kế hoạch theo dõi và bước tiếp theo **không nhìn mẫu**.
+### 2A. Mở rộng và đổi sắc thái (6 mins)
+
+Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
+
+1. What changed between Monday’s estimate and Friday’s result?
+2. Why might you keep a short weekend run after a busy week?
+3. Turn a technical weekly update into two sentences a friend can understand.
+
+### 2B. Hội thoại theo từ khóa (9 mins)
+
+Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của bạn). Mỗi lượt bạn gõ 2–3 câu ngắn từ **3–5 cue tiếng Anh**, không dịch từ một câu tiếng Việt có sẵn. Sau vòng đầu, đổi một chi tiết và làm lại.
+
+- **Partner:** Do you want to join a long run tomorrow?
+- **YOU:** `[plan / easy run / tired]`
+- **Partner:** Could you join for the first few kilometres?
+- **YOU:** `[talk it over / route / finish early]`
+- **Partner:** We can shorten the route. Does that help?
+- **YOU:** `[In that case / join / confirm tonight]`
+
+<details>
+<summary>✅ Gợi ý sau khi tự trả lời</summary>
+
+- **YOU (1):** I plan on / doing an easy run. I'm still tired / after this week.
+- **YOU (2):** Let's talk it over. I can join / if the route lets me finish early.
+- **YOU (3):** In that case, / I'd be happy to join. I'll confirm / the meeting point tonight.
+
+</details>
+
+## Block 3: 🔴 Cấp 3 — Khó (20 mins)
+
+### 3A. Trả lời theo Linearthinking (8 mins)
+
+**Question:** How would you summarize a week that included both a delay and a useful recovery?
+
+> **Must-Use:** `long story short` · `plan on + V-ing` · `talk it over`
+
+Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.
+
+<details>
+<summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
+
+Long story short, / the report is ready / after a delayed upload. The new export / meets the team's requirements. Even though / we recovered quickly, / our original estimate was too confident. I plan on / adding a check / before the next deadline. Let's talk it over / in Monday's review.
+
+</details>
+
+**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+
+### 3B. Đấu tập Gemini Chat (12 mins)
+
+**Bối cảnh đời thường:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.
 
 ```text
-Act as my Engineering Manager leading our Friday Weekly Sync. I am a Data Engineer giving a full weekly work update covering wins, one minor delay, and next steps. I may type or speak via voice.
-Goal: Run a natural 6-turn Weekly Sync where I retrieve the full week's Work Updates toolkit ("long story short", "due to", "unable to", "on hand", "take place", "talk it over", "meets requirements", "for another three days", "that makes sense", "in that case").
-Rules:
-- Ask realistic manager follow-ups (timeline, risk, coverage) in plain English (1–2 sentences per turn).
-- After EACH of my replies, give a 2-line review:
-  1. Fix: [Quick grammar/Vietlish fix, or "Natural!"]
-  2. Native upgrade: [1 shorter version with / breath chunks]
-- If there was a clear mistake, ask me to repeat the fixed sentence once, then immediately continue.
-Start now by opening the Friday Weekly Sync.
+Act as a running friend planning the weekend. Ask me to explain my busy week simply, then negotiate a shorter route and a clear meeting time.
+Use text chat by default. Voice is optional only if I choose it.
+Run seven learner turns in natural B1–B2 English. Recycle these previous-session chunks: meet your requirements; for another three days; arrangements.
+This week's workplace topic is Work Updates. Prioritize E1 and E2 errors, but do not invent mistakes.
+Ask one short question at a time. Include one “What if...?” challenge and one request to explain a phrase simply.
+After each reply, give exactly two short feedback lines:
+Fix: correct at most two meaningful errors, or write “Natural!”
+Native upgrade: one short natural version with / breath chunks.
+Then ask the next question. If there is a clear error, have me retry once before continuing.
+Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.
+After seven learner turns, stop and identify at most three real recurring errors for my log.
+Start with one opening question now.
 ```
 
-## Block 3: Plain English Switching (10 mins)
+## Block 4: 📝 Chốt lỗi (5 mins)
 
-Ôn tổng hợp — đổi nhanh 3 câu dài sang câu báo cáo ngắn gọn (≤ 12 từ):
-1. *"We are currently unable to execute the deployment due to an unforeseen dependency."* ➔ Nói gọn?
-2. *"I have made all necessary arrangements to ensure continuity during my absence."* ➔ Nói gọn?
-3. *"Let us schedule an alignment session to discuss the specifications in detail."* ➔ Nói gọn?
+Ghi **2–3 lỗi có thật** từ bài vừa gõ hoặc phản hồi Fix. Không có lỗi rõ thì ghi “không có lỗi nổi bật”, không tự tạo lịch sử sai. Chọn một cụm 🐢 Chậm để đặt câu mới ở buổi kế tiếp.
 
-<details>
-<summary>✅ Gợi ý chuyển đổi</summary>
+| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |
+|---|---|---|---|---|
+| | | | | |
 
-1. ➔ **"We can't deploy yet due to a missing dependency."**
-2. ➔ **"I've set up coverage while I'm out."**
-3. ➔ **"Let's schedule a quick call to talk it over."**
+Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ; có thể thêm dòng thủ công. Cuối tuần bấm **📦 Xuất dữ liệu tuần**: kiểm tra lỗi lặp, cụm chậm, transcript và thẻ mới trước khi điều chỉnh tuần sau. Chỉ nâng trạng thái lỗi sau bằng chứng thực tế.
 
-</details>
-
-## Block 4: O-R-E-O Speaking (15 mins)
-
-> **Must-Use**: `long story short` · `talk it over` · `first thing tomorrow`
-
-**Câu hỏi phân tích (Ghi âm 60–90s hoặc đấu phản xạ AI):** *"What makes a great daily standup update—and what's the biggest mistake engineers make when giving work updates?"*
-
-- **O (Opinion):** Nêu quan điểm thẳng 1 câu ngắn (`S – V – O`).
-- **R (Reason):** Giải thích vì sao (`because nobody needs every tiny detail...`).
-- **E (Example):** Kể 1 ví dụ thật về báo cáo tốt vs. báo cáo lan man.
-- **O (Outcome):** Chốt 1 câu nguyên tắc vàng của bạn.
-
-```text
-Act as a Tech Lead chatting with me about team habits. Ask me: "What makes a great daily standup update, and what's the biggest mistake engineers make?" I may reply in text or voice.
-Rules:
-- Coach me across 4–5 turns using O-R-E-O (Opinion -> Reason -> Example -> Outcome) with 1–2 pushbacks (e.g., "What if a junior engineer is afraid to share blockers publicly?").
-- After EACH reply, give a 2-line review (1. Fix, 2. Native upgrade with / chunks), then immediately ask the next question.
-Start with Question 1 now.
-```
-
-<details>
-<summary>✅ Bài mẫu O-R-E-O (4 câu gọn)</summary>
-
-*"A-great-standup-update / is-short, / clear, / and-focuses-on-blockers. / The-biggest-mistake / is-listing-every-tiny-detail / instead-of-the-real-status. / For-example, / it's-much-better-to-say, / 'Long-story-short, / I'm-blocked-due-to-missing-data— / let's-talk-it-over-after.' / That-way, / the-whole-team / stays-aligned / in-under-a-minute."*
-
-</details>
-
-## Block 5: Quick Wrap-up (3 mins)
-
-Ghi lại 2–3 cụm bạn thấy đã nói trơn tru nhất trong tuần này:
-
-| Cụm đã thành thạo | Lỗi vẫn cần chú ý sang Week 31 |
-|---|---|
-| | |
-| | |
+**Ngày bận:** 10 phút Cấp 1 + 15 phút Cấp 2 + 3 phút ghi lỗi ≈ 28 phút; không đánh dấu Cấp 3 đã hoàn thành nếu bỏ qua.
+**Input riêng:** 4 bài nghe + 4 bài chép chính tả TOEIC, phân tích transcript và FSRS đến hạn; không tính vào 50 phút Output.

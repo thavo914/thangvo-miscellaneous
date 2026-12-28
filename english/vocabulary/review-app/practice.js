@@ -1,6 +1,15 @@
 // Use the same teaching week as the speaking workshop, not the ISO calendar week.
-function practiceCalendar(documents, week) {
+function practiceCalendar(documents, week, schedule = {}) {
     const lessons = documents.filter(doc => /^english\/week-\d+\/practice\/day\d+-ai-(practice|wrapup)\.md$/.test(doc.path));
+    const date = () => new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(schedule.now ? new Date(schedule.now) : new Date());
+    if (schedule.startDate && schedule.startWeek) {
+        const elapsed = Math.floor((Date.parse(`${date()}T00:00:00Z`) - Date.parse(`${schedule.startDate}T00:00:00Z`)) / 604800000);
+        const available = [...new Set(lessons.map(doc => Number(doc.path.match(/week-(\d+)/)[1])))]
+            .filter(n => n >= schedule.startWeek && n <= schedule.startWeek + Math.max(0, elapsed));
+        week = Math.max(schedule.startWeek, ...available);
+    }
     week ??= Math.max(0, ...lessons.map(doc => Number(doc.path.match(/week-(\d+)/)[1])));
     const folder = `english/week-${week}/practice/`;
     const days = lessons.filter(doc => doc.path.startsWith(folder)).map(doc => ({
@@ -8,9 +17,9 @@ function practiceCalendar(documents, week) {
     })).sort((a, b) => a.number - b.number);
     const overview = documents.find(doc => doc.path === `${folder}practice-overview.md`)?.path;
     return {
-        week, days, overview,
+        week, days, overview, documents,
         get today() {
-            const day = new Date().getDay() || 7;
+            const day = new Date(`${date()}T00:00:00Z`).getUTCDay() || 7;
             return days.find(item => item.number === day)?.path || overview || days[0]?.path;
         }
     };
@@ -163,6 +172,35 @@ window.createVoiceInputButton = createVoiceInputButton;
 
 // Export last week's analyzed transcripts, saved/forgotten FSRS cards, and Block 5 error logs
 // as a ready-to-use Markdown pack (english/week-<N>/weekly-source.md) for weekend lesson generation.
+function outputWeekFeedback(week) {
+    const belongs = key => key.includes(`english/week-${week}/practice/`);
+    const notes = learningStore.entries('notes:').filter(([key]) => belongs(key));
+    const counts = new Map(), rows = [];
+    for (const [path, text] of notes) {
+        for (const line of String(text).split('\n')) {
+            const cells = line.split(/(?<!\\)\|/).slice(1, -1).map(s => s.trim());
+            if (cells.length !== 5 || !/^(E[1-4]|that|Vietlish)$/.test(cells[2]) || !cells[0] || !cells[1]) continue;
+            counts.set(cells[2], (counts.get(cells[2]) || 0) + 1);
+            rows.push(`- **${path}**: ${line.trim()}`);
+        }
+    }
+    const slow = learningStore.entries('slow:').filter(([key]) => belongs(key));
+    return [
+        `## 4. Bảng tổng hợp lỗi tuần ${week}`,
+        '',
+        'Chỉ đếm các dòng lỗi 5 trường đã lưu. Đây là số lần ghi nhận, không phải tự suy ra lỗi từ bài gõ.',
+        ...[...counts].sort((a, b) => b[1] - a[1]).map(([tag, count]) => `- **${tag}**: ${count} lần ghi nhận`),
+        ...(!rows.length ? ['_Chưa có lỗi có cấu trúc; xem phần ghi chú nguyên văn bên trên._'] : rows),
+        '',
+        '### 🐢 Cụm / câu hỏi còn chậm',
+        ...slow.map(([key, value]) => `- ${key}: ${String(value).replace(/\n/g, ' ')}`),
+        ...(!slow.length ? ['_Chưa có thẻ được đánh dấu Chậm trong tuần này._'] : []),
+        '',
+        '**Tuần sau:** ưu tiên hai nhóm có nhiều lần ghi nhận nhất nếu đủ dữ liệu. Không tự đánh dấu lỗi Cleared hoặc biến bài soạn trước thành dữ liệu đã học.',
+        ''
+    ];
+}
+
 async function exportWeeklySource(week, showToast) {
     const toast = msg => typeof showToast === 'function' ? showToast(msg) : null;
     toast('Đang tổng hợp dữ liệu tuần từ D1...');
@@ -198,6 +236,7 @@ async function exportWeeklySource(week, showToast) {
         if (!pickedCards.length) pickedCards = scoredCards.slice(0, 15);
 
         const recentErrors = learningStore.entries('notes:')
+            .filter(([key]) => key.startsWith(`english/week-${week}/practice/`))
             .filter(([, val]) => typeof val === 'string' && val.trim())
             .slice(0, 10);
 
@@ -211,7 +250,7 @@ async function exportWeeklySource(week, showToast) {
             '',
             '---',
             '',
-            '## 1. Analyzed Dialogues & Transcripts (Last Week)',
+            '## 1. Analyzed Dialogues & Transcripts (Recent Saved Data)',
             ''
         ];
 
@@ -291,6 +330,7 @@ async function exportWeeklySource(week, showToast) {
             }
         }
 
+        lines.push(...outputWeekFeedback(week));
         const markdown = lines.join('\n');
         const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -328,8 +368,8 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
         let tabLabel = rawTitle;
         let kind = 'other';
         if (/target bank/i.test(rawTitle)) { tabLabel = 'Target Bank'; kind = 'targets'; }
-        else if (/tier 1|quick-fire/i.test(rawTitle)) { tabLabel = '⚡ Phản xạ 3s'; kind = 'tier1'; }
-        else if (/tier 2|keyword-cue|dialogue/i.test(rawTitle)) { tabLabel = '💬 Hội thoại'; kind = 'tier2'; }
+        else if (/tier 1|quick-fire|^1B\./i.test(rawTitle)) { tabLabel = '⚡ Trả lời 1 câu'; kind = 'tier1'; }
+        else if (/tier 2|keyword-cue|dialogue|^2B\./i.test(rawTitle)) { tabLabel = '💬 Hội thoại'; kind = 'tier2'; }
         else if (/tier 3|roleplay/i.test(rawTitle)) { tabLabel = '🎙️ Roleplay AI'; kind = 'tier3'; }
         wrap.append(h3, ...nodes);
         return { label: tabLabel, kind, pane: wrap };
@@ -370,6 +410,12 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
             let countdown = null;
             const scores = new Map();
             const drafts = new Map();
+            if (block.dataset.outputPath) {
+                promptItems.forEach((_, i) => {
+                    drafts.set(i, learningStore.get(`draft:reflex-${i}:${block.dataset.outputPath}`) || '');
+                    if (learningStore.get(`slow:${i}:${block.dataset.outputPath}`)) scores.set(i, 'slow');
+                });
+            }
 
             const stopCountdown = () => {
                 if (countdown) { clearInterval(countdown); countdown = null; }
@@ -424,7 +470,10 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                 const answerInput = deck.querySelector('.flash-answer-input');
                 answerInput.value = curDraft;
                 answerInput.after(createVoiceInputButton(answerInput, showToast));
-                answerInput.oninput = () => drafts.set(idx, answerInput.value);
+                answerInput.oninput = () => {
+                    drafts.set(idx, answerInput.value);
+                    if (block.dataset.outputPath) learningStore.set(`draft:reflex-${idx}:${block.dataset.outputPath}`, answerInput.value.slice(0, 16000) || null);
+                };
                 answerInput.onkeydown = e => {
                     if (e.key === 'Enter') {
                         e.preventDefault();
@@ -441,7 +490,7 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                         answerInput.focus();
                         return;
                     }
-                    chat?.(`Quick-Fire Check (3-second reflex).\nVietnamese prompt: ${promptPlain}\nModel answer: ${answerPlain}\nMy English answer: "${userAns}"\n\nPlease review my answer in 2 short lines:\n1. Fix: [Grammar/Vietlish fix, or "Natural!"]\n2. Native upgrade: [1 concise spoken version with / breath chunks]`);
+                    chat?.(`Short-answer check.\nQuestion / situation: ${promptPlain}\nModel answer: ${answerPlain}\nMy English answer: "${userAns}"\n\nAccept any accurate natural answer, not only the model. Please review in 2 short lines:\n1. Fix: [Grammar/Vietlish fix, or "Natural!"]\n2. Native upgrade: [1 concise spoken version with / breath chunks]`);
                 };
 
                 const fill = deck.querySelector('.flash-timer-fill');
@@ -481,6 +530,9 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                 deck.querySelectorAll('.flash-rate-btn').forEach(b => {
                     b.onclick = () => {
                         scores.set(idx, b.dataset.rate);
+                        if (block.dataset.outputPath) {
+                            learningStore.set(`slow:${idx}:${block.dataset.outputPath}`, b.dataset.rate === 'slow' ? promptPlain : null);
+                        }
                         if (idx < promptItems.length - 1) { idx += 1; revealed = false; }
                         renderCard();
                     };
@@ -612,7 +664,7 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
     const h2 = block.querySelector(':scope > h2');
     if (h2) h2.after(tabs, ...groups.map(g => g.pane));
     else block.prepend(tabs, ...groups.map(g => g.pane));
-    selectTab(0);
+    selectTab(block.dataset.outputPath ? 1 : 0);
 }
 
 // Enhance Block 3 Two-Way Switching Drills with interactive input + per-item reveal buttons
@@ -793,8 +845,46 @@ function enhanceSpeakingBlock(block) {
     };
 }
 
+function enhanceOutputWriting(blocks, { chat, showToast }) {
+    for (const block of blocks) {
+        for (const heading of block.querySelectorAll('h3')) {
+            if (!/^[123]A\./.test(heading.textContent)) continue;
+            const label = document.createElement('label');
+            label.className = 'session-log';
+            label.textContent = /^1A/.test(heading.textContent) ? 'Gõ 2–3 câu mới tránh lỗi mục tiêu' :
+                /^2A/.test(heading.textContent) ? 'Mỗi câu hỏi: gõ 2–3 câu trả lời; thêm bản B1 đơn giản' : 'Gõ đoạn 4–6 câu của bạn';
+            const input = document.createElement('textarea');
+            input.className = 'output-writing';
+            input.rows = 6;
+            input.maxLength = 16000;
+            label.append(input);
+            let anchor = heading.nextSibling;
+            while (anchor && anchor.nodeName !== 'H3') anchor = anchor.nextSibling;
+            if (anchor) anchor.before(label);
+            else heading.parentElement.append(label);
+            const grade = document.createElement('button');
+            grade.type = 'button';
+            grade.textContent = 'Chấm bài với Gemini';
+            grade.onclick = () => {
+                if (!input.value.trim()) return showToast?.('Gõ bài của bạn trước khi chấm.');
+                const context = [];
+                let current = heading.nextSibling;
+                while (current && current !== label && current.nodeName !== 'H3') {
+                    if (current.nodeType === 1 && !current.matches('details, .code-block-wrapper')) context.push(current.textContent);
+                    current = current.nextSibling;
+                }
+                chat?.(`Review my English output. Task: ${heading.textContent}\n${context.join('\n')}\nMy answer:\n${input.value}\nReturn exactly three brief points: (1) Logic and directness; (2) Grammar/Vietlish fixes, or Natural; (3) One natural Plain English B2 version with / breath chunks. Accept valid alternatives. Do not invent personal mistakes.`);
+            };
+            label.append(grade);
+        }
+    }
+}
+
 function renderPractice({ practice, path, body, title, onStep, chat, voice, showToast }) {
-    const { days, week, overview, today } = practice;
+    const { today } = practice;
+    const requestedWeek = Number(path.match(/^english\/week-(\d+)\//)?.[1]);
+    const { days, week, overview } = requestedWeek && requestedWeek !== practice.week ?
+        practiceCalendar(practice.documents || [], requestedWeek) : practice;
     const back = document.getElementById('study-return');
     back.hidden = true;
     const day = days.find(item => item.path === path);
@@ -810,10 +900,11 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         link.href = target === today ? '#practice' : `#doc=${encodeURIComponent(target)}`;
         return link;
     };
+    const progressPath = p => /week-3[0-3]\/practice\/day[1-6]-/.test(p) ? p.replace(/\.md$/, '.output-v1.md') : p;
     const read = item => {
-        const saved = learningStore.get(`day:${item.path}`) || {};
+        const saved = learningStore.get(`day:${progressPath(item.path)}`) || {};
         const done = [];
-        for (let i = 0; i < saved.total; i++) if (learningStore.get(`block:${i}:${item.path}`)) done.push(i);
+        for (let i = 0; i < saved.total; i++) if (learningStore.get(`block:${i}:${progressPath(item.path)}`)) done.push(i);
         return { ...saved, done, notes: learningStore.get(`notes:${item.path}`) };
     };
     const calendar = element('nav', '', 'session-calendar');
@@ -825,6 +916,14 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     exportBtn.title = 'Xuất transcript & thẻ FSRS tuần vừa học ra file weekly-source.md';
     exportBtn.onclick = () => exportWeeklySource(week, showToast);
     top.append(element('strong', `Tuần ${week} · Luyện hằng ngày`), progress, exportBtn);
+    const weeks = [...new Set((practice.documents || []).filter(doc => /\/practice\/practice-overview\.md$/.test(doc.path))
+        .map(doc => Number(doc.path.match(/week-(\d+)/)?.[1])).filter(Boolean))].sort((a, b) => a - b);
+    const weekSelect = element('select');
+    weekSelect.setAttribute('aria-label', 'Chọn tuần luyện tập');
+    for (const n of weeks) weekSelect.append(new Option(`Tuần ${n}`, n));
+    weekSelect.value = week;
+    weekSelect.onchange = () => { location.hash = `doc=${encodeURIComponent(`english/week-${weekSelect.value}/practice/practice-overview.md`)}`; };
+    if (weeks.length) top.append(weekSelect);
     if (overview && path !== overview) top.append(docLink(overview, 'Tổng quan'));
     const links = element('div', '', 'session-days');
     const weekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
@@ -856,6 +955,9 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
 
     // Only enhance recognized lessons. An edited document can still be read as ordinary Markdown.
     const headings = [...body.querySelectorAll(':scope > h2')];
+    const output = headings.length === 4 && /Cấp 1/.test(headings[0].textContent);
+    const wrapup = day.number === 6 && /week-3[0-3]\//.test(path);
+    const modern = output || wrapup;
     const minutes = headings.map(h => Number(h.textContent.match(/\((\d+)\s*mins?\b/i)?.[1]));
     if (!headings.length || minutes.some(n => !n) ||
         headings.some((h, i) => !new RegExp(`(?:Block|Part) ${i + 1}:`).test(h.textContent))) return;
@@ -864,7 +966,7 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     article.querySelector('#doc-main-title').textContent = title.replace(/^.*?Day \d+:\s*/, '').replace(/\s*\([^()]+\)$/, '');
     article.querySelector('.badge-tag').textContent = `${weekdays[day.number - 1]} · Day ${day.number}`;
     article.querySelector('.badge-time').textContent = `${minutes.reduce((a, b) => a + b)} phút`;
-    article.querySelector('.badge-words').textContent = `Tuần ${week} · Daily Practice 2.0`;
+    article.querySelector('.badge-words').textContent = `Tuần ${week} · ${modern ? `Output ${wrapup ? 30 : 50}m · Gõ/Chat` : 'Daily Practice 2.0'}`;
 
     const intro = element('details', '', 'session-intro');
     intro.append(element('summary', 'Mục tiêu và cụm từ của buổi học'));
@@ -879,7 +981,18 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
     });
 
     // Apply Daily Practice 2.0 block enhancements
-    if (blocks[0]) {
+    if (output) {
+        blocks[0].dataset.outputPath = path;
+        enhanceActiveReflexBlock(blocks[0], { chat, showToast });
+        enhanceActiveReflexBlock(blocks[1], { chat, showToast });
+        enhanceOutputWriting(blocks, { chat, showToast });
+    } else if (wrapup) {
+        const label = element('label', 'Gõ đoạn 4–6 câu của bạn', 'session-log');
+        const input = element('textarea', '', 'output-writing');
+        input.rows = 6;
+        label.append(input);
+        blocks[1].append(label);
+    } else if (blocks[0]) {
         for (const li of blocks[0].querySelectorAll('ol > li')) {
             const cb = document.createElement('input');
             cb.type = 'checkbox';
@@ -887,10 +1000,15 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
             li.prepend(cb, ' ');
         }
     }
-    if (blocks[1]) enhanceActiveReflexBlock(blocks[1], { chat, showToast });
-    if (blocks[2]) enhanceSwitchingBlock(blocks[2], { chat, showToast });
+    if (!modern && blocks[1]) enhanceActiveReflexBlock(blocks[1], { chat, showToast });
+    if (!modern && blocks[2]) enhanceSwitchingBlock(blocks[2], { chat, showToast });
     const speakingBlock = blocks.find(b => [...b.querySelectorAll('blockquote p')].some(p => /must-use/i.test(p.textContent))) || blocks[3];
     const stopRecorder = speakingBlock ? enhanceSpeakingBlock(speakingBlock) : null;
+    if (modern) for (const box of body.querySelectorAll('.voice-recorder-box')) {
+        const optional = element('details');
+        box.before(optional);
+        optional.append(element('summary', '🎙️ Tùy chọn: ghi âm khi ở nơi riêng tư'), box);
+    }
 
     const review = element('div', '', 'practice-actions session-review');
     const reviewLink = element('a', 'Ôn thẻ đến hạn · FSRS');
@@ -901,17 +1019,18 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         tick();
     };
     review.append(reviewLink, element('small', '5 phút ôn → 5 phút điền cụm → 3 phút đổi cách nói → 2 phút nói lại.'));
-    if (minutes[2] === 15) headings[2].after(review);
+    if (!output && minutes[2] === 15) headings[2].after(review);
     const state = { index: 0, done: [], remaining: {}, ...read(day), total: blocks.length };
     state.remaining = { ...state.remaining };
     if (!blocks[state.index]) state.index = 0;
     state.done = state.done.filter(i => blocks[i]);
     function save() {
         const { index, total, remaining, until = null } = state;
-        learningStore.set(`day:${path}`, { index, total, remaining: { ...remaining }, until });
-        for (let i = 0; i < total; i++) learningStore.set(`block:${i}:${path}`, state.done.includes(i) || null);
+        learningStore.set(`day:${progressPath(path)}`, { index, total, remaining: { ...remaining }, until });
+        for (let i = 0; i < total; i++) learningStore.set(`block:${i}:${progressPath(path)}`, state.done.includes(i) || null);
     }
-    const names = ['Sửa lỗi', 'Phản xạ', 'Đổi cách nói', 'Luyện nói', 'Ghi lỗi'];
+    const names = output ? ['🟢 Dễ', '🟡 Trung bình', '🔴 Khó', '📝 Chốt lỗi'] : wrapup ? ['Ôn cụm chậm', 'Stress test', 'Ghi lỗi'] :
+        ['Sửa lỗi', 'Phản xạ', 'Đổi cách nói', 'Luyện nói', 'Ghi lỗi'];
     const steps = element('div', '', 'session-steps');
     const controls = element('div', '', 'session-controls');
     const time = element('strong');
@@ -963,11 +1082,12 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         tick();
     };
 
-    const previous = days.find(item => item.number === day.number - 1);
+    const previous = days.find(item => item.number === day.number - 1) ||
+        (day.number === 1 && practice.documents?.find(item => item.path === `english/week-${week - 1}/practice/day5-ai-practice.md`));
     const notes = previous && read(previous).notes;
     if (notes) {
         const recall = element('aside', '', 'session-recall');
-        recall.append(element('strong', `Lỗi cần ôn từ Day ${previous.number}`), element('p', notes));
+        recall.append(element('strong', `Lỗi cần ôn từ ${previous.number ? `Day ${previous.number}` : 'buổi trước'}`), element('p', notes));
         headings[0].after(recall);
     }
 
@@ -981,8 +1101,11 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
             <option value="E2">E2 · Plural/Article</option>
             <option value="E3">E3 · Tense</option>
             <option value="E4">E4 · Prep/Format</option>
-            <option value="that">that rule</option>
-        </select>
+             <option value="that">that rule</option>
+             <option value="Vietlish">Vietlish</option>
+         </select>
+         <input type="text" class="eq-phrase" aria-label="Cụm cần tái luyện" placeholder="Cụm cần tái luyện">
+         <select class="eq-severity" aria-label="Mức độ lỗi"><option value="🆕 Mới">🆕 Mới</option><option value="🔁 Lặp">🔁 Lặp</option></select>
         <button type="button" class="eq-add primary-btn">+ Thêm</button>
     `;
     const log = element('label', 'Ghi lại 2–3 lỗi để ôn ở buổi sau', 'session-log');
@@ -1000,16 +1123,54 @@ function renderPractice({ practice, path, body, title, onStep, chat, voice, show
         const w = quickForm.querySelector('.eq-wrong');
         const f = quickForm.querySelector('.eq-fix');
         const t = quickForm.querySelector('.eq-tag');
-        if (!w.value.trim() && !f.value.trim()) return;
-        const line = `❌ ${w.value.trim()} → ✅ ${f.value.trim()} [${t.value}]`;
+        const phrase = quickForm.querySelector('.eq-phrase');
+        const severity = quickForm.querySelector('.eq-severity');
+        if (!w.value.trim() || !f.value.trim() || !phrase.value.trim()) return showToast('Điền câu gốc, cách sửa và cụm cần luyện.');
+        const cell = text => text.trim().replace(/\|/g, '\\|').replace(/\n/g, ' ');
+        const line = `| ${cell(w.value)} | ${cell(f.value)} | ${t.value} | ${cell(phrase.value)} | ${severity.value} |`;
+        if ((input.value + line).length > input.maxLength) return showToast('Sổ lỗi đã đầy. Hãy xuất dữ liệu trước.');
         input.value = input.value.trim() ? `${input.value.trim()}\n${line}` : line;
         w.value = '';
         f.value = '';
+        phrase.value = '';
         persistNotes();
         showToast('Đã lưu lỗi cho buổi học ngày mai.');
     };
     log.append(input, element('small', 'Tự lưu theo tài khoản. '), docLink(errorLogPath, 'Mở sổ lỗi cá nhân'));
     blocks.at(-1).append(quickForm, log);
+    if (modern) {
+        quickForm.querySelector('.eq-wrong').setAttribute('aria-label', 'Câu đã viết');
+        quickForm.querySelector('.eq-fix').setAttribute('aria-label', 'Cách sửa chuẩn');
+        // Separate v1 drafts from historical five-block lesson progress; no old records are deleted.
+        for (const [i, field] of [...body.querySelectorAll('.practice-answer-input:not(.flash-answer-input), .output-writing')].entries()) {
+            const key = `draft:output-${i}:${path}`;
+            field.maxLength = 16000;
+            field.value = learningStore.get(key) || '';
+            field.addEventListener('input', () => learningStore.set(key, field.value.slice(0, 16000) || null));
+        }
+        const recall = element('aside', '', 'session-recall output-slow-recall');
+        blocks.at(-1).append(recall);
+        const renderSlow = () => {
+            const slow = learningStore.entries('slow:').filter(([key]) => wrapup ?
+                key.includes(`:english/week-${week}/practice/`) : key.endsWith(`:${path}`));
+            recall.replaceChildren(element('strong', '🐢 Cụm còn chậm · luyện lại trước khi kết thúc'));
+            for (const [, prompt] of slow) recall.append(element('p', prompt));
+            recall.hidden = !slow.length;
+        };
+        renderSlow();
+        body.addEventListener('click', event => {
+            if (event.target.closest('.flash-rate-btn')) renderSlow();
+        });
+        const extract = element('button', 'Gợi ý 2–3 lỗi từ bài đã gõ · Gemini');
+        extract.type = 'button';
+        extract.onclick = () => {
+            const answers = [...body.querySelectorAll('.output-writing, .chat-reply-input, .flash-answer-input')]
+                .map(field => field.value.trim()).filter(Boolean);
+            if (!answers.length) return showToast('Chưa có bài gõ để kiểm tra.');
+            chat(`From my English answers below, identify at most three real meaningful errors. Do not invent errors or focus on minor typos. Return a Markdown table with five columns: Original | Correction | Group (E1/E2/E3/E4/that/Vietlish) | Chunk to retry | New or repeated (use New unless repetition is visible). If no clear error exists, say so. I will verify and save the rows manually.\n\n${answers.join('\n\n')}`);
+        };
+        log.before(extract);
+    }
 
     const finish = element('button', '', 'banner-action-btn');
     const footer = element('div', '', 'practice-actions session-footer');

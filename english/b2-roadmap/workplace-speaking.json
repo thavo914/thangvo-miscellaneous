@@ -1,5 +1,6 @@
 {
-  "currentWeek": 29,
+  "currentWeek": 30,
+  "practiceSchedule": { "startWeek": 30, "startDate": "2026-12-28", "timeZone": "Asia/Ho_Chi_Minh" },
   "weeks": [
     {
       "week": 29, "topics": ["updates", "clarify"],
@@ -11,30 +12,39 @@
       ]
     },
     {
-      "week": 30, "topics": ["team", "solutions"],
-      "focus": "Nêu quan điểm · Nối nguyên nhân với giải pháp",
+      "week": 30, "topics": ["updates"],
+      "focus": "Work Updates · E1 + E2 · Output 10/15/20/5",
       "review": [
-        ["Đồng tình một phần với đồng nghiệp rồi đề xuất cách xử lý thanh toán trùng.", "an engineer proposing to disable all retries", "Should we just turn off automatic retries?"],
-        ["Người mới muốn sửa thẳng trên hệ thống thật. Giải thích rủi ro và đề xuất cách thử an toàn.", "a new teammate", "Can I test the fix on a real order?"],
-        ["Nói lại hai câu cần sửa rồi giải thích phương án nhóm đã chọn bằng 3–4 câu.", "your team lead", "Which solution did you agree on, and why?"]
+        ["Báo phần đã xong, blocker và giờ cập nhật tiếp theo.", "a finance lead", "What has finished, and when will you check the remaining batch?"],
+        ["Bàn giao trạng thái đã xác minh và người kiểm tra ngày mai.", "a teammate covering your day off", "What should I check first tomorrow?"],
+        ["Tóm tắt tuần bằng 4–6 câu, phân biệt kết quả và điều chưa chắc.", "your team lead", "What changed this week, and what happens next?"]
       ]
     },
     {
-      "week": 31, "topics": ["client", "negotiate"],
-      "focus": "Xử lý phản hồi · Chốt cam kết thực tế",
+      "week": 31, "topics": ["clarify"],
+      "focus": "Asking & Clarifying · E2 + E4",
       "review": [
-        ["Khách muốn hoàn tiền trong ngày. Xác nhận yêu cầu, nêu giới hạn và hẹn lần cập nhật tiếp theo.", "a client waiting for a refund", "I need my money back today. What can you do?"],
-        ["Khách muốn thêm tính năng mà không dời hạn. Đề xuất hai lựa chọn và hỏi ưu tiên.", "a client with a fixed budget", "Can you add an export button by Friday at no extra cost?"],
-        ["Sửa lại hai câu từng nói quá chắc chắn. Tóm tắt điều đã thống nhất với khách.", "your manager", "What exactly did we promise the client?"]
+        ["Hỏi rõ ngày, bộ lọc và định dạng của báo cáo.", "a PM with a vague request", "Could you send me the latest numbers?"],
+        ["Xác nhận định nghĩa active user trước khi làm.", "a stakeholder", "Just include all active users. Is that clear?"],
+        ["Chốt yêu cầu bằng một bản tóm tắt ngắn.", "your manager", "What exactly are we delivering, and by when?"]
       ]
     },
     {
-      "week": 32, "topics": ["small-talk", "interview"],
-      "focus": "Mở đầu tự nhiên · Giới thiệu kinh nghiệm bằng ví dụ",
+      "week": 32, "topics": ["solutions"],
+      "focus": "Solutions · E1 + E3",
       "review": [
-        ["Tại buổi gặp mặt, bắt chuyện rồi giới thiệu công việc bằng một ví dụ dễ hiểu.", "a new colleague at a meetup", "Is this your first time here? What kind of work do you do?"],
-        ["Nói về một thói quen chạy bộ, liên hệ với cách bạn giải quyết một khó khăn khi đi làm.", "a friendly interviewer", "Has a hobby ever helped you at work?"],
-        ["Nói lại hai câu còn vấp. Tự giới thiệu trong 60–90 giây rồi đặt một câu hỏi cho người đối diện.", "a hiring manager", "Tell me a little about yourself and what you’d like to do next."]
+        ["So sánh sửa một partition với tải lại toàn bộ.", "a tech lead", "Why not just reload everything?"],
+        ["So sánh nhu cầu cập nhật và chi phí vận hành.", "a teammate proposing streaming", "Would hourly updates be worth the extra cost?"],
+        ["Chốt phép thử, tiêu chí và thời điểm kiểm tra.", "your manager", "How will we know whether this fix is good enough?"]
+      ]
+    },
+    {
+      "week": 33, "topics": ["team"],
+      "focus": "Team Discussions · E1 + E4",
+      "review": [
+        ["Đồng tình với mục tiêu nhưng nêu một rủi ro cụ thể của phương án.", "a teammate proposing to remove checks", "Could we skip the review to release faster?"],
+        ["Đề xuất một phép thử có tiêu chí và người chịu trách nhiệm.", "your tech lead", "What evidence would change your recommendation?"],
+        ["Chốt lựa chọn, lý do, chủ việc và thời điểm kiểm tra.", "your team", "What exactly did we decide, and who does what next?"]
       ]
     }
   ],

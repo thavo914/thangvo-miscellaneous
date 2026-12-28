@@ -1,26 +1,27 @@
-# Day 6 · Tự Kiểm Tra 2 Phút Nói Trơn (Topic 1: Work Updates)
+# Week 30 — Day 6: Ôn cụm chậm và stress test
 
-> **Mục tiêu (~20 phút nhẹ ngày cuối tuần)**: Kiểm chứng xem bạn đã nói chủ đề **Work Updates** tự nhiên mà **không cần dịch trong đầu** chưa trước khi chuyển sang **Topic 2 — Asking & Clarifying** ở Week 31.
+> **2027-01-02 · Tùy chọn 30 phút.** Gõ/Chat mặc định; không học thêm cụm mới.
 
-## Block 1: Tự Ghi Âm 2 Phút Không Nhìn Chữ (10 mins)
+## Block 1: Chọn và tái luyện cụm chậm (10 mins)
 
-> **Must-Use**: `long story short` · `due to` · `talk it over` · `on hand` · `first thing tomorrow`
+Xem các thẻ 🐢 Chậm và sổ lỗi Day 1–5. Chọn tối đa 6 cụm, gõ một câu đời thường và một câu công việc cho mỗi cụm. Nếu chưa có dữ liệu, tự chọn 3 cụm khó từ Day 5; không coi đó là điểm số đã lưu.
 
-Bấm nút **Ghi âm** ngay bên dưới và tự nói liền mạch **90–120 giây** (không nhìn giấy) đóng vai bạn đang gửi bản cập nhật cuối tuần cho sếp về công việc thật của bạn tuần này:
-1. **Việc đã xong:** Tuần này bạn hoàn thành được gì?
-2. **1 vướng mắc / delay:** Gặp trục trặc gì và vì sao (`due to / unable to`)?
-3. **Kế hoạch đầu tuần tới:** Bước tiếp theo là gì (`first thing Monday / talk it over / monitor for another...`)?
+## Block 2: Stress test tổng hợp (15 mins)
 
-## Block 2: Nghe Lại & Chấm Độ Thành Thạo (5 mins)
+> **Must-Use:** `long story short` · `plan on + V-ing` · `talk it over`
 
-Nghe lại đoạn ghi âm vừa rồi và tự tích:
-- [ ] Mình nói trôi chảy, không bị khựng lâu để dịch từng từ tiếng Việt.
-- [ ] Câu gọn gàng (12–18 từ), không bị nối `and... and... so...` dài lê thê.
-- [ ] Dùng tự nhiên được ít nhất **3 cụm** trong nhóm **Must-Use**.
-- [ ] Không dính lỗi nền (`plan on + V-ing`, `due to + Noun`, `happen to + V0`).
+Gõ một đoạn 4–6 câu: điều đã quyết định → lý do → giới hạn → ai làm gì và khi nào. Sau đó dùng prompt để đấu tập. Ghi âm chỉ là tùy chọn.
 
-> 💡 **Quy tắc chuyển chủ đề:** Nếu đạt **≥ 3/4 ô**, chúc mừng bạn đã làm chủ **Topic 1 (Work Updates)** — sẵn sàng sang **Topic 2 (Asking & Clarifying)** ở Week 31! Nếu chưa trơn, giữ lại 2–3 cụm còn vấp để lặp tiếp ở đầu tuần sau.
+```text
+Act as a colleague reviewing Work Updates. Run six learner turns, mixing one everyday decision with one technical discussion.
+Ask me to reuse long story short; plan on + V-ing; talk it over naturally.
+Prioritize E1 and E2 only when I actually make those errors.
+Ask one question at a time and include two unexpected constraints.
+After each reply give “Fix:” (or Natural!) and “Native upgrade:” with / chunks, then continue.
+Have me retry a clearly incorrect sentence once. Stop after six learner turns and summarize real errors.
+Start now.
+```
 
-## Block 3: Tổng Hợp Đầu Vào Cho Week 31 (5 mins)
+## Block 3: Ghi lỗi và xuất nguồn (5 mins)
 
-- Bấm nút **Xuất dữ liệu tuần (`weekly-source.md`)** trên web để gom các thẻ FSRS + transcript TOEIC / Podcast mới nhất cho **Week 31**.
+Nhập 2–3 lỗi thực tế bằng form cuối bài; nếu không có thì không bịa lỗi. Xuất dữ liệu tuần để cập nhật giáo án tuần sau. Không đổi trạng thái lỗi thành Cleared chỉ vì đã hoàn thành bài.

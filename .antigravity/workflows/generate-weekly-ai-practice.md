@@ -1,159 +1,93 @@
 ---
-description: Generate a clean, practical 5-day weekly pack of unified Text + Verbal AI practice lessons (45–50 mins/day) compatible with the review-app practice.js interactive UI (sub-tabs, 3s flashcards, chat bubbles, Must-Use chips, and voice recorder).
+description: Generate text/chat-first Output 50m lessons: Easy 10m, Medium 15m, Hard 20m, error wrap-up 5m.
 ---
 
-# Workflow: /generate-weekly-ai-practice
+# /generate-weekly-ai-practice
 
-> [!IMPORTANT]
-> **🎙️💬 CLEAN, PRACTICAL DAILY AI PRACTICE ENGINE (Text + Verbal | 45–50 Mins/Day)**
-> - **100% Practical Reality Rule (CRITICAL)**: Every scenario MUST reflect the learner's real life as a **Data Engineer & working professional** (standup updates, Slack chats, pipeline delays, stakeholder syncs, running, travel, weekend plans). **NEVER** use artificial TOEIC roles (e.g., train attendant announcing a landslide, conference MC thanking sponsors). If a useful phrase came from a TOEIC clip, **transfer it into a real work or daily-life situation**.
-> - **Anti-Clutter & Short-Sentence Rule**:
->   - Limit each day to **4–5 core phrases** (never cram 10–15 phrases into one day).
->   - Keep every model sentence **under 15–18 words** (breath-friendly Plain English).
->   - Keep the top header clean (max 2–3 short lines; no noisy metadata jargon).
-> - **Deep Topic Repetition**: Lock **1 core workplace topic/week** from `english/b2-roadmap/roadmap-12-weeks.md` and practice it from fresh practical angles across Days 1–5.
-> - **Mandatory `practice.js` UI Compatibility**: Every daily file MUST use exact `##` headings with `(N mins)` and direct `###` subheadings inside Block 2 so the web app's interactive sub-tabs, TTS buttons, 3s flashcard deck, chat bubbles, Must-Use chips, and 60–90s voice recorder work automatically!
-> - **3-Tier Anti-Translation & 2-Line Feedback**: Tier 1 (natural VN Quick-Fire) ➔ Tier 2 (English Keyword-Cue `[...]` ONLY, no full VN, no duplicates from Tier 1) ➔ Tier 3 (100% EN AI Roleplay + O-R-E-O Speaking with `1. Fix` + `2. Native upgrade` + immediate retry/next turn).
-> - **Git Rules**: Keep all generated files in the local working tree only. **Do not auto-commit or auto-push**.
+## Current contract — Week 30 onward
 
----
+Read [English rules](../../english/AGENTS.md), [blueprint](../../english/docs/daily-output-50m-blueprint.md),
+[roadmap](../../english/b2-roadmap/roadmap-12-weeks.md), [error log](../../english/b2-roadmap/error-log.md),
+and the target week's `weekly-source.md` before generating. This replaces the legacy five-block template.
 
-## 📁 Output Folder Structure
+- **Default:** silent typing/chat at work. Speech, recording, TTS and Live are optional.
+- **Sources:** exported FSRS cards + preceding-week analyzed transcripts + actual errors. Do not substitute static `notes/`.
+- Missing sources must be disclosed. Never invent a transcript, future error count, or FSRS result.
+- For multiweek requests, label later weeks **prewritten**, cite the baseline, and require fresh exports before adaptation.
+- Use 5–6 useful chunks/day, plain B1–B2 language, short sentences, `/` sound blocks and Linearthinking.
+- Keep one weekly workplace topic; balance everyday and technical questions.
+- Repeat source chunks intentionally for retrieval, but write fresh 2A/2B/3A/3B scenarios.
+- Keep all changes local. Never stage, commit, push or deploy without permission.
 
-```
-english/week-<N>/practice/
-├── practice-overview.md
-├── day1-ai-practice.md
-├── day2-ai-practice.md
-├── day3-ai-practice.md
-├── day4-ai-practice.md
-├── day5-ai-practice.md
-└── day6-ai-wrapup.md      # Light ~20m Saturday closing
-```
+## Files
 
----
+`english/week-<N>/practice/`: overview, Day 1–5 `day<D>-ai-practice.md`, optional `day6-ai-wrapup.md`.
+Document dates, Monday anchor, source gaps and phrase provenance in `curriculum-source.md`.
+Do not overwrite an actual `weekly-source.md` export with a speculative pack.
 
-## 📄 Exact Daily File Template (`day<D>-ai-practice.md` — `practice.js` Compatible)
-
-Every daily file MUST follow this exact clean 5-block heading structure:
+## Exact daily headings for practice.js
 
 ```markdown
-# Day <D> · <Short Practical Title>
+# Week <N> — Day <D>: <practical title>
 
-> **Chủ đề tuần**: <Locked Workplace Topic> · **Mục tiêu hôm nay**: <1 short plain Vietnamese line>
+> Date · weekly topic · Text/Chat first
+> Six target chunks · three previous-session relay chunks
+> Sources and missing-data disclosure
 
-## Block 1: Error Warm-up (2 mins)
-Nói to **2 câu ngắn** sửa nhanh lỗi hay gặp từ tuần trước:
-1. `<Error Pattern 1>`: ❌ *<wrong>* ➔ ✅ *<clean fix>*
-2. `<Error Pattern 2>`: ❌ *<wrong>* ➔ ✅ *<clean fix>*
-
-## Block 2: Active Reflex (15 mins)
-
+## Block 1: 🟢 Cấp 1 — Dễ (10 mins)
 ### Target Bank
-1. **`<phrase 1>`** — <short VI meaning>. *VD: "<short model <= 15 words with />"*
-2. **`<phrase 2>`** — <short VI meaning>. *VD: "<short model <= 15 words with />"*
-3. **`<phrase 3>`** — <short VI meaning>. *VD: "<short model <= 15 words with />"*
-4. **`<phrase 4>`** — <short VI meaning>. *VD: "<short model <= 15 words with />"*
-5. **`<phrase 5>`** — <short VI meaning>. *VD: "<short model <= 15 words with />"*
-
-### Tier 1: Quick-Fire (3s)
-1. <Natural Vietnamese prompt 1 — NO literal tense telegraphing>
-2. <Natural Vietnamese prompt 2>
-3. <Natural Vietnamese prompt 3>
-4. <Natural Vietnamese prompt 4>
-5. <Natural Vietnamese prompt 5>
-
+<!-- 5–6 chunks, brief VI meaning, chunked example; not extra theory time -->
+### 1A. Sửa lỗi chủ đích (3 mins)
+<!-- 2–3 NEW sentences, everyday + technical; actual prior errors or labeled Active fallback -->
+### 1B. Trả lời câu hỏi ngắn (7 mins)
+<!-- direct ordered list: 6–8 questions with target chunks; half everyday, half technical -->
 <details>
-<summary>✅ Đáp án mẫu</summary>
+<summary>✅ Models — reveal after typing</summary>
 
-1. "<Clean B1–B2 spoken answer>"
-2. "<Clean B1–B2 spoken answer>"
-3. "<Clean B1–B2 spoken answer>"
-4. "<Clean B1–B2 spoken answer>"
-5. "<Clean B1–B2 spoken answer>"
-
+<!-- ordered list with exactly one item per question; each has everyday AND workplace use -->
 </details>
 
-### Tier 2: Keyword-Cue Dialogue
-*Tình huống thực tế (công việc / đời sống — không lặp câu ở Tier 1):*
+## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
+### 2A. Mở rộng và đổi sắc thái (6 mins)
+<!-- 3–4 questions; 2–3 sentence answers, direct answer + reason, then a B1 fallback -->
+### 2B. Hội thoại theo từ khóa (9 mins)
+<!-- direct UL: Partner full EN line, YOU [3–5 English cues], 5–6 turns total -->
+<!-- direct details > UL: one model reply per YOU turn -->
 
-- **Coworker:** "<Natural opening line>"
-- **YOU:** `[cue 1 / cue 2 / cue 3]`
-- **Coworker:** "<Natural follow-up>"
-- **YOU:** `[cue 1 / cue 2 / cue 3]`
-- **Coworker:** "<Natural closing question>"
-- **YOU:** `[cue 1 / cue 2 / cue 3]`
+## Block 3: 🔴 Cấp 3 — Khó (20 mins)
+### 3A. Trả lời theo Linearthinking (8 mins)
+<!-- one question; 4–6 sentences, 2–3 Must-Use chunks; collapsed model -->
+> **Must-Use:** `chunk` · `chunk` · `chunk`
+<!-- Grade actual typed answer: logic, grammar/Vietlish, one Plain English B2 / version -->
+### 3B. Đấu tập Gemini Chat (12 mins)
+<!-- EN prompt: 6–8 learner turns, previous-session chunks, one question at a time -->
+<!-- Fix: at most 1–2 genuine errors or Natural!; Native upgrade: / version; next question -->
 
-<details>
-<summary>✅ Đáp án mẫu</summary>
-
-- **YOU (1):** "<Natural reply>"
-- **YOU (2):** "<Natural reply>"
-- **YOU (3):** "<Natural reply>"
-
-</details>
-
-### Tier 3: Roleplay AI
-*Tình huống (100% Tiếng Anh — dùng trong Gemini Chat hoặc Voice):* <1-line realistic workplace/daily scenario>
-
-```text
-Act as my [real coworker / Tech Lead / friend] in [realistic workplace or daily situation]. I may type or speak via voice.
-Goal: Run a natural 5–6 turn conversation where I practice [target phrases].
-Rules:
-- Speak in plain, everyday English (1–2 short sentences per turn).
-- After EACH of my replies, give a 2-line review:
-  1. Fix: [Quick grammar/Vietlish fix, or "Natural!"]
-  2. Native upgrade: [1 shorter version with / breath chunks]
-- Ask me to repeat the fixed sentence once if there was a clear mistake, then immediately continue the conversation.
-Start with your opening line now.
+## Block 4: 📝 Chốt lỗi (5 mins)
+<!-- 2–3 actual errors: Original | Correction | Group | Chunk to retry | New/repeated -->
 ```
 
-## Block 3: Plain English Switching (10 mins)
-Chuyển đổi nhanh 3 cụm B2/C1 sang cách nói B1 đời thường (để không bao giờ bị bí từ khi nói):
-1. **`<B2/C1 phrase 1>`** ➔ Nói đơn giản hơn bằng B1 như thế nào?
-2. **`<B2/C1 phrase 2>`** ➔ Nói đơn giản hơn bằng B1 như thế nào?
-3. **`<B2/C1 phrase 3>`** ➔ Nói đơn giản hơn bằng B1 như thế nào?
+## Pedagogy and UI
 
-<details>
-<summary>✅ Gợi ý chuyển đổi</summary>
+- `## Block N:` and `(N mins)` are parser contracts. Do not add extra top-level H2s to daily files.
+- 1B models: 10–18 words per sentence. Three seconds is a thinking/speaking start cue, not a typing deadline.
+- 2B and 3B: everyday Days 1/3/5; technical Days 2/4. Never provide full Vietnamese YOU sentences.
+- 3A: direct answer → reason/trade-off → concrete example → next step. Do not inflate sentences to fill recording time.
+- Keep speech optional and never request the microphone on page load.
+- Reuse 3–4 previous-session chunks. Friday→Monday is not literally a 24h interval.
+- Do not add FSRS, listening, dictation or theory time inside the 50 minutes.
+- Busy day: 10 + 15 + 3 = 28 minutes. Saturday: slow-card review 10m + stress test 15m + log/export 5m.
+- The app supports draft sync, five-field manual error capture, slow cards, weekly counts, and explicit Chat handoff.
+- AI error suggestions require user verification before saving; do not claim automatic extraction-to-D1.
 
-1. `<B2/C1>` ➔ `<Simple B1 fallback>`
-2. `<B2/C1>` ➔ `<Simple B1 fallback>`
-3. `<B2/C1>` ➔ `<Simple B1 fallback>`
+## Validation and handoff
 
-</details>
+1. Verify links, dates, 50-minute sums, prompt/model counts, English-only cues and 4–6 sentence models.
+2. Verify the current Monday opens through `#practice`; future week files must not hijack today's lesson.
+3. Test legacy five-block rendering as well as the new four-block layout; preserve old progress and personal notes.
+4. Update the lesson registry, roadmap and calendar anchor; do not mark a learner session completed by generation.
+5. Report source gaps and local-only status.
 
-## Block 4: O-R-E-O Speaking (15 mins)
-
-> **Must-Use**: `phrase 1` · `phrase 2` · `phrase 3`
-
-**Câu hỏi phân tích (Ghi âm 60–90s hoặc đấu phản xạ AI):** *"<1 practical workplace or daily trade-off question>"*
-
-- **O (Opinion):** Trả lời thẳng 1 câu ngắn (`S – V – O`).
-- **R (Reason):** Giải thích 1–2 lý do (`because / due to / so`).
-- **E (Example):** Nêu 1 ví dụ thực tế công việc / đời sống.
-- **O (Outcome):** Chốt 1 câu hành động / kết luận (`In that case...` / `Long story short...`).
-
-```text
-Act as my Tech Lead / thoughtful colleague. Ask me: "<Analytical Question>". I may reply in text or voice.
-Rules:
-- Coach me across 4–5 turns using O-R-E-O (Opinion -> Reason -> Example -> Outcome) with 1–2 "What if...?" follow-ups.
-- After EACH reply, give a 2-line review (1. Fix, 2. Native upgrade with / chunks), then immediately ask the next question.
-Start with Question 1 now.
-```
-
-<details>
-<summary>✅ Bài mẫu O-R-E-O (3–4 câu gọn)</summary>
-
-*"<Clean 3–4 sentence O-R-E-O model with / chunks>"*
-
-</details>
-
-## Block 5: Quick Wrap-up (3 mins)
-Ghi nhanh 2–3 lỗi cần nhớ cho buổi Warm-up ngày mai:
-
-| Câu mình nói | Cách nói tự nhiên hơn (`/`) |
-|---|---|
-| | |
-| | |
-```
+For the authored Weeks 30–33 pack, edit `scripts/output-curriculum-data.mjs` and the generator, then explicitly run
+`node scripts/generate-output-curriculum.mjs --write`. Without `--write`, it only checks for drift.
+Do not rerun over user-edited lessons without reviewing their diff.

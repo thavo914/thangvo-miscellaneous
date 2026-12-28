@@ -14,6 +14,10 @@ function validProgress({ key, value } = {}) {
     case 'dict': return name.trim() && (value === null || (typeof value === 'string' && value.length <= 600));
     case 'block': return /^\d+:english\/.+\.md$/.test(name) && (value === true || value === null);
     case 'notes': return /^english\/.+\.md$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 32000));
+    case 'draft': return /^output-\d+:english\/.+\.md$|^reflex-\d+:english\/.+\.md$/.test(name) &&
+      (value === null || (typeof value === 'string' && value.length <= 16000));
+    case 'slow': return /^\d+:english\/.+\.md$/.test(name) &&
+      (value === null || (typeof value === 'string' && value.length <= 4000));
     case 'title': return /^[a-f0-9]{64}$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 160));
     case 'has_audio': return /^[a-f0-9]{64}$/.test(name) && (value === true || value === null);
     case 'tstep': return /^[a-f0-9]{64}:[0-3]$/.test(name) && (value === true || value === null);

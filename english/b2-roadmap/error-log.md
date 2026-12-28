@@ -1,8 +1,8 @@
 # 🛠️ Recurring Error Log (12-Week B2 Tracker)
 
 > **How to use this file**:
-> - **Block 1 (2 min Warm-up)**: Pick 1 `🔴 Active` error below and speak **2 fresh sentences** out loud before starting today's session.
-> - **Block 5 (3 min Wrap-up)**: Log 2–3 mistakes you caught today in the Daily Log table.
+> - **From Week 30: Level 1A (3 min, inside Easy 10m)**: Pick an actual previous-session error or one Active group below; type 2–3 fresh sentences, with both everyday and technical contexts. Speaking is optional.
+> - **Block 4 (5 min Wrap-up)**: Record 2–3 genuine mistakes using five fields: original, correction, group, chunk to retry, new/repeated. The app stores these in account-scoped notes and includes them in the weekly export; this historical Markdown log is not silently rewritten.
 > - **Graduation Rule**: Move an item from `🔴 Active` → `🟡 Improving` → `🟢 Cleared` once you go **3 consecutive sessions** without repeating it.
 
 ---
