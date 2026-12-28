@@ -94,6 +94,7 @@ async function ensureRunningTables(db) {
       user TEXT NOT NULL,
       id TEXT NOT NULL,
       date TEXT NOT NULL,
+      start_time TEXT,
       name TEXT NOT NULL,
       type TEXT NOT NULL,
       is_run INTEGER NOT NULL DEFAULT 0,
@@ -105,6 +106,11 @@ async function ensureRunningTables(db) {
       cadence INTEGER,
       elevation_gain INTEGER,
       load INTEGER,
+      weather_temp_c REAL,
+      weather_feels_c REAL,
+      weather_humidity INTEGER,
+      weather_wind_kmh REAL,
+      weather_code INTEGER,
       updated_at INTEGER NOT NULL,
       PRIMARY KEY (user, id)
     )`),
@@ -119,7 +125,54 @@ async function ensureRunningTables(db) {
       PRIMARY KEY (user, date)
     )`)
   ]);
+  // Idempotent migration for existing production D1 tables
+  const extraCols = [
+    'start_time TEXT',
+    'weather_temp_c REAL',
+    'weather_feels_c REAL',
+    'weather_humidity INTEGER',
+    'weather_wind_kmh REAL',
+    'weather_code INTEGER'
+  ];
+  for (const col of extraCols) {
+    try { await db.prepare(`ALTER TABLE running_activities ADD COLUMN ${col}`).run(); } catch { /* column already exists */ }
+  }
   runningTablesReady = true;
+}
+
+async function fetchActivityWeather(activityId, startLocal, authHeaders) {
+  try {
+    const mapRes = await fetch(`https://intervals.icu/api/v1/activity/${encodeURIComponent(activityId)}/map`, { headers: authHeaders });
+    if (!mapRes.ok) return null;
+    const mapData = await mapRes.json().catch(() => null);
+    const pt = mapData?.latlngs?.[0] || mapData?.bounds?.[0];
+    if (!Array.isArray(pt) || pt.length < 2 || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) return null;
+
+    const lat = Number(pt[0]).toFixed(4);
+    const lng = Number(pt[1]).toFixed(4);
+    const dateStr = String(startLocal || '').slice(0, 10);
+    const hour = Math.min(23, Math.max(0, Number(String(startLocal || '').slice(11, 13)) || 6));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+
+    const ageDays = (Date.now() - Date.parse(`${dateStr}T00:00:00Z`)) / 86400000;
+    const host = ageDays > 60 ? 'https://archive-api.open-meteo.com/v1/archive' : 'https://api.open-meteo.com/v1/forecast';
+    const wUrl = `${host}?latitude=${lat}&longitude=${lng}&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&start_date=${dateStr}&end_date=${dateStr}&timezone=Asia%2FHo_Chi_Minh`;
+    const wRes = await fetch(wUrl);
+    if (!wRes.ok) return null;
+    const wJson = await wRes.json().catch(() => null);
+    const h = wJson?.hourly;
+    if (!h || !Array.isArray(h.temperature_2m) || h.temperature_2m[hour] == null) return null;
+
+    return {
+      tempC: Number(Number(h.temperature_2m[hour]).toFixed(1)),
+      feelsC: h.apparent_temperature?.[hour] != null ? Number(Number(h.apparent_temperature[hour]).toFixed(1)) : null,
+      humidity: h.relative_humidity_2m?.[hour] != null ? Math.round(Number(h.relative_humidity_2m[hour])) : null,
+      windKmh: h.wind_speed_10m?.[hour] != null ? Math.round(Number(h.wind_speed_10m[hour])) : null,
+      code: h.weather_code?.[hour] != null ? Number(h.weather_code[hour]) : null
+    };
+  } catch {
+    return null;
+  }
 }
 
 function summarizeRunningData(activities, wellness, fallbackWeight = null) {
@@ -166,7 +219,7 @@ function summarizeRunningData(activities, wellness, fallbackWeight = null) {
 async function readRunningFromDb(db, user, fallbackWeight = null) {
   await ensureRunningTables(db);
   const [actRows, wellRows] = await Promise.all([
-    db.prepare(`SELECT id, date, name, type, is_run, distance_km, moving_sec, pace_sec_per_km, avg_hr, max_hr, cadence, elevation_gain, load, updated_at
+    db.prepare(`SELECT id, date, start_time, name, type, is_run, distance_km, moving_sec, pace_sec_per_km, avg_hr, max_hr, cadence, elevation_gain, load, weather_temp_c, weather_feels_c, weather_humidity, weather_wind_kmh, weather_code, updated_at
       FROM running_activities WHERE user = ? ORDER BY date DESC, id DESC LIMIT 60`).bind(user).all(),
     db.prepare(`SELECT date, hrv, resting_hr, sleep_sec, weight, updated_at
       FROM running_wellness WHERE user = ? ORDER BY date DESC LIMIT 30`).bind(user).all()
@@ -175,6 +228,7 @@ async function readRunningFromDb(db, user, fallbackWeight = null) {
   const activities = (actRows.results || []).map(r => ({
     id: r.id,
     date: r.date,
+    startTime: r.start_time || null,
     name: r.name,
     type: r.type,
     isRun: Boolean(r.is_run),
@@ -185,7 +239,14 @@ async function readRunningFromDb(db, user, fallbackWeight = null) {
     maxHr: r.max_hr ?? null,
     cadence: r.cadence ?? null,
     elevationGain: r.elevation_gain ?? null,
-    load: r.load ?? null
+    load: r.load ?? null,
+    weather: r.weather_temp_c != null ? {
+      tempC: Number(r.weather_temp_c),
+      feelsC: r.weather_feels_c != null ? Number(r.weather_feels_c) : null,
+      humidity: r.weather_humidity ?? null,
+      windKmh: r.weather_wind_kmh != null ? Number(r.weather_wind_kmh) : null,
+      code: r.weather_code ?? null
+    } : null
   }));
   const wellness = (wellRows.results || []).map(r => ({
     date: r.date,
@@ -267,6 +328,7 @@ async function handleIntervalsSync(env, url, user) {
       return {
         id: String(a.id),
         date: String(a.start_date_local).slice(0, 10),
+        startTime: String(a.start_date_local).slice(0, 19),
         name: String(a.name || type || 'Activity'),
         type,
         isRun,
@@ -277,7 +339,14 @@ async function handleIntervalsSync(env, url, user) {
         maxHr: a.max_heartrate != null ? Math.round(Number(a.max_heartrate)) : null,
         cadence,
         elevationGain: a.total_elevation_gain != null ? Math.round(Number(a.total_elevation_gain)) : null,
-        load: a.icu_training_load != null ? Math.round(Number(a.icu_training_load)) : null
+        load: a.icu_training_load != null ? Math.round(Number(a.icu_training_load)) : null,
+        weather: a.average_weather_temp != null ? {
+          tempC: Number(Number(a.average_weather_temp).toFixed(1)),
+          feelsC: a.average_feels_like != null ? Number(Number(a.average_feels_like).toFixed(1)) : null,
+          humidity: a.average_humidity != null ? Math.round(Number(a.average_humidity)) : null,
+          windKmh: a.average_wind_speed != null ? Math.round(Number(a.average_wind_speed) * 3.6) : null,
+          code: null
+        } : null
       };
     });
 
@@ -294,15 +363,33 @@ async function handleIntervalsSync(env, url, user) {
   // Upsert synced activities and wellness rows into Cloudflare D1
   if (env.EDITS) {
     await ensureRunningTables(env.EDITS);
+
+    // Enrich missing weather via GPS coordinates + Open-Meteo (skip already-cached rows, cap 12/sync)
+    const existingW = await env.EDITS.prepare(
+      'SELECT id FROM running_activities WHERE user = ? AND weather_temp_c IS NOT NULL'
+    ).bind(user).all();
+    const hasWeatherIds = new Set((existingW.results || []).map(r => r.id));
+    const needWeather = parsedActivities
+      .filter(a => !a.weather && !hasWeatherIds.has(a.id))
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 12);
+    if (needWeather.length) {
+      await Promise.all(needWeather.map(async a => {
+        const w = await fetchActivityWeather(a.id, a.startTime, headers);
+        if (w) a.weather = w;
+      }));
+    }
+
     const ts = Date.now();
     const stmts = [];
     for (const a of parsedActivities) {
       stmts.push(env.EDITS.prepare(`
         INSERT INTO running_activities
-          (user, id, date, name, type, is_run, distance_km, moving_sec, pace_sec_per_km, avg_hr, max_hr, cadence, elevation_gain, load, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          (user, id, date, start_time, name, type, is_run, distance_km, moving_sec, pace_sec_per_km, avg_hr, max_hr, cadence, elevation_gain, load, weather_temp_c, weather_feels_c, weather_humidity, weather_wind_kmh, weather_code, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user, id) DO UPDATE SET
           date = excluded.date,
+          start_time = COALESCE(excluded.start_time, running_activities.start_time),
           name = excluded.name,
           type = excluded.type,
           is_run = excluded.is_run,
@@ -314,10 +401,17 @@ async function handleIntervalsSync(env, url, user) {
           cadence = excluded.cadence,
           elevation_gain = excluded.elevation_gain,
           load = excluded.load,
+          weather_temp_c = COALESCE(excluded.weather_temp_c, running_activities.weather_temp_c),
+          weather_feels_c = COALESCE(excluded.weather_feels_c, running_activities.weather_feels_c),
+          weather_humidity = COALESCE(excluded.weather_humidity, running_activities.weather_humidity),
+          weather_wind_kmh = COALESCE(excluded.weather_wind_kmh, running_activities.weather_wind_kmh),
+          weather_code = COALESCE(excluded.weather_code, running_activities.weather_code),
           updated_at = excluded.updated_at
       `).bind(
-        user, a.id, a.date, a.name, a.type, a.isRun ? 1 : 0,
-        a.distanceKm, a.movingSec, a.paceSecPerKm, a.avgHr, a.maxHr, a.cadence, a.elevationGain, a.load, ts
+        user, a.id, a.date, a.startTime, a.name, a.type, a.isRun ? 1 : 0,
+        a.distanceKm, a.movingSec, a.paceSecPerKm, a.avgHr, a.maxHr, a.cadence, a.elevationGain, a.load,
+        a.weather?.tempC ?? null, a.weather?.feelsC ?? null, a.weather?.humidity ?? null, a.weather?.windKmh ?? null, a.weather?.code ?? null,
+        ts
       ));
     }
     for (const w of parsedWellness) {

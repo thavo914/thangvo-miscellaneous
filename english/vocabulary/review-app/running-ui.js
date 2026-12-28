@@ -600,6 +600,22 @@ function setupIntervalsSync(showToast, chat) {
         return h ? `${h}h${String(m).padStart(2, '0')}p` : `${m}p`;
     };
     const sportIcon = type => /run/i.test(type) ? '🏃' : /ride|cycl/i.test(type) ? '🚴' : /swim/i.test(type) ? '🏊' : '💪';
+    const weatherIcon = code => {
+        if (code == null) return '🌡️';
+        if (code === 0) return '☀️';
+        if (code <= 3) return '⛅';
+        if (code <= 48) return '🌫️';
+        if (code <= 67) return '🌧️';
+        if (code <= 82) return '🌦️';
+        return '⛈️';
+    };
+    const weatherText = w => {
+        if (!w || w.tempC == null) return '';
+        const parts = [`${weatherIcon(w.code)} ${w.tempC}°C`];
+        if (w.humidity != null) parts.push(`💧${w.humidity}%`);
+        if (w.windKmh != null) parts.push(`💨${w.windKmh}km/h`);
+        return parts.join(' · ');
+    };
 
     function render(data) {
         if (!data || !data.summary) return;
@@ -726,12 +742,16 @@ function setupIntervalsSync(showToast, chat) {
                 <div class="intervals-rows">
                     ${acts.map(a => {
                         const hrClass = a.isRun && a.avgHr ? (a.avgHr <= 147 ? 'hr-ok' : a.avgHr <= 152 ? 'hr-mid' : 'hr-high') : '';
+                        const w = a.weather;
+                        const wClass = w?.tempC != null ? (w.tempC <= 22 ? 'w-cool' : w.tempC <= 27 ? 'w-warm' : 'w-hot') : '';
+                        const wTip = w?.feelsC != null ? `Cảm giác như ${w.feelsC}°C` : '';
                         return `<div class="intervals-row">
                             <span class="ir-date">${escapeHtml(a.date.slice(5).replace('-', '/'))}</span>
                             <span class="ir-name">${sportIcon(a.type)} ${escapeHtml(a.name)}</span>
                             <span class="ir-stat"><strong>${a.distanceKm} km</strong> · ${fmtDur(a.movingSec)}</span>
                             <span class="ir-stat">${a.paceSecPerKm ? fmtPace(a.paceSecPerKm) : escapeHtml(a.type)}</span>
                             <span class="ir-stat ${hrClass}">${a.avgHr != null ? `❤️ ${a.avgHr}` : '—'}${a.cadence ? ` · 👟 ${a.cadence}` : ''}</span>
+                            <span class="ir-weather ${wClass}" title="${escapeHtml(wTip)}">${w ? escapeHtml(weatherText(w)) : '—'}</span>
                         </div>`;
                     }).join('')}
                 </div>
@@ -794,12 +814,16 @@ function setupIntervalsSync(showToast, chat) {
         if (!currentData) return;
         const s = currentData.summary;
         const recent = (currentData.activities || []).slice(0, 7)
-            .map(a => `- ${a.date} | ${a.type} | ${a.distanceKm} km | ${a.paceSecPerKm ? fmtPace(a.paceSecPerKm) : fmtDur(a.movingSec)} | AvgHR: ${a.avgHr ?? 'N/A'} | Cadence: ${a.cadence ?? 'N/A'}`)
+            .map(a => {
+                const w = a.weather;
+                const wStr = w ? ` | Thời tiết: ${w.tempC}°C${w.feelsC != null ? ` (cảm giác ${w.feelsC}°C)` : ''}, ẩm ${w.humidity ?? 'N/A'}%, gió ${w.windKmh ?? 'N/A'} km/h` : '';
+                return `- ${a.date} | ${a.type} | ${a.name} | ${a.distanceKm} km | ${a.paceSecPerKm ? fmtPace(a.paceSecPerKm) : fmtDur(a.movingSec)} | AvgHR: ${a.avgHr ?? 'N/A'} | Cadence: ${a.cadence ?? 'N/A'}${wStr}`;
+            })
             .join('\n');
         const hrvLine = (currentData.wellness || []).slice(0, 7)
             .filter(w => w.hrv != null)
             .map(w => `${w.date}: ${w.hrv}ms`)
             .join(', ');
-        chat?.(`Hãy đóng vai HLV chạy bộ MAF (trần nhịp tim 147 bpm, mục tiêu Half Marathon Sub-2:00 ~5:41/km vào 14/02/2027) và đánh giá nhanh dữ liệu Garmin/Intervals.icu vừa đồng bộ của tôi:\n\n- Chạy tuần này: ${s.weekKm} km (7 ngày gần nhất: ${s.last7Km} km)\n- MAF Pace (≤149 bpm): ${fmtPace(s.mafAvgPaceSec)}\n- HRV mới nhất: ${s.latestHrv ?? 'N/A'} ms (TB 7 ngày: ${s.avgHrv7 ?? 'N/A'} ms) [${hrvLine || 'N/A'}]\n- RHR: ${s.latestRhr ?? 'N/A'} bpm | Cân nặng: ${s.latestWeight ?? 'N/A'} kg\n\nHoạt động gần đây:\n${recent}\n\nNhận xét ngắn gọn 3 ý:\n1. Hiệu quả nền hiếu khí MAF & tải hiện tại\n2. Tình trạng hồi phục (HRV)\n3. Gợi ý cụ thể cho buổi chạy tiếp theo`);
+        chat?.(`Hãy đóng vai HLV chạy bộ MAF (trần nhịp tim 147 bpm, mục tiêu Half Marathon Sub-2:00 ~5:41/km vào 14/02/2027) và đánh giá nhanh dữ liệu Garmin/Intervals.icu + thời tiết thực tế tại vị trí chạy vừa đồng bộ của tôi:\n\n- Chạy tuần này: ${s.weekKm} km (7 ngày gần nhất: ${s.last7Km} km)\n- MAF Pace (≤149 bpm): ${fmtPace(s.mafAvgPaceSec)}\n- HRV mới nhất: ${s.latestHrv ?? 'N/A'} ms (TB 7 ngày: ${s.avgHrv7 ?? 'N/A'} ms) [${hrvLine || 'N/A'}]\n- RHR: ${s.latestRhr ?? 'N/A'} bpm | Cân nặng: ${s.latestWeight ?? 'N/A'} kg\n\nHoạt động gần đây (kèm nhiệt độ, độ ẩm, tốc độ gió tại địa điểm chạy):\n${recent}\n\nNhận xét ngắn gọn 3 ý:\n1. Hiệu quả nền hiếu khí MAF (có hiệu chỉnh theo nhiệt độ/độ ẩm/gió)\n2. Tình trạng hồi phục (HRV)\n3. Gợi ý cụ thể cho buổi chạy tiếp theo`);
     };
 }

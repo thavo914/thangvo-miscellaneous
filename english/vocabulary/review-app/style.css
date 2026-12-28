@@ -1679,7 +1679,7 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .intervals-rows { display: flex; flex-direction: column; gap: 6px }
 .intervals-row {
     display: grid;
-    grid-template-columns: 52px minmax(140px, 1.5fr) 115px 90px 115px;
+    grid-template-columns: 48px minmax(120px, 1.3fr) 110px 84px 108px minmax(150px, 1fr);
     gap: 8px;
     align-items: center;
     padding: 8px 11px;
@@ -1695,6 +1695,10 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .ir-stat.hr-ok { color: var(--accent); font-weight: 700 }
 .ir-stat.hr-mid { color: #d97706; font-weight: 700 }
 .ir-stat.hr-high { color: var(--red, #dc2626); font-weight: 700 }
+.ir-weather { font-size: 12px; color: var(--muted); white-space: nowrap }
+.ir-weather.w-cool { color: #0284c7 }
+.ir-weather.w-warm { color: #d97706 }
+.ir-weather.w-hot { color: var(--red, #dc2626); font-weight: 700 }
 
 /* Pre-Run Warm-up & Post-Run Stretching Checklists inside Run Cards */
 .run-stretch-grid {
