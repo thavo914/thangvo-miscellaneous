@@ -1,6 +1,7 @@
 import { createEmptyCard, fsrs } from 'ts-fsrs';
 import { learning } from './learning.js';
 import { cardTypes, levels } from './study-format.js';
+import { cardErrors } from './card-validation.js';
 
 const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: false });
 const limit = 10;
@@ -23,6 +24,7 @@ const fields = ['meaning', 'plain', 'kind', 'pattern', 'level', 'ipa', 'collocat
 
 async function analyze(ai, { sentence, terms, type = 'vocab' }) {
   if (!text(sentence, 2000) || !Array.isArray(terms) || !terms.length || terms.length > 12 ||
+      !cardTypes.includes(type) ||
       !terms.every(t => text(t, 180) && (type !== 'vocab' || clean(sentence).includes(clean(t))))) return fail('Kiểm tra câu và các cụm từ.');
   if (!ai) return fail('Chưa có khóa Gemini. Bạn vẫn có thể tự điền và lưu.', 503);
   const properties = Object.fromEntries(['term', ...fields].map(k => [k,
@@ -41,10 +43,11 @@ chunked: the exact original sentence with / separating natural breath groups. ex
     });
     const cards = JSON.parse(response.text);
     if (!Array.isArray(cards) || cards.length !== terms.length || !cards.every((c, i) =>
-      c.term === terms[i] && fields.every(k => text(c[k], 3000)))) throw Error('Incomplete vocabulary response');
+      c.term === terms[i] && fields.every(k => text(c[k], 3000)) &&
+      !Object.keys(cardErrors({ ...c, type, source: 'Gemini' })).length)) throw Error('Incomplete vocabulary response');
     return reply({ cards });
   } catch {
-    return fail('Gemini chưa trả về đủ thông tin. Thử lại hoặc tự điền nghĩa để lưu.', 502);
+    return fail('Gemini chưa trả về đủ trường hợp lệ. Thử lại hoặc tự điền đủ các trường bắt buộc.', 502);
   }
 }
 
@@ -59,7 +62,7 @@ function validCard(c) {
 
 // Both D1 and local SQLite execute each mutation as one conditional SQL statement.
 export async function study(query, owner, action, body, ai, now = new Date()) {
-  if (['progress', 'sync', 'review-log', 'transcripts', 'transcript-save', 'transcript-read', 'transcript-delete'].includes(action)) {
+  if (['progress', 'sync', 'review-log', 'transcripts', 'transcript-save', 'transcript-read', 'transcript-delete', 'transcript-replace'].includes(action)) {
     return learning(query, owner, action, body, now.getTime());
   }
   const day = dayOf(now);
@@ -78,6 +81,13 @@ export async function study(query, owner, action, body, ai, now = new Date()) {
       states: Object.fromEntries(states.map(s => [s.id, reviewState(s)])) });
   }
   if (action === 'save') {
+    if (Array.isArray(body.cards)) {
+      const errors = body.cards.map(c => ({ id: c?.id, term: c?.term, fields: cardErrors(c) }))
+        .filter(c => Object.keys(c.fields).length);
+      if (errors.length) return reply({
+        error: errors.map(c => `${c.term || 'Thẻ'}: ${Object.values(c.fields).join(' ')}`).join('\n'), errors
+      }, 400);
+    }
     if (!Array.isArray(body.cards) || !body.cards.length || body.cards.length > 12 || !body.cards.every(validCard)) {
       return fail('Mỗi thẻ cần có cụm từ, nghĩa và câu gốc hợp lệ.');
     }
@@ -108,6 +118,17 @@ export async function study(query, owner, action, body, ai, now = new Date()) {
       ON CONFLICT(owner,id) DO UPDATE SET archived=1, updated=excluded.updated`,
       owner, now.getTime(), JSON.stringify(rows));
     return reply({ success: true });
+  }
+  if (action === 'restore') {
+    if (!validId(body.id)) return fail('Thẻ không hợp lệ.');
+    try {
+      const rows = await query('UPDATE study_cards SET archived=0,updated=? WHERE owner=? AND id=? AND archived=1 RETURNING id',
+        now.getTime(), owner, body.id);
+      return rows.length ? reply({ success: true }) : fail('Không tìm thấy thẻ đã xóa.', 404);
+    } catch (error) {
+      if (/unique constraint/i.test(error.message)) return fail('Đã có thẻ giống trong kho. Hãy sửa bản đang hoạt động.', 409);
+      throw error;
+    }
   }
   const { id, rating, rep } = body;
   if (!validId(id)) return fail('Thẻ không hợp lệ.');

@@ -89,6 +89,7 @@ function setupTranscript(showToast, study, chat) {
     }
 
     let batches = [], completed = [], request, recordId, stored = 0, items = [];
+    let reanalysisJob;
     let pendingAudio = null, previewUrl = null, overLimit = false, playCount = 1;
     let loopA = null, loopB = null;
     let activeCat = 'toeic';
@@ -326,7 +327,8 @@ function setupTranscript(showToast, study, chat) {
                 heading.append(element('span', term.kind, `lesson-tag ${term.kind}`),
                     element('strong', original.slice(start, end)), ` — ${term.meaning}`);
                 const save = study.transcriptButton(original, start, end, {
-                    meaning: term.meaning, plain: term.replacement, example: term.example
+                    meaning: term.meaning, plain: term.replacement, example: term.example,
+                    type: term.type || 'vocab', level: term.level, kind: term.wordKind, pattern: term.pattern
                 });
                 card.append(heading, element('p', `Nói đơn giản: ${term.replacement}`),
                     element('p', term.example, 'lesson-example'), save);
@@ -337,6 +339,9 @@ function setupTranscript(showToast, study, chat) {
             button.dataset.meaning = term.meaning;
             button.dataset.plain = term.replacement;
             button.dataset.example = term.example;
+            for (const [key, value] of Object.entries({ type: term.type, level: term.level, kind: term.wordKind, pattern: term.pattern })) {
+                if (value) button.dataset[key] = value;
+            }
             button.append(element('strong', original.slice(start, end)));
             const openGlossary = () => {
                 if (!window.getSelection().isCollapsed) return;
@@ -615,6 +620,10 @@ function setupTranscript(showToast, study, chat) {
             });
 
             const remove = element('button', '✕', 'danger lesson-row-del');
+            const reanalyze = element('button', reanalysisJob?.id === item.id ? 'Tiếp tục phân tích lại' : 'Phân tích lại', 'lesson-row-reanalyze');
+            reanalyze.type = 'button';
+            reanalyze.title = 'Gemini phân tích lại, bổ sung metadata thẻ. Có thể tính phí API; giữ bản cũ nếu lỗi.';
+            reanalyze.onclick = () => reanalyzeHistory(item.id);
             remove.type = 'button';
             remove.title = 'Xóa bài này khỏi lịch sử';
             remove.onclick = async event => {
@@ -634,7 +643,7 @@ function setupTranscript(showToast, study, chat) {
                 } catch (e) { showToast(e.message); }
             };
 
-            row.append(playBtn, open, catBtn, steps, remove);
+            row.append(playBtn, open, catBtn, steps, reanalyze, remove);
             saved.append(row);
         }
 
@@ -645,6 +654,65 @@ function setupTranscript(showToast, study, chat) {
                     ? 'Chưa có bài nào trong kho TOEIC đang học (bạn có thể bấm nhãn 🎙️ Khác ở tab Tất cả để chuyển sang TOEIC).'
                     : 'Không tìm thấy bài phù hợp với bộ lọc hiện tại.';
             saved.append(element('p', msg, 'lesson-empty'));
+        }
+    }
+
+    async function reanalyzeHistory(id) {
+        if (request) return;
+        if (reanalysisJob && reanalysisJob.id !== id &&
+            !confirm('Đang có lượt phân tích lại chưa xong. Bỏ kết quả chưa lưu của lượt đó để mở bài khác?')) return;
+        if ((!reanalysisJob || reanalysisJob.id !== id) &&
+            !confirm('Gọi Gemini phân tích lại transcript này? Có thể tính phí API. Bản cũ chỉ được thay sau khi phần mới hợp lệ và lưu thành công; các thẻ/lịch ôn không đổi.')) return;
+        request = new AbortController();
+        updateControls();
+        let done = false;
+        try {
+            if (!reanalysisJob || reanalysisJob.id !== id) {
+                const record = await savedTranscript(id);
+                if (!record.parts.length) throw Error('Transcript không còn trong lịch sử.');
+                reanalysisJob = { id, record, index: 0, pending: null };
+            }
+            const job = reanalysisJob;
+            restore(job.record);
+            while (job.index < job.record.parts.length) {
+                request.signal.throwIfAborted();
+                const part = job.record.parts[job.index];
+                if (!job.pending) {
+                    status.textContent = `Gemini đang phân tích lại phần ${part.part}/${job.record.total}…`;
+                    const response = await fetch('/api/transcript', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: request.signal,
+                        body: JSON.stringify({
+                            passages: part.passages,
+                            before: job.record.parts[job.index - 1]?.passages.join('\n').slice(-250),
+                            after: job.record.parts[job.index + 1]?.passages.join('\n').slice(0, 250)
+                        })
+                    });
+                    const lesson = await response.json();
+                    if (!response.ok || !lesson.success) throw Error(lesson.error || 'Gemini chưa trả đủ nội dung.');
+                    job.pending = { id, part: part.part, total: job.record.total, passages: part.passages,
+                        lesson, expected: part.revision };
+                }
+                status.textContent = `Đang lưu phân tích mới phần ${part.part}…`;
+                const saved = await studyRequest('transcript-replace', job.pending);
+                part.lesson = job.pending.lesson;
+                part.revision = saved.revision;
+                job.pending = null;
+                job.index++;
+            }
+            restore(job.record);
+            reanalysisJob = null;
+            done = true;
+            status.textContent = 'Đã phân tích lại và lưu kết quả mới. Thẻ đã lưu và lịch FSRS không thay đổi.';
+        } catch (error) {
+            if (reanalysisJob?.id === id) restore(reanalysisJob.record);
+            status.textContent = request.signal.aborted ? 'Đã dừng phân tích lại; các phần cũ/chưa thay vẫn được giữ.' :
+                `${error.message} ${reanalysisJob?.pending ? 'Bấm Tiếp tục phân tích lại để thử lưu kết quả vừa nhận, không gọi lại Gemini cho phần đó.' : 'Các phần chưa thay vẫn giữ bản cũ.'}`;
+            status.classList.add('lesson-error');
+        } finally {
+            request = null;
+            updateControls();
+            if (done) await refreshLibrary();
+            else showHistory();
         }
     }
 

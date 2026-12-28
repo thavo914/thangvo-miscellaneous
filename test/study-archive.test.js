@@ -9,7 +9,8 @@ const { mergeStudyCards } = vm.runInNewContext(readFileSync(
   new URL('../english/vocabulary/review-app/study-ui.js', import.meta.url), 'utf8') + ';({mergeStudyCards});');
 const card = {
   id: 'note:source-one', type: 'vocab', term: 'take place', sentence: 'The meeting will take place on Friday.',
-  meaning: 'diễn ra', source: 'english/week-29/notes/example.md', level: 'B1', kind: 'Cụm động từ'
+  meaning: 'diễn ra', source: 'english/week-29/notes/example.md', level: 'B1', kind: 'Cụm động từ',
+  plain: 'Happen at a planned time.', example: 'The meeting will / take place / on Friday.'
 };
 const alias = { ...card, id: 'user:source-two' };
 

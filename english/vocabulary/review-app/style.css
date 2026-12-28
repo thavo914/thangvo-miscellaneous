@@ -364,6 +364,8 @@ button[data-quick-from]:enabled { background: var(--tint) }
 .study-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px }
 .study-card-tags span { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; color: var(--accent); font-size: 12px }
 .study-required { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px }
+#study-editor [aria-invalid=true] { outline: 2px solid #b42318; outline-offset: 2px; }
+#study-status { white-space: pre-line; }
 .study-required label:first-child, .study-required label:last-child { grid-column: 1 / -1 }
 #study-editor .study-required select { display: block; width: 100%; margin-top: 6px }
 .study-answer summary { cursor: pointer; color: var(--accent) }
@@ -2011,6 +2013,7 @@ button[data-quick-from]:enabled { background: var(--tint) }
     cursor: pointer;
 }
 .lesson-row-cat.toeic { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent) }
+.lesson-row-reanalyze { flex-shrink: 0; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); color: var(--accent); font-size: 11px; cursor: pointer; }
 .lesson-row-del {
     flex-shrink: 0;
     padding: 3px 7px !important;

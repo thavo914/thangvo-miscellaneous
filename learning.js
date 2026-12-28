@@ -77,11 +77,30 @@ export async function learning(query, owner, action, body, now) {
     const rows = await query(`SELECT source,part,total,content FROM transcript_parts
       WHERE owner=? AND id=? AND part>? ORDER BY part LIMIT 10`, owner, id, after);
     return json({ source: rows[0]?.source, total: rows[0]?.total,
-      parts: rows.map(r => ({ part: r.part, ...JSON.parse(r.content) })) });
+      parts: await Promise.all(rows.map(async r => ({ part: r.part, revision: await digest(r.content), ...JSON.parse(r.content) }))) });
   }
   if (action === 'transcript-delete') {
     await query('DELETE FROM transcript_parts WHERE owner=? AND id=?', owner, id);
     return json({ success: true });
+  }
+  if (action === 'transcript-replace') {
+    if (!positive(part) || !positive(total) || part > total || typeof body.expected !== 'string' ||
+      !/^[a-f0-9]{64}$/.test(body.expected) || !Array.isArray(passages) || !passages.length ||
+      passages.length > 80 || !passages.every(s => typeof s === 'string' && s.trim()) ||
+      passages.join('').length > 6000 || !validateLesson(lesson, passages, { complete: true })) return invalid();
+    const [current] = await query('SELECT content,total FROM transcript_parts WHERE owner=? AND id=? AND part=?', owner, id, part);
+    const content = JSON.stringify({ passages, lesson });
+    // The write may have committed even if the response was lost.
+    if (current?.total === total && current.content === content) return json({ success: true, revision: await digest(content) });
+    if (!current || current.total !== total || await digest(current.content) !== body.expected ||
+      JSON.stringify(JSON.parse(current.content).passages) !== JSON.stringify(passages)) {
+      return json({ error: 'Transcript đã thay đổi hoặc bị xóa. Hãy mở lại trước khi phân tích lại.' }, 409);
+    }
+    const changed = await query(`UPDATE transcript_parts SET content=?,updated=?
+      WHERE owner=? AND id=? AND part=? AND total=? AND content=? RETURNING part`,
+      content, now, owner, id, part, total, current.content);
+    if (!changed.length) return json({ error: 'Bản phân tích đã thay đổi trên thiết bị khác. Không ghi đè.' }, 409);
+    return json({ success: true, revision: await digest(content) });
   }
   if (action !== 'transcript-save' || !positive(part) || !positive(total) || part > total ||
       !Array.isArray(passages) || !passages.length || passages.length > 80 ||

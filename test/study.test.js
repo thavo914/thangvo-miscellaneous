@@ -50,7 +50,8 @@ test('smart review advances on recall, holds on Hard and restarts on Again acros
 test('multiple spans are saved atomically, with independent schedules that survive edits', async t => {
   const call = store(t);
   const cards = ['most of', 'still looking for'].map((term, i) => ({
-    term, type: 'vocab', id: `user:${i}`, sentence: "We've hired most of the team, but we're still looking for a manager.", meaning: 'test'
+    term, type: 'vocab', id: `user:${i}`, sentence: "We've hired most of the team, but we're still looking for a manager.", meaning: 'test',
+    plain: 'A short explanation.', kind: 'Cụm từ', level: 'B1', example: 'We are / still looking for / a manager.', source: 'Cá nhân'
   }));
   assert.equal((await call('save', { cards })).status, 200);
   const duplicates = [{ ...cards[0], id: 'user:3', term: 'team' }, { ...cards[1], id: 'user:4' }];

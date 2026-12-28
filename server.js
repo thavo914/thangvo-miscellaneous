@@ -17,6 +17,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.get('/card-validation.js', (req, res) => res.sendFile(path.join(__dirname, 'card-validation.js')));
 
 // Determine port:
 // In the AI Studio development environment, an internal nginx proxy

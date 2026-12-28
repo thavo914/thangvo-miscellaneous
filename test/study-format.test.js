@@ -15,6 +15,7 @@ const card = {
 const result = {
   ...card, type: 'structure', kind: 'Cấu trúc câu', level: 'B1',
   meaning: 'cần một việc được kiểm tra', plain: 'Need someone to check something.',
+  pattern: 'need + object + past participle',
   example: 'I need / this report checked / before Friday.', issue: ''
 };
 
@@ -90,7 +91,7 @@ test('structure cards save and archive under the same ID without resetting FSRS'
   const call = (action, body = {}) => study((sql, ...args) => db.prepare(sql).all(...args), 'me', action, body);
   await call('rate', { id: card.id, rep: 0, rating: 3 });
   const before = (await (await call('list')).json()).states[card.id];
-  const payload = { ...card, ...metadataPatch(card, result) };
+  const payload = { ...card, ...metadataPatch(card, result), pattern: result.pattern };
   assert.equal((await call('save', { cards: [payload] })).status, 200);
   const stored = await (await call('list')).json();
   assert.equal(stored.cards[0].type, 'structure');

@@ -45,6 +45,10 @@ Không chạy `cf deploy`, `cf deploy --prebuilt`, `npm run deploy` hoặc uploa
 
 ## Từ vựng & ngữ pháp
 
+- **Lưu thẻ đầy đủ:** thêm/sửa cần từ/cụm, nghĩa Việt, Plain English, một Level CEFR, loại chi tiết, ví dụ, nhóm và nguồn; cấu trúc câu cần `pattern`. Form và API cùng kiểm tra, nêu trường còn thiếu. Thẻ cũ vẫn đọc/xóa/khôi phục được; sửa nội dung thì bổ sung các trường thiếu. Gemini trong form lấp chỗ trống, giữ định nghĩa cá nhân đã có. Lưu nhanh nếu thiếu metadata sẽ hiện **Gemini bổ sung & lưu**, không coi chỉ có nghĩa là thẻ hoàn chỉnh.
+- **Transcript → Lịch sử → Phân tích lại:** gọi Gemini có xác nhận và có thể tính phí. Chỉ thay từng phần sau khi kết quả mới hợp lệ và lưu thành công; không xóa bản cũ trước. Lỗi mạng khi lưu có thể tiếp tục mà không gọi lại model cho kết quả đang giữ trong phiên; transcript đổi/xóa ở máy khác thì không ghi đè. Các thẻ đã lưu và lịch FSRS không đổi.
+- [Prompt chuyển giao nâng cấp transcript/thẻ sang Bum](english/docs/prompt-bum-transcript-vocabulary-upgrade.md): ánh xạ schema, tiêu chí test và điều kiện nhà cung cấp; chưa bật Gemini trong repo Bum.
+
 - **Format thẻ:** từ/cụm, nghĩa tiếng Việt, Plain English, Level CEFR (A1–C2, ước lượng theo ngữ cảnh), loại chi tiết, ví dụ ngắn có `/`, nguồn. Ba nhóm là **Từ vựng**, **Ngữ pháp**, **Cấu trúc câu**; tab Ngữ pháp ôn cả quy tắc và cấu trúc. Kho thẻ lọc được theo nhóm và Level. Ưu tiên ví dụ ngắn; câu nguồn dài vẫn giữ trong **Xem thêm cách dùng → Ngữ cảnh gốc**.
 - **Chuẩn hóa dữ liệu:** `study-deck.js` gộp notes và 118 thẻ gốc, áp phần bổ sung trong `english/vocabulary/study-metadata.json`. Mã thẻ và câu nguồn không đổi; không sửa trực tiếp hàng trăm notes hoặc làm mất lịch FSRS. Phần bổ sung có dấu vân tay của đầu vào: khi notes thay đổi, phần bổ sung cũ không tự áp vào ngữ cảnh mới.
 

@@ -60,6 +60,7 @@ function mergeStudyCards(seeds, changes, states = {}) {
 }
 
 function setupStudy({ plan, showToast, openView, source }) {
+    const validation = import('/card-validation.js');
     const get = id => document.getElementById(`study-${id}`);
     const view = document.getElementById('view-vocabulary');
     const status = get('status'), exercise = get('exercise'), mode = get('mode');
@@ -564,7 +565,7 @@ function setupStudy({ plan, showToast, openView, source }) {
         if (pending) return;
         pending = true;
         try {
-            await api('save', { cards: [payload(card)] });
+            await api('restore', { id: card.id });
             pending = false;
             await load();
             showToast(`Đã khôi phục “${card.term}”, giữ nguyên lịch ôn.`);
@@ -635,9 +636,12 @@ function setupStudy({ plan, showToast, openView, source }) {
             details.append(node('summary', 'Cách dùng, ví dụ và bài tập'));
             const required = node('div', '', 'study-required');
             for (const [field, label] of Object.entries(fields)) {
-                const line = node('label', label);
+                const mandatory = ['meaning', 'plain', 'level', 'kind', 'example'].includes(field) ||
+                    (field === 'pattern' && type.value === 'structure');
+                const line = node('label', mandatory ? `${label} *` : label);
                 const ctrl = node(field === 'level' ? 'select' : 'textarea');
                 ctrl.dataset.field = field;
+                ctrl.required = mandatory;
                 if (field === 'level') {
                     for (const level of ['', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']) ctrl.add(new Option(level || 'Chọn Level', level));
                 } else {
@@ -645,7 +649,7 @@ function setupStudy({ plan, showToast, openView, source }) {
                     ctrl.maxLength = 3000;
                 }
                 ctrl.value = draft[field] || '';
-                ctrl.oninput = () => draft[field] = ctrl.value;
+                ctrl.oninput = () => { draft[field] = ctrl.value; ctrl.removeAttribute('aria-invalid'); };
                 line.append(ctrl);
                 (field === 'meaning' ? panel : ['plain', 'level', 'kind', 'example'].includes(field) ? required : details).append(line);
             }
@@ -687,9 +691,9 @@ function setupStudy({ plan, showToast, openView, source }) {
     function editor(card, original = '', seed = null) {
         editing = card;
         get('matches').replaceChildren();
-        draftSource = card?.source || seed?.source || '';
+        draftSource = card?.source || seed?.source || 'Cá nhân';
         sentence.value = card?.sentence || original;
-        type.value = card?.type || (page === 'grammar' ? 'grammar' : 'vocab');
+        type.value = card?.type || seed?.type || (page === 'grammar' ? 'grammar' : 'vocab');
         input.value = '';
         drafts = card ? [{ ...card }] : seed ? [seed] : [];
         get('form-title').textContent = card ? 'Sửa thẻ' : 'Thêm thẻ';
@@ -718,7 +722,9 @@ function setupStudy({ plan, showToast, openView, source }) {
                 for (const card of result.cards) analysisCache.set(key(card.term), card);
             }
             if (drafts !== current || page !== 'editor' || sentence.value !== original || type.value !== category) return;
-            drafts = drafts.map(({ term }) => ({ ...analysisCache.get(key(term)), term }));
+            // Fill gaps without discarding personal definitions or supplementary notes.
+            drafts = drafts.map(draft => ({ ...analysisCache.get(key(draft.term)), ...Object.fromEntries(
+                Object.entries(draft).filter(([, value]) => typeof value === 'string' && value.trim())), term: draft.term }));
             redraw();
             status.textContent = 'Kiểm tra nghĩa và ví dụ trước khi lưu.';
         } catch (e) { if (drafts === current) message(e); }
@@ -727,9 +733,28 @@ function setupStudy({ plan, showToast, openView, source }) {
     get('save').onclick = async () => {
         if (!ready()) return;
         if (!data) return message('Hãy tải lại lịch ôn trước khi lưu.');
-        if (drafts.some(d => !d.meaning?.trim())) return message('Nhập nghĩa cho từng thẻ hoặc dùng Gemini.');
         const cards = drafts.map(d => payload({ ...d, id: editing?.id || `user:${crypto.randomUUID()}`,
             type: type.value, sentence: sentence.value.trim(), source: draftSource }));
+        const { cardErrors } = await validation;
+        let invalid = false;
+        const problems = [];
+        cards.forEach((card, index) => {
+            const errors = cardErrors(card);
+            if (!Object.keys(errors).length) return;
+            invalid = true;
+            problems.push(`${card.term}: ${Object.values(errors).join(' ')}`);
+            const panel = get('fields').children[index];
+            for (const field of Object.keys(errors)) {
+                const control = panel?.querySelector(`[data-field="${field}"]`);
+                control?.setAttribute('aria-invalid', 'true');
+                if (control?.closest('details')) control.closest('details').open = true;
+            }
+        });
+        if (invalid) {
+            message(problems.join('\n'));
+            get('fields').querySelector('[aria-invalid="true"]')?.focus();
+            return;
+        }
         const existing = cards.map(c => deck.find(old => old.id !== c.id && signature(old) === signature(c)));
         if (existing.some(Boolean)) {
             if (editing) return message('Cụm này đã có trong câu gốc. Hãy sửa thẻ tương ứng trong kho.');
@@ -757,7 +782,7 @@ function setupStudy({ plan, showToast, openView, source }) {
         if (page === 'editor' && (sentence.value || drafts.length) && !confirm('Thay nội dung thẻ đang soạn?')) return;
         openView();
         editor(null, original, { ...seed, term });
-        type.value = 'vocab';
+        type.value = seed?.type || 'vocab';
     }
     function indexVocabulary() {
         vocabulary.clear();
@@ -825,7 +850,7 @@ function setupStudy({ plan, showToast, openView, source }) {
         if (matches) return editTranscriptCard(matches, span, original, short);
         const details = { ...seed, source: 'Transcript' };
         const example = details.example?.replace(/\s+\/\s+/g, ' ').trim();
-        if (example && (example.split(/\s+/).length > 14 || norm(example) === norm(short))) delete details.example;
+        if (example && example.split(/\s+/).length > 14) delete details.example;
         if (original) capture(short, span.term, details);
         else quickAdd({ term: span.term, sentence: short }, 'Transcript', details);
     }
@@ -846,17 +871,23 @@ function setupStudy({ plan, showToast, openView, source }) {
             return showToast('Chọn một từ hoặc cụm đầy đủ, tối đa 180 ký tự.');
         }
         save.hidden = true;
-        const card = { ...seed, ...span, type: 'vocab', source: from, id: `user:${crypto.randomUUID()}` };
+        const card = { ...seed, ...span, type: seed.type || 'vocab', source: from, id: `user:${crypto.randomUUID()}` };
         const key = signature(card);
         get('quick-title').textContent = card.term;
         get('quick-source').textContent = `${from} → Kho từ vựng`;
         get('quick-context').replaceChildren(highlight(card.sentence, [card.term]));
         meaning.value = card.meaning || '';
         meaning.oninput = () => {
-            submit.textContent = meaning.value.trim() ? 'Lưu vào kho' : 'Gemini phân tích & lưu';
+            const complete = ['plain', 'kind', 'level', 'example'].every(k => card[k]?.trim()) && meaning.value.trim();
+            submit.textContent = complete ? 'Lưu vào kho' : 'Gemini bổ sung & lưu';
             feedback.textContent = '';
         };
         meaning.oninput();
+        get('quick-manual').onclick = () => {
+            if (submit.disabled) return;
+            quick.close();
+            capture(card.sentence, card.term, { ...card, meaning: meaning.value.trim() });
+        };
         quick.showModal();
         quick.querySelector('form').onsubmit = async event => {
             event.preventDefault();
@@ -870,16 +901,20 @@ function setupStudy({ plan, showToast, openView, source }) {
                     showToast('Cụm từ trong câu này đã có trong kho.');
                     return;
                 }
-                let details = { meaning: meaning.value.trim() };
-                if (!details.meaning) {
+                const { cardErrors } = await validation;
+                let details = { ...card, meaning: meaning.value.trim() };
+                if (Object.keys(cardErrors(details)).length) {
                     feedback.textContent = 'Gemini đang phân tích…';
                     if (!analysisCache.has(key)) {
                         const result = await api('analyze', { sentence: card.sentence, terms: [card.term], type: card.type });
                         analysisCache.set(key, result.cards[0]);
                     }
-                    details = analysisCache.get(key);
+                    details = { ...analysisCache.get(key), ...Object.fromEntries(
+                        Object.entries(details).filter(([, value]) => typeof value === 'string' && value.trim())) };
                 }
-                const item = payload({ ...details, ...card, meaning: details.meaning });
+                const item = payload({ ...card, ...details });
+                const errors = cardErrors(item);
+                if (Object.keys(errors).length) throw Error(Object.values(errors).join(' '));
                 feedback.textContent = 'Đang lưu…';
                 await api('save', { cards: [item] });
                 deck.unshift(item);
