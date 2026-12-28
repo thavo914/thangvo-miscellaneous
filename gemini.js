@@ -1,15 +1,12 @@
 import { analyzeTranscript } from './transcript-lesson.js';
-import { aiFailure, textProviderStatus } from './ai-provider.js';
+import { aiFailure, textProviderStatus, textModels as models, resolveTextModel } from './ai-provider.js';
 
-const models = [
-  { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', role: 'Quick feedback' },
-  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', role: 'Detailed review' }
-];
 const liveModel = 'gemini-3.8-live';
 
 export function transcriptLesson(ai, body) {
   // Prefer the detailed reviewer for meaning-preserving rewrites, then Flash-Lite.
-  return analyzeTranscript(ai, body, [models[1], models[0]]);
+  const selected = resolveTextModel(body?.model, models[1].id);
+  return analyzeTranscript(ai, body, [...models].sort((a, b) => Number(b.id === selected) - Number(a.id === selected)));
 }
 
 function bytesToBase64(bytes) {
@@ -38,7 +35,6 @@ export async function transcribeAudio(ai, buffer, mimeType = 'audio/webm') {
   }];
 
   let lastStatus;
-  let lastMsg = '';
   for (const m of [models[0], models[1]]) {
     try {
       const result = await ai.models.generateContent({
@@ -50,8 +46,7 @@ export async function transcribeAudio(ai, buffer, mimeType = 'audio/webm') {
       return Response.json({ success: true, text, model: m.id });
     } catch (err) {
       lastStatus = err?.status;
-      lastMsg = err?.message || '';
-      console.warn('Gemini transcribe failed', m.id, lastStatus, lastMsg);
+      console.warn(JSON.stringify({ event: 'gemini_transcribe_failure', model: m.id, status: lastStatus }));
     }
   }
   const error = lastStatus === 429
@@ -64,7 +59,8 @@ export function geminiStatus(env) {
   if (typeof env === 'string') env = { GEMINI_API_KEY: env };
   return {
     success: true, ...textProviderStatus(env),
-    defaultModel: models[0].id, liveModel, supportedModels: models
+    defaultModel: models[0].id, liveModel, supportedModels: models,
+    fallbackModel: 'openai/gpt-oss-20b'
   };
 }
 
@@ -89,7 +85,7 @@ export async function chat(ai, { messages, model, systemInstruction }, streaming
       }
       const result = await ai.models.generateContent(options);
       if (result.text) return Response.json({ success: true, text: result.text, model: result.model || id,
-        provider: result.provider || 'gemini', attempts: result.attempts, fallback: result.fallback });
+        provider: result.provider || 'gemini', credential: result.credential, attempts: result.attempts, fallback: result.fallback });
     } catch (err) {
       status = err.status;
       last = err;
@@ -102,21 +98,21 @@ export async function chat(ai, { messages, model, systemInstruction }, streaming
   return Response.json({ success: false, error }, { status: status === 429 ? 429 : 502 });
 }
 
-function streamResponse(chunks, model, { provider = 'gemini', attempts, fallback } = {}) {
+function streamResponse(chunks, model, { provider = 'gemini', credential, attempts, fallback } = {}) {
   const encoder = new TextEncoder();
   const iterator = chunks[Symbol.asyncIterator]();
   let empty = true;
   const event = data => encoder.encode(`data: ${JSON.stringify(data)}\n\n`);
   const body = new ReadableStream({
     start(controller) {
-      controller.enqueue(event({ activeModel: model, provider, attempts, fallback }));
+      controller.enqueue(event({ activeModel: model, provider, credential, attempts, fallback }));
     },
     async pull(controller) {
       try {
         for (;;) {
           const { value, done } = await iterator.next();
           if (done) {
-            controller.enqueue(event({ done: true, model, provider, empty }));
+            controller.enqueue(event({ done: true, model, provider, credential, empty }));
             controller.close();
             return;
           }

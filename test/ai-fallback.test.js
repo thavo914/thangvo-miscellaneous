@@ -5,7 +5,8 @@ import { chat, geminiStatus, transcriptLesson } from '../gemini.js';
 import { study } from '../study.js';
 import worker from '../worker.js';
 
-const keys = { GEMINI_FREE_API_KEY: 'free-secret', GEMINI_API_KEY: 'paid-secret', GROQ_API_KEY: 'groq-secret' };
+const keys = { GEMINI_FREE_API_KEY: 'free-secret', GROQ_API_KEY: 'groq-secret' };
+const allKeys = { ...keys, GEMINI_API_KEY: 'paid-secret' };
 const options = { model: 'gemini-3.8-flash', contents: 'Explain this sentence.' };
 const gemini = text => Response.json({ candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }] });
 const groq = text => Response.json({ choices: [{ message: { content: text }, finish_reason: 'stop' }] });
@@ -16,6 +17,7 @@ function client(responses, env = keys) {
   const calls = [], waits = [];
   const ai = createTextAI(env, {
     now: () => time, random: () => 0,
+    logger: () => {},
     sleep: async ms => { waits.push(ms); time += ms; },
     fetcher: async (url, init) => {
       calls.push({ url, ...init, json: JSON.parse(init.body) });
@@ -29,22 +31,77 @@ function client(responses, env = keys) {
 }
 const run = ai => ai.models.generateContent(options);
 
-test('Free project takes precedence over legacy paid key; status never exposes keys or claims verified billing', async () => {
-  const { ai, calls } = client([gemini('OK')]);
+test('paid project takes precedence; status never exposes keys or claims verified billing', async () => {
+  const { ai, calls } = client([gemini('OK')], allKeys);
   const result = await run(ai);
   assert.equal(result.provider, 'gemini');
   assert.equal(result.attempts, 1);
   assert.equal(result.fallback, false);
-  assert.equal(calls[0].headers['x-goog-api-key'], keys.GEMINI_FREE_API_KEY);
+  assert.equal(calls[0].headers['x-goog-api-key'], allKeys.GEMINI_API_KEY);
+  assert.equal(result.credential, 'paid');
   assert.ok(!calls[0].url.includes('secret'));
-  const status = geminiStatus(keys);
+  const status = geminiStatus(allKeys);
   assert.equal(status.available, true);
-  assert.equal(status.providers.length, 2);
+  assert.equal(status.providers.length, 3);
+  assert.deepEqual(status.providers.map(p => p.id), ['gemini-paid', 'gemini-free', 'groq']);
   assert.ok(!JSON.stringify(status).includes('secret'));
   assert.match(status.notice, /không bảo đảm miễn phí/);
   assert.equal(createTextAI({}), null);
   assert.equal(textProviderStatus({}).available, false);
   assert.equal(geminiStatus('old-key').available, true);
+});
+
+test('paid credit exhaustion uses Free with the same chosen model, never Groq first', async () => {
+  const { ai, calls, waits } = client([Response.json({}, { status: 402 }), gemini('Free answer')], allKeys);
+  const result = await run(ai);
+  assert.equal(result.provider, 'gemini');
+  assert.equal(result.credential, 'free');
+  assert.equal(result.fallback, true);
+  assert.equal(result.model, options.model);
+  assert.deepEqual(calls.map(c => c.headers['x-goog-api-key']), ['paid-secret', 'free-secret']);
+  assert.ok(calls.every(c => c.url.includes(encodeURIComponent(options.model))));
+  assert.deepEqual(waits, []);
+});
+
+test('paid then Free then invalid Groq returns all three credential-specific diagnostics once', async () => {
+  const { ai, calls, waits } = client([
+    Response.json({}, { status: 402 }),
+    Response.json({ error: { status: 'FAILED_PRECONDITION' } }, { status: 400 }),
+    Response.json({}, { status: 401 })
+  ], allKeys);
+  const response = await chat(ai, { messages: [{ role: 'user', content: 'Hello' }] }, false);
+  const result = await response.json();
+  assert.equal(response.status, 503);
+  assert.deepEqual(calls.map(c => c.headers['x-goog-api-key'] || c.headers.Authorization),
+    ['paid-secret', 'free-secret', 'Bearer groq-secret']);
+  assert.deepEqual(result.diagnostics.map(d => `${d.provider}:${d.credential || ''}:${d.status}`),
+    ['gemini:paid:402', 'gemini:free:400', 'groq::401']);
+  assert.deepEqual(waits, []);
+});
+
+test('the same key in Pay and Free settings is not tried twice', async () => {
+  const { ai, calls } = client([Response.json({}, { status: 402 }), groq('Backup')],
+    { ...allKeys, GEMINI_FREE_API_KEY: allKeys.GEMINI_API_KEY });
+  assert.equal((await run(ai)).provider, 'groq');
+  assert.equal(calls.length, 2);
+});
+
+test('short quota failures retry within each Gemini credential before the next credential', async () => {
+  const { ai, calls, waits } = client([limit(), limit(), limit(), gemini('Free answer')], allKeys);
+  assert.equal((await run(ai)).credential, 'free');
+  assert.deepEqual(calls.map(c => c.headers['x-goog-api-key']), ['paid-secret', 'paid-secret', 'paid-secret', 'free-secret']);
+  assert.deepEqual(waits, [1000, 2000]);
+});
+
+test('all three sources exhausted stay within the shared eight-call budget', async () => {
+  const { ai, calls, waits } = client(Array.from({ length: 8 }, () => limit()), allKeys);
+  const response = await chat(ai, { messages: [{ role: 'user', content: 'Hello' }] }, false);
+  assert.equal(response.status, 429);
+  assert.equal(calls.length, 8);
+  assert.deepEqual(calls.map(c => c.headers['x-goog-api-key'] || c.headers.Authorization),
+    ['paid-secret', 'paid-secret', 'paid-secret', 'free-secret', 'free-secret', 'free-secret',
+      'Bearer groq-secret', 'Bearer groq-secret']);
+  assert.deepEqual(waits, [1000, 2000, 1000, 2000, 1000]);
 });
 
 test('Gemini short 429 honors both Retry-After and RetryInfo then recovers without fallback', async () => {
@@ -123,12 +180,60 @@ test('temporary server errors retry; network/auth/billing failures do not loop',
   }
 });
 
-test('bad requests and model-not-found are not treated as quota', async () => {
-  for (const status of [400, 404]) {
+test('generic bad requests are not treated as quota or retried', async () => {
+  for (const status of [400]) {
     const { ai, calls } = client([Response.json({}, { status })]);
     await assert.rejects(run(ai), error => error.status === status);
     assert.equal(calls.length, 1);
   }
+});
+
+test('Gemini inactive project, disabled API and invalid key HTTP 400 use Groq without pointless retries', async () => {
+  for (const error of [
+    { status: 'FAILED_PRECONDITION', message: 'Sensitive project details must not be forwarded' },
+    { status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] },
+    { status: 'INVALID_ARGUMENT', details: [{ reason: 'SERVICE_DISABLED' }] }
+  ]) {
+    const { ai, calls, waits } = client([Response.json({ error }, { status: 400 }), groq('Backup')]);
+    assert.equal((await run(ai)).provider, 'groq');
+    assert.equal(calls.length, 2);
+    assert.deepEqual(waits, []);
+    assert.ok(!JSON.stringify(calls).includes('paid-secret'));
+  }
+});
+
+test('an unavailable Gemini model can use Groq without retrying the nonexistent model', async () => {
+  const { ai, calls, waits } = client([Response.json({ error: { status: 'NOT_FOUND' } }, { status: 404 }), groq('Backup')]);
+  assert.equal((await run(ai)).provider, 'groq');
+  assert.equal(calls.length, 2);
+  assert.deepEqual(waits, []);
+});
+
+test('combined failures expose safe provider codes but never echo secrets, prompts or unknown upstream strings', async () => {
+  const privateText = 'private-key-and-transcript-never-forward';
+  const { ai, calls } = client([
+    Response.json({ error: { status: 'FAILED_PRECONDITION', message: privateText } }, { status: 400 }),
+    Response.json({ error: { code: privateText, message: privateText } }, { status: 401 })
+  ]);
+  const response = await chat(ai, { messages: [{ role: 'user', content: privateText }] }, false);
+  const body = await response.json();
+  assert.equal(response.status, 503);
+  assert.match(body.error, /Gemini Free: HTTP 400.*FAILED_PRECONDITION/);
+  assert.match(body.error, /Groq: HTTP 401.*AUTHENTICATION/);
+  assert.deepEqual(body.diagnostics, [
+    { provider: 'gemini', credential: 'free', status: 400, code: 'FAILED_PRECONDITION' },
+    { provider: 'groq', status: 401, code: 'AUTHENTICATION' }
+  ]);
+  assert.ok(!JSON.stringify(body).includes(privateText));
+  assert.equal(calls.length, 2);
+});
+
+test('HTTP content-policy refusals never route around a provider policy', async () => {
+  const { ai, calls } = client([Response.json({ error: { code: 'content_policy_violation' } }, { status: 400 })]);
+  const response = await chat(ai, { messages: [{ role: 'user', content: 'Test' }] }, false);
+  assert.equal(response.status, 422);
+  assert.equal((await response.json()).diagnostics[0].code, 'CONTENT_BLOCKED');
+  assert.equal(calls.length, 1);
 });
 
 test('content refusals do not trigger cross-provider fallback', async () => {
@@ -208,6 +313,17 @@ const term = { quote: 'take place', kind: 'B2', meaning: 'diễn ra', replacemen
 const lesson = { passages: [{ id: 1, terms: [term], simple: 'The meeting is on Friday.', chunked: term.example }],
   phrases: ['Thời gian: on Friday'], question: 'When is the meeting?' };
 
+test('transcript honors an explicit allowed model and ignores unsupported model names', async () => {
+  const selected = client([gemini(JSON.stringify(lesson))], allKeys);
+  const result = await transcriptLesson(selected.ai, { passages: [source], model: 'gemini-3.1-flash-lite' });
+  assert.equal(result.status, 200);
+  assert.match(selected.calls[0].url, /gemini-3.1-flash-lite/);
+  assert.equal((await result.json()).credential, 'paid');
+  const unknown = client([gemini(JSON.stringify(lesson))], allKeys);
+  await transcriptLesson(unknown.ai, { passages: [source], model: 'unsupported-model' });
+  assert.match(unknown.calls[0].url, /gemini-3.8-flash/);
+});
+
 test('fallback transcript results retain validation, source quotes and actual provider/model', async () => {
   const { ai } = client([limit({ 'Retry-After': '60' }), groq(JSON.stringify(lesson))]);
   const response = await transcriptLesson(ai, { passages: [source] });
@@ -267,7 +383,7 @@ test('study fallback returns complete cards but never writes cards/reviews on an
   const { ai } = client([limit({ 'Retry-After': '60' }), groq(JSON.stringify({ items: [details] }))]);
   const query = () => { assert.fail('Analysis must not write data or reset FSRS'); };
   const body = { sentence: source, terms: ['take place'], type: 'vocab' };
-  const response = await study(query, 'owner', 'analyze', body, ai);
+  const response = await study(query, 'owner', 'analyze', { ...body, model: 'gemini-3.8-flash' }, ai);
   assert.equal(response.status, 200);
   const result = await response.json();
   assert.equal(result.provider, 'groq');

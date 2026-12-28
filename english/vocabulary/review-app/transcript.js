@@ -773,7 +773,7 @@ function setupTranscript(showToast, study, chat) {
         if (reanalysisJob && reanalysisJob.id !== id &&
             !confirm('Đang có lượt phân tích lại chưa xong. Bỏ kết quả chưa lưu của lượt đó để mở bài khác?')) return;
         if ((!reanalysisJob || reanalysisJob.id !== id) &&
-            !confirm('Gọi AI phân tích lại? Gemini có thể thử lại rồi chuyển sang Groq, gửi nội dung sang Groq. Phí phụ thuộc tài khoản API. Bản cũ chỉ được thay sau khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn không đổi.')) return;
+            !confirm('Phân tích lại theo Gemini Pay → Free → Groq? Pay có thể tính phí; nội dung có thể gửi sang Groq dự phòng. Bản cũ chỉ được thay sau khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn không đổi.')) return;
         request = new AbortController();
         updateControls();
         let done = false;
@@ -794,6 +794,7 @@ function setupTranscript(showToast, study, chat) {
                         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: request.signal,
                         body: JSON.stringify({
                             passages: part.passages,
+                            model: preferredAIModel(),
                             before: job.record.parts[job.index - 1]?.passages.join('\n').slice(-250),
                             after: job.record.parts[job.index + 1]?.passages.join('\n').slice(0, 250)
                         })
@@ -1187,6 +1188,7 @@ M: Please keep me in the loop.`;
                     signal: request.signal,
                     body: JSON.stringify({
                         passages: batches[i],
+                        model: preferredAIModel(),
                         before: batches[i - 1]?.join('\n').slice(-250),
                         after: batches[i + 1]?.join('\n').slice(0, 250)
                     })

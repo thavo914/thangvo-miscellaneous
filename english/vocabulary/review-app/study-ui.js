@@ -130,7 +130,7 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
                     Number(!!b.sentence) - Number(!!a.sentence))];
             }
             for (const c of result.cards) {
-                if (!c.archived && Object.keys(fields).every(k => c[k])) analysisCache.set(signature(c), c);
+                if (!c.archived && Object.keys(fields).every(k => c[k])) analysisCache.set(`|${signature(c)}`, c);
             }
             const merged = mergeStudyCards(seeds, result.cards, data.states);
             duplicateAliases = merged.aliases;
@@ -753,10 +753,11 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
         status.textContent = 'AI đang phân tích… Có thể tự thử lại/chuyển dự phòng.';
         try {
             let provider = '';
-            const key = term => signature({ sentence: original, type: category, term });
+            const model = preferredAIModel();
+            const key = term => `${model}|${signature({ sentence: original, type: category, term })}`;
             const terms = drafts.map(c => c.term).filter(t => !analysisCache.has(key(t)));
             if (terms.length) {
-                const result = await api('analyze', { sentence: original, terms, type: category });
+                const result = await api('analyze', { sentence: original, terms, type: category, model });
                 provider = aiLabel(result);
                 for (const card of result.cards) analysisCache.set(key(card.term), card);
             }
@@ -945,13 +946,14 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
                 const { cardErrors } = await validation;
                 let details = { ...card, meaning: meaning.value.trim() };
                 if (Object.keys(cardErrors(details)).length) {
+                    const model = preferredAIModel(), cacheKey = `${model}|${key}`;
                     feedback.textContent = 'AI đang phân tích… Có thể tự thử lại/chuyển dự phòng.';
-                    if (!analysisCache.has(key)) {
-                        const result = await api('analyze', { sentence: card.sentence, terms: [card.term], type: card.type });
+                    if (!analysisCache.has(cacheKey)) {
+                        const result = await api('analyze', { sentence: card.sentence, terms: [card.term], type: card.type, model });
                         provider = aiLabel(result);
-                        analysisCache.set(key, result.cards[0]);
+                        analysisCache.set(cacheKey, result.cards[0]);
                     }
-                    details = { ...analysisCache.get(key), ...Object.fromEntries(
+                    details = { ...analysisCache.get(cacheKey), ...Object.fromEntries(
                         Object.entries(details).filter(([, value]) => typeof value === 'string' && value.trim())) };
                 }
                 const item = payload({ ...card, ...details });

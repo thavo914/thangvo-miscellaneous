@@ -14,27 +14,39 @@ const lesson = { success: true, ...meta, passages: [{ id: 1, terms: [], simple: 
 (async () => {
     const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome', headless: true });
     const p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    const errors = [], saved = [];
+    const errors = [], saved = [], requests = [];
     p.on('pageerror', e => errors.push(e.message));
     await p.route('https://dailydictation.com/**', r => r.fulfill({ contentType: 'text/html', body: '<p>Local fixture</p>' }));
     await p.route('**/api/gemini/status', r => r.fulfill({ json: {
         success: true, available: true, defaultModel: 'gemini-3.1-flash-lite',
-        supportedModels: [{ id: 'gemini-3.1-flash-lite', name: 'Gemini Flash-Lite' }],
-        providers: [{ id: 'gemini', name: 'Gemini Free project' }, { id: 'groq', name: 'Groq' }]
+        supportedModels: [{ id: 'gemini-3.1-flash-lite', name: 'Gemini Flash-Lite' },
+            { id: 'gemini-3.8-flash', name: 'Gemini Flash' }],
+        providers: [{ id: 'gemini-paid', name: 'Gemini Pay' }, { id: 'gemini-free', name: 'Gemini Free project' }, { id: 'groq', name: 'Groq' }]
     } }));
     await p.route('**/api/study/transcripts', r => r.fulfill({ json: { items: [] } }));
-    await p.route('**/api/transcript', r => r.fulfill({ json: lesson }));
+    await p.route('**/api/transcript', r => {
+        requests.push(r.request().postDataJSON());
+        return r.fulfill({ json: lesson });
+    });
     await p.route('**/api/study/transcript-save', r => {
         saved.push(r.request().postDataJSON());
         return r.fulfill({ json: { success: true } });
     });
-    await p.route('**/api/study/analyze', r => r.fulfill({ json: { cards: [card], ...meta } }));
-    await p.route('**/api/chat/stream', r => r.fulfill({ contentType: 'text/event-stream', body: [
+    await p.route('**/api/study/analyze', r => {
+        requests.push(r.request().postDataJSON());
+        return r.fulfill({ json: { cards: [card], ...meta } });
+    });
+    await p.route('**/api/chat/stream', r => {
+        requests.push(r.request().postDataJSON());
+        return r.fulfill({ contentType: 'text/event-stream', body: [
         { activeModel: meta.model, ...meta }, { text: 'The meeting happens on Friday.' }, { done: true }
-    ].map(event => `data: ${JSON.stringify(event)}\n\n`).join('') }));
+        ].map(event => `data: ${JSON.stringify(event)}\n\n`).join('') });
+    });
     try {
         await p.goto(root + '/#transcript');
         await p.waitForFunction(() => Boolean(document.querySelector('#lesson-input')?.oninput));
+        await p.waitForFunction(() => document.querySelector('#lesson-model-select').options.length === 3);
+        await p.selectOption('#lesson-model-select', 'gemini-3.8-flash');
         await p.fill('#lesson-input', sentence);
         await p.click('#lesson-run');
         await p.waitForFunction(() => document.querySelector('#lesson-status').textContent.includes('Đã phân tích'));
@@ -53,10 +65,14 @@ const lesson = { success: true, ...meta, passages: [{ id: 1, terms: [], simple: 
         await p.click('#btn-chat-send');
         await p.waitForFunction(() => document.querySelector('#gemini-status').textContent.includes('Groq'));
         assert.match(await p.textContent('#chat-messages-container'), /The meeting happens on Friday/);
+        assert.equal(await p.inputValue('#chat-model-select'), 'gemini-3.8-flash');
+        assert.ok(requests.every(request => request.model === 'gemini-3.8-flash'));
+        await p.reload();
+        await p.waitForFunction(() => document.querySelector('#chat-model-select').value === 'gemini-3.8-flash');
         await p.setViewportSize({ width: 390, height: 844 });
         await p.click('#tab-btn-transcript');
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         assert.deepEqual(errors, []);
-        console.log('PASS: fallback provider labels in transcript/cards/chat; persisted provenance; mobile layout; no browser errors.');
+        console.log('PASS: shared model selection in transcript/cards/chat, reload persistence, fallback labels, provenance, mobile layout.');
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

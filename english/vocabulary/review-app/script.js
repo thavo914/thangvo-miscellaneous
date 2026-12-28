@@ -2242,8 +2242,7 @@ Your focus:
     let hasApiKey;
     const status = document.getElementById('gemini-status');
     fetch('/api/gemini/status').then(res => res.json()).then(data => {
-        chatModelSelect.replaceChildren(...data.supportedModels.map(model => new Option(model.name, model.id)));
-        chatModelSelect.value = data.defaultModel;
+        configureAIModels(data);
         hasApiKey = data.available;
         status.textContent = hasApiKey
             ? `Đã cấu hình: ${data.providers?.map(p => p.name).join(' → ') || 'Gemini'}.`

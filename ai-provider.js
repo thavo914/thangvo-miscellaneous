@@ -1,6 +1,12 @@
 // Request-scoped text client shared by Node and Workers. No credentials/state in the browser.
 const groqModel = 'openai/gpt-oss-20b';
 const cleanKey = value => typeof value === 'string' ? value.trim() : '';
+export const textModels = [
+  { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', role: 'Quick feedback' },
+  { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', role: 'Detailed review' }
+];
+export const resolveTextModel = (value, fallback = textModels[0].id) =>
+  textModels.some(model => model.id === value) ? value : fallback;
 
 export function textProviderStatus(env = {}) {
   const free = cleanKey(env.GEMINI_FREE_API_KEY);
@@ -9,29 +15,86 @@ export function textProviderStatus(env = {}) {
   return {
     available: Boolean(free || legacy || groq),
     providers: [
-      ...(free || legacy ? [{ id: 'gemini', name: free ? 'Gemini Free project' : 'Gemini (project tier)' }] : []),
+      ...(legacy ? [{ id: 'gemini-paid', name: 'Gemini Pay (project tier)', provider: 'gemini', credential: 'paid' }] : []),
+      ...(free ? [{ id: 'gemini-free', name: 'Gemini Free project', provider: 'gemini', credential: 'free' }] : []),
       ...(groq ? [{ id: 'groq', name: 'Groq', model: groqModel }] : [])
     ],
-    notice: 'Gemini → Groq khi hết quota hoặc tạm lỗi. Nội dung có thể được gửi sang Groq. ' +
+    notice: 'Gemini Pay → Gemini Free → Groq khi hết quota hoặc lỗi tài khoản/dịch vụ. Nội dung có thể được gửi sang Groq. ' +
       'Free Tier do tài khoản/project quyết định; tên khóa không bảo đảm miễn phí.',
     liveAvailable: Boolean(legacy)
   };
 }
 
-function providerError(status, provider, retryAfterMs = 0) {
+const errorHints = {
+  API_KEY_INVALID: 'API key không hợp lệ; kiểm tra đúng key của nhà cung cấp',
+  API_KEY_EXPIRED: 'API key đã hết hạn',
+  API_KEY_SERVICE_BLOCKED: 'key bị giới hạn quyền gọi API',
+  API_KEY_HTTP_REFERRER_BLOCKED: 'giới hạn referrer của key không phù hợp với backend',
+  API_KEY_IP_ADDRESS_BLOCKED: 'địa chỉ IP backend không được key cho phép',
+  SERVICE_DISABLED: 'API chưa được bật cho project',
+  ACCESS_NOT_CONFIGURED: 'API chưa được bật cho project',
+  CONSUMER_INVALID: 'project API không hợp lệ',
+  CONSUMER_SUSPENDED: 'project API đang bị đình chỉ',
+  BILLING_DISABLED: 'project chưa đáp ứng điều kiện billing/Free Tier',
+  FAILED_PRECONDITION: 'project chưa đáp ứng điều kiện sử dụng; kiểm tra Account inactive/xác minh',
+  AUTHENTICATION: 'xác thực thất bại; kiểm tra key đúng nhà cung cấp',
+  PERMISSION_DENIED: 'key/project không có quyền sử dụng',
+  PAYMENT_REQUIRED: 'hết credit',
+  MODEL_NOT_FOUND: 'model không tồn tại hoặc project không được truy cập',
+  BAD_REQUEST: 'tham số gọi API không được nhà cung cấp chấp nhận',
+  QUOTA_EXCEEDED: 'đã chạm hạn mức',
+  TEMPORARY_ERROR: 'dịch vụ đang lỗi tạm thời',
+  NETWORK_ERROR: 'không kết nối được nhà cung cấp',
+  OUTPUT_TRUNCATED: 'kết quả vượt giới hạn độ dài; thử phần ngắn hơn',
+  INVALID_RESPONSE: 'nhà cung cấp trả kết quả không hợp lệ',
+  CONTENT_BLOCKED: 'nhà cung cấp từ chối nội dung; không chuyển dự phòng'
+};
+const codeForStatus = status => ({
+  400: 'BAD_REQUEST', 401: 'AUTHENTICATION', 402: 'PAYMENT_REQUIRED', 403: 'PERMISSION_DENIED',
+  404: 'MODEL_NOT_FOUND', 429: 'QUOTA_EXCEEDED'
+})[status] || 'TEMPORARY_ERROR';
+// Only allow known machine codes out of upstream responses. Never forward raw messages,
+// which can echo prompts, key values, headers or internal project identifiers.
+function upstreamCode(payload, status) {
+  const error = payload?.error;
+  const candidates = [
+    ...(Array.isArray(error?.details) ? error.details.map(detail => detail?.reason) : []),
+    error?.status, error?.code
+  ];
+  for (const value of candidates) {
+    const code = typeof value === 'string' ? value.toUpperCase() : '';
+    if (Object.hasOwn(errorHints, code)) return code;
+    if (['SAFETY', 'RECITATION', 'PROHIBITED_CONTENT', 'CONTENT_FILTER', 'CONTENT_POLICY_VIOLATION'].includes(code)) {
+      return 'CONTENT_BLOCKED';
+    }
+  }
+  return codeForStatus(status);
+}
+
+function providerError(status, provider, retryAfterMs = 0, code = codeForStatus(status)) {
   const error = new Error(`${provider}: HTTP ${status}`);
-  return Object.assign(error, { status, provider, retryAfterMs, aiProviderError: true });
+  return Object.assign(error, { status, provider, code, retryAfterMs, aiProviderError: true });
 }
 
 export function aiFailure(error) {
   const limited = error?.status === 429 || error?.status === 402;
-  const status = limited ? 429 : 503;
+  const status = error?.code === 'CONTENT_BLOCKED' ? 422 : limited ? 429 : 503;
   const retryAfter = Math.ceil((error?.retryAfterMs || 0) / 1000);
+  const diagnostics = [...new Map((error?.diagnostics || [error]).filter(item =>
+    ['gemini', 'groq'].includes(item?.provider) && Number.isInteger(item.status) &&
+    Object.hasOwn(errorHints, item.code)).map(({ provider, status, code, credential }) => {
+    const tier = ['paid', 'free'].includes(credential) ? credential : undefined;
+    return [`${provider}:${tier}:${status}:${code}`, { provider, status, code, ...(tier ? { credential: tier } : {}) }];
+  })).values()];
+  const details = diagnostics.map(item =>
+    `${item.provider === 'groq' ? 'Groq' : `Gemini${item.credential === 'paid' ? ' Pay' : item.credential === 'free' ? ' Free' : ''}`}: HTTP ${item.status} · ${item.code} (${errorHints[item.code]})`).join(' | ');
+  const message = status === 422 ? 'AI đã từ chối nội dung.' : limited
+    ? 'AI đã hết quota/credit sau các lần thử có giới hạn.'
+    : 'AI chưa xử lý được yêu cầu.';
   return Response.json({
     success: false,
-    error: limited
-      ? 'AI đã hết quota/credit sau các lần thử có giới hạn. Các kết quả đã lưu vẫn được giữ; hãy thử lại sau.'
-      : 'AI tạm không khả dụng. Kiểm tra cấu hình API hoặc thử lại sau; dữ liệu đã lưu không thay đổi.',
+    error: `${message}${details ? ` ${details}.` : ''} Dữ liệu đã lưu không thay đổi.`,
+    diagnostics,
     ...(retryAfter ? { retryAfter } : {})
   }, { status, headers: { 'Cache-Control': 'no-store', ...(retryAfter ? { 'Retry-After': String(retryAfter) } : {}) } });
 }
@@ -102,16 +165,31 @@ async function readJson(response) {
   }
 }
 
-export function createTextAI(env = {}, { signal, fetcher = fetch, sleep = pause, now = Date.now, random = Math.random } = {}) {
-  const geminiKey = cleanKey(env.GEMINI_FREE_API_KEY) || cleanKey(env.GEMINI_API_KEY);
+export function createTextAI(env = {}, {
+  signal, fetcher = fetch, sleep = pause, now = Date.now, random = Math.random,
+  logger = entry => console.warn(JSON.stringify(entry))
+} = {}) {
+  const paidKey = cleanKey(env.GEMINI_API_KEY);
+  const freeKey = cleanKey(env.GEMINI_FREE_API_KEY);
   const groqKey = cleanKey(env.GROQ_API_KEY);
-  if (!geminiKey && !groqKey) return null;
-  // Never fall back from the explicitly configured Free project to the legacy paid key.
+  if (!paidKey && !freeKey && !groqKey) return null;
+  // Explicit user preference: paid project first, then the independent Free project.
+  // Do not burn retries twice when both settings accidentally contain the same key.
   const providers = [
-    ...(geminiKey ? [{ id: 'gemini', key: geminiKey }] : []),
+    ...(paidKey ? [{ id: 'gemini', credential: 'paid', key: paidKey }] : []),
+    ...(freeKey && freeKey !== paidKey ? [{ id: 'gemini', credential: 'free', key: freeKey }] : []),
     ...(groqKey ? [{ id: 'groq', key: groqKey }] : [])
   ];
   const blocked = new Map();
+  const diagnostics = [];
+  function note(error) {
+    const entry = { provider: error.provider, status: error.status, code: error.code,
+      ...(error.credential ? { credential: error.credential } : {}) };
+    diagnostics.push(entry);
+    error.diagnostics = diagnostics;
+    logger({ event: 'ai_provider_failure', ...entry });
+    return error;
+  }
   const started = now();
   let calls = 0;
 
@@ -123,7 +201,10 @@ export function createTextAI(env = {}, { signal, fetcher = fetch, sleep = pause,
     }
     let last;
     for (const provider of providers) {
-      if (blocked.has(provider.id)) { last = blocked.get(provider.id); continue; }
+      const route = `${provider.id}:${provider.credential || ''}`;
+      const failure = (status, delay = 0, code = codeForStatus(status)) =>
+        note(Object.assign(providerError(status, provider.id, delay, code), { credential: provider.credential }));
+      if (blocked.has(route)) { last = blocked.get(route); continue; }
       const id = provider.id === 'groq' ? groqModel : model;
       for (let attempt = 0; attempt < (provider.id === 'gemini' ? 3 : 2); attempt++) {
         signal?.throwIfAborted();
@@ -171,7 +252,8 @@ export function createTextAI(env = {}, { signal, fetcher = fetch, sleep = pause,
           const payload = await readJson(response);
           if (!response.ok) {
             const delay = retryDelay(response, payload, now());
-            last = providerError(response.status, provider.id, delay);
+            last = failure(response.status, delay, upstreamCode(payload, response.status));
+            if (last.code === 'CONTENT_BLOCKED') throw last;
             const retryable = response.status === 429 || [500, 502, 503, 504].includes(response.status);
             const wait = Math.max(delay, 1000 * 2 ** attempt + Math.floor(random() * 250));
             const attemptsLeft = attempt < (provider.id === 'gemini' ? 2 : 1);
@@ -180,9 +262,14 @@ export function createTextAI(env = {}, { signal, fetcher = fetch, sleep = pause,
               await sleep(wait, signal);
               continue;
             }
-            // A bad request/model is not a quota failure. Let the caller try its other model.
-            if (response.status === 400 || response.status === 404) throw last;
-            blocked.set(provider.id, last);
+            // Generic bad parameters are not quota errors. Known account/key failures
+            // (including Gemini HTTP 400 FAILED_PRECONDITION) may use the backup.
+            const accountFailure = ['API_KEY_INVALID', 'API_KEY_EXPIRED', 'API_KEY_SERVICE_BLOCKED',
+              'API_KEY_HTTP_REFERRER_BLOCKED', 'API_KEY_IP_ADDRESS_BLOCKED', 'SERVICE_DISABLED',
+              'ACCESS_NOT_CONFIGURED', 'CONSUMER_INVALID', 'CONSUMER_SUSPENDED', 'BILLING_DISABLED',
+              'FAILED_PRECONDITION'].includes(last.code);
+            if (response.status === 400 && !accountFailure) throw last;
+            blocked.set(route, last);
             break;
           }
           const candidate = payload.candidates?.[0];
@@ -191,27 +278,27 @@ export function createTextAI(env = {}, { signal, fetcher = fetch, sleep = pause,
               ['SAFETY', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'RECITATION'].includes(candidate?.finishReason) ||
               choice?.message?.refusal || choice?.finish_reason === 'content_filter') {
             // Do not route content refusals around another provider.
-            throw providerError(400, provider.id);
+            throw failure(400, 0, 'CONTENT_BLOCKED');
           }
           if (candidate?.finishReason === 'MAX_TOKENS' || choice?.finish_reason === 'length') {
-            throw providerError(502, provider.id);
+            throw failure(502, 0, 'OUTPUT_TRUNCATED');
           }
           let text = provider.id === 'gemini'
             ? candidate?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('')
             : choice?.message?.content;
-          if (typeof text !== 'string' || !text.trim()) throw providerError(502, provider.id);
+          if (typeof text !== 'string' || !text.trim()) throw failure(502, 0, 'INVALID_RESPONSE');
           if (provider.id === 'groq' && wrapped) {
             try { text = JSON.stringify(JSON.parse(text).items); }
-            catch { throw providerError(502, provider.id); }
+            catch { throw failure(502, 0, 'INVALID_RESPONSE'); }
           }
-          return { text, model: id, provider: provider.id, attempts: calls,
-            fallback: provider.id !== providers[0].id };
+          return { text, model: id, provider: provider.id, credential: provider.credential, attempts: calls,
+            fallback: provider !== providers[0] };
         } catch (error) {
           signal?.throwIfAborted();
           if (error.aiProviderError) throw error;
           // Network/timeouts are not quota errors; move on without a retry storm.
-          last = providerError(503, provider.id);
-          blocked.set(provider.id, last);
+          last = failure(503, 0, 'NETWORK_ERROR');
+          blocked.set(route, last);
           break;
         }
       }
@@ -226,7 +313,8 @@ export function createTextAI(env = {}, { signal, fetcher = fetch, sleep = pause,
       async generateContentStream(options) {
         const result = await generateContent(options);
         return Object.assign((async function* () { yield result; })(), {
-          model: result.model, provider: result.provider, attempts: result.attempts, fallback: result.fallback
+          model: result.model, provider: result.provider, credential: result.credential,
+          attempts: result.attempts, fallback: result.fallback
         });
       }
     }

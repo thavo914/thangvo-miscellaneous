@@ -135,7 +135,8 @@ export async function analyzeTranscript(ai, body, models) {
         throw new Error(diagnoseLesson(lesson, passages) || 'Incomplete transcript');
       }
       return Response.json({ success: true, ...lesson, model: response.model || id,
-        provider: response.provider || 'gemini', attempts: response.attempts, fallback: response.fallback
+        provider: response.provider || 'gemini', credential: response.credential,
+        attempts: response.attempts, fallback: response.fallback
       }, { headers: { 'Cache-Control': 'no-store' } });
     } catch (err) {
       status = err.status;

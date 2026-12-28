@@ -8,6 +8,12 @@ export default defineConfig({
     compatibilityFlags: ['nodejs_compat'],
     workersDev: true,
     previewUrls: false,
+    observability: {
+      enabled: true,
+      redactQueryString: true,
+      logs: { enabled: true, invocationLogs: false, headSamplingRate: 1 },
+      traces: { enabled: true, headSamplingRate: 0.01 }
+    },
     assets: { runWorkerFirst: ['/api/*', '/_library/*'] },
     placement: { mode: 'targeted', region: 'gcp:asia-southeast1' },
     triggers: [triggers.scheduled({ schedule: '0 3 * * *' })],
