@@ -750,12 +750,14 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
         if (!ready()) return;
         const original = sentence.value, current = drafts, category = type.value;
         get('analyze').disabled = true;
-        status.textContent = 'Gemini đang phân tích…';
+        status.textContent = 'AI đang phân tích… Có thể tự thử lại/chuyển dự phòng.';
         try {
+            let provider = '';
             const key = term => signature({ sentence: original, type: category, term });
             const terms = drafts.map(c => c.term).filter(t => !analysisCache.has(key(t)));
             if (terms.length) {
                 const result = await api('analyze', { sentence: original, terms, type: category });
+                provider = aiLabel(result);
                 for (const card of result.cards) analysisCache.set(key(card.term), card);
             }
             if (drafts !== current || page !== 'editor' || sentence.value !== original || type.value !== category) return;
@@ -763,7 +765,7 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
             drafts = drafts.map(draft => ({ ...analysisCache.get(key(draft.term)), ...Object.fromEntries(
                 Object.entries(draft).filter(([, value]) => typeof value === 'string' && value.trim())), term: draft.term }));
             redraw();
-            status.textContent = 'Kiểm tra nghĩa và ví dụ trước khi lưu.';
+            status.textContent = `${provider ? `${provider}. ` : ''}Kiểm tra nghĩa và ví dụ trước khi lưu.`;
         } catch (e) { if (drafts === current) message(e); }
         finally { get('analyze').disabled = false; }
     };
@@ -917,7 +919,7 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
         meaning.value = card.meaning || '';
         meaning.oninput = () => {
             const complete = ['plain', 'kind', 'level', 'example'].every(k => card[k]?.trim()) && meaning.value.trim();
-            submit.textContent = complete ? 'Lưu vào kho' : 'Gemini bổ sung & lưu';
+            submit.textContent = complete ? 'Lưu vào kho' : 'AI bổ sung & lưu';
             feedback.textContent = '';
         };
         meaning.oninput();
@@ -933,6 +935,7 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
             submit.disabled = cancel.disabled = meaning.disabled = true;
             feedback.textContent = 'Đang kiểm tra kho thẻ…';
             try {
+                let provider = '';
                 await ensureVocabulary();
                 if (deck.some(c => signature(c) === key)) {
                     quick.close();
@@ -942,9 +945,10 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
                 const { cardErrors } = await validation;
                 let details = { ...card, meaning: meaning.value.trim() };
                 if (Object.keys(cardErrors(details)).length) {
-                    feedback.textContent = 'Gemini đang phân tích…';
+                    feedback.textContent = 'AI đang phân tích… Có thể tự thử lại/chuyển dự phòng.';
                     if (!analysisCache.has(key)) {
                         const result = await api('analyze', { sentence: card.sentence, terms: [card.term], type: card.type });
+                        provider = aiLabel(result);
                         analysisCache.set(key, result.cards[0]);
                     }
                     details = { ...analysisCache.get(key), ...Object.fromEntries(
@@ -958,7 +962,7 @@ function setupStudy({ plan, showToast, openView, source, rememberOrigin = () => 
                 deck.unshift(item);
                 indexVocabulary();
                 quick.close();
-                showToast(`Đã lưu “${card.term}” vào kho từ vựng.`);
+                showToast(`Đã lưu “${card.term}” vào kho từ vựng.${provider ? ` ${provider}` : ''}`);
             } catch (e) {
                 feedback.textContent = e.message;
             } finally {

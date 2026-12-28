@@ -2,6 +2,7 @@ import { createEmptyCard, fsrs } from 'ts-fsrs';
 import { learning } from './learning.js';
 import { cardTypes, levels } from './study-format.js';
 import { cardErrors } from './card-validation.js';
+import { aiFailure } from './ai-provider.js';
 
 const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: false });
 const limit = 10;
@@ -26,7 +27,7 @@ async function analyze(ai, { sentence, terms, type = 'vocab' }) {
   if (!text(sentence, 2000) || !Array.isArray(terms) || !terms.length || terms.length > 12 ||
       !cardTypes.includes(type) ||
       !terms.every(t => text(t, 180) && (type !== 'vocab' || clean(sentence).includes(clean(t))))) return fail('Kiểm tra câu và các cụm từ.');
-  if (!ai) return fail('Chưa có khóa Gemini. Bạn vẫn có thể tự điền và lưu.', 503);
+  if (!ai) return fail('Chưa có khóa AI. Cấu hình GEMINI_FREE_API_KEY hoặc GROQ_API_KEY; bạn vẫn có thể tự điền và lưu.', 503);
   const properties = Object.fromEntries(['term', ...fields].map(k => [k,
     k === 'level' ? { type: 'string', enum: levels } : { type: 'string' }]));
   try {
@@ -45,9 +46,11 @@ chunked: the exact original sentence with / separating natural breath groups. ex
     if (!Array.isArray(cards) || cards.length !== terms.length || !cards.every((c, i) =>
       c.term === terms[i] && fields.every(k => text(c[k], 3000)) &&
       !Object.keys(cardErrors({ ...c, type, source: 'Gemini' })).length)) throw Error('Incomplete vocabulary response');
-    return reply({ cards });
-  } catch {
-    return fail('Gemini chưa trả về đủ trường hợp lệ. Thử lại hoặc tự điền đủ các trường bắt buộc.', 502);
+    return reply({ cards, provider: response.provider || 'gemini', model: response.model,
+      attempts: response.attempts, fallback: response.fallback });
+  } catch (error) {
+    if (error.aiProviderError) return aiFailure(error);
+    return fail('AI chưa trả về đủ trường hợp lệ. Thử lại hoặc tự điền đủ các trường bắt buộc.', 502);
   }
 }
 

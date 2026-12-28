@@ -1,4 +1,5 @@
 import { analyzeTranscript } from './transcript-lesson.js';
+import { aiFailure, textProviderStatus } from './ai-provider.js';
 
 const models = [
   { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', role: 'Quick feedback' },
@@ -59,9 +60,10 @@ export async function transcribeAudio(ai, buffer, mimeType = 'audio/webm') {
   return Response.json({ success: false, error }, { status: lastStatus === 429 ? 429 : 502 });
 }
 
-export function geminiStatus(key) {
+export function geminiStatus(env) {
+  if (typeof env === 'string') env = { GEMINI_API_KEY: env };
   return {
-    success: true, available: Boolean(key?.trim()),
+    success: true, ...textProviderStatus(env),
     defaultModel: models[0].id, liveModel, supportedModels: models
   };
 }
@@ -77,40 +79,44 @@ export async function chat(ai, { messages, model, systemInstruction }, streaming
   const config = { httpOptions: { timeout: 30000 } };
   if (typeof systemInstruction === 'string') config.systemInstruction = systemInstruction.trim();
   const candidates = models.map(m => m.id).sort((a, b) => Number(b === model) - Number(a === model));
-  let status;
+  let status, last;
   for (const id of candidates) {
     try {
       const options = { model: id, contents, config };
       if (streaming) {
         const chunks = await ai.models.generateContentStream(options);
-        return streamResponse(chunks, id);
+        return streamResponse(chunks, chunks.model || id, chunks);
       }
       const result = await ai.models.generateContent(options);
-      if (result.text) return Response.json({ success: true, text: result.text, model: id });
+      if (result.text) return Response.json({ success: true, text: result.text, model: result.model || id,
+        provider: result.provider || 'gemini', attempts: result.attempts, fallback: result.fallback });
     } catch (err) {
       status = err.status;
+      last = err;
       console.warn('Gemini request failed', id, status);
+      if (ai.managedFallback && ![404, 502].includes(status)) break;
     }
   }
+  if (last?.aiProviderError) return aiFailure(last);
   const error = status === 429 ? 'Gemini quota exceeded. Try again later.' : 'Gemini is unavailable. Check the API key and quota.';
   return Response.json({ success: false, error }, { status: status === 429 ? 429 : 502 });
 }
 
-function streamResponse(chunks, model) {
+function streamResponse(chunks, model, { provider = 'gemini', attempts, fallback } = {}) {
   const encoder = new TextEncoder();
   const iterator = chunks[Symbol.asyncIterator]();
   let empty = true;
   const event = data => encoder.encode(`data: ${JSON.stringify(data)}\n\n`);
   const body = new ReadableStream({
     start(controller) {
-      controller.enqueue(event({ activeModel: model }));
+      controller.enqueue(event({ activeModel: model, provider, attempts, fallback }));
     },
     async pull(controller) {
       try {
         for (;;) {
           const { value, done } = await iterator.next();
           if (done) {
-            controller.enqueue(event({ done: true, model, empty }));
+            controller.enqueue(event({ done: true, model, provider, empty }));
             controller.close();
             return;
           }
@@ -121,7 +127,7 @@ function streamResponse(chunks, model) {
           }
         }
       } catch {
-        controller.enqueue(event({ error: 'Gemini stream interrupted.', done: true }));
+        controller.enqueue(event({ error: 'AI stream interrupted.', done: true }));
         controller.close();
       }
     },

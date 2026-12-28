@@ -12,6 +12,7 @@ import { GoogleGenAI } from '@google/genai';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js';
+import { createTextAI } from './ai-provider.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -58,6 +59,12 @@ function getAI() {
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+function textAIFor(res) {
+  const controller = new AbortController();
+  res.once('close', () => { if (!res.writableEnded) controller.abort(); });
+  return createTextAI(process.env, { signal: controller.signal });
+}
+
 let studyDb;
 app.get('/api/study/deck', (req, res) => res.json(buildStudyDeck(__dirname)));
 app.get('/api/study', serveStudy);
@@ -71,7 +78,7 @@ async function serveStudy(req, res) {
     }
     const action = req.params.action || 'list';
     const result = await study((sql, ...args) => studyDb.prepare(sql).all(...args),
-      'personal', action, req.body || {}, action === 'analyze' && process.env.GEMINI_API_KEY ? getAI() : null);
+      'personal', action, req.body || {}, action === 'analyze' ? textAIFor(res) : null);
     res.status(result.status).set(Object.fromEntries(result.headers)).send(await result.text());
   } catch (err) {
     console.error('Study request failed', err.name);
@@ -237,7 +244,7 @@ app.get('/api/stats', (req, res) => {
   }
 });
 
-app.get('/api/gemini/status', (req, res) => res.json(geminiStatus(process.env.GEMINI_API_KEY)));
+app.get('/api/gemini/status', (req, res) => res.set('Cache-Control', 'no-store').json(geminiStatus(process.env)));
 
 // Local dev audio storage (mirrors Cloudflare R2 with 30-day retention)
 const AUDIO_CACHE_DIR = path.join(__dirname, '.audio-cache');
@@ -313,9 +320,11 @@ app.delete('/api/transcript/audio/:id', (req, res) => {
 
 app.post(['/api/chat', '/api/chat/stream', '/api/transcript'], async (req, res) => {
   try {
+    const ai = textAIFor(res);
+    if (!ai) return res.status(503).json({ success: false, error: 'Cấu hình GEMINI_FREE_API_KEY hoặc GROQ_API_KEY để dùng AI.' });
     const result = req.path === '/api/transcript'
-      ? await transcriptLesson(getAI(), req.body)
-      : await chat(getAI(), req.body, req.path.endsWith('/stream'));
+      ? await transcriptLesson(ai, req.body)
+      : await chat(ai, req.body, req.path.endsWith('/stream'));
     res.status(result.status).set(Object.fromEntries(result.headers));
     await pipeline(Readable.fromWeb(result.body), res);
   } catch (err) {

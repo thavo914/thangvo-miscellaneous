@@ -2,6 +2,7 @@ import { GoogleGenAI } from '@google/genai/web';
 import { analyzeDoc, renderMarkdown } from './markdown.js';
 import { chat, connectVoice, geminiStatus, transcribeAudio, transcriptLesson } from './gemini.js';
 import { study } from './study.js';
+import { createTextAI } from './ai-provider.js';
 
 const fail = (status, error) => Response.json({ success: false, error }, { status });
 const AUDIO_RETENTION_DAYS = 90;
@@ -626,7 +627,7 @@ async function route(request, env, ctx) {
   const studyRequest = (action, body = {}) => study(
     async (sql, ...args) => (await env.EDITS.prepare(sql).bind(...args).all()).results,
     user, action, body,
-    action === 'analyze' && env.GEMINI_API_KEY ? new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }) : null
+    action === 'analyze' ? createTextAI(env, { signal: request.signal }) : null
   );
   if (request.method === 'GET') {
     if (path === '/api/study/deck') return libraryAsset(env, url, 'deck');
@@ -637,7 +638,7 @@ async function route(request, env, ctx) {
     if (path === '/api/documents' || path === '/api/stats') return listDocuments(env, url);
     if (path === '/api/document') return readDocument(env, url, url.searchParams.get('path'));
     if (path === '/api/running/intervals') return handleIntervalsSync(env, url, user);
-    if (path === '/api/gemini/status') return Response.json(geminiStatus(env.GEMINI_API_KEY));
+    if (path === '/api/gemini/status') return Response.json(geminiStatus(env), { headers: { 'Cache-Control': 'no-store' } });
     if (path === '/api/live' || path === '/live') {
       if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') return fail(426, 'WebSocket required.');
       if (!env.GEMINI_API_KEY) return fail(503, 'Gemini is not configured.');
@@ -671,8 +672,8 @@ async function route(request, env, ctx) {
       return handleAzureTts(env, body);
     }
     if (path === '/api/chat' || path === '/api/chat/stream' || path === '/api/transcript') {
-      if (!env.GEMINI_API_KEY) return fail(503, 'Gemini is not configured.');
-      const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+      const ai = createTextAI(env, { signal: request.signal });
+      if (!ai) return fail(503, 'Cấu hình GEMINI_FREE_API_KEY hoặc GROQ_API_KEY để dùng AI.');
       return path === '/api/transcript' ? transcriptLesson(ai, body) : chat(ai, body, path.endsWith('/stream'));
     }
   }

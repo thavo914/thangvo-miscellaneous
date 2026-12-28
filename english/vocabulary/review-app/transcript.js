@@ -358,7 +358,7 @@ function setupTranscript(showToast, study, chat) {
         }
     }
 
-    // Match literal phrases against the user's text; never render HTML from Gemini.
+    // Match literal phrases against the user's text; never render HTML from AI.
     function highlight(original, terms, glossary) {
         const paragraph = element('p');
         const normalize = text => text.replace(/[’‘]/g, "'").toLowerCase();
@@ -423,6 +423,7 @@ function setupTranscript(showToast, study, chat) {
     function renderPart(lesson, passages, number) {
         const section = element('article', '', 'lesson-part');
         if (batches.length > 1) section.append(element('h2', `Phần ${number} / ${batches.length}`));
+        if (lesson.provider) section.append(element('p', aiLabel(lesson), 'subtitle'));
         const glossary = new Map();
         const compare = element('div', '', 'lesson-compare');
         compare.lang = 'en';
@@ -485,7 +486,7 @@ function setupTranscript(showToast, study, chat) {
         gradeBtn.onclick = () => {
             const story = textarea.value.trim();
             if (!story) {
-                showToast('Hãy gõ hoặc bấm 🎙️ kể lại 3–4 câu trước khi nhờ Gemini chấm.');
+                showToast('Hãy gõ hoặc bấm 🎙️ kể lại 3–4 câu trước khi nhờ AI chấm.');
                 textarea.focus();
                 return;
             }
@@ -515,7 +516,7 @@ function setupTranscript(showToast, study, chat) {
         run.hidden = busy || (done && stored === completed.length);
         run.disabled = !batches.length || overLimit;
         run.textContent = stored < completed.length ? 'Thử lưu lại' :
-            completed.length ? 'Tiếp tục phân tích' : 'Phân tích với Gemini';
+            completed.length ? 'Tiếp tục phân tích' : 'Phân tích với AI';
         stop.hidden = !busy;
         copy.hidden = !done;
         sample.disabled = busy || !!input.value.trim();
@@ -560,7 +561,7 @@ function setupTranscript(showToast, study, chat) {
         setComposerCat(meta.cat, meta.lesson);
         source.open = false;
         if (composer) composer.hidden = false;
-        status.textContent = `Đã mở ${stored}/${record.total} phần đã lưu. Không gọi Gemini.`;
+        status.textContent = `Đã mở ${stored}/${record.total} phần đã lưu. Không gọi AI.`;
         loadSavedAudio(record.id, savedTitle || record.source.slice(0, 70));
         updateControls();
         results.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -731,7 +732,7 @@ function setupTranscript(showToast, study, chat) {
             const remove = element('button', '✕', 'danger lesson-row-del');
             const reanalyze = element('button', reanalysisJob?.id === item.id ? 'Tiếp tục phân tích lại' : 'Phân tích lại', 'lesson-row-reanalyze');
             reanalyze.type = 'button';
-            reanalyze.title = 'Gemini phân tích lại, bổ sung metadata thẻ. Có thể tính phí API; giữ bản cũ nếu lỗi.';
+            reanalyze.title = 'AI phân tích lại, bổ sung metadata thẻ. Có thể tính phí theo tài khoản API; giữ bản cũ nếu lỗi.';
             reanalyze.onclick = () => reanalyzeHistory(item.id);
             remove.type = 'button';
             remove.title = 'Xóa bài này khỏi lịch sử';
@@ -772,7 +773,7 @@ function setupTranscript(showToast, study, chat) {
         if (reanalysisJob && reanalysisJob.id !== id &&
             !confirm('Đang có lượt phân tích lại chưa xong. Bỏ kết quả chưa lưu của lượt đó để mở bài khác?')) return;
         if ((!reanalysisJob || reanalysisJob.id !== id) &&
-            !confirm('Gọi Gemini phân tích lại transcript này? Có thể tính phí API. Bản cũ chỉ được thay sau khi phần mới hợp lệ và lưu thành công; các thẻ/lịch ôn không đổi.')) return;
+            !confirm('Gọi AI phân tích lại? Gemini có thể thử lại rồi chuyển sang Groq, gửi nội dung sang Groq. Phí phụ thuộc tài khoản API. Bản cũ chỉ được thay sau khi phần mới hợp lệ và lưu thành công; thẻ/lịch ôn không đổi.')) return;
         request = new AbortController();
         updateControls();
         let done = false;
@@ -788,7 +789,7 @@ function setupTranscript(showToast, study, chat) {
                 request.signal.throwIfAborted();
                 const part = job.record.parts[job.index];
                 if (!job.pending) {
-                    status.textContent = `Gemini đang phân tích lại phần ${part.part}/${job.record.total}…`;
+                    status.textContent = `AI đang phân tích lại phần ${part.part}/${job.record.total}… Có thể tự thử lại/chuyển dự phòng.`;
                     const response = await fetch('/api/transcript', {
                         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: request.signal,
                         body: JSON.stringify({
@@ -798,7 +799,7 @@ function setupTranscript(showToast, study, chat) {
                         })
                     });
                     const lesson = await response.json();
-                    if (!response.ok || !lesson.success) throw Error(lesson.error || 'Gemini chưa trả đủ nội dung.');
+                    if (!response.ok || !lesson.success) throw Error(lesson.error || 'AI chưa trả đủ nội dung.');
                     job.pending = { id, part: part.part, total: job.record.total, passages: part.passages,
                         lesson, expected: part.revision };
                 }
@@ -816,7 +817,7 @@ function setupTranscript(showToast, study, chat) {
         } catch (error) {
             if (reanalysisJob?.id === id) restore(reanalysisJob.record);
             status.textContent = request.signal.aborted ? 'Đã dừng phân tích lại; các phần cũ/chưa thay vẫn được giữ.' :
-                `${error.message} ${reanalysisJob?.pending ? 'Bấm Tiếp tục phân tích lại để thử lưu kết quả vừa nhận, không gọi lại Gemini cho phần đó.' : 'Các phần chưa thay vẫn giữ bản cũ.'}`;
+                `${error.message} ${reanalysisJob?.pending ? 'Bấm Tiếp tục phân tích lại để thử lưu kết quả vừa nhận, không gọi lại AI cho phần đó.' : 'Các phần chưa thay vẫn giữ bản cũ.'}`;
             status.classList.add('lesson-error');
         } finally {
             request = null;
@@ -1180,7 +1181,7 @@ M: Please keep me in the loop.`;
             while (completed.length < batches.length) {
                 request.signal.throwIfAborted();
                 const i = completed.length;
-                status.textContent = `Gemini đang phân tích phần ${i + 1} / ${batches.length}…`;
+                status.textContent = `AI đang phân tích phần ${i + 1} / ${batches.length}… Có thể tự thử lại/chuyển dự phòng.`;
                 const response = await fetch('/api/transcript', {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     signal: request.signal,
@@ -1200,12 +1201,12 @@ M: Please keep me in the loop.`;
                 completed.push(lesson);
                 await saveParts();
             }
-            status.textContent = 'Đã phân tích và lưu vào lịch sử. Mở lại bài này không cần gọi Gemini.';
+            status.textContent = 'Đã phân tích và lưu vào lịch sử. Mở lại bài này không cần gọi AI.';
             refreshLibrary();
         } catch (e) {
             status.textContent = request.signal.aborted
                 ? 'Đã dừng. Các phần đã phân tích vẫn ở bên dưới.'
-                : stored < completed.length ? 'Chưa lưu được. Nhấn Thử lưu lại để giữ kết quả mà không gọi lại Gemini.'
+                : stored < completed.length ? 'Chưa lưu được. Nhấn Thử lưu lại để giữ kết quả mà không gọi lại AI.'
                     : e.message || 'Chưa nhận được kết quả. Kiểm tra kết nối hoặc đăng nhập lại rồi thử tiếp.';
             status.classList.toggle('lesson-error', !request.signal.aborted);
         } finally {

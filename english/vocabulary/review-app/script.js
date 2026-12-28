@@ -2245,7 +2245,9 @@ Your focus:
         chatModelSelect.replaceChildren(...data.supportedModels.map(model => new Option(model.name, model.id)));
         chatModelSelect.value = data.defaultModel;
         hasApiKey = data.available;
-        status.textContent = hasApiKey ? 'Đã cấu hình API key' : 'Chưa có API key. Sao chép rồi dán vào Gemini.';
+        status.textContent = hasApiKey
+            ? `Đã cấu hình: ${data.providers?.map(p => p.name).join(' → ') || 'Gemini'}.`
+            : 'Chưa có API key. Sao chép rồi dán vào Gemini.';
     }).catch(() => {
         status.textContent = 'Không kiểm tra được kết nối API.';
     });
@@ -2322,7 +2324,7 @@ Your focus:
     async function sendChatMessage() {
         const text = chatInputTextarea?.value.trim();
         if (!text || chatActiveAbortController) return;
-        if (hasApiKey === false) return showToast('Sao chép yêu cầu sang Gemini hoặc đặt GEMINI_API_KEY trong .env.');
+        if (hasApiKey === false) return showToast('Sao chép yêu cầu sang Gemini hoặc cấu hình GEMINI_FREE_API_KEY / GROQ_API_KEY.');
         const messageToSend = composeMessage(text);
         chatInputTextarea.value = '';
         chatInputTextarea.style.height = 'auto';
@@ -2394,7 +2396,7 @@ Your focus:
                             break;
                         }
                         if (data.activeModel) {
-                            console.log(`[Gemini Coach] Responding with model: ${data.activeModel}`);
+                            status.textContent = aiLabel({ ...data, model: data.activeModel });
                         }
                         if (data.text) {
                             fullAssistantReply += data.text;
@@ -2433,6 +2435,7 @@ Your focus:
                     throw new Error(fallbackData.error || `HTTP ${fallbackRes.status}: Failed to receive response`);
                 }
                 fullAssistantReply = fallbackData.text || '';
+                if (fallbackData.provider) status.textContent = aiLabel(fallbackData);
             }
 
             if (!fullAssistantReply.trim()) {

@@ -15,6 +15,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
     <script src="vocab_data.js"></script>
     <script src="sync.js" defer></script>
+    <script src="ai-status.js" defer></script>
     <script src="dictation.js" defer></script>
     <script src="transcript.js" defer></script>
     <script src="speaking.js" defer></script>
@@ -443,6 +444,7 @@
             <div id="study-quick-context" lang="en"></div>
             <label for="study-quick-meaning">Nghĩa trong câu</label>
             <textarea id="study-quick-meaning" rows="2" maxlength="3000" placeholder="Tự nhập nghĩa hoặc để Gemini phân tích"></textarea>
+            <p class="subtitle">Nếu AI bổ sung, nội dung có thể được gửi tới Gemini hoặc Groq dự phòng. Free Tier do tài khoản/project quyết định.</p>
             <p id="study-quick-status" role="status"></p>
             <div class="practice-actions">
                 <button type="button" id="study-quick-cancel">Hủy</button>
@@ -512,7 +514,8 @@
                 <p class="subtitle">Nhấn Enter hoặc dùng dấu phẩy. Mỗi cụm tạo một thẻ riêng.</p>
                 <div id="study-tags" class="practice-actions"></div>
                 <p id="study-highlight" lang="en"></p>
-                <button id="study-analyze">Phân tích với Gemini</button>
+                <p class="subtitle">AI: Gemini → Groq khi hết quota/tạm lỗi; nội dung có thể được gửi sang Groq. Free Tier do project/tài khoản quyết định.</p>
+                <button id="study-analyze">Phân tích với AI</button>
                 <div id="study-fields"></div>
                 <div class="practice-actions">
                     <button id="study-save" class="banner-action-btn">Lưu thẻ</button>
@@ -664,6 +667,7 @@
                 <div>
                     <h1 id="lesson-title">Transcript &amp; Audio</h1>
                     <p class="subtitle">Kho bài nghe TOEIC đang học &amp; Podcast/YouTube. Bấm ▶ nghe ngay hoặc mở phân tích chi tiết.</p>
+                    <p class="subtitle">AI: Gemini → Groq khi hết quota/tạm lỗi; tự thử lại có giới hạn. Nội dung có thể được gửi sang Groq. Free Tier do project/tài khoản quyết định.</p>
                 </div>
                 <button type="button" id="lesson-new-btn" class="banner-action-btn">＋ Thêm bài mới</button>
             </div>
@@ -729,7 +733,7 @@
                     </div>
                 </details>
                 <div class="practice-actions lesson-controls">
-                    <button class="banner-action-btn" id="lesson-run" disabled>Phân tích với Gemini</button>
+                    <button class="banner-action-btn" id="lesson-run" disabled>Phân tích với AI</button>
                     <button id="lesson-stop" hidden>Dừng</button>
                     <button id="lesson-copy" hidden>Sao chép bản đơn giản</button>
                     <label class="lesson-audio-label" for="lesson-audio-file">🎵 Đính kèm MP3 (90 ngày)</label>
@@ -1030,6 +1034,7 @@
             <div class="chat-input-area">
                 <div class="practice-actions gemini-handoff" lang="vi">
                     <span id="gemini-status" role="status"></span>
+                    <span class="subtitle">AI: Gemini → Groq khi hết quota/tạm lỗi; nội dung có thể được gửi sang Groq.</span>
                     <button type="button" class="chat-pill-btn" data-open="transcript">Phân tích transcript</button>
                     <button type="button" class="chat-pill-btn" id="copy-gemini">Sao chép yêu cầu</button>
                     <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Mở Gemini ↗</a>

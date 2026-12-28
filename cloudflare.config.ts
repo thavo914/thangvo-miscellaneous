@@ -15,7 +15,9 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       EDITS: bindings.d1({ id: 'a555be9c-3db9-4d65-8378-cf13017db3c4' }),
       AUDIO: bindings.r2({ name: 'miscellaneous-audio' }),
-      GEMINI_API_KEY: bindings.secret()
+      GEMINI_API_KEY: bindings.secret(),
+      GEMINI_FREE_API_KEY: bindings.secret(),
+      GROQ_API_KEY: bindings.secret()
     }
   }
 });
