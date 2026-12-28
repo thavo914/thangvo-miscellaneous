@@ -60,6 +60,10 @@ function getTodayToeicMap() {
 
 function sortTranscriptHistory(entries, order = 'newest') {
     return [...entries].sort((a, b) => {
+        if (order === 'title') {
+            return a.title.localeCompare(b.title, 'vi', { numeric: true, sensitivity: 'base' })
+                || a.item.id.localeCompare(b.item.id);
+        }
         const date = (Number(b.item.updated) || 0) - (Number(a.item.updated) || 0);
         return (order === 'oldest' ? -date : date) || a.item.id.localeCompare(b.item.id);
     });
@@ -100,15 +104,18 @@ function setupTranscript(showToast, study, chat) {
     const audioVolume = get('audio-volume'), audioVolLabel = get('audio-vol-label');
     const speedBtns = [...document.querySelectorAll('.lesson-speed-btn')];
 
-    const STEP_LABELS = ['C1', 'C2', 'N1', 'N2'];
-    const STEP_TITLES = ['Chép lần 1', 'Chép lần 2', 'Nghe lại lần 1', 'Nghe lại lần 2'];
-
     const savedVol = Number(localStorage.getItem('lesson_audio_vol'));
     if (!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
         audioVolume.value = String(savedVol);
         audioVolLabel.textContent = `${Math.round(savedVol * 100)}%`;
         audioPlayer.volume = savedVol;
     }
+    try {
+        const savedSort = localStorage.getItem('lesson_transcript_sort');
+        if (savedSort && sort && [...sort.options].some(o => o.value === savedSort)) {
+            sort.value = savedSort;
+        }
+    } catch { /* ignore */ }
 
     let batches = [], completed = [], request, recordId, stored = 0, items = [];
     let reanalysisJob;
@@ -608,7 +615,7 @@ function setupTranscript(showToast, study, chat) {
     function playlistSelection() {
         const entries = libraryItems();
         if (playlistMode.value === 'custom') {
-            return { queue: sortTranscriptHistory(entries).filter(e => e.hasAudio && selectedAudio.has(e.item.id)).map(e => e.item), missing: [] };
+            return { queue: sortTranscriptHistory(entries, sort.value).filter(e => e.hasAudio && selectedAudio.has(e.item.id)).map(e => e.item), missing: [] };
         }
         const codes = [...getTodayToeicMap().map].filter(([, role]) => role === 'Nghe lại').map(([code]) => code);
         return { ...transcriptReviewPlaylist(entries, codes), codes };
@@ -712,23 +719,6 @@ function setupTranscript(showToast, study, chat) {
                 showHistory();
             };
 
-            const steps = element('div', '', 'lesson-step-group');
-            STEP_LABELS.forEach((label, idx) => {
-                const key = `tstep:${item.id}:${idx}`;
-                const btn = element('button', label, 'lesson-step-btn');
-                btn.type = 'button';
-                btn.title = STEP_TITLES[idx];
-                const active = !!learningStore.get(key);
-                btn.setAttribute('aria-pressed', String(active));
-                btn.onclick = event => {
-                    event.stopPropagation();
-                    const next = btn.getAttribute('aria-pressed') !== 'true';
-                    btn.setAttribute('aria-pressed', String(next));
-                    learningStore.set(key, next ? true : null);
-                };
-                steps.append(btn);
-            });
-
             const remove = element('button', '✕', 'danger lesson-row-del');
             const reanalyze = element('button', reanalysisJob?.id === item.id ? 'Tiếp tục phân tích lại' : 'Phân tích lại', 'lesson-row-reanalyze');
             reanalyze.type = 'button';
@@ -754,7 +744,7 @@ function setupTranscript(showToast, study, chat) {
                 } catch (e) { showToast(e.message); }
             };
 
-            row.append(selectLabel, playBtn, open, catBtn, steps, reanalyze, remove);
+            row.append(selectLabel, playBtn, open, catBtn, reanalyze, remove);
             saved.append(row);
         }
 
@@ -939,7 +929,10 @@ function setupTranscript(showToast, study, chat) {
         savePlaylistSelection();
         showHistory();
     };
-    sort.onchange = showHistory;
+    sort.onchange = () => {
+        try { localStorage.setItem('lesson_transcript_sort', sort.value); } catch { /* ignore */ }
+        showHistory();
+    };
     if (audioNextBtn) {
         audioNextBtn.onclick = () => {
             if (!playlist.length) return;
