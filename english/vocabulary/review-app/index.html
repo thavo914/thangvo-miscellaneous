@@ -678,10 +678,23 @@
                     </div>
                     <div class="lesson-lib-controls">
                         <input type="search" id="lesson-filter" placeholder="Tìm tiêu đề, mã bài TOEIC…" aria-label="Tìm transcript">
+                        <select id="lesson-sort" aria-label="Sắp xếp lịch sử transcript">
+                            <option value="newest">Mới cập nhật → Cũ hơn</option>
+                            <option value="oldest">Cũ hơn → Mới cập nhật</option>
+                        </select>
                         <button type="button" id="lesson-audio-only" class="lesson-pill-toggle" aria-pressed="false" title="Chỉ hiện bài có đính kèm audio">🎵 Có Audio</button>
-                        <button type="button" id="lesson-playlist-btn" class="lesson-pill-toggle" aria-pressed="false" title="Phát lần lượt toàn bộ audio trong danh sách đang lọc">▶ Phát nối tiếp</button>
                     </div>
                 </div>
+                <div class="lesson-playlist-controls" role="group" aria-label="Chọn audio phát nối tiếp">
+                    <select id="lesson-playlist-mode" aria-label="Nguồn phát nối tiếp">
+                        <option value="review">4 bài nghe lại theo lịch TOEIC</option>
+                        <option value="custom">Tự chọn nhiều audio</option>
+                    </select>
+                    <button type="button" id="lesson-playlist-select" class="lesson-pill-toggle">Chọn audio đang lọc</button>
+                    <button type="button" id="lesson-playlist-clear" class="lesson-pill-toggle">Bỏ chọn</button>
+                    <button type="button" id="lesson-playlist-btn" class="lesson-pill-toggle" aria-pressed="false" title="Phát các audio đã chọn; không đổi khi lọc lịch sử">▶ Phát nối tiếp</button>
+                </div>
+                <p id="lesson-playlist-info" class="lesson-playlist-info" role="status"></p>
                 <div id="lesson-saved" class="lesson-saved-list">Đang tải danh sách…</div>
             </section>
 

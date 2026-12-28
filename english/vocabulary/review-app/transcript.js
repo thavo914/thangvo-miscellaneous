@@ -47,7 +47,7 @@ function getTodayToeicMap() {
     const list = typeof buildToeicFreeList === 'function' ? buildToeicFreeList() : [];
     if (!list.length) return { map, list, nextIdx: 117 };
     const saved = learningStore.get('toeic:schedule');
-    const nextIdx = typeof saved?.nextIdx === 'number' && saved.nextIdx >= 0 && saved.nextIdx < list.length
+    const nextIdx = Number.isInteger(saved?.nextIdx) && saved.nextIdx >= 0 && saved.nextIdx < list.length
         ? saved.nextIdx : 117;
     const add = (idx, role) => { if (idx >= 0 && idx < list.length) map.set(list[idx], role); };
     add(nextIdx, 'Chép mới');
@@ -56,6 +56,26 @@ function getTodayToeicMap() {
     add(nextIdx - 1, 'Chép lại');
     for (let i = nextIdx - 6; i <= nextIdx - 3; i++) add(i, 'Nghe lại');
     return { map, list, nextIdx };
+}
+
+function sortTranscriptHistory(entries, order = 'newest') {
+    return [...entries].sort((a, b) => {
+        const date = (Number(b.item.updated) || 0) - (Number(a.item.updated) || 0);
+        return (order === 'oldest' ? -date : date) || a.item.id.localeCompare(b.item.id);
+    });
+}
+
+function transcriptReviewPlaylist(entries, codes) {
+    const sorted = sortTranscriptHistory(entries);
+    const queue = [], missing = [];
+    for (const code of codes) {
+        // One newest playable transcript per scheduled lesson, never a substitute lesson.
+        const entry = sorted.find(e => e.hasAudio && e.meta.cat === 'toeic' &&
+            normalizeToeicCode(e.meta.lesson || e.title) === code);
+        if (entry && !queue.some(item => item.id === entry.item.id)) queue.push(entry.item);
+        else missing.push(code);
+    }
+    return { queue, missing };
 }
 
 function setupTranscript(showToast, study, chat) {
@@ -69,6 +89,8 @@ function setupTranscript(showToast, study, chat) {
     const catPicks = [...document.querySelectorAll('.lesson-cat-pick')];
     const toeicPickerWrap = get('toeic-picker'), toeicSelect = get('toeic-select');
     const audioOnlyBtn = get('audio-only'), playlistBtn = get('playlist-btn');
+    const sort = get('sort'), playlistMode = get('playlist-mode'), playlistInfo = get('playlist-info');
+    const playlistSelect = get('playlist-select'), playlistClear = get('playlist-clear');
     const customTitle = get('custom-title');
     const audioFile = get('audio-file'), audioName = get('audio-name'), audioClear = get('audio-clear');
     const audioBar = get('audio-bar'), audioPlayer = get('audio-player');
@@ -99,6 +121,10 @@ function setupTranscript(showToast, study, chat) {
     let playingId = null;
     let playlist = [];
     let playlistIdx = -1;
+    let playlistVersion = 0;
+    const playlistPreference = learningStore.get('playlist:transcript');
+    const selectedAudio = new Set(playlistPreference?.ids || []);
+    playlistMode.value = playlistPreference?.mode === 'custom' ? 'custom' : 'review';
     let loadedList = false;
 
     function fmtTime(sec) {
@@ -192,11 +218,15 @@ function setupTranscript(showToast, study, chat) {
     }
 
     function stopPlaylist() {
+        playlistVersion++;
+        audioLoadVersion++;
         playlist = [];
         playlistIdx = -1;
         playlistBtn?.setAttribute('aria-pressed', 'false');
         if (playlistBtn) playlistBtn.textContent = '▶ Phát nối tiếp';
         if (audioNextBtn) audioNextBtn.hidden = true;
+        const current = items.find(item => item.id === playingId);
+        if (current) updateNowPlayingLabel(displayTitleOf(current));
     }
 
     function updateNowPlayingLabel(title) {
@@ -242,31 +272,49 @@ function setupTranscript(showToast, study, chat) {
         showHistory();
     }
 
-    async function playItemAudio(item, autoPlay = true) {
+    async function playItemAudio(item, autoPlay = true, restart = false) {
         const title = displayTitleOf(item);
-        if (playingId === item.id && audioPlayer.src && !audioBar.hidden) {
+        if (!restart && playingId === item.id && audioPlayer.src && !audioBar.hidden) {
             if (audioPlayer.paused) audioPlayer.play().catch(() => {});
             else audioPlayer.pause();
             showHistory();
-            return;
+            return true;
         }
         const src = `/api/transcript/audio/${item.id}`;
         const version = ++audioLoadVersion;
         try {
             const probe = await fetch(src, { headers: { Range: 'bytes=0-0' } });
             await probe.body?.cancel();
-            if (version !== audioLoadVersion) return;
+            if (version !== audioLoadVersion) return false;
             if (!probe.ok && probe.status !== 206) {
                 learningStore.set(`has_audio:${item.id}`, null);
                 showHistory();
-                return showToast('File audio này đã hết hạn hoặc bị xóa.');
+                showToast('File audio này đã hết hạn hoặc bị xóa.');
+                return false;
             }
             learningStore.set(`has_audio:${item.id}`, true);
             showAudioPlayer(src, title, item.id);
-            if (autoPlay) audioPlayer.play().catch(() => {});
+            if (autoPlay) audioPlayer.play().catch(() => showToast('Trình duyệt đang chặn tự phát. Bấm ▶ trên thanh audio để tiếp tục.'));
+            return true;
         } catch {
             if (version === audioLoadVersion) showToast('Không thể phát audio lúc này.');
+            return false;
         }
+    }
+
+    async function playPlaylistAt(index) {
+        const version = ++playlistVersion;
+        playlistIdx = index;
+        while (playlistIdx < playlist.length) {
+            const played = await playItemAudio(playlist[playlistIdx], true, true);
+            if (version !== playlistVersion) return;
+            if (played) return;
+            playlistIdx++;
+        }
+        audioPlayer.pause();
+        stopPlaylist();
+        showHistory();
+        showToast('Đã hết danh sách phát; các audio không phát được đã bỏ qua.');
     }
 
     async function uploadAudio(id, file) {
@@ -294,6 +342,7 @@ function setupTranscript(showToast, study, chat) {
         const version = ++audioLoadVersion;
         try {
             const res = await fetch(`/api/transcript/audio/${id}`, { headers: { Range: 'bytes=0-0' } });
+            await res.body?.cancel();
             if (version !== audioLoadVersion) return;
             if (res.ok || res.status === 206) {
                 learningStore.set(`has_audio:${id}`, true);
@@ -517,10 +566,9 @@ function setupTranscript(showToast, study, chat) {
         results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function filteredItems() {
-        const query = filter.value.trim().toLowerCase();
+    function libraryItems() {
         const { map: todayMap } = getTodayToeicMap();
-        const enriched = items.map(item => {
+        return items.map(item => {
             const title = displayTitleOf(item);
             const meta = metaOf(item);
             const hasAudio = !!learningStore.get(`has_audio:${item.id}`);
@@ -529,7 +577,11 @@ function setupTranscript(showToast, study, chat) {
                 : null;
             return { item, title, meta, hasAudio, todayRole };
         });
+    }
 
+    function filteredItems() {
+        const query = filter.value.trim().toLowerCase();
+        const enriched = libraryItems();
         // Update category counts
         const toeicCount = enriched.filter(e => e.meta.cat === 'toeic').length;
         const otherCount = enriched.filter(e => e.meta.cat === 'other').length;
@@ -549,18 +601,67 @@ function setupTranscript(showToast, study, chat) {
             return true;
         });
 
-        // Pin Today's TOEIC lessons first inside TOEIC tab
-        if (activeCat === 'toeic') {
-            list.sort((a, b) => Number(Boolean(b.todayRole)) - Number(Boolean(a.todayRole)) || (b.item.updated - a.item.updated));
+        return sortTranscriptHistory(list, sort.value);
+    }
+
+    function playlistSelection() {
+        const entries = libraryItems();
+        if (playlistMode.value === 'custom') {
+            return { queue: sortTranscriptHistory(entries).filter(e => e.hasAudio && selectedAudio.has(e.item.id)).map(e => e.item), missing: [] };
         }
-        return list;
+        const codes = [...getTodayToeicMap().map].filter(([, role]) => role === 'Nghe lại').map(([code]) => code);
+        return { ...transcriptReviewPlaylist(entries, codes), codes };
+    }
+
+    function savePlaylistSelection() {
+        learningStore.set('playlist:transcript', { mode: playlistMode.value, ids: [...selectedAudio] });
+    }
+
+    function customizeSelection() {
+        if (playlistMode.value === 'review') {
+            selectedAudio.clear();
+            for (const item of playlistSelection().queue) selectedAudio.add(item.id);
+            playlistMode.value = 'custom';
+        }
     }
 
     function showHistory() {
         saved.replaceChildren();
         const list = filteredItems();
+        const selection = playlistSelection();
+        const checkedIds = new Set(selection.queue.map(item => item.id));
+        if (playlistMode.value === 'review') {
+            playlistInfo.textContent = `Theo mốc Chép mới ở tab Luyện nghe: ${selection.queue.length}/${selection.codes.length} bài nghe lại có audio. ` +
+                (selection.missing.length ? `Chưa có audio: ${selection.missing.join(' · ')}. ` : '') +
+                'Phát theo thứ tự lịch, không phụ thuộc bộ lọc lịch sử.';
+        } else {
+            playlistInfo.textContent = `Đã chọn ${selectedAudio.size} bài · ${selection.queue.length} bài có audio để phát, mới → cũ. Lựa chọn giữ nguyên khi đổi tab hoặc lọc.`;
+        }
+        if (playlist.length) playlistInfo.textContent += ' Danh sách đang phát được giữ nguyên; đổi lựa chọn áp dụng cho lượt phát sau.';
+        playlistBtn.disabled = !playlist.length && !selection.queue.length;
         for (const { item, title, meta, hasAudio, todayRole } of list) {
             const row = element('div', '', `lesson-history-row ${recordId === item.id ? 'is-open' : ''} ${playingId === item.id ? 'is-playing' : ''}`);
+            row.dataset.transcriptId = item.id;
+            const selectLabel = element('label', '', 'lesson-row-select');
+            const checkbox = element('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = checkedIds.has(item.id);
+            checkbox.disabled = !hasAudio;
+            checkbox.setAttribute('aria-label', `Chọn audio: ${title}`);
+            checkbox.onchange = () => {
+                customizeSelection();
+                if (checkbox.checked && selectedAudio.size >= 500) {
+                    checkbox.checked = false;
+                    return showToast('Mỗi danh sách tự chọn tối đa 500 audio.');
+                }
+                if (checkbox.checked) selectedAudio.add(item.id);
+                else selectedAudio.delete(item.id);
+                savePlaylistSelection();
+                showHistory();
+                saved.querySelector(`[data-transcript-id="${item.id}"] input[type="checkbox"]`)?.focus({ preventScroll: true });
+            };
+            selectLabel.title = hasAudio ? 'Chọn bài cho danh sách phát nối tiếp' : 'Cần đính kèm audio trước khi chọn';
+            selectLabel.append(checkbox);
 
             // 1-Tap Play Audio button right on the row
             const playBtn = element('button', playingId === item.id && !audioPlayer.paused ? '⏸' : '▶', `lesson-row-play ${hasAudio ? '' : 'no-audio'}`);
@@ -642,6 +743,7 @@ function setupTranscript(showToast, study, chat) {
                     learningStore.set(`title:${item.id}`, null);
                     learningStore.set(`has_audio:${item.id}`, null);
                     learningStore.set(`tmeta:${item.id}`, null);
+                    if (selectedAudio.delete(item.id)) savePlaylistSelection();
                     for (let idx = 0; idx < 4; idx++) learningStore.set(`tstep:${item.id}:${idx}`, null);
                     fetch(`/api/transcript/audio/${item.id}`, { method: 'DELETE' }).catch(() => {});
                     if (recordId === item.id) { customTitle.value = ''; reset(); }
@@ -651,7 +753,7 @@ function setupTranscript(showToast, study, chat) {
                 } catch (e) { showToast(e.message); }
             };
 
-            row.append(playBtn, open, catBtn, steps, reanalyze, remove);
+            row.append(selectLabel, playBtn, open, catBtn, steps, reanalyze, remove);
             saved.append(row);
         }
 
@@ -810,21 +912,36 @@ function setupTranscript(showToast, study, chat) {
                 showHistory();
                 return showToast('Đã dừng chế độ phát nối tiếp.');
             }
-            const playable = filteredItems().filter(e => e.hasAudio).map(e => e.item);
-            if (!playable.length) return showToast('Không có bài nào có đính kèm audio trong danh sách đang lọc.');
+            const playable = playlistSelection().queue;
+            if (!playable.length) return showToast('Chưa chọn bài có audio để phát nối tiếp.');
             playlist = playable;
-            playlistIdx = 0;
             playlistBtn.setAttribute('aria-pressed', 'true');
             playlistBtn.textContent = '⏹ Dừng Playlist';
-            playItemAudio(playlist[0], true);
+            playPlaylistAt(0);
             showToast(`Đang phát nối tiếp ${playlist.length} bài audio.`);
+            showHistory();
         };
     }
+    playlistMode.onchange = () => { savePlaylistSelection(); showHistory(); };
+    playlistSelect.onclick = () => {
+        customizeSelection();
+        for (const entry of filteredItems().filter(e => e.hasAudio)) {
+            if (selectedAudio.size < 500) selectedAudio.add(entry.item.id);
+        }
+        savePlaylistSelection();
+        showHistory();
+    };
+    playlistClear.onclick = () => {
+        playlistMode.value = 'custom';
+        selectedAudio.clear();
+        savePlaylistSelection();
+        showHistory();
+    };
+    sort.onchange = showHistory;
     if (audioNextBtn) {
         audioNextBtn.onclick = () => {
             if (!playlist.length) return;
-            playlistIdx = (playlistIdx + 1) % playlist.length;
-            playItemAudio(playlist[playlistIdx], true);
+            playPlaylistAt((playlistIdx + 1) % playlist.length);
         };
     }
     if (blindToggle) {
@@ -968,8 +1085,7 @@ M: Please keep me in the loop.`;
             playCount = 1;
             updateRepeatBadge();
             if (playlistIdx + 1 < playlist.length) {
-                playlistIdx += 1;
-                playItemAudio(playlist[playlistIdx], true);
+                playPlaylistAt(playlistIdx + 1);
             } else {
                 stopPlaylist();
                 showToast('🎉 Đã phát xong toàn bộ Playlist!');

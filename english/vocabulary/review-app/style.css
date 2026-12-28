@@ -1943,6 +1943,14 @@ button[data-quick-from]:enabled { background: var(--tint) }
     max-height: 360px;
     overflow-y: auto;
 }
+.lesson-lib-controls select, .lesson-playlist-controls select {
+    min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 12.5px;
+}
+.lesson-playlist-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 6px; }
+.lesson-playlist-info { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.lesson-row-select { flex: 0 0 auto; display: grid; place-items: center; min-width: 26px; min-height: 32px; cursor: pointer; }
+.lesson-row-select input { width: 17px; height: 17px; accent-color: var(--accent); }
 .lesson-saved-list .lesson-history-row {
     display: flex;
     align-items: center;

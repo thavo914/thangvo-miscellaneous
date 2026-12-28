@@ -20,6 +20,10 @@ function validProgress({ key, value } = {}) {
       (value === null || (typeof value === 'string' && value.length <= 4000));
     case 'title': return /^[a-f0-9]{64}$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 160));
     case 'has_audio': return /^[a-f0-9]{64}$/.test(name) && (value === true || value === null);
+    case 'playlist': return name === 'transcript' && (value === null || (
+      value && ['review', 'custom'].includes(value.mode) && Array.isArray(value.ids) && value.ids.length <= 500 &&
+      value.ids.every(id => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id)) && new Set(value.ids).size === value.ids.length
+    ));
     case 'tstep': return /^[a-f0-9]{64}:[0-3]$/.test(name) && (value === true || value === null);
     case 'tmeta': return /^[a-f0-9]{64}$/.test(name) && (value === null || (
       value && (value.cat === 'toeic' || value.cat === 'other') &&

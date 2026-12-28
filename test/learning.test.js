@@ -89,3 +89,22 @@ test('Output drafts and slow cards sync privately, validate bounds and retain ex
   await call('sync', { scope, changes: [{ key: `slow:2:${path}`, value: null }] });
   assert.deepEqual((await (await call('list')).json()).states, before);
 });
+
+test('transcript playlist preferences sync by owner, reject malformed or oversized selections, and do not create study completions', async t => {
+  const call = setup(t);
+  const { scope } = await (await call('progress')).json();
+  const value = { mode: 'custom', ids: ['a'.repeat(64), 'b'.repeat(64)] };
+  const sync = value => call('sync', { scope, changes: [{ key: 'playlist:transcript', value }] });
+  assert.equal((await sync(value)).status, 200);
+  const { rows } = await (await call('progress')).json();
+  assert.equal(rows.length, 1);
+  assert.deepEqual(rows[0].value, value);
+  assert.deepEqual((await (await call('progress', {}, 'other')).json()).rows, []);
+  for (const bad of [
+    { mode: 'custom', ids: ['https://example.com/audio.mp3'] },
+    { mode: 'other', ids: [] }, { mode: 'review', ids: ['a'.repeat(64), 'a'.repeat(64)] },
+    { mode: 'custom', ids: Array.from({ length: 501 }, (_, i) => i.toString(16).padStart(64, '0')) }
+  ]) assert.equal((await sync(bad)).status, 400);
+  assert.equal((await sync({ mode: 'review', ids: [] })).status, 200);
+  assert.equal((await sync(null)).status, 200);
+});
