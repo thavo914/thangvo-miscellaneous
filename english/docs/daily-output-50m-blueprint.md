@@ -1,7 +1,8 @@
 # 🎯 Sườn Bài Học Output Hằng Ngày — 50 Phút (3 Cấp Độ: Dễ → Trung Bình → Khó)
 
 > **Trạng thái:** 🟢 Đã triển khai mã và giáo án từ **Week 30 · T2 28/12/2026**: giáo án tuần 30–33, giao diện 4 bước 10/15/20/5, ô gõ tự lưu, form lỗi 5 trường, lưu cụm Chậm và tổng hợp khi xuất tuần. Phát hành qua **GitHub `main` → CI/CD → Cloudflare**.
-> **Giới hạn hiện tại:** nút chấm/gợi ý lỗi mở Gemini Chat theo thao tác người dùng; kết quả lỗi cần bạn kiểm tra và lưu thủ công, không tự ghi D1 từ phản hồi AI. Tuần 31–33 là bài soạn trước, chờ dữ liệu thật cuối tuần; chưa có transcript trong bản nguồn đầu vào.
+> **Luồng chấm trong mã hiện tại:** **📤 Xuất bài + câu trả lời** gom nguyên bài học, các ô đã gõ, mọi thẻ phản xạ (kể cả thẻ không đang hiển thị), hội thoại theo cue, cụm Chậm và sổ lỗi. Xem trước → sao chép hoặc tải `.md` → dán vào **Gemini web / IDE** để chấm và tổng hợp lỗi; **không gọi API AI của app**. Phản hồi ngoài app cần bạn kiểm tra và lưu thủ công. Tuần 31–33 vẫn là bài soạn trước, chờ nguồn thật cuối tuần.
+> **Tùy chọn chấm API:** nút **Chấm qua API · Free → Groq** dùng riêng `GEMINI_FREE_API_KEY` rồi `GROQ_API_KEY`, **không dùng khóa Pay**, chỉ gọi khi bấm. Có chọn model, Dừng và giữ kết quả cũ nếu lỗi; không tự ghi sổ lỗi. Free Tier do tài khoản/project quyết định, không phải tên biến. Giới hạn 32.000 ký tự/gói và 2.048 output tokens; không tự cắt bài dài — dùng xuất `.md` nếu vượt hạn mức.
 > **3 Trụ cột nội dung trọng tâm:**
 > 1. **Giao tiếp tình huống đời thường** *(hẹn lịch, đổi trả, xử lý việc phát sinh, trò chuyện tự nhiên hằng ngày)*.
 > 2. **Thảo luận kỹ thuật** *(standup, giải trình sự cố, review giải pháp, bàn trade-off chi phí/hiệu năng, thương lượng timeline)*.
@@ -68,14 +69,14 @@ Mỗi bài học 50 phút được xây dựng từ đúng **3 nguồn thực t�
 - **Bài 3A — Trả lời câu hỏi khó theo Linearthinking (8 phút | 1 câu hỏi mở 4–6 câu):**
   - Xoay vòng trong tuần giữa **câu hỏi thảo luận kỹ thuật** *(chọn kiến trúc, cân đối chi phí vs. tốc độ, giải trình sự cố, từ chối/đẩy lùi scope)* và **câu hỏi tình huống đời thường sâu** *(quyết định cá nhân, cân bằng công việc–tập luyện, giải quyết bất đồng)*.
   - **Nhiệm vụ:** Gõ câu trả lời **4–6 câu** *(hoặc ghi âm 60–90s nếu ở nhà)* theo đúng trục **Linearthinking** (`1. Trả lời thẳng ➔ 2. Lý do / Trade-off ➔ 3. Ví dụ thực tế ➔ 4. Đề xuất bước tiếp theo`), lồng tự nhiên **2–3 cụm Must-Use** từ Cấp 1–2.
-  - **Chấm bài 1 chạm với Gemini Chat:** Trả về đúng 3 ý gọn: *(1) Mạch logic trả lời, (2) Lỗi ngữ pháp/Vietlish, (3) 1 bản nâng cấp Plain English B2 có `/` cắt nhịp*.
+   - **Tạo prompt chấm bài:** xem trước và sao chép câu hỏi + bài gõ sang Gemini web / IDE. Yêu cầu 3 ý gọn: *(1) Mạch logic, (2) Lỗi ngữ pháp/Vietlish, (3) Một bản Plain English B2 có `/`*. Không tự gửi API hoặc xóa ô đang viết.
 
 - **Bài 3B — Đấu tập giao tiếp & thảo luận trực tiếp với Gemini Chat (12 phút | 6–8 lượt, 100% English):**
   - **Ôn chéo 24 giờ (`Day D-1 ➔ Day D`):** Kịch bản tập trung ép bạn dùng lại **3–4 cụm của ngày hôm qua** (đã qua 1 đêm ngủ).
   - **Chủ đề xoay vòng trong tuần:**
     - *Day 1, 3, 5:* **Giao tiếp đời thường thực tế** (xử lý sự cố dịch vụ, thương lượng lịch hẹn, trao đổi tự nhiên với đồng nghiệp/bạn bè).
     - *Day 2, 4:* **Thảo luận kỹ thuật chuyên sâu** (review thiết kế pipeline/schema, giải thích root cause cho PM/Tech Lead, bảo vệ phương án trước câu hỏi vặn ngược *"What if...?"*, *"Why not option B?"*).
-  - **Cách chạy:** Nhắn tin trực tiếp trong **Gemini Chat** *(hoặc chuyển sang **Gemini Live** nếu ở nhà muốn luyện nói)*.
+   - **Cách chạy mặc định:** bấm **📋 Prompt hội thoại · Gemini web / IDE**, sao chép và chat ở dịch vụ ngoài app. Có thể dán lại phiên chat vào ô cuối buổi để xuất kèm bài làm. **Gemini Live** vẫn là tùy chọn rõ ràng và dùng API.
   - **Luật phản hồi 2 dòng sau mỗi lượt:**
     1. `Fix:` Sửa đúng 1–2 lỗi trọng tâm (hoặc ghi `"Natural!"`).
     2. `Native upgrade:` 1 cách diễn đạt ngắn, tự nhiên hơn (có `/` để đọc thầm lấy nhịp).
@@ -90,8 +91,8 @@ Mỗi bài học 50 phút được xây dựng từ đúng **3 nguồn thực t�
   1. Các thẻ bạn bấm `🐢 Chậm` ở **Cấp 1B**.
   2. Các lỗi ngữ pháp/từ vựng từ dòng `Fix:` của Gemini ở **Cấp 3A** (viết đoạn ngắn) và **Cấp 3B** (đấu tập chat).
 - **2 cách trích xuất nhanh:**
-  - **Tự động 1 chạm (gợi ý):** Nút **"🔍 Trích xuất lỗi từ bài viết / phiên Chat"** nhờ Gemini lọc đúng **2–3 lỗi quan trọng nhất** (bỏ qua lỗi gõ nhầm chính tả nhỏ) ra bảng chuẩn.
-  - **Nhập nhanh thủ công:** Form 4 ô lưu trực tiếp lên D1 (`learning_progress`).
+   - **Xuất để chấm ngoài app:** nút **📤 Xuất bài để chấm & tổng hợp 2–3 lỗi** tạo gói Markdown cùng hướng dẫn chấm theo từng mục và điểm /10 cho phần thực sự đã nộp. Chỉ gợi ý tối đa 3 lỗi thật; mục trống ghi **Not submitted**, không giả là câu sai. Không suy ra phát âm hoặc tốc độ nói từ bài gõ; ví dụ mẫu và câu sai có chủ đích không phải bài làm của bạn.
+   - **Nhập nhanh thủ công:** kiểm tra phản hồi rồi dùng form đủ **5 trường** để lưu lên D1 (`learning_progress`). Không tự nhập kết quả AI hoặc đánh dấu lỗi Cleared.
 - **Định dạng mỗi lỗi trích xuất (5 trường):**
   `| Câu đã viết/nói (❌) | Cách sửa chuẩn (✅) | Nhóm lỗi (E1–E4 / that / Vietlish) | Cụm cần tái luyện | Mức độ (🔁 Lặp / 🆕 Mới) |`
 
@@ -175,8 +176,10 @@ flowchart LR
 ## 7. Quyết Định Áp Dụng Từ Week 30
 
 1. Giữ **10 + 15 + 20 + 5 = 50 phút**. Input và FSRS không chen vào thời gian Output.
-2. Gõ trực tiếp ở 1A/2A/3A và hội thoại, tự lưu theo tài khoản; nút chấm chuyển câu hỏi + bài gõ sang Chat. Không gọi AI tự động khi mở bài.
+2. Gõ trực tiếp ở 1A/2A/3A và hội thoại, tự lưu theo tài khoản; xuất bài + câu trả lời theo đúng mục để chấm ở Gemini web / IDE. Bản xuất lấy cả thẻ phản xạ đã chuyển qua và giữ nguyên câu gõ, không chỉ ô đang hiển thị. Phiên chat ngoài là dữ liệu tùy chọn, tự lưu theo tài khoản tối đa 16.000 ký tự; không có thì ghi rõ thiếu.
 3. Form lỗi có đủ **5 trường**; Gemini chỉ gợi ý, bạn xác nhận rồi lưu. Xuất tuần có số dòng ghi nhận theo nhóm và danh sách thẻ Chậm.
 4. Tuần 30 bắt đầu **2026-12-28**; lịch tự chuyển tuần theo ngày Việt Nam. Có bộ chọn tuần để đọc trước tuần 31–33.
 5. Bài soạn trước được xây từ nguồn hiện có + bổ sung có gắn nhãn; cuối tuần vẫn cần **xuất nguồn thật → điều chỉnh đề cương → tái tạo giáo án**, không bịa transcript hoặc kết quả học tương lai.
 6. Tham khảo [bài đầu hôm nay](../week-30/practice/day1-ai-practice.md), [tổng quan tuần 30](../week-30/practice/practice-overview.md). Tiến độ mẫu cũ được giữ riêng; mẫu mới không đánh dấu hoàn thành dựa vào các block cũ.
+7. Tab Chat của app mặc định **prompt-only**: Enter hoặc **Xuất prompt** chỉ mở bản xem trước để sao chép/tải, không xóa nháp hay gọi AI. Muốn gọi Chat API phải bật **Gọi API trực tiếp cho Chat (tốn token)**; tải lại trang tự tắt lựa chọn này. Phân tích transcript/thẻ và audio API là các chức năng riêng, không bị tắt.
+8. Chấm bài API là endpoint riêng, chỉ Free → Groq. Kiểm tra đúng ID bài đã nộp, điểm 0–10 và câu lỗi có trong nguồn. Không gọi model cho bài trống, không đọc/ghi D1 hoặc FSRS trong handler chấm; gợi ý AI chỉ được lưu sau khi người học tự kiểm tra.

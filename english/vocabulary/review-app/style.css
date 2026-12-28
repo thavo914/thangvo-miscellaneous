@@ -1115,6 +1115,21 @@ button[data-quick-from]:enabled { background: var(--tint) }
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
 }
 .output-writing { width: 100%; min-height: 150px; resize: vertical; }
+.output-external-chat { width: 100%; min-height: 120px; resize: vertical; }
+.output-export-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.output-export-bar small { flex: 1 1 230px; color: var(--muted); }
+.output-export-bar button { max-width: 100%; white-space: normal; }
+.output-export-bar label, .output-export-bar select { max-width: 100%; }
+.output-grade-status, .output-grade-result { flex-basis: 100%; overflow-wrap: anywhere; }
+.output-grade-stop[hidden], .output-grade-result[hidden] { display: none; }
+.output-grade-result textarea { box-sizing: border-box; width: 100%; max-width: 100%; min-height: 200px; resize: vertical; }
+.chat-api-opt-in { display: inline-flex; align-items: center; gap: 6px; }
+#ai-handoff-dialog { box-sizing: border-box; width: min(900px, 94vw); max-height: 90dvh; overflow: auto; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); }
+#ai-handoff-dialog::backdrop { background: #10252e80; }
+#ai-handoff-dialog h2 { margin-top: 0; font-size: 1.15rem; }
+#ai-handoff-dialog p { margin: 10px 0; font-size: .9rem; }
+#ai-handoff-dialog textarea { box-sizing: border-box; width: 100%; max-width: 100%; min-height: 200px; max-height: 55dvh; resize: vertical; white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.5 ui-monospace, monospace; }
+#ai-handoff-dialog .practice-actions { flex-wrap: wrap; }
 .session-week select { max-width: 100%; }
 .lesson-audio-bar[hidden], .lesson-audio-bar [hidden] { display: none; }
 .lesson-audio-bar audio {

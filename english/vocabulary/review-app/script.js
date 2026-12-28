@@ -1241,8 +1241,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                     if (practice.days.length) {
                         pausePractice = renderPractice({
-                            practice, path: docPath, body: docRenderedBody, title,
-                            onStep: renderTOC, chat: prompt => prepareCoach(prompt, false),
+                            practice, path: docPath, body: docRenderedBody, title, markdown: data.rawMarkdown,
+                            onStep: renderTOC, chat: prompt => showAIHandoff({
+                                text: prompt, title: 'Prompt luyện tập · Gemini web / IDE',
+                                filename: 'practice-prompt.md', showToast
+                            }),
                             voice: preparePracticeVoice, showToast
                         });
                     }
@@ -1904,6 +1907,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const chatMessagesContainer = document.getElementById('chat-messages-container');
     const chatInputTextarea = document.getElementById('chat-input-textarea');
     const btnChatSend = document.getElementById('btn-chat-send');
+    const chatUseApi = document.getElementById('chat-use-api');
     const btnChatStop = document.getElementById('btn-chat-stop');
     const chatQuickChips = document.getElementById('chat-quick-chips');
 
@@ -2240,6 +2244,16 @@ Your focus:
     }
 
     let hasApiKey;
+    // Explicit, non-persistent opt-in: reload always returns to prompt-only.
+    if (chatUseApi) chatUseApi.checked = false;
+    const updateChatMode = () => {
+        const useApi = Boolean(chatUseApi?.checked);
+        if (!useApi) chatActiveAbortController?.abort();
+        btnChatSend.querySelector('span').textContent = useApi ? 'Gửi API' : 'Xuất prompt';
+        btnChatSend.title = useApi ? 'Gửi trực tiếp qua API AI (tốn token)' : 'Xuất prompt cho Gemini web / IDE (không gọi API)';
+    };
+    chatUseApi?.addEventListener('change', updateChatMode);
+    updateChatMode();
     const status = document.getElementById('gemini-status');
     fetch('/api/gemini/status').then(res => res.json()).then(data => {
         configureAIModels(data);
@@ -2254,7 +2268,7 @@ Your focus:
     document.getElementById('copy-gemini').onclick = async () => {
         const text = chatInputTextarea.value.trim();
         if (!text) return showToast('Nhập câu hỏi trước khi sao chép.');
-        const prompt = `${activeSystemInstruction}\n\n${composeMessage(text)}`;
+        const prompt = buildChatHandoff({ instruction: activeSystemInstruction, messages: chatHistory, draft: composeMessage(text) });
         try {
             await navigator.clipboard.writeText(prompt);
             showToast('Đã sao chép. Mở Gemini và dán yêu cầu.');
@@ -2323,6 +2337,10 @@ Your focus:
     async function sendChatMessage() {
         const text = chatInputTextarea?.value.trim();
         if (!text || chatActiveAbortController) return;
+        if (!chatUseApi?.checked) return showAIHandoff({
+            text: buildChatHandoff({ instruction: activeSystemInstruction, messages: chatHistory, draft: composeMessage(text) }),
+            title: 'Prompt Chat · Gemini web / IDE', filename: 'chat-handoff.md', showToast
+        });
         if (hasApiKey === false) return showToast('Sao chép yêu cầu sang Gemini hoặc cấu hình GEMINI_FREE_API_KEY / GROQ_API_KEY.');
         const messageToSend = composeMessage(text);
         chatInputTextarea.value = '';

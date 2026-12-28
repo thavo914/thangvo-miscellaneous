@@ -61,6 +61,7 @@ const lesson = { success: true, ...meta, passages: [{ id: 1, terms: [], simple: 
         assert.equal(await p.inputValue('#study-fields [data-field="meaning"]'), 'diễn ra');
         await p.click('#study-cancel');
         await p.click('#tab-btn-chat');
+        await p.check('#chat-use-api'); // API is deliberately opt-in; prompt-only is the default.
         await p.fill('#chat-input-textarea', 'Explain the sentence.');
         await p.click('#btn-chat-send');
         await p.waitForFunction(() => document.querySelector('#gemini-status').textContent.includes('Groq'));
@@ -69,6 +70,7 @@ const lesson = { success: true, ...meta, passages: [{ id: 1, terms: [], simple: 
         assert.ok(requests.every(request => request.model === 'gemini-3.8-flash'));
         await p.reload();
         await p.waitForFunction(() => document.querySelector('#chat-model-select').value === 'gemini-3.8-flash');
+        assert.equal(await p.isChecked('#chat-use-api'), false);
         await p.setViewportSize({ width: 390, height: 844 });
         await p.click('#tab-btn-transcript');
         assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

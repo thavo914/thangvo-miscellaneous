@@ -3,6 +3,7 @@ import { analyzeDoc, renderMarkdown } from './markdown.js';
 import { chat, connectVoice, geminiStatus, transcribeAudio, transcriptLesson } from './gemini.js';
 import { study } from './study.js';
 import { createTextAI } from './ai-provider.js';
+import { reviewPractice } from './practice-review.js';
 
 const fail = (status, error) => Response.json({ success: false, error }, { status });
 const AUDIO_RETENTION_DAYS = 90;
@@ -661,6 +662,7 @@ async function route(request, env, ctx) {
     const body = await request.json().catch(() => null);
     if (!body || typeof body !== 'object') return fail(400, 'Invalid JSON.');
     if (path.startsWith('/api/study/')) return studyRequest(path.slice('/api/study/'.length), body);
+    if (path === '/api/practice/review') return reviewPractice(env, body, { signal: request.signal });
     if (path === '/api/document/preview') {
       if (typeof body.markdown !== 'string') return fail(400, 'Markdown is required.');
       return Response.json(await renderMarkdown(body.markdown));

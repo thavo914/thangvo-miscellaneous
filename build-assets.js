@@ -9,7 +9,7 @@ export async function buildAssets() {
   fs.rmSync(output, { recursive: true, force: true });
   fs.mkdirSync(output, { recursive: true });
   fs.copyFileSync('card-validation.js', `${output}/card-validation.js`);
-  for (const name of ['index.html', 'style.css', 'script.js', 'reader.js', 'running-ui.js', 'practice.js', 'pomodoro.js', 'dictation.js', 'transcript.js', 'speaking.js', 'sync.js', 'study-ui.js', 'ai-status.js', 'trail.svg', 'vocab_data.js']) {
+  for (const name of ['index.html', 'style.css', 'script.js', 'reader.js', 'running-ui.js', 'practice.js', 'pomodoro.js', 'dictation.js', 'transcript.js', 'speaking.js', 'sync.js', 'study-ui.js', 'ai-status.js', 'ai-handoff.js', 'trail.svg', 'vocab_data.js']) {
     fs.copyFileSync(`english/vocabulary/review-app/${name}`, `${output}/${name}`);
   }
 

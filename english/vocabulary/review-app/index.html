@@ -16,6 +16,7 @@
     <script src="vocab_data.js"></script>
     <script src="sync.js" defer></script>
     <script src="ai-status.js" defer></script>
+    <script src="ai-handoff.js" defer></script>
     <script src="dictation.js" defer></script>
     <script src="transcript.js" defer></script>
     <script src="speaking.js" defer></script>
@@ -1036,6 +1037,8 @@
             <!-- Chat Input Area -->
             <div class="chat-input-area">
                 <div class="practice-actions gemini-handoff" lang="vi">
+                    <strong>Prompt-only mặc định · Không tiêu token API khi soạn / sao chép.</strong>
+                    <label class="chat-api-opt-in"><input type="checkbox" id="chat-use-api" autocomplete="off"> Gọi API trực tiếp cho Chat (tốn token)</label>
                     <span id="gemini-status" role="status"></span>
                     <span class="subtitle">AI: Gemini Pay → Free → Groq; Pay có thể tính phí, nội dung có thể được gửi sang Groq dự phòng.</span>
                     <button type="button" class="chat-pill-btn" data-open="transcript">Phân tích transcript</button>
@@ -1053,12 +1056,12 @@
                     <textarea id="chat-input-textarea" class="chat-input-textarea" placeholder="Ask a question or try a sentence…" rows="1"></textarea>
                     <div class="chat-input-controls">
                         <span id="chat-char-counter" class="chat-char-counter">Shift+Enter for new line</span>
-                        <button type="button" id="btn-chat-send" class="chat-send-btn" title="Send message (Enter)">
+                        <button type="button" id="btn-chat-send" class="chat-send-btn" title="Xuất prompt cho Gemini web / IDE (Enter)">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="22" y1="2" x2="11" y2="13"></line>
                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
-                            <span>Send</span>
+                            <span>Xuất prompt</span>
                         </button>
                         <button type="button" id="btn-chat-stop" class="chat-stop-btn" title="Stop response" style="display: none;">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">

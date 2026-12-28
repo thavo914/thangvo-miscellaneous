@@ -13,6 +13,7 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { chat, connectVoice, geminiStatus, transcriptLesson } from './gemini.js';
 import { createTextAI } from './ai-provider.js';
+import { reviewPractice } from './practice-review.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -318,8 +319,14 @@ app.delete('/api/transcript/audio/:id', (req, res) => {
   res.json({ success: true });
 });
 
-app.post(['/api/chat', '/api/chat/stream', '/api/transcript'], async (req, res) => {
+app.post(['/api/chat', '/api/chat/stream', '/api/transcript', '/api/practice/review'], async (req, res) => {
   try {
+    if (req.path === '/api/practice/review') {
+      const controller = new AbortController();
+      res.once('close', () => { if (!res.writableEnded) controller.abort(); });
+      const result = await reviewPractice(process.env, req.body, { signal: controller.signal });
+      return res.status(result.status).set(Object.fromEntries(result.headers)).send(await result.text());
+    }
     const ai = textAIFor(res);
     if (!ai) return res.status(503).json({ success: false, error: 'Cấu hình GEMINI_FREE_API_KEY hoặc GROQ_API_KEY để dùng AI.' });
     const result = req.path === '/api/transcript'

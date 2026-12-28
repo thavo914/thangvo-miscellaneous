@@ -76,13 +76,16 @@ test('Output drafts and slow cards sync privately, validate bounds and retain ex
     { key: `notes:${path}`, value: '| I plan go | I plan on going | E1 | plan on | 🆕 Mới |' },
     { key: `draft:output-0:${path}`, value: 'I plan on checking the logs.' },
     { key: `draft:reflex-2:${path}`, value: 'We have the logs on hand.' },
+    { key: `draft:external-chat:${path}`, value: 'Learner: We have the logs on hand.\nAI: Natural!' },
     { key: `slow:2:${path}`, value: 'Can we investigate without more logs?' }
   ];
   assert.equal((await call('sync', { scope, changes })).status, 200);
-  assert.equal((await (await call('progress')).json()).rows.length, 4);
+  assert.equal((await (await call('progress')).json()).rows.length, 5);
   assert.deepEqual((await (await call('progress', {}, 'other')).json()).rows, []);
   for (const change of [
     { key: `draft:output-0:${path}`, value: 'x'.repeat(16001) },
+    { key: `draft:external-chat:${path}`, value: 'x'.repeat(16001) },
+    { key: 'draft:external-chat:../../private.txt', value: 'no' },
     { key: `slow:2:${path}`, value: {} },
     { key: 'draft:output-0:../../private.txt', value: 'no' }
   ]) assert.equal((await call('sync', { scope, changes: [change] })).status, 400);

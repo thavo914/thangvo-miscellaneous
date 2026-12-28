@@ -8,6 +8,14 @@ export const textModels = [
 export const resolveTextModel = (value, fallback = textModels[0].id) =>
   textModels.some(model => model.id === value) ? value : fallback;
 
+// Grading is a separate cost boundary: never pass the paid key to this client.
+export function createGradingAI(env = {}, options) {
+  return createTextAI({
+    GEMINI_FREE_API_KEY: env.GEMINI_FREE_API_KEY,
+    GROQ_API_KEY: env.GROQ_API_KEY
+  }, options);
+}
+
 export function textProviderStatus(env = {}) {
   const free = cleanKey(env.GEMINI_FREE_API_KEY);
   const legacy = cleanKey(env.GEMINI_API_KEY);
@@ -217,6 +225,8 @@ export function createTextAI(env = {}, {
         const jsonSchema = wrapped ? {
           type: 'object', properties: { items: config.responseJsonSchema }, required: ['items']
         } : config.responseJsonSchema;
+        const outputLimit = Number.isInteger(config.maxOutputTokens)
+          ? Math.max(128, Math.min(config.maxOutputTokens, 8192)) : 8192;
         const body = provider.id === 'gemini' ? {
           contents: input,
           ...(config.systemInstruction ? { systemInstruction: { parts: [{ text: config.systemInstruction }] } } : {}),
@@ -224,7 +234,7 @@ export function createTextAI(env = {}, {
             ...(config.temperature !== undefined ? { temperature: config.temperature } : {}),
             ...(config.responseMimeType ? { responseMimeType: config.responseMimeType } : {}),
             ...(config.responseJsonSchema ? { responseJsonSchema: config.responseJsonSchema } : {}),
-            maxOutputTokens: 8192
+            maxOutputTokens: outputLimit
           }
         } : {
           model: id,
@@ -234,7 +244,7 @@ export function createTextAI(env = {}, {
           ],
           reasoning_effort: 'low',
           include_reasoning: false,
-          max_completion_tokens: 4096,
+          max_completion_tokens: Math.min(outputLimit, 4096),
           ...(config.temperature !== undefined ? { temperature: config.temperature } : {}),
           ...(jsonSchema ? { response_format: {
             type: 'json_schema', json_schema: { name: 'study_result', strict: true, schema: strictSchema(jsonSchema) }
