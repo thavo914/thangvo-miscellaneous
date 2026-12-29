@@ -100,7 +100,7 @@ export const phrases = {
 export const weeks = [
   { week: 30, start: '2026-12-28', topic: 'Work Updates', focus: ['E1', 'E2'], days: [
     { title: 'Báo tiến độ và đổi giờ hẹn', targets: ['plan','due','hand','case','another','sense'],
-      medium: ['Why are you moving dinner rather than canceling it?', 'Why is the daily report late, and what can Finance use now?', 'Explain “due to a delayed upload” to a friend without technical terms.'],
+      medium: ['Why are you moving dinner rather than canceling it?', 'Why is the daily report late, and what can Finance use now?', 'Explain “due to a delayed upload” to a non-technical Finance lead.'],
       dialogue: [
         ['Can we still meet for dinner at six?', 'plan / work late / seven instead', "I plan on / finishing work at six. Could we meet / at seven instead?"],
         ['Is your report delayed again?', 'due to / late file / nearly done', "It's late / due to a missing file. We have the file now, / so I'm checking it."],
@@ -138,7 +138,7 @@ export const weeks = [
       },
       role: 'a friend arranging dinner while my work is running late. Offer an earlier table, then ask what happens if I miss the new time' },
     { title: 'Chốt lịch xử lý và người cập nhật', targets: ['place','talk','arrangements','wait','duration','plan'],
-      medium: ['Why should the release review happen before the schedule changes?', 'How will you keep a friend informed while you wait for a delivery?', 'Explain “waiting for the upload to finish” using a simple everyday comparison.'],
+      medium: ['Why should we do a quick check before pushing a release to tomorrow?', 'A teammate is waiting for your report while a batch is still running—how do you keep them updated?', 'How do you tell your PM that a batch is running late without sounding stressed?'],
       dialogue: [
         ['Can we move the backfill to tonight?', 'talk it over / owner / first', "Let's talk it over / with the owner first. We need someone / to check the results."],
         ['The owner is away. Who can cover?', 'arrangements / Linh / morning checks', "I've made arrangements / for Linh to check / the results tomorrow morning."],
@@ -214,7 +214,7 @@ export const weeks = [
       },
       role: 'a shop assistant handling a damaged delivery. Ask for evidence, offer a replacement, then explain that collection may be delayed' },
     { title: 'Cập nhật kết quả và bàn giao', targets: ['meet','another','arrangements','sense','hand','before'],
-      medium: ['Why should a handover include checks rather than just a link?', 'Why would you keep a borrowed item for three more days?', 'Explain “the report meets the acceptance criteria” in everyday English.'],
+      medium: ['Why should a handover include checks rather than just a link?', "Your teammate asks why you didn't drop the old table right after today's release—what do you say?", 'Explain “the report meets the acceptance criteria” in everyday English.'],
       dialogue: [
         ['Can I remove the old table after this release?', 'another three days / compare / totals', "Let's keep it / for another three days. We still need / to compare the totals."],
         ['Will the new export work for Finance?', 'meet your requirements / daily / region', "It should / meet your requirements. It includes / daily totals by region."],
@@ -252,7 +252,7 @@ export const weeks = [
       },
       role: 'a teammate receiving my handover. Ask which result is verified, who owns the next check, and when we can remove the old table' },
     { title: 'Tóm tắt tuần và giữ lịch cá nhân', targets: ['short','plan','talk','case','meet','even'],
-      medium: ['What changed between Monday’s estimate and Friday’s result?', 'Why might you keep a short weekend run after a busy week?', 'Turn a technical weekly update into two sentences a friend can understand.'],
+      medium: ['What changed between Monday’s estimate and Friday’s result?', 'Why might you keep a short weekend run after a busy week?', "Give your manager a quick 2-sentence summary of this week's delay and fix."],
       dialogue: [
         ['Do you want to join a long run tomorrow?', 'plan / easy run / tired', "I plan on / doing an easy run. I'm still tired / after this week."],
         ['Could you join for the first few kilometres?', 'talk it over / route / finish early', "Let's talk it over. I can join / if the route lets me finish early."],

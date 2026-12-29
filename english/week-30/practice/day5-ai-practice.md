@@ -65,7 +65,7 @@ Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi t
 
 1. What changed between Monday’s estimate and Friday’s result?
 2. Why might you keep a short weekend run after a busy week?
-3. Turn a technical weekly update into two sentences a friend can understand.
+3. Give your manager a quick 2-sentence summary of this week's delay and fix.
 
 ### 2B. Hội thoại theo từ khóa (9 mins)
 

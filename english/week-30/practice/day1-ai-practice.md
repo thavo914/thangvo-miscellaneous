@@ -65,7 +65,7 @@ Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi t
 
 1. Why are you moving dinner rather than canceling it?
 2. Why is the daily report late, and what can Finance use now?
-3. Explain “due to a delayed upload” to a friend without technical terms.
+3. Explain “due to a delayed upload” to a non-technical Finance lead.
 
 ### 2B. Hội thoại theo từ khóa (9 mins)
 

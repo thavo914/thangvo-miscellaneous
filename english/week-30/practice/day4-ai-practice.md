@@ -64,7 +64,7 @@ Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện *
 Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
 
 1. Why should a handover include checks rather than just a link?
-2. Why would you keep a borrowed item for three more days?
+2. Your teammate asks why you didn't drop the old table right after today's release—what do you say?
 3. Explain “the report meets the acceptance criteria” in everyday English.
 
 ### 2B. Hội thoại theo từ khóa (9 mins)

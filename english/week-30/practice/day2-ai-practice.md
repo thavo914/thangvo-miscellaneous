@@ -63,9 +63,9 @@ Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện *
 
 Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
 
-1. Why should the release review happen before the schedule changes?
-2. How will you keep a friend informed while you wait for a delivery?
-3. Explain “waiting for the upload to finish” using a simple everyday comparison.
+1. Why should we do a quick check before pushing a release to tomorrow?
+2. A teammate is waiting for your report while a batch is still running—how do you keep them updated?
+3. How do you tell your PM that a batch is running late without sounding stressed?
 
 ### 2B. Hội thoại theo từ khóa (9 mins)
 
