@@ -60,6 +60,9 @@ Mỗi bài học 50 phút được xây dựng từ đúng **3 nguồn thực t�
 - **Bài 2B — Hội thoại tình huống theo từ khóa / Keyword-Cue Chat (9 phút | 5–6 lượt):**
   - Lấy cảm hứng từ **transcript tuần trước**, xoay vòng giữa **tình huống đời thường** (Day 1, 3, 5) và **thảo luận kỹ thuật ngắn** (Day 2, 4).
   - Hiển thị dạng **bong bóng chat 2 chiều**: lượt đối tác bằng tiếng Anh đầy đủ; lượt của bạn chỉ hiện **3–5 từ khóa tiếng Anh** (tuyệt đối không có câu tiếng Việt đầy đủ) để bạn tự gõ thành lượt trả lời tự nhiên.
+- **Bài 2C — Hội thoại rẽ nhánh (Branching Scenario — 2 tầng trong `.md` + Tầng 3 bàn giao Gemini Chat):**
+  - Mở đầu bằng 1 lời thoại tình huống → bạn chọn **Nhánh A / B / C** (chỉ hiện ý định giao tiếp, không hiện sẵn câu mẫu) → tự gõ Lượt 1 theo từ khóa → đối tác phản ứng theo đúng nhánh vừa chọn → gõ Lượt 2 xử lý diễn biến mới.
+  - Cuối nhánh có 2 nút song song: **`🔥 Đi tiếp nhánh này với Gemini Chat`** (truyền toàn bộ lịch sử nhánh + cụm Must-Use + biến cố Twist vào Chat trên web) và **`📋 Copy prompt (Gemini web miễn phí)`** + nút **`🔄 Thử rẽ nhánh khác`**.
 
 ---
 

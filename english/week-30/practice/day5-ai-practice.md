@@ -87,6 +87,37 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 
 </details>
 
+### 2C. Hội thoại rẽ nhánh (Branching Scenario)
+
+> **Chủ đề:** Đời thường · Bạn nhóm chạy rủ chạy dài 18 km cuối tuần khi lịch tập cần giữ nhịp tim nhẹ · Chọn 1 trong 3 hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).
+
+- **Opening (Running Friend):** Our group is doing an 18 km hilly long run at 5:30 AM tomorrow. Want to join us?
+
+#### 🔀 Nhánh A: Chạy cùng 6–8 km đầu rồi tách về (Partial join)
+- **Lượt 1 cues:** `[even though / plan on / first 8 km]`
+- **Gợi ý 1:** Even though 18 km is a bit long for my plan this week, I plan on joining you guys for the first 8 km and looping back.
+- **Phản hồi (Running Friend):** Awesome! Just a heads-up, the group usually runs around 5:45/km on the flats. Will that pace work for you?
+- **Lượt 2 cues:** `[long story short / keep HR low / meet at coffee]`
+- **Gợi ý 2:** Long story short, / I'm keeping my heart rate under 147 this month, so I'll run at my easy pace and meet you at the coffee shop after.
+- **Biến cố Tầng 3 (Gemini Twist):** Your friend jokes that you're running too slowly for the Danang Half Marathon and challenges you to test a faster pace for the last 2 km.
+
+#### 🔀 Nhánh B: Từ chối khéo để giữ lịch hồi phục (Polite decline)
+- **Lượt 1 cues:** `[plan on / easy recovery / even though]`
+- **Gợi ý 1:** Thanks for the invite! Even though I'd love to come, I plan on keeping tomorrow's run short and easy after a heavy week.
+- **Phản hồi (Running Friend):** Totally fair—what about a relaxed 5 km shakeout on Sunday morning instead?
+- **Lượt 2 cues:** `[In that case / Sunday / talk it over tonight]`
+- **Gợi ý 2:** In that case, / Sunday morning sounds great—let's talk it over tonight and pick a flat route near the river.
+- **Biến cố Tầng 3 (Gemini Twist):** On Saturday evening, the forecast predicts heavy rain for Sunday morning and your friend asks whether to move it to the afternoon.
+
+#### 🔀 Nhánh C: Đề xuất rút gọn cung đường phẳng (Counter-proposal)
+- **Lượt 1 cues:** `[talk it over / flat route / meet requirements]`
+- **Gợi ý 1:** Could we talk it over with the group? A flatter 10 km loop would better meet my training requirements this week.
+- **Phản hồi (Running Friend):** A few people are training hills for the Danang race, so they want to keep the hill route. Any way we can still catch up?
+- **Lượt 2 cues:** `[In that case / breakfast / 7:30]`
+- **Gợi ý 2:** In that case, / you guys go ahead with the hills—I'll do my flat loop nearby and join everyone for breakfast at 7:30.
+- **Biến cố Tầng 3 (Gemini Twist):** Your friend asks you to explain why you're doing low-heart-rate training instead of hill sprints right now.
+
+
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
 ### 3A. Trả lời theo Linearthinking (8 mins)

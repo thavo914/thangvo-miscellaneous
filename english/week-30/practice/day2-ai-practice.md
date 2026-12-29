@@ -87,6 +87,37 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 
 </details>
 
+### 2C. Hội thoại rẽ nhánh (Branching Scenario)
+
+> **Chủ đề:** Kỹ thuật · PM yêu cầu chạy backfill gấp trước 5h chiều cho buổi họp sếp · Chọn 1 trong 3 hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).
+
+- **Opening (PM):** Leadership asked for the refreshed monthly numbers before 5 PM today. Can we trigger the full backfill right now?
+
+#### 🔀 Nhánh A: Chạy trước 1 phần quan trọng (Negotiate scope)
+- **Lượt 1 cues:** `[plan on / top regions / in 30 minutes]`
+- **Gợi ý 1:** Running the full backfill takes too long, so I plan on refreshing the top three regions first—you'll have those numbers in 30 minutes.
+- **Phản hồi (PM):** Got it, that helps. Why is the full backfill taking longer than usual today?
+- **Lượt 2 cues:** `[waiting for / upload / for two hours]`
+- **Gợi ý 2:** We're waiting for / the partner file to finish syncing—the job has already run for two hours because the volume doubled.
+- **Biến cố Tầng 3 (Gemini Twist):** Leadership replies that they specifically need the smallest region too because of an audit question at 5 PM.
+
+#### 🔀 Nhánh B: Đẩy sang sáng mai sau khi review (Polite pushback)
+- **Lượt 1 cues:** `[talk it over / take place / risky now]`
+- **Gợi ý 1:** I'd like to talk it over with the data owner first—triggering a full backfill before our review takes place could slow down live dashboards.
+- **Phản hồi (PM):** Leadership needs something for the 9 AM sync tomorrow. If we run it overnight, who is checking the numbers in the morning?
+- **Lượt 2 cues:** `[arrangements / Linh / confirm by 8:30]`
+- **Gợi ý 2:** I've made arrangements / for Linh to run the morning checks, and we'll confirm the totals by 8:30 AM.
+- **Biến cố Tầng 3 (Gemini Twist):** The PM pushes back saying the VP wants at least a rough estimate in Slack before logging off today.
+
+#### 🔀 Nhánh C: Gửi tạm snapshot hôm qua (Workaround)
+- **Lượt 1 cues:** `[arrangements / yesterday snapshot / label clearly]`
+- **Gợi ý 1:** Instead of rushing the backfill, we can share yesterday's verified snapshot right now and label the cutoff date clearly.
+- **Phản hồi (PM):** Are we risking bad decisions if today's numbers aren't in there yet? When will the refreshed version be ready?
+- **Lượt 2 cues:** `[waiting for / finish in 45 minutes / talk it over]`
+- **Gợi ý 2:** We're waiting for / the final batch to finish in 45 minutes—let's talk it over if the gap looks larger than usual.
+- **Biến cố Tầng 3 (Gemini Twist):** Finance notices a 5% drop in yesterday's snapshot and asks you right now whether it is a data bug or a real business dip.
+
+
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
 ### 3A. Trả lời theo Linearthinking (8 mins)

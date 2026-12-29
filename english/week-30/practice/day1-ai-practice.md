@@ -87,6 +87,37 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 
 </details>
 
+### 2C. Hội thoại rẽ nhánh (Branching Scenario)
+
+> **Chủ đề:** Đời thường · Hẹn ăn tối nhưng công việc phát sinh trễ giờ · Chọn 1 trong 3 hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).
+
+- **Opening (Friend):** Hey! I'm heading to the restaurant now—are we still good for 6:30?
+
+#### 🔀 Nhánh A: Đẩy giờ sang 7:30 (Reschedule)
+- **Lượt 1 cues:** `[plan on / due to / 7:30 instead]`
+- **Gợi ý 1:** Sorry, I'm running late / due to a delayed report. I plan on / wrapping up by seven, / so could we move dinner to 7:30 instead?
+- **Phản hồi (Friend):** The restaurant only holds our table for 15 minutes. Should I cancel the reservation or switch to another spot?
+- **Lượt 2 cues:** `[In that case / keep / text by 6:45]`
+- **Gợi ý 2:** In that case, / let's switch to a casual place nearby. I'll text you by 6:45 / once I leave the office.
+- **Biến cố Tầng 3 (Gemini Twist):** At 6:50, heavy rain starts and ride-hailing surge pricing doubles; your friend asks whether to order takeout at home instead.
+
+#### 🔀 Nhánh B: Nhờ bạn gọi món trước, tới sau (Join late)
+- **Lượt 1 cues:** `[on hand / start without me / join in 30 minutes]`
+- **Gợi ý 1:** Go ahead and grab the table—I have the final file on hand now, so please order first and I'll join you in about 30 minutes.
+- **Phản hồi (Friend):** Sure, I can order first. What if your manager asks for another fix before you head out?
+- **Lượt 2 cues:** `[That makes sense / provisional / leave by seven]`
+- **Gợi ý 2:** That makes sense to check—I plan on sending a provisional update first, so I can still leave by seven.
+- **Biến cố Tầng 3 (Gemini Twist):** Your friend texts that the kitchen closes early for a private event at 7:30 and asks what you want ordered right now.
+
+#### 🔀 Nhánh C: Hẹn sang tối mai, đãi cà phê bù (Postpone politely)
+- **Lượt 1 cues:** `[due to / reschedule / coffee on me]`
+- **Gợi ý 1:** I'm really sorry, I have to stay late due to a missing client file. Could we reschedule for tomorrow night? Coffee is on me.
+- **Phản hồi (Friend):** No worries! Tomorrow I have a 6 PM run, so I won't be free until 8. Does that still work for you?
+- **Lượt 2 cues:** `[That makes sense / eight works / book a table]`
+- **Gợi ý 2:** That makes sense—eight works great for me. I plan on booking a quiet table near your place.
+- **Biến cố Tầng 3 (Gemini Twist):** Your friend asks if you can also invite another mutual friend who happens to be visiting town for only three days.
+
+
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
 ### 3A. Trả lời theo Linearthinking (8 mins)

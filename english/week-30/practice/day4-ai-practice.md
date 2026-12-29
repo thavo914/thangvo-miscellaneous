@@ -87,6 +87,37 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 
 </details>
 
+### 2C. Hội thoại rẽ nhánh (Branching Scenario)
+
+> **Chủ đề:** Kỹ thuật · Bàn giao & chốt việc xóa bảng dữ liệu cũ trước ngày nghỉ phép · Chọn 1 trong 3 hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).
+
+- **Opening (Infra Engineer):** We want to drop the legacy reporting table right after today's release to save storage. Are you okay with that before your day off?
+
+#### 🔀 Nhánh A: Giữ bảng cũ thêm 3 ngày đối chiếu (Keep safety net)
+- **Lượt 1 cues:** `[for another three days / compare / before we drop]`
+- **Gợi ý 1:** Let's keep the legacy table for another three days so we can compare the daily totals before we drop it permanently.
+- **Phản hồi (Infra Engineer):** Fair enough, but storage alerts are noisy. Who will verify the numbers and approve the cleanup while you're off?
+- **Lượt 2 cues:** `[arrangements / Linh / checklist on hand]`
+- **Gợi ý 2:** I've made arrangements / for Linh to check the totals tomorrow—she already has the checklist on hand.
+- **Biến cố Tầng 3 (Gemini Twist):** Infra replies that their automated cleanup script is scheduled for midnight tonight unless someone adds a formal exception ticket.
+
+#### 🔀 Nhánh B: Đồng ý xóa nhưng yêu cầu backup snapshot trước (Conditional yes)
+- **Lượt 1 cues:** `[That makes sense / backup on hand / before it runs]`
+- **Gợi ý 1:** That makes sense for storage, as long as we keep an archive snapshot on hand before the cleanup job runs.
+- **Phản hồi (Infra Engineer):** We can export a cold snapshot. If Finance spots a mismatch tomorrow while you're away, how fast can we restore it?
+- **Lượt 2 cues:** `[meet your requirements / documented steps / Linh]`
+- **Gợi ý 2:** The restore script should meet Finance's requirements—Linh can recover the table in twenty minutes using our runbook.
+- **Biến cố Tầng 3 (Gemini Twist):** Finance chimes in asking whether historical data from last quarter is included in the new table or only the current month.
+
+#### 🔀 Nhánh C: Hoãn dọn bảng sang Thứ Hai khi đi làm lại (Delay cleanup)
+- **Lượt 1 cues:** `[before I leave / Monday / verify first]`
+- **Gợi ý 1:** I'd rather wait until Monday when I'm back—we should confirm the new export meets Finance's requirements before I leave.
+- **Phản hồi (Infra Engineer):** Okay, I just don't want this ticket forgotten next week. How should we track it so it actually gets done?
+- **Lượt 2 cues:** `[That makes sense / calendar reminder / confirm Monday]`
+- **Gợi ý 2:** That makes sense—I'll set a reminder for Monday morning and confirm the green light right after the first check.
+- **Biến cố Tầng 3 (Gemini Twist):** Your manager asks in the same thread why the legacy table was still consuming extra compute during the migration.
+
+
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
 ### 3A. Trả lời theo Linearthinking (8 mins)

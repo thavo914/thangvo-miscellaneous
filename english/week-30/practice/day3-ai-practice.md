@@ -87,6 +87,37 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 
 </details>
 
+### 2C. Hội thoại rẽ nhánh (Branching Scenario)
+
+> **Chủ đề:** Đời thường · Xử lý đơn hàng giao tới bị móp hộp · Chọn 1 trong 3 hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).
+
+- **Opening (Support Agent):** Hi! Since the courier already marked the package delivered, would you be okay keeping the earbuds if they still turn on?
+
+#### 🔀 Nhánh A: Giữ tạm nhưng yêu cầu ghi nhận bảo hành (Document & protect)
+- **Lượt 1 cues:** `[happen to / photos / yesterday]`
+- **Gợi ý 1:** I happen to have photos of the crushed box from yesterday—I can test them tonight, as long as you log the damage on my warranty.
+- **Phản hồi (Support Agent):** Sure, we can note that. Could you upload the unboxing photos and tell us if anything looks loose?
+- **Lượt 2 cues:** `[long story short / send now / tell / not to close]`
+- **Gợi ý 2:** Long story short, / the charging case has a small crack. I'll upload the photos now—please tell your team not to close the ticket yet.
+- **Biến cố Tầng 3 (Gemini Twist):** The agent warns that their policy only covers cosmetic damage if reported within 24 hours and asks you to confirm right now.
+
+#### 🔀 Nhánh B: Yêu cầu đổi hộp mới nguyên seal (Request replacement)
+- **Lượt 1 cues:** `[due to / damaged box / replacement]`
+- **Gợi ý 1:** I'd prefer a sealed replacement due to the crushed box—I bought them as a gift yesterday and can't hand over damaged packaging.
+- **Phản hồi (Support Agent):** We're out of stock on that color right now, so a replacement will take three days. Would you like to wait or pick black instead?
+- **Lượt 2 cues:** `[In that case / wait / keep original box]`
+- **Gợi ý 2:** In that case, / I'll wait for the original color. I'll keep the damaged box ready for the courier pickup.
+- **Biến cố Tầng 3 (Gemini Twist):** The courier company refuses to pick up without a printed return label, and you don't have a printer at home.
+
+#### 🔀 Nhánh C: Hoàn tiền để tự mua trực tiếp (Refund & switch)
+- **Lượt 1 cues:** `[long story short / refund / yesterday]`
+- **Gợi ý 1:** Long story short, / the box arrived crushed yesterday, so I'd rather return it for a full refund and buy a pair in-store.
+- **Phản hồi (Support Agent):** We can issue store credit immediately, whereas a card refund takes five business days. Which one do you prefer?
+- **Lượt 2 cues:** `[In that case / card refund / tell / confirm email]`
+- **Gợi ý 2:** In that case, / please process the card refund and send me a confirmation email before I drop off the parcel.
+- **Biến cố Tầng 3 (Gemini Twist):** The support agent says shipping fees aren't refundable unless the courier confirms damage on their end—push back politely.
+
+
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
 ### 3A. Trả lời theo Linearthinking (8 mins)

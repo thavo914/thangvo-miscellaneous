@@ -104,6 +104,14 @@ test('source answer pairs stay within 10–18 words, use chunks, and future week
         assert.ok(cue.split('/').length >= 3 && cue.split('/').length <= 5);
         assert.match(cue, /^[\x00-\x7F]+$/);
       }
+      if (week.week === 30) {
+        assert.ok(lesson.branching, `${lesson.title}: missing branching scenario`);
+        assert.equal(lesson.branching.branches.length, 3, `${lesson.title}: expected 3 branches`);
+        for (const b of lesson.branching.branches) {
+          assert.ok(b.id && b.label && b.cues1 && b.model1 && b.followup && b.cues2 && b.model2 && b.twist,
+            `${lesson.title} branch ${b.id}: incomplete fields`);
+        }
+      }
     }
   }
 });

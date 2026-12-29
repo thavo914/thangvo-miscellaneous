@@ -2359,3 +2359,51 @@ button[data-quick-from]:enabled { background: var(--tint) }
     .pomodoro-pill { padding: 0 6px; font-size: 11px }
     #tab-btn-editor { right: 146px }
 }
+
+/* 2C Branching Scenario Interactive UI */
+.branch-scenario { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 }
+.branch-status-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted);
+}
+.branch-explored {
+    padding: 3px 10px; border-radius: 999px; background: var(--side);
+    border: 1px solid var(--line); color: var(--title); font-size: 12px;
+}
+.branch-choices {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+}
+.branch-choice-btn {
+    display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px;
+    padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--side); transition: border-color .15s, background .15s, transform .12s;
+}
+.branch-choice-btn:hover { border-color: var(--accent); background: var(--paper) }
+.branch-choice-btn.active {
+    background: var(--tint); border-color: var(--accent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.branch-choice-btn .branch-id {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--accent);
+}
+.branch-choice-btn .branch-label { font-size: 13px; line-height: 1.4; color: var(--title) }
+.branch-thread { display: flex; flex-direction: column; gap: 10px }
+.branch-step-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px;
+}
+.branch-handoff-card {
+    background: var(--side); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: 14px; padding: 14px 16px; margin-top: 4px;
+}
+.branch-twist { font-size: 13.5px; line-height: 1.55; color: var(--ink); margin-bottom: 12px }
+.branch-handoff-actions { display: flex; flex-wrap: wrap; gap: 8px }
+.branch-copy-btn, .branch-switch-btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--title);
+}
+.branch-empty-prompt {
+    padding: 14px 16px; border-radius: 12px; border: 1px dashed var(--line);
+    color: var(--muted); font-size: 13.5px; text-align: center;
+}
+@media (max-width: 720px) {
+    .branch-choices { grid-template-columns: 1fr }
+}

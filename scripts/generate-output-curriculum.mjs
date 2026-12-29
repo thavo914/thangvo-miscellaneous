@@ -106,6 +106,25 @@ export function curriculumFiles() {
         lesson.dialogue.map(([partner, cue]) => `- **Partner:** ${partner}\n- **YOU:** \`[${cue}]\``).join('\n'),
         '',
         details('✅ Gợi ý sau khi tự trả lời', lesson.dialogue.map(([, , answer], n) => `- **YOU (${n + 1}):** ${answer}`).join('\n')),
+        ...(lesson.branching ? [
+          '',
+          '### 2C. Hội thoại rẽ nhánh (Branching Scenario)',
+          '',
+          `> **Chủ đề:** ${lesson.branching.context} · Chọn 1 trong ${lesson.branching.branches.length} hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).`,
+          '',
+          `- **Opening (${lesson.branching.partner}):** ${lesson.branching.opening}`,
+          '',
+          ...lesson.branching.branches.flatMap(b => [
+            `#### 🔀 Nhánh ${b.id}: ${b.label}`,
+            `- **Lượt 1 cues:** \`[${b.cues1}]\``,
+            `- **Gợi ý 1:** ${b.model1}`,
+            `- **Phản hồi (${lesson.branching.partner}):** ${b.followup}`,
+            `- **Lượt 2 cues:** \`[${b.cues2}]\``,
+            `- **Gợi ý 2:** ${b.model2}`,
+            `- **Biến cố Tầng 3 (Gemini Twist):** ${b.twist}`,
+            ''
+          ])
+        ] : []),
         '',
         '## Block 3: 🔴 Cấp 3 — Khó (20 mins)',
         '',
