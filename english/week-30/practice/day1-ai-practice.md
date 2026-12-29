@@ -105,8 +105,8 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 - **Lượt 1 cues:** `[on hand / start without me / join in 30 minutes]`
 - **Gợi ý 1:** Go ahead and grab the table—I have the final file on hand now, so please order first and I'll join you in about 30 minutes.
 - **Phản hồi (Friend):** Sure, I can order first. What if your manager asks for another fix before you head out?
-- **Lượt 2 cues:** `[That makes sense / provisional / leave by seven]`
-- **Gợi ý 2:** That makes sense to check—I plan on sending a provisional update first, so I can still leave by seven.
+- **Lượt 2 cues:** `[That makes sense / rough update / leave by seven]`
+- **Gợi ý 2:** That makes sense to check—I'll just send a quick rough update first, so I can still leave by seven.
 - **Biến cố Tầng 3 (Gemini Twist):** Your friend texts that the kitchen closes early for a private event at 7:30 and asks what you want ordered right now.
 
 #### 🔀 Nhánh C: Hẹn sang tối mai, đãi cà phê bù (Postpone politely)

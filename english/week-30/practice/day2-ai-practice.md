@@ -74,16 +74,16 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 - **Partner:** Can we move the backfill to tonight?
 - **YOU:** `[talk it over / owner / first]`
 - **Partner:** The owner is away. Who can cover?
-- **YOU:** `[arrangements / Linh / morning checks]`
+- **YOU:** `[Linh / cover / tomorrow morning]`
 - **Partner:** When will you confirm the plan?
-- **YOU:** `[review / take place / three today]`
+- **YOU:** `[review / at three / confirm after]`
 
 <details>
 <summary>✅ Gợi ý sau khi tự trả lời</summary>
 
 - **YOU (1):** Let's talk it over / with the owner first. We need someone / to check the results.
-- **YOU (2):** I've made arrangements / for Linh to check / the results tomorrow morning.
-- **YOU (3):** The review will / take place at three. I'll confirm / the plan after that.
+- **YOU (2):** Linh's covering / for them. She'll check / the results tomorrow morning.
+- **YOU (3):** Our review / is at three. I'll confirm / the plan right after that.
 
 </details>
 
@@ -102,11 +102,11 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 - **Biến cố Tầng 3 (Gemini Twist):** Leadership replies that they specifically need the smallest region too because of an audit question at 5 PM.
 
 #### 🔀 Nhánh B: Đẩy sang sáng mai sau khi review (Polite pushback)
-- **Lượt 1 cues:** `[talk it over / take place / risky now]`
-- **Gợi ý 1:** I'd like to talk it over with the data owner first—triggering a full backfill before our review takes place could slow down live dashboards.
+- **Lượt 1 cues:** `[talk it over / review at three / slow down]`
+- **Gợi ý 1:** I'd like to talk it over with the data owner first—running a full backfill before our 3 PM review could slow down live dashboards.
 - **Phản hồi (PM):** Leadership needs something for the 9 AM sync tomorrow. If we run it overnight, who is checking the numbers in the morning?
-- **Lượt 2 cues:** `[arrangements / Linh / confirm by 8:30]`
-- **Gợi ý 2:** I've made arrangements / for Linh to run the morning checks, and we'll confirm the totals by 8:30 AM.
+- **Lượt 2 cues:** `[Linh / covering / confirm by 8:30]`
+- **Gợi ý 2:** I already lined up Linh / to cover the morning checks, and we'll confirm the totals by 8:30 AM.
 - **Biến cố Tầng 3 (Gemini Twist):** The PM pushes back saying the VP wants at least a rough estimate in Slack before logging off today.
 
 #### 🔀 Nhánh C: Gửi tạm snapshot hôm qua (Workaround)

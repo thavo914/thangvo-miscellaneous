@@ -74,16 +74,16 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 - **Partner:** Can I remove the old table after this release?
 - **YOU:** `[another three days / compare / totals]`
 - **Partner:** Will the new export work for Finance?
-- **YOU:** `[meet your requirements / daily / region]`
+- **YOU:** `[covers / Finance needs / daily totals]`
 - **Partner:** Who checks it while you are off?
-- **YOU:** `[arrangements / Linh / checklist]`
+- **YOU:** `[Linh / set up / checklist on hand]`
 
 <details>
 <summary>✅ Gợi ý sau khi tự trả lời</summary>
 
 - **YOU (1):** Let's keep it / for another three days. We still need / to compare the totals.
-- **YOU (2):** It should / meet your requirements. It includes / daily totals by region.
-- **YOU (3):** I've made arrangements / for Linh to check it. She has / the checklist on hand.
+- **YOU (2):** It should have / everything Finance needs. It includes / daily totals by region.
+- **YOU (3):** Linh's already set up / to check it. She has / the checklist on hand.
 
 </details>
 
@@ -97,8 +97,8 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 - **Lượt 1 cues:** `[for another three days / compare / before we drop]`
 - **Gợi ý 1:** Let's keep the legacy table for another three days so we can compare the daily totals before we drop it permanently.
 - **Phản hồi (Infra Engineer):** Fair enough, but storage alerts are noisy. Who will verify the numbers and approve the cleanup while you're off?
-- **Lượt 2 cues:** `[arrangements / Linh / checklist on hand]`
-- **Gợi ý 2:** I've made arrangements / for Linh to check the totals tomorrow—she already has the checklist on hand.
+- **Lượt 2 cues:** `[Linh / covering / checklist on hand]`
+- **Gợi ý 2:** Linh's covering / the check tomorrow—she already has the checklist on hand.
 - **Biến cố Tầng 3 (Gemini Twist):** Infra replies that their automated cleanup script is scheduled for midnight tonight unless someone adds a formal exception ticket.
 
 #### 🔀 Nhánh B: Đồng ý xóa nhưng yêu cầu backup snapshot trước (Conditional yes)

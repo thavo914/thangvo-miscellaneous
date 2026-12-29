@@ -74,7 +74,7 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 - **Partner:** Your parcel arrived, but the box is damaged. Can you collect it?
 - **YOU:** `[happen to / photo / check first]`
 - **Partner:** The item looks fine. Do you still want to complain?
-- **YOU:** `[long story short / packaging / document]`
+- **YOU:** `[long story short / crushed box / on record]`
 - **Partner:** Should I throw the box away?
 - **YOU:** `[tell / not to / keep evidence]`
 
@@ -82,7 +82,7 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 <summary>✅ Gợi ý sau khi tự trả lời</summary>
 
 - **YOU (1):** I happen to have / the delivery photo. Could you check / whether the item is damaged too?
-- **YOU (2):** Long story short, / the packaging was damaged. I'd still like / to document it.
+- **YOU (2):** Long story short, / the box came crushed. I still want / to get it on record.
 - **YOU (3):** Please keep it / for now. I'll tell the shop / not to close the case yet.
 
 </details>

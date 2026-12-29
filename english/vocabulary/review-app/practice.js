@@ -732,7 +732,7 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     chatWrap.querySelector('.chat-reply-input')?.focus();
                     return;
                 }
-                chat?.(`Keyword-Cue Workplace Dialogue Review.\nHere is the conversation with my typed replies:\n\n${lines.join('\n')}\n\nPlease review each of my turns concisely:\n- Turn N Fix: [Grammar/naturalness fix, or "Natural!"]\n- Native upgrade: [1 concise spoken version with / breath chunks]`);
+                chat?.(`Keyword-Cue Dialogue Review.\nHere is the conversation with my typed replies:\n\n${lines.join('\n')}\n\nPrioritize natural, everyday problem-solving English (do NOT force stiff/formal words into casual chat).\nPlease review each of my turns concisely:\n- Turn N Fix: [Grammar/Vietlish fix, or "Natural!"]\n- Natural version: [1 short, natural spoken/Slack version with / breath chunks]\n- Optional B2 upgrade: [1 sharper B2 phrase with the same meaning + brief note on when to use it, e.g. formal email/leadership sync, or "None needed for casual chat"]`);
             };
             reviewBar.append(gradeBtn);
             chatWrap.append(reviewBar);
@@ -808,10 +808,11 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     '',
                     `Next twist to introduce right now: ${b.twist || 'Introduce one realistic unexpected complication or pushback.'}`,
                     targets ? `Try to help me naturally recycle 2–3 of today's chunks if relevant: ${targets}` : '',
-                    'Prioritize E1 (verb patterns) and E2 (articles/plurals) errors, without inventing mistakes.',
-                    'Run 6–8 learner turns (1 short message at a time). After EACH of my replies, give exactly two short feedback lines:',
+                    'Prioritize natural, problem-solving everyday English (do not force formal words into casual chat). Focus on E1 (verb patterns) and E2 (articles/plurals) errors, without inventing mistakes.',
+                    'Run 6–8 learner turns (1 short message at a time). After EACH of my replies, give concise feedback:',
                     'Fix: [Correct at most 2 real grammar/Vietlish issues, or write "Natural!"]',
-                    'Native upgrade: [1 concise natural version with / breath chunks]',
+                    'Natural: [1 short natural spoken/chat version with / breath chunks]',
+                    'Optional B2 upgrade: [1 sharper equivalent + when to use it, e.g. email/leadership, or skip if casual]',
                     'Then immediately reply in character to keep the conversation moving. Start now by reacting to my Turn 2 and introducing the twist.'
                 ].filter(Boolean).join('\n');
             };
@@ -1233,7 +1234,7 @@ function enhanceOutputWriting(blocks, { chat, showToast }) {
             input.dataset.practiceContext = context.join('\n');
             grade.onclick = () => {
                 if (!input.value.trim()) return showToast?.('Gõ bài của bạn trước khi chấm.');
-                chat?.(`Review my English output. Task: ${heading.textContent}\n${context.join('\n')}\nMy answer:\n${input.value}\nReturn exactly three brief points: (1) Logic and directness; (2) Grammar/Vietlish fixes, or Natural; (3) One natural Plain English B2 version with / breath chunks. Accept valid alternatives. Do not invent personal mistakes.`);
+                chat?.(`Review my English output. Task: ${heading.textContent}\n${context.join('\n')}\nMy answer:\n${input.value}\nPrioritize natural, clear phrasing first—do not force overly formal words.\nReturn four brief points:\n(1) Logic and directness;\n(2) Grammar/Vietlish fixes (or "Natural!");\n(3) Natural everyday/Slack version with / breath chunks;\n(4) Optional B2 upgrade: 1 sharper equivalent phrase + brief note on when to use it (e.g. formal email or leadership update).\nAccept valid alternatives. Do not invent personal mistakes.`);
             };
             label.append(grade);
         }

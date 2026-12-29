@@ -110,8 +110,8 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 - **Biến cố Tầng 3 (Gemini Twist):** On Saturday evening, the forecast predicts heavy rain for Sunday morning and your friend asks whether to move it to the afternoon.
 
 #### 🔀 Nhánh C: Đề xuất rút gọn cung đường phẳng (Counter-proposal)
-- **Lượt 1 cues:** `[talk it over / flat route / meet requirements]`
-- **Gợi ý 1:** Could we talk it over with the group? A flatter 10 km loop would better meet my training requirements this week.
+- **Lượt 1 cues:** `[talk it over / flat 10 km / fits my plan]`
+- **Gợi ý 1:** Could we talk it over with the group? A flatter 10 km loop fits my training plan much better this week.
 - **Phản hồi (Running Friend):** A few people are training hills for the Danang race, so they want to keep the hill route. Any way we can still catch up?
 - **Lượt 2 cues:** `[In that case / breakfast / 7:30]`
 - **Gợi ý 2:** In that case, / you guys go ahead with the hills—I'll do my flat loop nearby and join everyone for breakfast at 7:30.
