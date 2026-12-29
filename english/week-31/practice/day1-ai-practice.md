@@ -22,7 +22,7 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E2 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+1. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít (a/an); một câu công việc có danh từ số nhiều (-s).
 2. **E4 · Prepositions / connectors:** Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 

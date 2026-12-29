@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+1. **E1 · Verb patterns:** Tạo một câu đời thường với recommend + [món/đồ vật] (không dùng recommend me); một câu công việc với wait for + noun + to + verb.
+2. **E2 · Articles / plurals:** Tạo một câu đời thường với these/those + danh từ số nhiều; một câu công việc với an + danh từ bắt đầu bằng nguyên âm.
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
-- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
+- **E1:** Can you recommend / a quiet café / near the station? / We're waiting for / the supplier to send / the corrected file.
+- **E2:** These running shoes / still feel comfortable / on long runs. / We spotted / an issue / in yesterday's summary table.
 
 </details>
 

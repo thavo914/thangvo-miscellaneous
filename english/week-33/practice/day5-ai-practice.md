@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E4 · Prepositions / connectors:** Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.
+1. **E1 · Verb patterns:** Tạo một câu đời thường với worth + V-ing / worth a shot (không dùng worth to); một câu công việc với pass on it (giữ tân ngữ).
+2. **E4 · Prepositions / connectors:** Tạo một câu dùng cả for + duration và in + ETA; một câu với by + deadline.
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
-- **E4:** I waited / for twenty minutes / outside the shop. / Even though / the test passed, / we still need a review.
+- **E1:** Even if it's late, / calling the shop / is worth a shot. / The extra feature / adds too much risk, / so let's pass on it.
+- **E4:** The job has run / for thirty minutes / and finishes in ten. / Please send / the updated numbers / by 5 PM today.
 
 </details>
 

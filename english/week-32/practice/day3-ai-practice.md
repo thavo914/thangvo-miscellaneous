@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E3 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E3 · Finished past time:** Tạo một câu đời thường và một câu công việc có yesterday hoặc on Monday, dùng quá khứ đơn.
+1. **E1 · Verb patterns:** Tạo một câu đời thường có chủ ngữ it + keeps + V-ing (nhớ -s); một câu công việc với get someone to + verb.
+2. **E3 · Finished past time:** Tạo một câu đời thường với came up (chủ động, không dùng was happened); một câu công việc với just happened.
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
-- **E3:** I booked / the train tickets / yesterday evening. / I submitted / the access request / on Monday.
+- **E1:** My phone / keeps buzzing / during dinner tonight. / I'll get Linh / to double-check / the totals before five.
+- **E3:** Something urgent / came up / before dinner tonight. / The timeout / just happened / during the latest run.
 
 </details>
 

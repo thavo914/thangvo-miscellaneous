@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E4 · Prepositions / connectors:** Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.
+1. **E1 · Verb patterns:** Tạo một câu đời thường với recommend + [món/đồ vật] (không dùng recommend me); một câu công việc với wait for + noun + to + verb.
+2. **E4 · Prepositions / connectors:** Tạo một câu với According to (không bỏ to); một câu có số tiền viết $ trước số.
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
-- **E4:** I waited / for twenty minutes / outside the shop. / Even though / the test passed, / we still need a review.
+- **E1:** Can you recommend / a quiet café / near the station? / We're waiting for / the supplier to send / the corrected file.
+- **E4:** According to / the store policy, / you need the receipt. / The extra storage / only costs / $20 per month.
 
 </details>
 

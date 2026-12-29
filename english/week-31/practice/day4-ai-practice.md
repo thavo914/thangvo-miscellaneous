@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E2 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
-2. **E4 · Prepositions / connectors:** Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.
+1. **E2 · Articles / plurals:** Tạo một câu đời thường với a + giá tiền ($ trước số, ví dụ a $150 pair); một câu công việc dùng a delay hoặc a backup plan.
+2. **E4 · Prepositions / connectors:** Tạo một câu với waiting for + người/vật; một câu với guilty about + V-ing (không dùng guilty of).
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
-- **E4:** I waited / for twenty minutes / outside the shop. / Even though / the test passed, / we still need a review.
+- **E2:** I bought / a $150 pair / of running shoes yesterday. / We need / a backup plan / in case the upload fails.
+- **E4:** Thanks for / waiting for me / outside the café. / I felt guilty about / delaying the team's review.
 
 </details>
 

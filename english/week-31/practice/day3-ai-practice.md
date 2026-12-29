@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E2 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
-2. **E4 · Prepositions / connectors:** Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.
+1. **E2 · Articles / plurals:** Tạo một câu đời thường với advice hoặc content (không đếm được, không thêm -s); một câu công việc nói về social media (không dùng the).
+2. **E4 · Prepositions / connectors:** Tạo một câu với on our team (dùng on, không in); một câu phân biệt look into (điều tra) với look over (xem lướt).
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
-- **E4:** I waited / for twenty minutes / outside the shop. / Even though / the test passed, / we still need a review.
+- **E2:** Thanks for / the useful advice / about my race plan. / We should check / social media feedback / after the launch.
+- **E4:** A new engineer / on our team / joined this week. / I'll look into / the failed run / after I look over the logs.
 
 </details>
 

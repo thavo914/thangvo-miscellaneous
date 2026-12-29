@@ -25,14 +25,54 @@ const mustUse = lesson => {
   return codes(selected(found.slice(0, 3)).map(p => p.term));
 };
 const traps = {
-  E1: ['Verb patterns', 'Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.',
-    "I plan on / visiting my parents / after work tomorrow.", "I'll tell the team / not to publish / until we finish the checks."],
-  E2: ['Articles / plurals', 'Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.',
-    "I need / a receipt / before I can return these headphones.", "We checked / three files / before we updated the report."],
-  E3: ['Finished past time', 'Tạo một câu đời thường và một câu công việc có yesterday hoặc on Monday, dùng quá khứ đơn.',
-    "I booked / the train tickets / yesterday evening.", "I submitted / the access request / on Monday."],
-  E4: ['Prepositions / connectors', 'Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.',
-    "I waited / for twenty minutes / outside the shop.", "Even though / the test passed, / we still need a review."]
+  E1: ['Verb patterns', [
+    ['Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.',
+      "I plan on / visiting my parents / after work tomorrow.", "I'll tell the team / not to publish / until we finish the checks."],
+    ['Tạo một câu đời thường với recommend + [món/đồ vật] (không dùng recommend me); một câu công việc với wait for + noun + to + verb.',
+      "Can you recommend / a quiet café / near the station?", "We're waiting for / the supplier to send / the corrected file."],
+    ['Tạo một câu đời thường có chủ ngữ it + keeps + V-ing (nhớ -s); một câu công việc với get someone to + verb.',
+      "My phone / keeps buzzing / during dinner tonight.", "I'll get Linh / to double-check / the totals before five."],
+    ['Tạo một câu đời thường với would you like to + verb; một câu công việc với help someone + verb nguyên mẫu.',
+      "Would you like / to grab lunch / after our morning run?", "This script / helps me catch / missing records early."],
+    ['Tạo một câu đời thường với worth + V-ing / worth a shot (không dùng worth to); một câu công việc với pass on it (giữ tân ngữ).',
+      "Even if it's late, / calling the shop / is worth a shot.", "The extra feature / adds too much risk, / so let's pass on it."]
+  ]],
+  E2: ['Articles / plurals', [
+    ['Tạo một câu đời thường có danh từ đếm được số ít (a/an); một câu công việc có danh từ số nhiều (-s).',
+      "I need / a receipt / before I can return these headphones.", "We checked / three files / before we updated the report."],
+    ['Tạo một câu đời thường với these/those + danh từ số nhiều; một câu công việc với an + danh từ bắt đầu bằng nguyên âm.',
+      "These running shoes / still feel comfortable / on long runs.", "We spotted / an issue / in yesterday's summary table."],
+    ['Tạo một câu đời thường với advice hoặc content (không đếm được, không thêm -s); một câu công việc nói về social media (không dùng the).',
+      "Thanks for / the useful advice / about my race plan.", "We should check / social media feedback / after the launch."],
+    ['Tạo một câu đời thường với a + giá tiền ($ trước số, ví dụ a $150 pair); một câu công việc dùng a delay hoặc a backup plan.',
+      "I bought / a $150 pair / of running shoes yesterday.", "We need / a backup plan / in case the upload fails."],
+    ['Tạo một câu đời thường với a few + danh từ số nhiều (-s); một câu công việc với the importance of + danh từ.',
+      "I rested / for a few days / after the long run.", "People sometimes forget / the importance of / quick data checks."]
+  ]],
+  E3: ['Finished past time', [
+    ['Tạo một câu đời thường và một câu công việc có yesterday hoặc on Monday, dùng quá khứ đơn.',
+      "I booked / the train tickets / yesterday evening.", "I submitted / the access request / on Monday."],
+    ['Tạo một câu đời thường với must\'ve + V3 (phỏng đoán quá khứ, không dùng must be); một câu công việc dùng quá khứ đơn.',
+      "I must've left / my water bottle / at the gym yesterday.", "The batch failed / at 7 AM / before anyone logged in."],
+    ['Tạo một câu đời thường với came up (chủ động, không dùng was happened); một câu công việc với just happened.',
+      "Something urgent / came up / before dinner tonight.", "The timeout / just happened / during the latest run."],
+    ['Tạo một câu đời thường với should\'ve + V3; một câu công việc với quá khứ đơn kể việc đã xong sáng nay.',
+      "I should've checked / the weather / before starting my run.", "I compared / both tables / and shared the result this morning."],
+    ['Tạo một câu đời thường với once / again ở quá khứ đơn; một câu công việc nói rõ một việc đã xảy ra trước một mốc quá khứ.',
+      "He already canceled / the trip once / last month.", "I had already saved / a snapshot / before the job failed."]
+  ]],
+  E4: ['Prepositions / connectors', [
+    ['Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.',
+      "I waited / for twenty minutes / outside the shop.", "Even though / the test passed, / we still need a review."],
+    ['Tạo một câu với According to (không bỏ to); một câu có số tiền viết $ trước số.',
+      "According to / the store policy, / you need the receipt.", "The extra storage / only costs / $20 per month."],
+    ['Tạo một câu với on our team (dùng on, không in); một câu phân biệt look into (điều tra) với look over (xem lướt).',
+      "A new engineer / on our team / joined this week.", "I'll look into / the failed run / after I look over the logs."],
+    ['Tạo một câu với waiting for + người/vật; một câu với guilty about + V-ing (không dùng guilty of).',
+      "Thanks for / waiting for me / outside the café.", "I felt guilty about / delaying the team's review."],
+    ['Tạo một câu dùng cả for + duration và in + ETA; một câu với by + deadline.',
+      "The job has run / for thirty minutes / and finishes in ten.", "Please send / the updated numbers / by 5 PM today."]
+  ]]
 };
 
 export function curriculumFiles() {
@@ -78,10 +118,10 @@ export function curriculumFiles() {
         '',
         `Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy ${week.focus.join(' / ')} dưới đây; không coi đây là lỗi bạn vừa mắc.`,
         '',
-        numbered(week.focus.map(key => `**${key} · ${traps[key][0]}:** ${traps[key][1]}`)),
+        numbered(week.focus.map(key => `**${key} · ${traps[key][0]}:** ${traps[key][1][i][0]}`)),
         'Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.',
         '',
-        details('Gợi ý kiểm tra sau khi tự gõ', week.focus.map(key => `- **${key}:** ${traps[key][2]} / ${traps[key][3]}`).join('\n')),
+        details('Gợi ý kiểm tra sau khi tự gõ', week.focus.map(key => `- **${key}:** ${traps[key][1][i][1]} / ${traps[key][1][i][2]}`).join('\n')),
         '',
         '### 1B. Trả lời câu hỏi ngắn (7 mins)',
         '',

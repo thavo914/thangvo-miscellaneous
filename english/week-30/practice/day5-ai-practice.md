@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+1. **E1 · Verb patterns:** Tạo một câu đời thường với worth + V-ing / worth a shot (không dùng worth to); một câu công việc với pass on it (giữ tân ngữ).
+2. **E2 · Articles / plurals:** Tạo một câu đời thường với a few + danh từ số nhiều (-s); một câu công việc với the importance of + danh từ.
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
-- **E2:** I need / a receipt / before I can return these headphones. / We checked / three files / before we updated the report.
+- **E1:** Even if it's late, / calling the shop / is worth a shot. / The extra feature / adds too much risk, / so let's pass on it.
+- **E2:** I rested / for a few days / after the long run. / People sometimes forget / the importance of / quick data checks.
 
 </details>
 

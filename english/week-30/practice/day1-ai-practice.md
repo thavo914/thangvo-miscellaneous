@@ -23,7 +23,7 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E2 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
 1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít; một câu công việc có danh từ số nhiều.
+2. **E2 · Articles / plurals:** Tạo một câu đời thường có danh từ đếm được số ít (a/an); một câu công việc có danh từ số nhiều (-s).
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>

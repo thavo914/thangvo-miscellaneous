@@ -22,15 +22,15 @@ Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay
 
 Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E1 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
 
-1. **E1 · Verb patterns:** Tạo một câu đời thường với plan on + V-ing; một câu công việc với tell someone not to + verb.
-2. **E4 · Prepositions / connectors:** Tạo một câu với for + khoảng thời gian; một câu với even though, không thêm but.
+1. **E1 · Verb patterns:** Tạo một câu đời thường có chủ ngữ it + keeps + V-ing (nhớ -s); một câu công việc với get someone to + verb.
+2. **E4 · Prepositions / connectors:** Tạo một câu với on our team (dùng on, không in); một câu phân biệt look into (điều tra) với look over (xem lướt).
 Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
 
 <details>
 <summary>Gợi ý kiểm tra sau khi tự gõ</summary>
 
-- **E1:** I plan on / visiting my parents / after work tomorrow. / I'll tell the team / not to publish / until we finish the checks.
-- **E4:** I waited / for twenty minutes / outside the shop. / Even though / the test passed, / we still need a review.
+- **E1:** My phone / keeps buzzing / during dinner tonight. / I'll get Linh / to double-check / the totals before five.
+- **E4:** A new engineer / on our team / joined this week. / I'll look into / the failed run / after I look over the logs.
 
 </details>
 
