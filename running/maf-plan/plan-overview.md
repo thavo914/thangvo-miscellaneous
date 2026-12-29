@@ -1,6 +1,7 @@
 # 🏃 Kế Hoạch Tập Luyện MAF Half Marathon 10 Tuần (Sub-2:00)
-**Mục tiêu**: **Sub-2:00 Half Marathon (21.1 km)** — **Target Pace (HMP)** **~5:41/km**  
-**Thời gian**: 10 tuần (07/12/2026 – 14/02/2027)  
+**Mục tiêu**: **Sub-2:00 Half Marathon (21.1 km — thực tế đồng hồ ~21.3–21.5 km)** — **Target Pace (HMP)** **~5:35–5:38/km**  
+**🏁 A-Race chính thức**: **Danang International Marathon 2027** — **Chủ nhật, 21/03/2027** *(giữ nguyên giáo án 10 tuần hiện tại làm khối nền tảng & kiểm tra đến 14/02/2027, sau đó còn **5 tuần đệm 15/02 – 21/03/2027** để tối ưu tốc độ HMP & Taper cho ngày race)*  
+**Thời gian khối hiện tại**: 10 tuần (07/12/2026 – 14/02/2027)  
 **Phương pháp**: **80/20 Zone 2 Training** + **MAF (Maximum Aerobic Function)**  
 **Hồ sơ VĐV**: 33 tuổi, 1.64m / **63 kg** *(mục tiêu giảm nhẹ về 59–60 kg trong 10 tuần)*, 4 buổi chạy/tuần (Thứ 2, 4, 5, 7) + 5 buổi bổ trợ sáng (Thứ 2–6), **HRV** trung bình 40–49ms
 
@@ -12,12 +13,12 @@
 |-----------------|---------|
 | **MAF Heart Rate** | **147 bpm** (180 − 33) |
 | **Easy / Long Run pace** | Kiểm soát theo **HR**, **BẮT BUỘC giữ < 147 bpm** (~7:00/km ở Tuần 1, tự cải thiện dần) |
-| **Half Marathon Pace (HMP)** | **~5:40–5:41/km** (Mục tiêu Sub-2:00) |
+| **Half Marathon Pace (HMP)** | **~5:35–5:38/km** *(bù sai số GPS/ôm cua thực tế ~21.3–21.5 km cho Sub-2:00)* |
 | **Tempo Pace (Threshold)** | **~5:25–5:35/km** |
 | **Mục tiêu 80/20 hàng tuần** | ≥ 80% **Zone 2 easy**, ≤ 20% **hard** |
 
 > 🚦 **Cổng Kiểm Tra Mục Tiêu (Cuối Tuần 4):**
-> - Nếu Easy Zone 2 (`< 147 bpm`) cải thiện về **~6:20–6:35/km** và **HRV ≥ 50ms** ổn định ➔ **Giữ mục tiêu Sub-2:00 (~5:41/km)**.
+> - Nếu Easy Zone 2 (`< 147 bpm`) cải thiện về **~6:20–6:35/km** và **HRV ≥ 50ms** ổn định ➔ **Giữ mục tiêu Sub-2:00 (~5:35–5:38/km)**.
 > - Nếu Easy Zone 2 vẫn quanh **~6:50/km** hoặc HRV thấp ➔ **Điều chỉnh về Sub-2:05 (~5:55/km)** để đảm bảo an toàn.
 
 ---
@@ -48,7 +49,7 @@
 | **6** | **Build Phase** | Tăng cường **Tempo** + **Finish Strong** ở **HMP** | **36 km** | **15–16 km** |
 | **7** | **Build Peak** | Tuần khối lượng đỉnh trước giai đoạn giảm tải | **39–40 km** | **18 km** |
 | **8** | **Recovery Week** | Giảm tải ~30%, hấp thụ khối lượng đỉnh | **27–28 km** | **12–13 km** |
-| **9** | **Sharpening** | Chạy làm quen nhịp **HMP (~5:40/km)** | **29–30 km** | **14 km** |
+| **9** | **Sharpening** | Chạy làm quen nhịp **HMP (~5:35–5:38/km)** | **29–30 km** | **14 km** |
 | **10** | **Taper & Race** | Nghỉ xả mệt đầu tuần + **Half Marathon 21.1 km** | **~14 km + 21.1 km** | **🏁 Race 21.1 km** |
 
 ---
@@ -77,7 +78,7 @@
 
 ### Cấu Trúc:
 1. Hoàn thành phần lớn buổi chạy dưới ngưỡng **MAF HR** (< 147 bpm)
-2. Đoạn cuối: **1–2 km ở HMP (~5:40/km)**
+2. Đoạn cuối: **1–2 km ở HMP (~5:35–5:38/km)**
 3. Ngay sau đó chạy **1–2 km easy flush** (< 140 bpm) để hạ nhiệt và xả mỏi
 
 ---
@@ -122,7 +123,7 @@
 | Build | 6 | **Tempo** 3×8 phút (~5:30/km) |
 | Build Peak | 7 | **Tempo** 2×12 phút (~5:25–5:35/km) |
 | Recovery | 8 | **Easy Zone 2** (**recovery week**) |
-| Sharpening | 9 | **HMP Cruise** 3×2 km @ **5:40/km** (nghỉ 2p jog) |
+| Sharpening | 9 | **HMP Cruise** 3×2 km @ **5:35–5:38/km** (nghỉ 2p jog) |
 | Taper & Race | 10 | **Easy 4 km** + **Strides** nhẹ (dành sức cho **Race 21.1 km** cuối tuần) |
 
 ---

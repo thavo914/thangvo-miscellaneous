@@ -10,9 +10,6 @@ Bạn đang làm trong repository **Bum-english**. Hãy nâng cấp quy trình p
 
 1. Đọc `AGENTS.md`, `README.md`, `study-web/VOCABULARY_PORT.md` và các hướng dẫn gần tệp sửa.
 2. Kiểm tra `git status`; repo có thể có nhiều thay đổi local đang tích hợp v2. Giữ nguyên phần không thuộc nhiệm vụ. Không reset, checkout, xóa thư mục hay ghi đè cả tệp.
-3. **Phạm vi người dùng 18+ theo điều khoản Gemini API (`https://ai.google.dev/gemini-api/terms`):**
-   - Toàn bộ endpoint và nút gọi Gemini API (phân tích từ vựng và phân tích transcript) **chỉ được bật và cấp quyền cho người dùng từ 18 tuổi trở lên** (tài khoản người học trưởng thành 18+ hoặc tài khoản quản trị/phụ huynh 18+ soạn nội dung).
-   - Nếu ứng dụng có tài khoản dưới 18 tuổi truy cập, bắt buộc khóa quyền gọi Gemini API ở phía server (chỉ mở cho danh sách email/role 18+ được cấu hình qua biến môi trường, ví dụ `GEMINI_ALLOWED_EMAILS`); tài khoản khác chỉ đọc/ôn dữ liệu đã lưu mà không gọi model.
 4. Không thêm chat, Live Voice, TTS hoặc STT trong nhiệm vụ này. Các công cụ âm thanh đang có không thuộc phần cần sao chép/chỉnh sửa.
 5. Không tự commit/push hoặc deploy trực tiếp. Khi được duyệt phát hành: GitHub `main` → Workers Builds → kiểm tra build/SHA.
 
@@ -60,17 +57,16 @@ Không tạo FSRS engine, DB hoặc hệ thống đăng nhập thứ hai. Không
 - Thẻ cũ thiếu trường vẫn đọc/xóa/khôi phục được. Không sửa thầm dữ liệu hoặc xóa log để “migrate”.
 - Đồng bộ thất bại không được hiển thị như đã lưu. Không để lỗi validation chặn vô hạn mọi mục khác trong outbox.
 
-## 4. Phân tích từ khi thêm/sửa (Gemini API — chỉ dành cho người dùng 18+)
+## 4. Phân tích từ khi thêm/sửa
 
 - Chỉ server giữ `GEMINI_API_KEY`; không đưa secret vào HTML, JS, localStorage, URL, Git hay thông báo lỗi.
-- Kiểm tra quyền 18+ ở phía server trước khi gọi Gemini (nếu bật giới hạn theo tài khoản).
 - Chỉ gọi khi người dùng chủ động bấm; nói rõ có gửi ngữ cảnh ra ngoài và có thể tính phí.
 - Yêu cầu JSON schema đầy đủ; validate enum, độ dài, số mục, cụm nguyên vẹn và ví dụ trước khi điền.
 - Model chỉ được điền metadata, không được đổi ID, source hoặc lịch FSRS.
 - Mặc định lấp trường trống, không xóa/sửa định nghĩa hợp lệ người dùng đã viết.
 - Nếu cụm/ngữ cảnh đổi trong lúc chờ, bỏ kết quả cũ thay vì điền vào thẻ mới.
 - Không gộp các nghĩa khác nhau chỉ vì cùng chữ. Không tự tạo hàng loạt thẻ khi phân tích xong.
-- Ví dụ ngắn, rõ ràng, phù hợp người học 18+ ở trình độ nền tảng A1–A2 (đời sống hằng ngày, bạn bè, thể thao, công nghệ, học tập/công việc cơ bản); nhịp `/` tự nhiên, tránh từ vựng học thuật rườm rà.
+- Ví dụ ngắn, rõ ràng, phù hợp người học ở trình độ nền tảng A1–A2 (đời sống hằng ngày, bạn bè, thể thao, công nghệ, học tập/công việc cơ bản); nhịp `/` tự nhiên, tránh từ vựng học thuật rườm rà.
 - Phân loại theo mục tiêu học: `a two-hour class` là cụm danh từ; công thức/rule chung mới là ngữ pháp/cấu trúc. Có `[...]` không tự động là cấu trúc câu.
 - Khi nhà cung cấp lỗi/quota/JSON thiếu trường: báo lỗi thật, không bịa kết quả, không âm thầm chuyển provider.
 - Học/ôn thông thường không gọi AI.
