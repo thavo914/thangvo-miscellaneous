@@ -11,7 +11,7 @@ Read [blueprint](../../english/docs/daily-output-50m-blueprint.md), [English rul
 and [registry](../../english/lesson-registry.md).
 
 1. Use the user-specified teaching week, not ISO calendar week or the largest folder.
-2. Read `english/week-<N>/weekly-source.md`: actual FSRS cards, analyzed transcripts, five-field error rows and slow cards.
+2. Read `english/week-<N>/weekly-source.md`: actual FSRS cards, analyzed transcripts, five-field error rows (`notes:`), saved natural B2 upgrades (`upgrades:`), and slow cards.
 3. Never use static `notes/` as a substitute for the export. If data is absent, state the gap.
 4. Rank real recorded error groups when enough data exists; otherwise choose two Active groups as labeled curriculum priorities.
 5. For a multiweek request, label future packs **prewritten**, not data-adapted. Preserve the baseline export.

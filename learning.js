@@ -14,6 +14,7 @@ function validProgress({ key, value } = {}) {
     case 'dict': return name.trim() && (value === null || (typeof value === 'string' && value.length <= 600));
     case 'block': return /^\d+:english\/.+\.md$/.test(name) && (value === true || value === null);
     case 'notes': return /^english\/.+\.md$/.test(name) && (value === null || (typeof value === 'string' && value.length <= 32000));
+    case 'upgrades': return /^english\/.+\.md$/.test(name) && !name.includes('..') && (value === null || (typeof value === 'string' && value.length <= 32000));
     case 'draft': return /^(?:output-\d+|reflex-\d+|external-chat):english\/.+\.md$/.test(name) &&
       (value === null || (typeof value === 'string' && value.length <= 16000));
     case 'slow': return /^\d+:english\/.+\.md$/.test(name) &&

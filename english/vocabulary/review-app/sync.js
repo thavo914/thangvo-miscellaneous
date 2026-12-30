@@ -1,8 +1,22 @@
+function friendlyFetchError(err) {
+    const msg = String(err?.message || '');
+    if (err?.name === 'TypeError' && /failed to fetch|networkerror|load failed/i.test(msg)) {
+        return 'Phiên đăng nhập có thể đã hết hạn hoặc mất kết nối. Hãy tải lại trang (F5) để đăng nhập lại rồi thử tiếp.';
+    }
+    return msg;
+}
+
 async function studyRequest(action, body, options = {}) {
-    const response = await fetch('/api/study' + (action ? `/${action}` : ''), {
-        cache: 'no-store', ...options,
-        ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    });
+    let response;
+    try {
+        response = await fetch('/api/study' + (action ? `/${action}` : ''), {
+            cache: 'no-store', ...options,
+            ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        });
+    } catch (err) {
+        if (err?.name === 'AbortError') throw err;
+        throw Error(friendlyFetchError(err) || 'Không kết nối được. Hãy kiểm tra đăng nhập.');
+    }
     const result = await response.json().catch(() => null);
     if (!response.ok || !result) throw Error(result?.error || 'Không kết nối được. Hãy kiểm tra đăng nhập.');
     return result;

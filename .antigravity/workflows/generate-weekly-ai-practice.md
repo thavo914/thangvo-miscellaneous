@@ -11,7 +11,7 @@ Read [English rules](../../english/AGENTS.md), [blueprint](../../english/docs/da
 and the target week's `weekly-source.md` before generating. This replaces the legacy five-block template.
 
 - **Default:** silent typing/chat at work. Speech, recording, TTS and Live are optional.
-- **Sources:** exported FSRS cards + preceding-week analyzed transcripts + actual errors. Do not substitute static `notes/`.
+- **Sources:** exported FSRS cards + preceding-week analyzed transcripts + actual errors (`notes:`) + saved natural B2 upgrades (`upgrades:`). Recycle upgraded B2 collocations/phrasings into next week's Target Bank or 2A/2B/3A contexts. Do not substitute static `notes/`.
 - Missing sources must be disclosed. Never invent a transcript, future error count, or FSRS result.
 - For multiweek requests, label later weeks **prewritten**, cite the baseline, and require fresh exports before adaptation.
 - Use 5–6 useful chunks/day, plain B1–B2 language, short sentences, `/` sound blocks and Linearthinking.

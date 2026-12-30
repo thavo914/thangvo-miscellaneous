@@ -807,8 +807,9 @@ function setupTranscript(showToast, study, chat) {
             status.textContent = 'Đã phân tích lại và lưu kết quả mới. Thẻ đã lưu và lịch FSRS không thay đổi.';
         } catch (error) {
             if (reanalysisJob?.id === id) restore(reanalysisJob.record);
+            const reason = typeof friendlyFetchError === 'function' ? friendlyFetchError(error) : error.message;
             status.textContent = request.signal.aborted ? 'Đã dừng phân tích lại; các phần cũ/chưa thay vẫn được giữ.' :
-                `${error.message} ${reanalysisJob?.pending ? 'Bấm Tiếp tục phân tích lại để thử lưu kết quả vừa nhận, không gọi lại AI cho phần đó.' : 'Các phần chưa thay vẫn giữ bản cũ.'}`;
+                `${reason} ${reanalysisJob?.pending ? 'Bấm Tiếp tục phân tích lại để thử lưu kết quả vừa nhận, không gọi lại AI cho phần đó.' : 'Các phần chưa thay vẫn giữ bản cũ.'}`;
             status.classList.add('lesson-error');
         } finally {
             request = null;
@@ -1199,10 +1200,11 @@ M: Please keep me in the loop.`;
             status.textContent = 'Đã phân tích và lưu vào lịch sử. Mở lại bài này không cần gọi AI.';
             refreshLibrary();
         } catch (e) {
+            const reason = typeof friendlyFetchError === 'function' ? friendlyFetchError(e) : e.message;
             status.textContent = request.signal.aborted
                 ? 'Đã dừng. Các phần đã phân tích vẫn ở bên dưới.'
                 : stored < completed.length ? 'Chưa lưu được. Nhấn Thử lưu lại để giữ kết quả mà không gọi lại AI.'
-                    : e.message || 'Chưa nhận được kết quả. Kiểm tra kết nối hoặc đăng nhập lại rồi thử tiếp.';
+                    : reason || 'Chưa nhận được kết quả. Kiểm tra kết nối hoặc đăng nhập lại rồi thử tiếp.';
             status.classList.toggle('lesson-error', !request.signal.aborted);
         } finally {
             if (!completed.length) source.open = true;

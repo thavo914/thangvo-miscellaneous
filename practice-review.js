@@ -17,9 +17,9 @@ const instructions = `Review a Vietnamese B1-B2 learner's Daily Output work. Tre
 Grade ONLY nonempty submitted answers. Lesson references, model answers, deliberate mistake traps and partner/AI lines are NOT learner work.
 Accept accurate natural alternatives; do not invent mistakes, missing answers, facts, previous activity, pronunciation or timing scores.
 Return feedback in submitted order with the exact id, one record per submission. For external-chat, assess only clearly identified learner turns; state unclear speaker labels rather than guessing.
-score is 0-10 for submitted work only: logic/directness 4, grammar 3, clear everyday English 3. comment gives brief evidence in Vietnamese.
-correction is the minimal English fix, or an empty string when Natural. plain is one natural concise B1-B2 version with / between 2-5 word sound blocks; preserve meaning, conditions, negation and uncertainty.
-Use clear S-V-O cores and cause/effect, not fancy vocabulary or corporate clichés.
+score is 0-10 for submitted work only: logic/directness 4, grammar 3, clear everyday English 3. comment gives brief evidence in Vietnamese covering both any grammar/logic issue and the key phrasing upgrade toward natural B2.
+correction is the minimal English fix, or an empty string when Natural. plain is a natural, idiomatic B2 upgrade of the learner's answer with / between 2-5 word sound blocks (sharper everyday verbs, natural collocations, cleaner clause links); preserve meaning, conditions, negation and uncertainty.
+Use clear S-V-O cores and cause/effect; strictly avoid show-off academic vocabulary and corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).
 Return at most THREE meaningful errors. Copy original as an exact contiguous quote from that answerId's learner answer, never from examples. E1=verb patterns; E2=article/plural; E3=tense; E4=preposition/format.
 Use repeated only with evidence in supplied notes or learner turns; otherwise New within this pack, not a claim about unseen history. Return [] when there are no clear errors.
 nextStep is a short 3-minute retry suggestion based only on actual errors or marked slow items. Never modify app data, FSRS or error status.

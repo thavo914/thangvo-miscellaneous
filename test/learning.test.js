@@ -4,6 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { study } from '../study.js';
+import { saveReviewLocal, validatePayload } from '../scripts/save-practice-review.mjs';
 
 function setup(t) {
   const db = new DatabaseSync(':memory:');
@@ -74,17 +75,20 @@ test('Output drafts and slow cards sync privately, validate bounds and retain ex
   const before = (await (await call('list')).json()).states;
   const changes = [
     { key: `notes:${path}`, value: '| I plan go | I plan on going | E1 | plan on | 🆕 Mới |' },
+    { key: `upgrades:${path}`, value: '- **3A:** I\'d stick to / the verified facts / before naming a cause.' },
     { key: `draft:output-0:${path}`, value: 'I plan on checking the logs.' },
     { key: `draft:reflex-2:${path}`, value: 'We have the logs on hand.' },
     { key: `draft:external-chat:${path}`, value: 'Learner: We have the logs on hand.\nAI: Natural!' },
     { key: `slow:2:${path}`, value: 'Can we investigate without more logs?' }
   ];
   assert.equal((await call('sync', { scope, changes })).status, 200);
-  assert.equal((await (await call('progress')).json()).rows.length, 5);
+  assert.equal((await (await call('progress')).json()).rows.length, 6);
   assert.deepEqual((await (await call('progress', {}, 'other')).json()).rows, []);
   for (const change of [
     { key: `draft:output-0:${path}`, value: 'x'.repeat(16001) },
     { key: `draft:external-chat:${path}`, value: 'x'.repeat(16001) },
+    { key: `upgrades:${path}`, value: 'x'.repeat(32001) },
+    { key: 'upgrades:english/../private.md', value: 'no' },
     { key: 'draft:external-chat:../../private.txt', value: 'no' },
     { key: `slow:2:${path}`, value: {} },
     { key: 'draft:output-0:../../private.txt', value: 'no' }
@@ -110,4 +114,29 @@ test('transcript playlist preferences sync by owner, reject malformed or oversiz
   ]) assert.equal((await sync(bad)).status, 400);
   assert.equal((await sync({ mode: 'review', ids: [] })).status, 200);
   assert.equal((await sync(null)).status, 200);
+});
+
+test('IDE review saver validates, merges without duplicates, and stores notes + upgrades in learning_progress', t => {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  db.exec(readFileSync(new URL('../migrations/0003_learning.sql', import.meta.url), 'utf8'));
+  const path = 'english/week-30/practice/day3-ai-practice.md';
+  const payload = {
+    path,
+    owner: 'thangvo0914@gmail.com',
+    errors: [
+      { original: 'before coming down', correction: 'before I head down', group: 'Vietlish', chunk: 'before + present simple', severity: '🆕 Mới' }
+    ],
+    upgrades: [
+      { task: '3A', original: 'We check the logs first.', b2: "I'd stick to / the verified facts / while we look into the logs.", chunks: ['stick to the facts', 'look into'], note: 'Dùng cụm collocation tự nhiên thay vì động từ chung.' }
+    ]
+  };
+  const first = saveReviewLocal(db, payload, { now: 1000 });
+  assert.equal(first.length, 2);
+  // Saving the exact same payload again must not duplicate rows
+  const second = saveReviewLocal(db, payload, { now: 2000 });
+  assert.equal(second[0].value.split('\n').length, 1);
+  assert.match(second[1].value, /stick to the facts/);
+  assert.throws(() => validatePayload({ path: 'english/../../evil.md', errors: payload.errors }));
+  assert.throws(() => validatePayload({ path, errors: Array(4).fill(payload.errors[0]) }));
 });

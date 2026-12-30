@@ -187,14 +187,15 @@ function practiceReviewPack({ title, path, lesson, answers = [], notes = '', pre
         'If nothing has been submitted, say there is nothing to grade. Mark unanswered tasks as Not submitted and do not fabricate answers or count them as errors.',
         'Return a concise Markdown session review:',
         '1. Coverage: list submitted task IDs and skipped tasks. Note any missing context or unclear speaker labels.',
-        '2. Feedback by submitted task: quote the learner’s exact answer, give a brief logic/grammar/naturalness assessment, then a minimal correction only if needed. Use Natural when already correct.',
+        '2. Feedback by submitted task: quote the learner’s exact answer, give a brief logic/grammar/naturalness assessment, then a minimal correction only if needed (use Natural when already correct). Then add **B2 Upgrade (tự nhiên, không buzzword):** rewrite the learner’s answer into crisp, natural B2 everyday/workplace English using sharper verbs, natural collocations, and cleaner clause links, with / between 2–5 word sound blocks, plus a 1-line Vietnamese note explaining what makes the upgrade sound more B2 (skip if already solid natural B2 or too short to upgrade). Strictly avoid show-off academic words and corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).',
         '3. Overall score /10 for submitted work only: directness and logic /4, grammar /3, clear everyday English /3. Explain the evidence; do not infer spoken fluency from typed work.',
         '4. Error log: at most THREE real high-priority errors. Use exactly five columns:',
         '| Câu đã viết/nói (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |',
         'E1 = verb pattern; E2 = articles/plurals; E3 = tense; E4 = preposition/format. Label repeated only when the supplied notes/chat show evidence; otherwise New within this pack, not a claim about unseen history. If there is no clear error, say so instead of forcing rows.',
-        '5. Give one natural B1 version and one concise B2 version of a submitted answer, preserving facts, conditions, negations and uncertainty. Start with the S–V–O core and keep cause/effect clear. Use / between natural 2–5 word sound blocks; keep useful phrases intact. Avoid show-off vocabulary and corporate clichés.',
+        '5. Spotlight upgrade (Natural B1 vs. Natural B2): pick the learner’s most substantive submitted answer (e.g. 3A, 2A, or a fuller turn) and give one natural B1 version and one concise, natural B2 version side by side, preserving all facts, conditions, negations and uncertainty. Start with the S–V–O core, keep cause/effect clear, use / between natural 2–5 word sound blocks, and keep useful phrases intact. Strictly avoid show-off vocabulary and corporate buzzwords/clichés.',
         '6. Suggest a 3-minute retry drill based ONLY on observed errors or marked slow items. Do not add a drill for invented mistakes.',
-        'Explain briefly in Vietnamese; examples and corrections in English. Do not modify files, app records, FSRS schedules or error status. I will verify and save any error rows manually.', '',
+        'Explain briefly in Vietnamese; examples and corrections in English. Do not modify files, app records, FSRS schedules or error status. I will verify and save any error rows manually.',
+        'If I explicitly confirm after reviewing your feedback in this IDE, save ONLY the approved error rows (notes:<path>) and natural B2 upgrades (upgrades:<path>) into D1 via `node scripts/save-practice-review.mjs` (never touch FSRS schedules or write before confirmation).', '',
         '## Lesson reference — NOT learner answers',
         handoffFence(lesson || '(Không có bản Markdown gốc; dùng ngữ cảnh của từng mục bên dưới.)', 'markdown'), '',
         '## Actual learner submission — JSON quoted data',
@@ -244,7 +245,7 @@ function practiceReviewMarkdown(result, submitted = []) {
             ...(sources.has(item.id) ? ['**Bài đã gửi:**', handoffFence(sources.get(item.id).answer, 'text')] : []),
             item.comment,
             item.correction ? `**Sửa tối thiểu:** ${item.correction}` : '**Sửa tối thiểu:** Natural!',
-            `**Plain English:** ${item.plain}`, ''
+            `**Nâng cấp B2 tự nhiên:** ${item.plain}`, ''
         ]),
         '## Lỗi gợi ý — kiểm tra trước khi tự lưu',
         '| Câu đã viết/nói (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |',
@@ -326,13 +327,17 @@ async function exportWeeklySource(week, showToast) {
             .filter(([key]) => key.startsWith(`english/week-${week}/practice/`))
             .filter(([, val]) => typeof val === 'string' && val.trim())
             .slice(0, 10);
+        const recentUpgrades = learningStore.entries('upgrades:')
+            .filter(([key]) => key.startsWith(`english/week-${week}/practice/`))
+            .filter(([, val]) => typeof val === 'string' && val.trim())
+            .slice(0, 10);
 
         const dateStr = new Date().toISOString().slice(0, 10);
         const lines = [
             `# 📦 Weekly Source Pack (For Week ${week + 1} Lesson Generation)`,
             '',
             `> **Exported**: ${dateStr}  `,
-            `> **Transcripts included**: ${loadedTranscripts.length} | **FSRS Cards included**: ${pickedCards.length} | **Error Notes**: ${recentErrors.length}  `,
+            `> **Transcripts included**: ${loadedTranscripts.length} | **FSRS Cards included**: ${pickedCards.length} | **Error Notes**: ${recentErrors.length} | **B2 Upgrades**: ${recentUpgrades.length}  `,
             `> **Next step**: Save this file to \`english/week-${week + 1}/weekly-source.md\`, then run \`/suggest-next-week-curriculum\` and \`/generate-weekly-ai-practice\`.`,
             '',
             '---',
@@ -413,6 +418,15 @@ async function exportWeeklySource(week, showToast) {
             lines.push('_No Block 5 error logs saved yet._', '');
         } else {
             for (const [key, val] of recentErrors) {
+                lines.push(`### ${key}`, '', val.trim(), '');
+            }
+        }
+
+        lines.push('---', '', '## 3B. Saved B2 Upgrades from Daily Output', '');
+        if (!recentUpgrades.length) {
+            lines.push('_No B2 upgrades saved yet._', '');
+        } else {
+            for (const [key, val] of recentUpgrades) {
                 lines.push(`### ${key}`, '', val.trim(), '');
             }
         }
@@ -732,7 +746,7 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     chatWrap.querySelector('.chat-reply-input')?.focus();
                     return;
                 }
-                chat?.(`Keyword-Cue Dialogue Review.\nHere is the conversation with my typed replies:\n\n${lines.join('\n')}\n\nPrioritize natural, everyday problem-solving English (do NOT force stiff/formal words into casual chat).\nPlease review each of my turns concisely:\n- Turn N Fix: [Grammar/Vietlish fix, or "Natural!"]\n- Natural version: [1 short, natural spoken/Slack version with / breath chunks]\n- Optional B2 upgrade: [1 sharper B2 phrase with the same meaning + brief note on when to use it, e.g. formal email/leadership sync, or "None needed for casual chat"]`);
+                chat?.(`Keyword-Cue Dialogue Review.\nHere is the conversation with my typed replies:\n\n${lines.join('\n')}\n\nPrioritize natural, everyday problem-solving English—strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table).\nPlease review each of my turns concisely:\n- Turn N Fix: [Grammar/Vietlish fix, or "Natural!"]\n- Natural B2 upgrade: [1 crisp, natural B2 spoken/Slack version with / breath chunks using sharper everyday verbs or natural collocations + a 1-line Vietnamese note on what upgraded it]`);
             };
             reviewBar.append(gradeBtn);
             chatWrap.append(reviewBar);
@@ -808,11 +822,10 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     '',
                     `Next twist to introduce right now: ${b.twist || 'Introduce one realistic unexpected complication or pushback.'}`,
                     targets ? `Try to help me naturally recycle 2–3 of today's chunks if relevant: ${targets}` : '',
-                    'Prioritize natural, problem-solving everyday English (do not force formal words into casual chat). Focus on E1 (verb patterns) and E2 (articles/plurals) errors, without inventing mistakes.',
+                    'Prioritize natural, problem-solving everyday English—strictly NO show-off words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table). Focus on E1 (verb patterns) and E2 (articles/plurals) errors, without inventing mistakes.',
                     'Run 6–8 learner turns (1 short message at a time). After EACH of my replies, give concise feedback:',
                     'Fix: [Correct at most 2 real grammar/Vietlish issues, or write "Natural!"]',
-                    'Natural: [1 short natural spoken/chat version with / breath chunks]',
-                    'Optional B2 upgrade: [1 sharper equivalent + when to use it, e.g. email/leadership, or skip if casual]',
+                    'Natural B2 upgrade: [1 crisp, natural B2 spoken/chat version with / breath chunks using sharper verbs or collocations + brief Vietnamese note on why it sounds more natural]',
                     'Then immediately reply in character to keep the conversation moving. Start now by reacting to my Turn 2 and introducing the twist.'
                 ].filter(Boolean).join('\n');
             };
@@ -1234,7 +1247,7 @@ function enhanceOutputWriting(blocks, { chat, showToast }) {
             input.dataset.practiceContext = context.join('\n');
             grade.onclick = () => {
                 if (!input.value.trim()) return showToast?.('Gõ bài của bạn trước khi chấm.');
-                chat?.(`Review my English output. Task: ${heading.textContent}\n${context.join('\n')}\nMy answer:\n${input.value}\nPrioritize natural, clear phrasing first—do not force overly formal words.\nReturn four brief points:\n(1) Logic and directness;\n(2) Grammar/Vietlish fixes (or "Natural!");\n(3) Natural everyday/Slack version with / breath chunks;\n(4) Optional B2 upgrade: 1 sharper equivalent phrase + brief note on when to use it (e.g. formal email or leadership update).\nAccept valid alternatives. Do not invent personal mistakes.`);
+                chat?.(`Review my English output. Task: ${heading.textContent}\n${context.join('\n')}\nMy answer:\n${input.value}\nPrioritize natural, clear everyday/workplace English—strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).\nReturn four brief points:\n(1) Logic and directness;\n(2) Grammar/Vietlish fixes (or "Natural!");\n(3) Natural B2 upgrade: rewrite my answer into crisp, idiomatic B2 English with / breath chunks (sharper verbs, natural collocations, cleaner clause links) while keeping the exact meaning;\n(4) Key upgrade note (in Vietnamese): 1–2 lines explaining which phrasing/collocation lifted it to B2 and why it sounds natural.\nAccept valid alternatives. Do not invent personal mistakes.`);
             };
             label.append(grade);
         }
@@ -1266,7 +1279,7 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
         const saved = learningStore.get(`day:${progressPath(item.path)}`) || {};
         const done = [];
         for (let i = 0; i < saved.total; i++) if (learningStore.get(`block:${i}:${progressPath(item.path)}`)) done.push(i);
-        return { ...saved, done, notes: learningStore.get(`notes:${item.path}`) };
+        return { ...saved, done, notes: learningStore.get(`notes:${item.path}`), upgrades: learningStore.get(`upgrades:${item.path}`) };
     };
     const calendar = element('nav', '', 'session-calendar');
     calendar.setAttribute('aria-label', `Lịch luyện tập tuần ${week}`);
@@ -1450,10 +1463,22 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
 
     const previous = days.find(item => item.number === day.number - 1) ||
         (day.number === 1 && practice.documents?.find(item => item.path === `english/week-${week - 1}/practice/day5-ai-practice.md`));
-    const notes = previous && read(previous).notes;
+    const prevData = previous && read(previous);
+    const notes = prevData?.notes;
+    const prevUpgrades = prevData?.upgrades;
+    if (prevUpgrades) {
+        const upRecall = element('details', '', 'session-recall');
+        upRecall.append(element('summary', `✨ Bản nâng cấp B2 từ ${previous.number ? `Day ${previous.number}` : 'buổi trước'} (tái dùng hôm nay)`));
+        const pre = element('p', prevUpgrades);
+        pre.style.whiteSpace = 'pre-wrap';
+        upRecall.append(pre);
+        headings[0].after(upRecall);
+    }
     if (notes) {
         const recall = element('aside', '', 'session-recall');
-        recall.append(element('strong', `Lỗi cần ôn từ ${previous.number ? `Day ${previous.number}` : 'buổi trước'}`), element('p', notes));
+        const p = element('p', notes);
+        p.style.whiteSpace = 'pre-wrap';
+        recall.append(element('strong', `Lỗi cần ôn từ ${previous.number ? `Day ${previous.number}` : 'buổi trước'}`), p);
         headings[0].after(recall);
     }
 
@@ -1504,7 +1529,18 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
         showToast('Đã lưu lỗi cho buổi học ngày mai.');
     };
     log.append(input, element('small', 'Tự lưu theo tài khoản. '), docLink(errorLogPath, 'Mở sổ lỗi cá nhân'));
-    blocks.at(-1).append(quickForm, log);
+    const upgradeLog = element('label', '✨ Bản nâng cấp B2 tự nhiên đã lưu (đồng bộ D1 cho tuần sau)', 'session-log');
+    const upgradeInput = element('textarea', '', 'output-b2-upgrades');
+    upgradeInput.rows = 6;
+    upgradeInput.maxLength = 32000;
+    upgradeInput.placeholder = '- **2A / 3A:** Câu B2 tự nhiên có / breath chunks + cụm đáng nhớ (tự đồng bộ khi AI IDE lưu vào D1 hoặc khi bạn dán vào đây).';
+    upgradeInput.value = state.upgrades || '';
+    upgradeInput.oninput = () => {
+        state.upgrades = upgradeInput.value;
+        learningStore.set(`upgrades:${path}`, upgradeInput.value || null);
+    };
+    upgradeLog.append(upgradeInput, element('small', 'Tự đồng bộ D1 và tự đưa vào mục 3B khi bấm 📦 Xuất dữ liệu tuần.'));
+    blocks.at(-1).append(quickForm, log, upgradeLog);
     if (modern) {
         quickForm.querySelector('.eq-wrong').setAttribute('aria-label', 'Câu đã viết');
         quickForm.querySelector('.eq-fix').setAttribute('aria-label', 'Cách sửa chuẩn');
