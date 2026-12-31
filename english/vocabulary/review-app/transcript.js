@@ -427,6 +427,21 @@ function setupTranscript(showToast, study, chat) {
         return paragraph;
     }
 
+    function formatSimpleLines(simpleText, originalText) {
+        const text = String(simpleText || '');
+        if (!text || /\n/.test(text) || !/\n/.test(String(originalText || ''))) return text;
+        const abbrev = /\b(?:Mr|Mrs|Ms|Dr|Prof|St|Sr|Jr|No|Inc|Ltd|Co|vs|etc|e\.g|i\.e)\.$/i;
+        let out = '';
+        let i = 0;
+        for (const m of text.matchAll(/([.?!]["”’')]?)(\s+)(?=[A-Z0-9"“‘'(])/g)) {
+            const end = m.index + m[1].length;
+            if (abbrev.test(text.slice(Math.max(0, end - 12), end))) continue;
+            out += text.slice(i, end) + '\n';
+            i = end + m[2].length;
+        }
+        return out + text.slice(i);
+    }
+
     function renderPart(lesson, passages, number) {
         const section = element('article', '', 'lesson-part');
         if (batches.length > 1) section.append(element('h2', `Phần ${number} / ${batches.length}`));
@@ -436,7 +451,7 @@ function setupTranscript(showToast, study, chat) {
         compare.lang = 'en';
         lesson.passages.forEach((part, i) => {
             const original = highlight(passages[i], part.terms, glossary);
-            const simple = element('p', part.simple);
+            const simple = element('p', formatSimpleLines(part.simple, passages[i]));
             original.prepend(element('span', 'Bản gốc', 'lesson-label'));
             simple.prepend(element('span', 'Plain English · A2–B1', 'lesson-label'));
             compare.append(original, simple);
@@ -451,7 +466,7 @@ function setupTranscript(showToast, study, chat) {
         }
         const practice = element('details', '', 'lesson-practice');
         practice.append(element('summary', '🧱 Chunked Transcript · Luyện nói theo cụm'),
-            element('p', lesson.passages.map(part => part.chunked).join('\n'), 'lesson-chunks'));
+            element('p', lesson.passages.map((part, i) => formatSimpleLines(part.chunked, passages[i])).join('\n'), 'lesson-chunks'));
         if (lesson.phrases.length) {
             const phrases = element('ul');
             for (const phrase of lesson.phrases) phrases.append(element('li', phrase));
@@ -1119,7 +1134,7 @@ M: Please keep me in the loop.`;
         input.focus();
     };
     copy.onclick = async () => {
-        const simple = completed.flatMap(lesson => lesson.passages.map(part => part.simple)).join('\n');
+        const simple = completed.flatMap(lesson => lesson.passages.map(part => formatSimpleLines(part.simple, input.value))).join('\n');
         try {
             await navigator.clipboard.writeText(simple);
             showToast('Đã sao chép bản đơn giản.');

@@ -75,6 +75,83 @@ const traps = {
   ]]
 };
 
+const buildSentenceBuilders = (lesson, targets) => {
+  if (lesson.builders?.length) return lesson.builders;
+  return [0, 1, 2].map(idx => {
+    const p = targets[idx * 2] || targets[idx];
+    const p2 = targets[idx * 2 + 1];
+    const isTech = idx % 2 === 1;
+    const sample = isTech ? p.tech : p.daily;
+    const core = sample.split('/')[0].trim().replace(/[,;:]$/, '');
+    return {
+      core: `${core}...`,
+      task: `Dùng cấu trúc \`${p.term}\`${p2 ? ` (có thể nối thêm \`${p2.term}\` hoặc \`because / so / before\`)` : ''} để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *${lesson.medium[idx]}*`,
+      model: sample
+    };
+  });
+};
+
+const buildRebuildData = (lesson, mode, targets) => {
+  if (lesson.rebuild) return lesson.rebuild;
+  const swapMode = mode === 'đời thường' ? 'Kỹ thuật / Công việc' : 'Đời thường';
+  const roles = ['Direct / Status', 'Reason / Constraint', 'Check / Condition', 'Action / Next step', 'Follow-up'];
+  const sentences = lesson.model.slice(0, 4);
+  const skeleton = sentences.map((s, idx) => {
+    const clean = s.replaceAll('/', '').replace(/\s+/g, ' ').trim().replace(/[.?!]$/, '');
+    const words = clean.split(' ').filter(w => w.length > 2).slice(0, 6).join(' / ');
+    return `\`[${roles[idx]}]\` ${words}`;
+  });
+  const breakdown = sentences.map((s, idx) =>
+    `**Câu ${idx + 1} (${roles[idx]}):** \`${s.replaceAll(' / ', ' | ')}\` — khóa lõi \`S–V–O\` ngắn rồi chấm câu rõ nhịp.`
+  );
+  return {
+    context: `${mode === 'đời thường' ? 'Đời thường' : 'Kỹ thuật'} · ${lesson.title}`,
+    model: sentences,
+    breakdown,
+    skeleton,
+    swap: `**Đổi sang ${swapMode} (2–3 câu):** Giữ đúng khung nối 4 bước ở trên và dùng ít nhất 2 cụm (\`${targets[0].term}\`, \`${targets[1].term}\`) để nói về một tình huống thật của bạn.`
+  };
+};
+
+const buildExternalBranchingPrompt = (lesson, week, targets, relay) => {
+  const branchLines = lesson.branching?.branches?.length
+    ? [
+        `Scenario: ${lesson.branching.context}`,
+        'Branching directions you can explore based on what I choose (do NOT follow a rigid script—adapt to my real answer):',
+        ...lesson.branching.branches.map(b => `- Option ${b.id}: ${b.label} (Possible twist later: ${b.twist})`),
+        `Opening line to start Turn 1 as ${lesson.branching.partner}: "${lesson.branching.opening}"`
+      ]
+    : [
+        `Scenario: Act as ${lesson.role}.`,
+        'Create 3 realistic branching directions (A / B / C) based on how I respond and adapt dynamically with realistic twists/pushback.'
+      ];
+  return [
+    'Act as BOTH my conversation partner AND my B2 Plain English speaking/writing coach in an interactive branching roleplay.',
+    'I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).',
+    `Weekly topic: ${week.topic}.`,
+    ...branchLines,
+    `Target chunks to recycle naturally (when they fit): ${targets.map(p => p.term).join('; ')}.`,
+    `Previous-session chunks to recycle if relevant: ${relay.join('; ')}.`,
+    `Prioritize ${week.focus.join(' and ')} errors only when I actually make them—never invent mistakes.`,
+    'Coaching Goals (Sentence Building · Idea Structuring · Grammar Reflexes):',
+    '- Style: natural B1–B2 everyday/workplace English. Strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).',
+    '- Train me to build complete sentences and short paragraphs mentally: core S–V–O first (8–14 words), one clear connector (because / so / before / unless / in case / while), and short separate sentences instead of one long run-on.',
+    'Turn-by-Turn Loop (run 6–8 learner turns, ONE short turn at a time):',
+    '1. After EACH of my replies, give concise 4-line feedback:',
+    '   - Fix: correct at most 2 real grammar/Vietlish issues, or write "Natural!".',
+    '   - Sentence & Grammar Tip (VI): 1–2 short lines in Vietnamese explaining the S–V–O structure, connector, or grammar rule.',
+    '   - Natural B2 Upgrade: 1 crisp, natural B2 version with / between 2–5 word sound blocks (zero buzzwords).',
+    '   - Quick Retry (only if needed): if I had a clear grammar break, have me type 1 quick fixed sentence before continuing.',
+    '2. Reply in character (1–3 natural sentences), adapting dynamically to MY actual decision and introducing realistic pushback/twists.',
+    '3. Below your in-character reply, add a brief scaffolding hint (WITHOUT spoiling full model answers):',
+    '   - 🧭 Idea Map (3 hooks): [Direct status/answer] → [Reason/condition] → [Next step]',
+    '   - 🔗 Connector / Grammar cue: suggest 1 connector or structure to try.',
+    'End-of-Session Wrap-Up (after 6–8 turns):',
+    '- Stop and output: (1) at most 3 real errors in a 5-column Markdown table (`| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |`); (2) 3–4 best Natural B2 Upgrades with / chunks so I can save them to D1; (3) one 30-second Swap-Context drill.',
+    'Start Turn 1 now with your opening line, list 3 short branch intents (A/B/C, no full answers) plus the first 🧭 Idea Map and 🔗 Connector cue, and wait for my reply.'
+  ];
+};
+
 export function curriculumFiles() {
   const files = new Map();
   let previous = ['plan', 'another', 'sense'];
@@ -98,39 +175,40 @@ export function curriculumFiles() {
       const targets = selected(lesson.targets);
       const relay = selected(previous.slice(0, 3)).map(p => p.term);
       const mode = day % 2 ? 'đời thường' : 'kỹ thuật';
-      const lines = [
-        `# Week ${week.week} — Day ${day}: ${lesson.title}`,
+      const isV2 = (week.week === 30 && day === 5) || week.week >= 31;
+      const builders = isV2 ? buildSentenceBuilders(lesson, targets) : null;
+      const rebuild = isV2 ? buildRebuildData(lesson, mode, targets) : null;
+      const block2Lines = isV2 ? [
+        '## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)',
         '',
-        `> **${date(week.start, i)} · ${week.topic}** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.`,
-        `> **Cụm đích:** ${codes(targets.map(p => p.term))}`,
-        `> **Ôn chéo buổi trước:** ${codes(relay)}${week.week === 30 && day === 1 ? ' — cầu nối từ nguồn đã có, chưa có bản ghi Day 5 thực tế.' : day === 1 ? ' — nối từ Day 5 tuần trước, không gọi là đúng 24 giờ qua cuối tuần.' : ' — Day D−1 → Day D.'}`,
-        `> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.`,
+        '### 2A. Ghép lõi & Ngữ pháp thực chiến — Sentence Builder (6 mins)',
         '',
-        '## Block 1: 🟢 Cấp 1 — Dễ (10 mins)',
+        'Mục tiêu: luyện phản xạ **lắp câu hoàn chỉnh trong đầu** (`Lõi S–V–O` → `Cầu nối / Ngữ pháp` → `Ý bổ sung`). Với mỗi mục, tự gõ **1–2 câu rõ nhân–quả** (10–18 từ, chia `/`), không dùng buzzword.',
         '',
-        '### Target Bank',
+        numbered(builders.map(b => `**Lõi:** \`${b.core}\` → ${b.task}`)),
         '',
-        'Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.',
+        details('👁 Gợi ý khung câu sau khi tự gõ', numbered(builders.map(b => b.model))),
         '',
-        numbered(targets.map(p => `**\`${p.term}\`** — ${p.meaning}. *${p.daily}*`)),
+        '### 2B. Linearthinking: Bóc xương → Dựng lại đoạn (9 mins)',
         '',
-        '### 1A. Sửa lỗi chủ đích (3 mins)',
+        `> **Chủ đề:** ${rebuild.context} · Đọc mẫu 1 lần rồi **gập lại**, nhìn **4 khung xương** để tự dựng thành 4 câu ngắn (chấm câu để xả RAM), sau đó đổi sang bối cảnh mới.`,
         '',
-        `Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy ${week.focus.join(' / ')} dưới đây; không coi đây là lỗi bạn vừa mắc.`,
+        details(
+          '📖 Bước 1 (2p): Đọc mẫu & Bóc xương S–V–O (đọc xong bấm gập lại để che mẫu)',
+          [
+            '**Đoạn mẫu B2 tự nhiên (chia nhịp `/`):**',
+            rebuild.model.map(s => `> ${s}`).join('\n'),
+            '',
+            '**Bóc xương ngữ pháp & mạch nối:**',
+            ...rebuild.breakdown.map(b => `- ${b}`)
+          ].join('\n')
+        ),
         '',
-        numbered(week.focus.map(key => `**${key} · ${traps[key][0]}:** ${traps[key][1][i][0]}`)),
-        'Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.',
+        '**Bước 2 (4p) · Dựng lại từ 4 khung xương (che mẫu ở trên):**',
+        numbered(rebuild.skeleton),
         '',
-        details('Gợi ý kiểm tra sau khi tự gõ', week.focus.map(key => `- **${key}:** ${traps[key][1][i][1]} / ${traps[key][1][i][2]}`).join('\n')),
-        '',
-        '### 1B. Trả lời câu hỏi ngắn (7 mins)',
-        '',
-        'Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.',
-        '',
-        numbered(targets.map((p, n) => `**${n % 2 ? 'Công việc' : 'Đời thường'}:** ${n % 2 ? p.techQ : p.dailyQ} → dùng \`${p.term}\`.`)),
-        '',
-        details('✅ Hai cách dùng để so sánh', numbered(targets.map(p => `**Đời thường:** ${p.daily}<br>**Kỹ thuật:** ${p.tech}`))),
-        '',
+        `**Bước 3 (3p) · Đổi bối cảnh (Swap Context):** ${rebuild.swap}`
+      ] : [
         '## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)',
         '',
         '### 2A. Mở rộng và đổi sắc thái (6 mins)',
@@ -164,22 +242,17 @@ export function curriculumFiles() {
             `- **Biến cố Tầng 3 (Gemini Twist):** ${b.twist}`,
             ''
           ])
-        ] : []),
+        ] : [])
+      ];
+      const block3BLines = isV2 ? [
+        '### 3B. Đấu tập Rẽ nhánh với AI ngoài (12 mins)',
         '',
-        '## Block 3: 🔴 Cấp 3 — Khó (20 mins)',
+        `**Bối cảnh ${mode}:** copy prompt bên dưới dán vào **Gemini web / ChatGPT / Claude / IDE** để chạy 6–8 lượt rẽ nhánh sống động (AI tự tạo biến cố theo lựa chọn của bạn, gợi ý \`🧭 Idea Map\` + \`🔗 Connector\`, sửa ngữ pháp và nâng cấp B2 không buzzword).`,
         '',
-        '### 3A. Trả lời theo Linearthinking (8 mins)',
-        '',
-        `**Question:** ${lesson.hard}`,
-        '',
-        `> **Must-Use:** ${mustUse(lesson)}`,
-        '',
-        'Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.',
-        '',
-        details('✅ Bài mẫu — chỉ mở sau khi viết', lesson.model.join(' ')),
-        '',
-        '**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.',
-        '',
+        '```text',
+        ...buildExternalBranchingPrompt(lesson, week, targets, relay),
+        '```'
+      ] : [
         '### 3B. Đấu tập Gemini Chat (12 mins)',
         '',
         `**Bối cảnh ${mode}:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.`,
@@ -197,7 +270,60 @@ export function curriculumFiles() {
         'Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.',
         'After seven learner turns, stop and identify at most three real recurring errors for my log.',
         'Start with one opening question now.',
-        '```',
+        '```'
+      ];
+      const lines = [
+        `# Week ${week.week} — Day ${day}: ${lesson.title}`,
+        '',
+        `> **${date(week.start, i)} · ${week.topic}** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.`,
+        `> **Cụm đích:** ${codes(targets.map(p => p.term))}`,
+        `> **Ôn chéo buổi trước:** ${codes(relay)}${week.week === 30 && day === 1 ? ' — cầu nối từ nguồn đã có, chưa có bản ghi Day 5 thực tế.' : day === 1 ? ' — nối từ Day 5 tuần trước, không gọi là đúng 24 giờ qua cuối tuần.' : ' — Day D−1 → Day D.'}`,
+        `> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.`,
+        '',
+        '## Block 1: 🟢 Cấp 1 — Dễ (10 mins)',
+        '',
+        '### Target Bank',
+        '',
+        'Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.',
+        '',
+        numbered(targets.map(p => `**\`${p.term}\`** — ${p.meaning}. *${p.daily}*`)),
+        '',
+        '### 1A. Sửa lỗi chủ đích (3 mins)',
+        '',
+        `Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy ${week.focus.join(' / ')} dưới đây; không coi đây là lỗi bạn vừa mắc.`,
+        '',
+        numbered(week.focus.map(key => `**${key} · ${traps[key][0]}:** ${traps[key][1][i][0]}`)),
+        'Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.',
+        '',
+        details('Gợi ý kiểm tra sau khi tự gõ', week.focus.map(key => `- **${key}:** ${traps[key][1][i][1]} / ${traps[key][1][i][2]}`).join('\n')),
+        '',
+        '### 1B. Trả lời câu hỏi ngắn (7 mins)',
+        '',
+        'Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.',
+        '',
+        numbered(targets.map((p, n) => `**${n % 2 ? 'Công việc' : 'Đời thường'}:** ${n % 2 ? p.techQ : p.dailyQ} → dùng \`${p.term}\`.`)),
+        '',
+        details('✅ Hai cách dùng để so sánh', numbered(targets.map(p => `**Đời thường:** ${p.daily}<br>**Kỹ thuật:** ${p.tech}`))),
+        '',
+        ...block2Lines,
+        '',
+        '## Block 3: 🔴 Cấp 3 — Khó (20 mins)',
+        '',
+        '### 3A. Trả lời theo Linearthinking (8 mins)',
+        '',
+        `**Question:** ${lesson.hard}`,
+        '',
+        `> **Must-Use:** ${mustUse(lesson)}`,
+        '',
+        isV2
+          ? '**Bước 1 (1p):** Nháp nhanh **4 từ khóa** (`Answer | Reason | Example | Next`) trước — đừng viết câu dài. **Bước 2 (7p):** Nhìn 4 từ khóa đó gõ **4–6 câu ngắn** chia nhịp `/` (dùng 2–3 cụm Must-Use). Nếu ở nhà có thể ghi âm 60–90s.'
+          : 'Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.',
+        '',
+        details('✅ Bài mẫu — chỉ mở sau khi viết', lesson.model.join(' ')),
+        '',
+        '**Chấm bài:** nút dưới ô gõ tạo prompt chấm bài (hoặc bấm **📤 Xuất bài + câu trả lời** ở cuối buổi để chấm toàn bộ trong IDE và lưu lỗi + bản nâng cấp B2 vào D1).',
+        '',
+        ...block3BLines,
         '',
         '## Block 4: 📝 Chốt lỗi (5 mins)',
         '',

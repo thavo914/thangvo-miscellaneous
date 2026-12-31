@@ -59,33 +59,51 @@ Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện *
 
 ## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
 
-### 2A. Mở rộng và đổi sắc thái (6 mins)
+### 2A. Ghép lõi & Ngữ pháp thực chiến — Sentence Builder (6 mins)
 
-Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
+Mục tiêu: luyện phản xạ **lắp câu hoàn chỉnh trong đầu** (`Lõi S–V–O` → `Cầu nối / Ngữ pháp` → `Ý bổ sung`). Với mỗi mục, tự gõ **1–2 câu rõ nhân–quả** (10–18 từ, chia `/`), không dùng buzzword.
 
-1. What evidence would support adding more pipeline workers?
-2. Why should a repair recommendation include the inspection result?
-3. Explain the difference between a guess and a verified finding.
-
-### 2B. Hội thoại theo từ khóa (9 mins)
-
-Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạn). Mỗi lượt bạn gõ 2–3 câu ngắn từ **3–5 cue tiếng Anh**, không dịch từ một câu tiếng Việt có sẵn. Sau vòng đầu, đổi một chi tiết và làm lại.
-
-- **Partner:** The batch is slow. Shall we double the workers?
-- **YOU:** `[check / slowest stage / first]`
-- **Partner:** I thought extra workers fixed this last month.
-- **YOU:** `[past / different cause / source limit]`
-- **Partner:** What do you want to try now?
-- **YOU:** `[recommend / smaller requests / measure]`
+1. **Lõi:** `Let's check...` → Dùng cấu trúc `Let's check ... before ...` (có thể nối thêm `past simple + finished time` hoặc `because / so / before`) để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *What evidence would support adding more pipeline workers?*
+2. **Lõi:** `I'd recommend...` → Dùng cấu trúc `recommend + V-ing` (có thể nối thêm `My main concern is ...` hoặc `because / so / before`) để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *Why should a repair recommendation include the inspection result?*
+3. **Lõi:** `I'll check...` → Dùng cấu trúc `before + present simple` (có thể nối thêm `The next step is to ...` hoặc `because / so / before`) để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *Explain the difference between a guess and a verified finding.*
 
 <details>
-<summary>✅ Gợi ý sau khi tự trả lời</summary>
+<summary>👁 Gợi ý khung câu sau khi tự gõ</summary>
 
-- **YOU (1):** Let's check / the slowest stage first. More workers may not help / a slow source.
-- **YOU (2):** We added workers / last month for a different issue. This time, / the source is limiting requests.
-- **YOU (3):** I'd recommend / testing smaller requests. The next step is / to compare their completion times.
+1. Let's check / the repair quote / before we decide to buy a new washing machine.
+2. I'd recommend / testing one partition first / because we can inspect the results quickly.
+3. I'll check / the final price / before I agree to pay for the repair.
 
 </details>
+
+### 2B. Linearthinking: Bóc xương → Dựng lại đoạn (9 mins)
+
+> **Chủ đề:** Kỹ thuật · Bảo vệ giải pháp bằng bằng chứng · Đọc mẫu 1 lần rồi **gập lại**, nhìn **4 khung xương** để tự dựng thành 4 câu ngắn (chấm câu để xả RAM), sau đó đổi sang bối cảnh mới.
+
+<details>
+<summary>📖 Bước 1 (2p): Đọc mẫu & Bóc xương S–V–O (đọc xong bấm gập lại để che mẫu)</summary>
+
+**Đoạn mẫu B2 tự nhiên (chia nhịp `/`):**
+> I'd compare / the current evidence / with the previous incident.
+> We added workers / last month / because the processing stage was slow.
+> My main concern now is / the source request limit.
+> I'd recommend / testing smaller requests / before we change capacity.
+
+**Bóc xương ngữ pháp & mạch nối:**
+- **Câu 1 (Direct / Status):** `I'd compare | the current evidence | with the previous incident.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
+- **Câu 2 (Reason / Constraint):** `We added workers | last month | because the processing stage was slow.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
+- **Câu 3 (Check / Condition):** `My main concern now is | the source request limit.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
+- **Câu 4 (Action / Next step):** `I'd recommend | testing smaller requests | before we change capacity.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
+
+</details>
+
+**Bước 2 (4p) · Dựng lại từ 4 khung xương (che mẫu ở trên):**
+1. `[Direct / Status]` I'd / compare / the / current / evidence / with
+2. `[Reason / Constraint]` added / workers / last / month / because / the
+3. `[Check / Condition]` main / concern / now / the / source / request
+4. `[Action / Next step]` I'd / recommend / testing / smaller / requests / before
+
+**Bước 3 (3p) · Đổi bối cảnh (Swap Context):** **Đổi sang Đời thường (2–3 câu):** Giữ đúng khung nối 4 bước ở trên và dùng ít nhất 2 cụm (`Let's check ... before ...`, `past simple + finished time`) để nói về một tình huống thật của bạn.
 
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
@@ -95,7 +113,7 @@ Hội thoại **kỹ thuật** có 6 lượt tổng cộng (3 lượt của bạ
 
 > **Must-Use:** `recommend + V-ing` · `before + present simple` · `The next step is to ...`
 
-Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.
+**Bước 1 (1p):** Nháp nhanh **4 từ khóa** (`Answer | Reason | Example | Next`) trước — đừng viết câu dài. **Bước 2 (7p):** Nhìn 4 từ khóa đó gõ **4–6 câu ngắn** chia nhịp `/` (dùng 2–3 cụm Must-Use). Nếu ở nhà có thể ghi âm 60–90s.
 
 <details>
 <summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
@@ -104,25 +122,37 @@ I'd compare / the current evidence / with the previous incident. We added worker
 
 </details>
 
-**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+**Chấm bài:** nút dưới ô gõ tạo prompt chấm bài (hoặc bấm **📤 Xuất bài + câu trả lời** ở cuối buổi để chấm toàn bộ trong IDE và lưu lỗi + bản nâng cấp B2 vào D1).
 
-### 3B. Đấu tập Gemini Chat (12 mins)
+### 3B. Đấu tập Rẽ nhánh với AI ngoài (12 mins)
 
-**Bối cảnh kỹ thuật:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.
+**Bối cảnh kỹ thuật:** copy prompt bên dưới dán vào **Gemini web / ChatGPT / Claude / IDE** để chạy 6–8 lượt rẽ nhánh sống động (AI tự tạo biến cố theo lựa chọn của bạn, gợi ý `🧭 Idea Map` + `🔗 Connector`, sửa ngữ pháp và nâng cấp B2 không buzzword).
 
 ```text
-Act as a senior engineer who wants to double workers because it helped before. Ask me to distinguish the old cause from current evidence and define a fair test.
-Use text chat by default. Voice is optional only if I choose it.
-Run seven learner turns in natural B1–B2 English. Recycle these previous-session chunks: arrangements; as long as; even though + clause.
-This week's workplace topic is Solutions. Prioritize E1 and E3 errors, but do not invent mistakes.
-Ask one short question at a time. Include one “What if...?” challenge and one request to explain a phrase simply.
-After each reply, give exactly two short feedback lines:
-Fix: correct at most two meaningful errors, or write “Natural!”
-Native upgrade: one short natural version with / breath chunks.
-Then ask the next question. If there is a clear error, have me retry once before continuing.
-Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.
-After seven learner turns, stop and identify at most three real recurring errors for my log.
-Start with one opening question now.
+Act as BOTH my conversation partner AND my B2 Plain English speaking/writing coach in an interactive branching roleplay.
+I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).
+Weekly topic: Solutions.
+Scenario: Act as a senior engineer who wants to double workers because it helped before. Ask me to distinguish the old cause from current evidence and define a fair test.
+Create 3 realistic branching directions (A / B / C) based on how I respond and adapt dynamically with realistic twists/pushback.
+Target chunks to recycle naturally (when they fit): Let's check ... before ...; past simple + finished time; recommend + V-ing; My main concern is ...; before + present simple; The next step is to ....
+Previous-session chunks to recycle if relevant: arrangements; as long as; even though + clause.
+Prioritize E1 and E3 errors only when I actually make them—never invent mistakes.
+Coaching Goals (Sentence Building · Idea Structuring · Grammar Reflexes):
+- Style: natural B1–B2 everyday/workplace English. Strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).
+- Train me to build complete sentences and short paragraphs mentally: core S–V–O first (8–14 words), one clear connector (because / so / before / unless / in case / while), and short separate sentences instead of one long run-on.
+Turn-by-Turn Loop (run 6–8 learner turns, ONE short turn at a time):
+1. After EACH of my replies, give concise 4-line feedback:
+   - Fix: correct at most 2 real grammar/Vietlish issues, or write "Natural!".
+   - Sentence & Grammar Tip (VI): 1–2 short lines in Vietnamese explaining the S–V–O structure, connector, or grammar rule.
+   - Natural B2 Upgrade: 1 crisp, natural B2 version with / between 2–5 word sound blocks (zero buzzwords).
+   - Quick Retry (only if needed): if I had a clear grammar break, have me type 1 quick fixed sentence before continuing.
+2. Reply in character (1–3 natural sentences), adapting dynamically to MY actual decision and introducing realistic pushback/twists.
+3. Below your in-character reply, add a brief scaffolding hint (WITHOUT spoiling full model answers):
+   - 🧭 Idea Map (3 hooks): [Direct status/answer] → [Reason/condition] → [Next step]
+   - 🔗 Connector / Grammar cue: suggest 1 connector or structure to try.
+End-of-Session Wrap-Up (after 6–8 turns):
+- Stop and output: (1) at most 3 real errors in a 5-column Markdown table (`| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |`); (2) 3–4 best Natural B2 Upgrades with / chunks so I can save them to D1; (3) one 30-second Swap-Context drill.
+Start Turn 1 now with your opening line, list 3 short branch intents (A/B/C, no full answers) plus the first 🧭 Idea Map and 🔗 Connector cue, and wait for my reply.
 ```
 
 ## Block 4: 📝 Chốt lỗi (5 mins)

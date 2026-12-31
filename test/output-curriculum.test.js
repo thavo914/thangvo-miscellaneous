@@ -49,7 +49,15 @@ test('all 32 generated documents match authored sources; twenty complete 50m les
     assert.ok(marked.parse(content).includes('<h2>Block 1:'), path);
     if (/day6-/.test(path)) continue;
     for (const section of ['1A.', '1B.', '2A.', '2B.', '3A.', '3B.']) assert.ok(content.includes(`### ${section}`), `${path} ${section}`);
-    assert.equal((content.match(/^- \*\*YOU:\*\*/gm) || []).length, 3, path);
+    const isV2 = /week-30\/practice\/day5-|week-3[1-3]\//.test(path);
+    if (isV2) {
+      assert.ok(content.includes('Sentence Builder'), `${path} missing 2A Sentence Builder`);
+      assert.ok(content.includes('Bóc xương → Dựng lại'), `${path} missing 2B Linearthinking Rebuild`);
+      assert.ok(content.includes('🧭 Idea Map'), `${path} missing 3B Idea Map coaching prompt`);
+      assert.ok(!content.includes('### 2C.'), `${path} should not keep redundant 2C branching widget`);
+    } else {
+      assert.equal((content.match(/^- \*\*YOU:\*\*/gm) || []).length, 3, path);
+    }
     assert.equal((content.match(/\*\*Đời thường:\*\*/g) || []).length, 9, path); // three prompts + six model items
     const mustUse = content.match(/> \*\*Must-Use:\*\* (.+)/)?.[1] || '';
     assert.ok((mustUse.match(/`[^`]+`/g) || []).length >= 2, `${path}: needs at least two Must-Use chunks: ${mustUse}`);

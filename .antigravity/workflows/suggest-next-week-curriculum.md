@@ -33,9 +33,9 @@ Create `english/week-<N>/curriculum-proposal.md` with:
 | Level | Minutes | Deliverable |
 |---|---:|---|
 | Easy | 10 | 1A fresh error-correction production 3m; 1B six–eight one-sentence answers 7m, half everyday/half technical |
-| Medium | 15 | 2A three–four questions with 2–3 sentence answers and a B1 fallback 6m; 2B English keyword-cue chat 9m |
-| Hard | 20 | 3A one 4–6 sentence Linearthinking answer 8m; 3B six–eight learner turns with prior-session chunks 12m |
-| Wrap-up | 5 | At most three real errors: original, correction, group, retry chunk, new/repeated |
+| Medium | 15 | 2A Sentence & Grammar Builder (3 core S–V–O + grammar/connector expansions) 6m; 2B Linearthinking Rebuild (read & strip 4-sentence model → hide & rebuild from 4 skeleton hooks → swap context) 9m |
+| Hard | 20 | 3A 4-keyword outline + 4–6 sentence Linearthinking answer 8m; 3B External AI Full Branching Roleplay prompt (6–8 turns with Idea Map, Connector cue, 4-line Fix/Grammar/Natural B2 feedback, D1 summary) 12m |
+| Wrap-up | 5 | Export for IDE grading → save ≤3 real errors (`notes:`) + natural B2 upgrades (`upgrades:`) to D1 |
 
 Everything is doable by typing silently. Speech/recording/Live is optional. Keep `/` chunked models and plain, natural
 B1–B2 answers. Do not invent C1 vocabulary just to label a register upgrade. Input (TOEIC, transcript analysis, FSRS) is separate.

@@ -135,7 +135,7 @@ I'd explain / what has finished / and what is still running. The job has run / f
 
 </details>
 
-**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+**Chấm bài:** nút dưới ô gõ tạo prompt chấm bài (hoặc bấm **📤 Xuất bài + câu trả lời** ở cuối buổi để chấm toàn bộ trong IDE và lưu lỗi + bản nâng cấp B2 vào D1).
 
 ### 3B. Đấu tập Gemini Chat (12 mins)
 

@@ -253,6 +253,33 @@ export const weeks = [
       role: 'a teammate receiving my handover. Ask which result is verified, who owns the next check, and when we can remove the old table' },
     { title: 'Tóm tắt tuần và giữ lịch cá nhân', targets: ['short','plan','talk','case','meet','even'],
       medium: ['What changed between Monday’s estimate and Friday’s result?', 'Why might you keep a short weekend run after a busy week?', "Give your manager a quick 2-sentence summary of this week's delay and fix."],
+      builders: [
+        { core: 'The report is ready.', task: 'Mở đầu bằng `Long story short,` và nối nguyên nhân trễ bằng `after + noun` hoặc `due to + noun`.', model: 'Long story short, / the report is ready / after a delayed upload this morning.' },
+        { core: 'I will keep my run easy.', task: 'Dùng `Even though + clause` (không thêm `but`) kết hợp `plan on + V-ing`.', model: 'Even though / the group invited me to a long run, / I plan on keeping tomorrow easy.' },
+        { core: 'We can adjust the route.', task: 'Mở bằng `In that case,` và nối bước bàn bạc bằng `talk it over` + `before + present simple`.', model: "In that case, / let's talk it over tonight / before we confirm the meeting point." }
+      ],
+      rebuild: {
+        context: 'Đời thường · Thương lượng buổi chạy sáng cuối tuần sau một tuần làm việc căng',
+        model: [
+          "Long story short, / I had a packed week / and my legs still feel heavy.",
+          "Even though / I'd love to join your 18 km run, / I plan on doing an easy 8 km loop.",
+          "Let's talk it over / if you want to split the route / and meet at the café.",
+          "In that case, / I'll confirm the exact time / before I go to bed tonight."
+        ],
+        breakdown: [
+          '**Câu 1 (Status):** `I had a packed week` + `my legs feel heavy` — mở bằng `Long story short,` để tóm gọn bối cảnh.',
+          '**Câu 2 (Contrast + Plan):** `Even though + clause` (tuyệt đối không thêm `but`) nối thẳng vào `plan on + V-ing`.',
+          '**Câu 3 (Option):** `Let\'s talk it over` + `if + present simple` (điều kiện thực tế).',
+          '**Câu 4 (Next step):** `In that case,` + `I\'ll confirm ... before I go` (`before + present simple`, không dùng `will`).'
+        ],
+        skeleton: [
+          '`[Status]` Long story short / packed week / legs still heavy',
+          '`[Contrast + Plan]` Even though / love to join 18 km / plan on easy 8 km',
+          '`[Option]` talk it over / split route / meet at café',
+          '`[Next step]` In that case / confirm time / before bed tonight'
+        ],
+        swap: '**Đổi sang Công việc (2–3 câu):** Giữ đúng khung `Long story short` → `Even though ... plan on + V-ing` → `In that case ... before + present simple` để báo với PM rằng tuần này có 1 job bị trễ nhưng bản export đã đáp ứng yêu cầu (`meet your requirements`) và bạn dự định thêm bước kiểm tra tự động trước Thứ Hai.'
+      },
       dialogue: [
         ['Do you want to join a long run tomorrow?', 'plan / easy run / tired', "I plan on / doing an easy run. I'm still tired / after this week."],
         ['Could you join for the first few kilometres?', 'talk it over / route / finish early', "Let's talk it over. I can join / if the route lets me finish early."],

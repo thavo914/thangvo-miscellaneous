@@ -59,64 +59,51 @@ Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện *
 
 ## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
 
-### 2A. Mở rộng và đổi sắc thái (6 mins)
+### 2A. Ghép lõi & Ngữ pháp thực chiến — Sentence Builder (6 mins)
 
-Với mỗi câu hỏi, gõ **2–3 câu**: Trả lời thẳng → lý do/chi tiết. Dùng một cụm đích phù hợp, rồi viết lại câu cuối bằng B1 dễ hiểu. Không ép nhãn B2 nếu cụm chỉ là B1.
+Mục tiêu: luyện phản xạ **lắp câu hoàn chỉnh trong đầu** (`Lõi S–V–O` → `Cầu nối / Ngữ pháp` → `Ý bổ sung`). Với mỗi mục, tự gõ **1–2 câu rõ nhân–quả** (10–18 từ, chia `/`), không dùng buzzword.
 
-1. What changed between Monday’s estimate and Friday’s result?
-2. Why might you keep a short weekend run after a busy week?
-3. Give your manager a quick 2-sentence summary of this week's delay and fix.
-
-### 2B. Hội thoại theo từ khóa (9 mins)
-
-Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của bạn). Mỗi lượt bạn gõ 2–3 câu ngắn từ **3–5 cue tiếng Anh**, không dịch từ một câu tiếng Việt có sẵn. Sau vòng đầu, đổi một chi tiết và làm lại.
-
-- **Partner:** Do you want to join a long run tomorrow?
-- **YOU:** `[plan / easy run / tired]`
-- **Partner:** Could you join for the first few kilometres?
-- **YOU:** `[talk it over / route / finish early]`
-- **Partner:** We can shorten the route. Does that help?
-- **YOU:** `[In that case / join / confirm tonight]`
+1. **Lõi:** `The report is ready.` → Mở đầu bằng `Long story short,` và nối nguyên nhân trễ bằng `after + noun` hoặc `due to + noun`.
+2. **Lõi:** `I will keep my run easy.` → Dùng `Even though + clause` (không thêm `but`) kết hợp `plan on + V-ing`.
+3. **Lõi:** `We can adjust the route.` → Mở bằng `In that case,` và nối bước bàn bạc bằng `talk it over` + `before + present simple`.
 
 <details>
-<summary>✅ Gợi ý sau khi tự trả lời</summary>
+<summary>👁 Gợi ý khung câu sau khi tự gõ</summary>
 
-- **YOU (1):** I plan on / doing an easy run. I'm still tired / after this week.
-- **YOU (2):** Let's talk it over. I can join / if the route lets me finish early.
-- **YOU (3):** In that case, / I'd be happy to join. I'll confirm / the meeting point tonight.
+1. Long story short, / the report is ready / after a delayed upload this morning.
+2. Even though / the group invited me to a long run, / I plan on keeping tomorrow easy.
+3. In that case, / let's talk it over tonight / before we confirm the meeting point.
 
 </details>
 
-### 2C. Hội thoại rẽ nhánh (Branching Scenario)
+### 2B. Linearthinking: Bóc xương → Dựng lại đoạn (9 mins)
 
-> **Chủ đề:** Đời thường · Bạn nhóm chạy rủ chạy dài 18 km cuối tuần khi lịch tập cần giữ nhịp tim nhẹ · Chọn 1 trong 3 hướng xử lý để bẻ lái cuộc hội thoại, gõ câu trả lời của bạn rồi bàn giao thẳng sang **Gemini Chat** (hoặc copy prompt sang Gemini web miễn phí).
+> **Chủ đề:** Đời thường · Thương lượng buổi chạy sáng cuối tuần sau một tuần làm việc căng · Đọc mẫu 1 lần rồi **gập lại**, nhìn **4 khung xương** để tự dựng thành 4 câu ngắn (chấm câu để xả RAM), sau đó đổi sang bối cảnh mới.
 
-- **Opening (Running Friend):** Our group is doing an 18 km hilly long run at 5:30 AM tomorrow. Want to join us?
+<details>
+<summary>📖 Bước 1 (2p): Đọc mẫu & Bóc xương S–V–O (đọc xong bấm gập lại để che mẫu)</summary>
 
-#### 🔀 Nhánh A: Chạy cùng 6–8 km đầu rồi tách về (Partial join)
-- **Lượt 1 cues:** `[even though / plan on / first 8 km]`
-- **Gợi ý 1:** Even though 18 km is a bit long for my plan this week, I plan on joining you guys for the first 8 km and looping back.
-- **Phản hồi (Running Friend):** Awesome! Just a heads-up, the group usually runs around 5:45/km on the flats. Will that pace work for you?
-- **Lượt 2 cues:** `[long story short / keep HR low / meet at coffee]`
-- **Gợi ý 2:** Long story short, / I'm keeping my heart rate under 147 this month, so I'll run at my easy pace and meet you at the coffee shop after.
-- **Biến cố Tầng 3 (Gemini Twist):** Your friend jokes that you're running too slowly for the Danang Half Marathon and challenges you to test a faster pace for the last 2 km.
+**Đoạn mẫu B2 tự nhiên (chia nhịp `/`):**
+> Long story short, / I had a packed week / and my legs still feel heavy.
+> Even though / I'd love to join your 18 km run, / I plan on doing an easy 8 km loop.
+> Let's talk it over / if you want to split the route / and meet at the café.
+> In that case, / I'll confirm the exact time / before I go to bed tonight.
 
-#### 🔀 Nhánh B: Từ chối khéo để giữ lịch hồi phục (Polite decline)
-- **Lượt 1 cues:** `[plan on / easy recovery / even though]`
-- **Gợi ý 1:** Thanks for the invite! Even though I'd love to come, I plan on keeping tomorrow's run short and easy after a heavy week.
-- **Phản hồi (Running Friend):** Totally fair—what about a relaxed 5 km shakeout on Sunday morning instead?
-- **Lượt 2 cues:** `[In that case / Sunday / talk it over tonight]`
-- **Gợi ý 2:** In that case, / Sunday morning sounds great—let's talk it over tonight and pick a flat route near the river.
-- **Biến cố Tầng 3 (Gemini Twist):** On Saturday evening, the forecast predicts heavy rain for Sunday morning and your friend asks whether to move it to the afternoon.
+**Bóc xương ngữ pháp & mạch nối:**
+- **Câu 1 (Status):** `I had a packed week` + `my legs feel heavy` — mở bằng `Long story short,` để tóm gọn bối cảnh.
+- **Câu 2 (Contrast + Plan):** `Even though + clause` (tuyệt đối không thêm `but`) nối thẳng vào `plan on + V-ing`.
+- **Câu 3 (Option):** `Let's talk it over` + `if + present simple` (điều kiện thực tế).
+- **Câu 4 (Next step):** `In that case,` + `I'll confirm ... before I go` (`before + present simple`, không dùng `will`).
 
-#### 🔀 Nhánh C: Đề xuất rút gọn cung đường phẳng (Counter-proposal)
-- **Lượt 1 cues:** `[talk it over / flat 10 km / fits my plan]`
-- **Gợi ý 1:** Could we talk it over with the group? A flatter 10 km loop fits my training plan much better this week.
-- **Phản hồi (Running Friend):** A few people are training hills for the Danang race, so they want to keep the hill route. Any way we can still catch up?
-- **Lượt 2 cues:** `[In that case / breakfast / 7:30]`
-- **Gợi ý 2:** In that case, / you guys go ahead with the hills—I'll do my flat loop nearby and join everyone for breakfast at 7:30.
-- **Biến cố Tầng 3 (Gemini Twist):** Your friend asks you to explain why you're doing low-heart-rate training instead of hill sprints right now.
+</details>
 
+**Bước 2 (4p) · Dựng lại từ 4 khung xương (che mẫu ở trên):**
+1. `[Status]` Long story short / packed week / legs still heavy
+2. `[Contrast + Plan]` Even though / love to join 18 km / plan on easy 8 km
+3. `[Option]` talk it over / split route / meet at café
+4. `[Next step]` In that case / confirm time / before bed tonight
+
+**Bước 3 (3p) · Đổi bối cảnh (Swap Context):** **Đổi sang Công việc (2–3 câu):** Giữ đúng khung `Long story short` → `Even though ... plan on + V-ing` → `In that case ... before + present simple` để báo với PM rằng tuần này có 1 job bị trễ nhưng bản export đã đáp ứng yêu cầu (`meet your requirements`) và bạn dự định thêm bước kiểm tra tự động trước Thứ Hai.
 
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 
@@ -126,7 +113,7 @@ Hội thoại **đời thường** có 6 lượt tổng cộng (3 lượt của 
 
 > **Must-Use:** `long story short` · `plan on + V-ing` · `talk it over`
 
-Gõ **4–6 câu**: trả lời thẳng → lý do/trade-off → ví dụ cụ thể → bước tiếp theo. Chọn 2–3 cụm phù hợp từ Cấp 1–2; biến đổi dạng động từ cho tự nhiên. Nếu ở nhà, có thể nói/ghi âm 60–90 giây thay cho gõ; không cần kéo dài để đủ thời gian.
+**Bước 1 (1p):** Nháp nhanh **4 từ khóa** (`Answer | Reason | Example | Next`) trước — đừng viết câu dài. **Bước 2 (7p):** Nhìn 4 từ khóa đó gõ **4–6 câu ngắn** chia nhịp `/` (dùng 2–3 cụm Must-Use). Nếu ở nhà có thể ghi âm 60–90s.
 
 <details>
 <summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
@@ -135,25 +122,41 @@ Long story short, / the report is ready / after a delayed upload. The new export
 
 </details>
 
-**Chấm bài:** nút dưới ô gõ gửi cả câu hỏi và bài của bạn tới Chat. Chỉ yêu cầu 3 ý: (1) mạch logic, (2) lỗi ngữ pháp/Vietlish, (3) một bản Plain English B2 có `/`. Tự chấm cũng được; không tự gọi Gemini khi mở bài.
+**Chấm bài:** nút dưới ô gõ tạo prompt chấm bài (hoặc bấm **📤 Xuất bài + câu trả lời** ở cuối buổi để chấm toàn bộ trong IDE và lưu lỗi + bản nâng cấp B2 vào D1).
 
-### 3B. Đấu tập Gemini Chat (12 mins)
+### 3B. Đấu tập Rẽ nhánh với AI ngoài (12 mins)
 
-**Bối cảnh đời thường:** dùng prompt dưới đây cho 6–8 lượt trả lời của bạn. Ưu tiên 3 cụm ôn chéo ở đầu bài; đối tác hỏi từng câu, không đưa sẵn toàn bộ đáp án. Nếu không dùng Gemini, nhờ bạn học đóng vai và áp dụng cùng câu hỏi.
+**Bối cảnh đời thường:** copy prompt bên dưới dán vào **Gemini web / ChatGPT / Claude / IDE** để chạy 6–8 lượt rẽ nhánh sống động (AI tự tạo biến cố theo lựa chọn của bạn, gợi ý `🧭 Idea Map` + `🔗 Connector`, sửa ngữ pháp và nâng cấp B2 không buzzword).
 
 ```text
-Act as a running friend planning the weekend. Ask me to explain my busy week simply, then negotiate a shorter route and a clear meeting time.
-Use text chat by default. Voice is optional only if I choose it.
-Run seven learner turns in natural B1–B2 English. Recycle these previous-session chunks: meet your requirements; for another three days; arrangements.
-This week's workplace topic is Work Updates. Prioritize E1 and E2 errors, but do not invent mistakes.
-Ask one short question at a time. Include one “What if...?” challenge and one request to explain a phrase simply.
-After each reply, give exactly two short feedback lines:
-Fix: correct at most two meaningful errors, or write “Natural!”
-Native upgrade: one short natural version with / breath chunks.
-Then ask the next question. If there is a clear error, have me retry once before continuing.
-Do not force an unsuitable chunk into the conversation. Accept accurate alternatives.
-After seven learner turns, stop and identify at most three real recurring errors for my log.
-Start with one opening question now.
+Act as BOTH my conversation partner AND my B2 Plain English speaking/writing coach in an interactive branching roleplay.
+I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).
+Weekly topic: Work Updates.
+Scenario: Đời thường · Bạn nhóm chạy rủ chạy dài 18 km cuối tuần khi lịch tập cần giữ nhịp tim nhẹ
+Branching directions you can explore based on what I choose (do NOT follow a rigid script—adapt to my real answer):
+- Option A: Chạy cùng 6–8 km đầu rồi tách về (Partial join) (Possible twist later: Your friend jokes that you're running too slowly for the Danang Half Marathon and challenges you to test a faster pace for the last 2 km.)
+- Option B: Từ chối khéo để giữ lịch hồi phục (Polite decline) (Possible twist later: On Saturday evening, the forecast predicts heavy rain for Sunday morning and your friend asks whether to move it to the afternoon.)
+- Option C: Đề xuất rút gọn cung đường phẳng (Counter-proposal) (Possible twist later: Your friend asks you to explain why you're doing low-heart-rate training instead of hill sprints right now.)
+Opening line to start Turn 1 as Running Friend: "Our group is doing an 18 km hilly long run at 5:30 AM tomorrow. Want to join us?"
+Target chunks to recycle naturally (when they fit): long story short; plan on + V-ing; talk it over; In that case; meet your requirements; even though + clause.
+Previous-session chunks to recycle if relevant: meet your requirements; for another three days; arrangements.
+Prioritize E1 and E2 errors only when I actually make them—never invent mistakes.
+Coaching Goals (Sentence Building · Idea Structuring · Grammar Reflexes):
+- Style: natural B1–B2 everyday/workplace English. Strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).
+- Train me to build complete sentences and short paragraphs mentally: core S–V–O first (8–14 words), one clear connector (because / so / before / unless / in case / while), and short separate sentences instead of one long run-on.
+Turn-by-Turn Loop (run 6–8 learner turns, ONE short turn at a time):
+1. After EACH of my replies, give concise 4-line feedback:
+   - Fix: correct at most 2 real grammar/Vietlish issues, or write "Natural!".
+   - Sentence & Grammar Tip (VI): 1–2 short lines in Vietnamese explaining the S–V–O structure, connector, or grammar rule.
+   - Natural B2 Upgrade: 1 crisp, natural B2 version with / between 2–5 word sound blocks (zero buzzwords).
+   - Quick Retry (only if needed): if I had a clear grammar break, have me type 1 quick fixed sentence before continuing.
+2. Reply in character (1–3 natural sentences), adapting dynamically to MY actual decision and introducing realistic pushback/twists.
+3. Below your in-character reply, add a brief scaffolding hint (WITHOUT spoiling full model answers):
+   - 🧭 Idea Map (3 hooks): [Direct status/answer] → [Reason/condition] → [Next step]
+   - 🔗 Connector / Grammar cue: suggest 1 connector or structure to try.
+End-of-Session Wrap-Up (after 6–8 turns):
+- Stop and output: (1) at most 3 real errors in a 5-column Markdown table (`| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |`); (2) 3–4 best Natural B2 Upgrades with / chunks so I can save them to D1; (3) one 30-second Swap-Context drill.
+Start Turn 1 now with your opening line, list 3 short branch intents (A/B/C, no full answers) plus the first 🧭 Idea Map and 🔗 Connector cue, and wait for my reply.
 ```
 
 ## Block 4: 📝 Chốt lỗi (5 mins)

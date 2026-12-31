@@ -29,8 +29,8 @@ Mỗi bài học 50 phút được xây dựng từ đúng **3 nguồn thực t�
 | Cấp độ | Thời lượng | Chế độ mặc định (Ở công ty) | Tùy chọn khi ở nhà | Trình độ trả lời & Mục tiêu cốt lõi |
 |---|:---:|---|---|---|
 | **🟢 Cấp 1 — DỄ**<br>*(Câu đơn & Phản xạ nhanh)* | **10 phút** | Gõ câu ngắn (1 câu/lượt) | Nói to trong 3 giây | Diệt lỗi lặp (`E1–E4`) & trả lời **câu hỏi đơn (1 câu gọn 10–18 từ)** cho đời thường + kỹ thuật cơ bản. |
-| **🟡 Cấp 2 — TRUNG BÌNH**<br>*(Mở rộng 2–3 câu & Hội thoại)* | **15 phút** | Gõ trả lời 2–3 câu + Gõ chat theo từ khóa | Nói theo từ khóa | Trả lời **câu hỏi có giải thích/so sánh (2–3 câu)** + ghép nhiều cụm vào **hội thoại đời thường / thảo luận kỹ thuật**. |
-| **🔴 Cấp 3 — KHÓ**<br>*(Trả lời chuyên sâu & Phản biện)* | **20 phút** | Gõ trả lời 4–6 câu + **Chat với Gemini** | Ghi âm 60–90s + **Gemini Live** | Trả lời **câu hỏi mở khó (Linearthinking 4–6 câu)** + đấu tập **thảo luận kỹ thuật / đời thường không kịch bản** khi bị hỏi xoáy. |
+| **🟡 Cấp 2 — TRUNG BÌNH**<br>*(Ghép ngữ pháp & Bóc xương dựng đoạn)* | **15 phút** | `2A` Sentence Builder (6p) + `2B` Linearthinking Rebuild (9p) | Nói dựng lại từ 4 xương từ khóa | Luyện **lắp câu chắc ngữ pháp (`S–V–O` + connector)** và **dựng đoạn 4 câu trong đầu từ khung xương** (đã bỏ `2B` hội thoại tuyến tính & `2C` rẽ nhánh cứng vì trùng với `3B`). |
+| **🔴 Cấp 3 — KHÓ**<br>*(Tự build đoạn & Rẽ nhánh AI ngoài)* | **20 phút** | `3A` Nháp 4 từ khóa → 4–6 câu (8p) + `3B` **Prompt Rẽ nhánh AI ngoài** (12p) | Ghi âm 60–90s + Chat/Voice AI ngoài | Tự dựng đoạn 4–6 câu từ con số 0 + **đấu tập rẽ nhánh 6–8 lượt** (kèm `🧭 Idea Map`, `🔗 Connector`, sửa ngữ pháp & nâng cấp B2 không buzzword). |
 | **📝 Chốt buổi**<br>*(Trích xuất lỗi)* | **5 phút** | Trích xuất 2–3 lỗi từ Gemini/bài gõ | Nghe lại bản ghi âm + trích lỗi | Khép vòng lặp nuôi **🟢 Cấp 1 ngày mai** và **giáo án tuần `N+1`**. |
 
 > **Chế độ ngày bận (~25–30 phút):** Chỉ cần làm trọn **🟢 Cấp 1 (10p) + 🟡 Cấp 2 (15p) + 📝 Chốt lỗi (3p)** là vẫn giữ đều thói quen Output.
@@ -51,18 +51,16 @@ Mỗi bài học 50 phút được xây dựng từ đúng **3 nguồn thực t�
 
 ---
 
-### 🟡 Cấp 2 — TRUNG BÌNH: Trả Lời 2–3 Câu & Hội Thoại Tình Huống (15 Phút)
-*Mục tiêu: Mở rộng câu trả lời thành **2–3 câu có lý do/ví dụ**, chuyển đổi sắc thái mượt và đối thoại tự nhiên không dịch từng chữ.*
+### 🟡 Cấp 2 — TRUNG BÌNH: Build Câu, Ngữ Pháp & Dựng Đoạn Từ Khung Xương (15 Phút)
+*Mục tiêu: Sửa trực tiếp lỗi "không build được hoàn toàn 1 câu & 1 đoạn trong đầu" — thay thế `2B` hội thoại tuyến tính và `2C` rẽ nhánh cứng trên web từ **Week 30 Day 5** và **Week 31+**.*
 
-- **Bài 2A — Tập trả lời câu hỏi cấp Trung bình (6 phút | 3–4 câu hỏi):**
-  - Các câu hỏi **đời thường** và **thảo luận kỹ thuật** đòi hỏi **2–3 câu** theo mạch `Trả lời thẳng ➔ Lý do / Chi tiết ngắn` *(ví dụ: "Why did the job fail last night?", "Why did you pick option A over B?", "Why did you pass on that offer?")*.
-  - Kết hợp yêu cầu dùng cụm **B2 đang ôn** và biết **hạ xuống cách nói B1 đời thường** (Register Shift) khi đối phương cần giải thích đơn giản.
-- **Bài 2B — Hội thoại tình huống theo từ khóa / Keyword-Cue Chat (9 phút | 5–6 lượt):**
-  - Lấy cảm hứng từ **transcript tuần trước**, xoay vòng giữa **tình huống đời thường** (Day 1, 3, 5) và **thảo luận kỹ thuật ngắn** (Day 2, 4).
-  - Hiển thị dạng **bong bóng chat 2 chiều**: lượt đối tác bằng tiếng Anh đầy đủ; lượt của bạn chỉ hiện **3–5 từ khóa tiếng Anh** (tuyệt đối không có câu tiếng Việt đầy đủ) để bạn tự gõ thành lượt trả lời tự nhiên.
-- **Bài 2C — Hội thoại rẽ nhánh (Branching Scenario — 2 tầng trong `.md` + Tầng 3 bàn giao Gemini Chat):**
-  - Mở đầu bằng 1 lời thoại tình huống → bạn chọn **Nhánh A / B / C** (chỉ hiện ý định giao tiếp, không hiện sẵn câu mẫu) → tự gõ Lượt 1 theo từ khóa → đối tác phản ứng theo đúng nhánh vừa chọn → gõ Lượt 2 xử lý diễn biến mới.
-  - Cuối nhánh có 2 nút song song: **`🔥 Đi tiếp nhánh này với Gemini Chat`** (truyền toàn bộ lịch sử nhánh + cụm Must-Use + biến cố Twist vào Chat trên web) và **`📋 Copy prompt (Gemini web miễn phí)`** + nút **`🔄 Thử rẽ nhánh khác`**.
+- **Bài 2A — Ghép lõi & Ngữ pháp thực chiến · Sentence Builder (6 phút | 3 mục):**
+  - Cho sẵn **1 lõi `S–V–O` ngắn** + **1 cấu trúc ngữ pháp/cầu nối mục tiêu** (`due to`, `before + present simple`, `even though`, `as long as`, `instead of + V-ing`...).
+  - Tự mở rộng thành **1–2 câu hoàn chỉnh rõ nhân–quả** (10–18 từ, chia nhịp `/`), không dùng buzzword.
+- **Bài 2B — Linearthinking: Bóc Xương → Dựng Lại Đoạn (9 phút | 1 đoạn 4 câu):**
+  - **Bước 1 (2p — `<details>` gập lại sau khi đọc):** Đọc 1 đoạn B2 tự nhiên 4 câu chia `/` đã bóc sẵn `S–V–O` và sơ đồ nối.
+  - **Bước 2 (4p — Dựng lại):** Che đoạn mẫu, chỉ nhìn **4 khung xương từ khóa + cầu nối** (`[Status] → [Reason] → [Action] → [Next]`) để tự gõ/nói lại 4 câu ngắn (chấm câu để xả RAM).
+  - **Bước 3 (3p — Đổi bối cảnh / Swap Context):** Giữ nguyên đúng 4 khung ngữ pháp đó, đổi sang 1 tình huống đời thường/công việc mới của bạn.
 
 ---
 
@@ -74,16 +72,9 @@ Mỗi bài học 50 phút được xây dựng từ đúng **3 nguồn thực t�
   - **Nhiệm vụ:** Gõ câu trả lời **4–6 câu** *(hoặc ghi âm 60–90s nếu ở nhà)* theo đúng trục **Linearthinking** (`1. Trả lời thẳng ➔ 2. Lý do / Trade-off ➔ 3. Ví dụ thực tế ➔ 4. Đề xuất bước tiếp theo`), lồng tự nhiên **2–3 cụm Must-Use** từ Cấp 1–2.
    - **Tạo prompt chấm bài:** xem trước và sao chép câu hỏi + bài gõ sang Gemini web / IDE. Yêu cầu 3 ý gọn: *(1) Mạch logic, (2) Lỗi ngữ pháp/Vietlish, (3) Một bản Plain English B2 có `/`*. Không tự gửi API hoặc xóa ô đang viết.
 
-- **Bài 3B — Đấu tập giao tiếp & thảo luận trực tiếp với Gemini Chat (12 phút | 6–8 lượt, 100% English):**
-  - **Ôn chéo 24 giờ (`Day D-1 ➔ Day D`):** Kịch bản tập trung ép bạn dùng lại **3–4 cụm của ngày hôm qua** (đã qua 1 đêm ngủ).
-  - **Chủ đề xoay vòng trong tuần:**
-    - *Day 1, 3, 5:* **Giao tiếp đời thường thực tế** (xử lý sự cố dịch vụ, thương lượng lịch hẹn, trao đổi tự nhiên với đồng nghiệp/bạn bè).
-    - *Day 2, 4:* **Thảo luận kỹ thuật chuyên sâu** (review thiết kế pipeline/schema, giải thích root cause cho PM/Tech Lead, bảo vệ phương án trước câu hỏi vặn ngược *"What if...?"*, *"Why not option B?"*).
-   - **Cách chạy mặc định:** bấm **📋 Prompt hội thoại · Gemini web / IDE**, sao chép và chat ở dịch vụ ngoài app. Có thể dán lại phiên chat vào ô cuối buổi để xuất kèm bài làm. **Gemini Live** vẫn là tùy chọn rõ ràng và dùng API.
-  - **Luật phản hồi 2 dòng sau mỗi lượt:**
-    1. `Fix:` Sửa đúng 1–2 lỗi trọng tâm (hoặc ghi `"Natural!"`).
-    2. `Native upgrade:` 1 cách diễn đạt ngắn, tự nhiên hơn (có `/` để đọc thầm lấy nhịp).
-    → Sau đó Gemini đặt ngay câu hỏi/phản hồi tiếp theo.
+- **Bài 3B — Đấu tập Rẽ nhánh với AI ngoài (12 phút | 6–8 lượt, 100% English):**
+  - **1 phiên rẽ nhánh duy nhất trên AI ngoài** (Gemini web / ChatGPT / Claude / IDE) — không bị giới hạn bởi model nhỏ trên web.
+  - **Cấu trúc prompt 4 trụ cột:** AI đóng vai đối tác tự bẻ nhánh & tung Twist theo lựa chọn thật của bạn, mỗi lượt kèm **`🧭 Idea Map (3 hooks)`** + **`🔗 Connector / Grammar cue`** (không lộ đáp án), phản hồi 4 dòng (**`Fix`** + **`Sentence & Grammar Tip (VI)`** + **`Natural B2 Upgrade`** chia `/` không buzzword + **`Quick Retry`** khi cần), và chốt phiên bằng bảng ≤3 lỗi 5 cột + 3–4 B2 upgrades sẵn sàng lưu D1.
 
 ---
 

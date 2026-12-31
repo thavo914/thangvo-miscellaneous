@@ -470,6 +470,8 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
         let kind = 'other';
         if (/target bank/i.test(rawTitle)) { tabLabel = 'Target Bank'; kind = 'targets'; }
         else if (/tier 1|quick-fire|^1B\./i.test(rawTitle)) { tabLabel = '⚡ Trả lời 1 câu'; kind = 'tier1'; }
+        else if (/^2A\./i.test(rawTitle) && /ghép|ngữ pháp|sentence/i.test(rawTitle)) { tabLabel = '🔧 Ghép câu & Ngữ pháp'; kind = 'builder'; }
+        else if (/^2B\./i.test(rawTitle) && /bóc xương|dựng lại|rebuild|linearthinking/i.test(rawTitle)) { tabLabel = '🧱 Bóc xương & Dựng lại'; kind = 'rebuild'; }
         else if (/tier 2|keyword-cue|dialogue|^2B\./i.test(rawTitle)) { tabLabel = '💬 Hội thoại'; kind = 'tier2'; }
         else if (/rẽ nhánh|branching|^2C\./i.test(rawTitle)) { tabLabel = '🔀 Rẽ nhánh'; kind = 'branching'; }
         else if (/tier 3|roleplay/i.test(rawTitle)) { tabLabel = '🎙️ Roleplay AI'; kind = 'tier3'; }
@@ -803,14 +805,63 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                 const article = block.closest('article') || document;
                 const introText = article.querySelector('.session-intro')?.textContent || '';
                 const targets = introText.match(/Cụm đích:\s*([^\n]+)/)?.[1]?.trim() || '';
-                return { targets };
+                const relay = introText.match(/Ôn chéo buổi trước:\s*([^\n]+)/)?.[1]?.trim() || '';
+                return { targets, relay };
+            };
+
+            const coachingRules = ({ targets, relay }) => [
+                targets ? `Target chunks to recycle naturally (when they fit): ${targets}` : '',
+                relay ? `Previous-session chunks to recycle if relevant: ${relay}` : '',
+                '',
+                'Coaching Goals (Sentence Building · Idea Structuring · Grammar Reflexes):',
+                '- Style: natural B1–B2 everyday/workplace English. Strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).',
+                '- Focus on helping me build complete sentences and short paragraphs mentally before speaking: core S–V–O first (8–14 words), one clear connector (because / so / before / unless / in case / while), and short separate sentences instead of one long run-on.',
+                '- Watch for real errors without inventing mistakes: E1 (verb patterns), E2 (articles/plurals/uncountables), E3 (tense), E4 (prepositions/word choice), Vietlish.',
+                '',
+                'Turn-by-Turn Loop (run 6–8 learner turns, ONE short turn at a time):',
+                '1. After EACH of my replies, give concise 4-line feedback:',
+                '   - **Fix:** Correct at most 2 real grammar/Vietlish issues, or write "Natural!".',
+                '   - **Sentence & Grammar Tip (VI):** 1–2 short lines in Vietnamese explaining the S–V–O structure, connector, or grammar rule behind the fix/upgrade.',
+                '   - **Natural B2 Upgrade:** 1 crisp, natural B2 spoken/chat version with / between 2–5 word sound blocks (zero buzzwords).',
+                '   - **Quick Retry (only if needed):** If I had a clear grammar break or fragmented sentence, ask me to type 1 quick fixed sentence before continuing.',
+                '2. Then reply in character as ' + partnerName + ' (1–3 natural sentences), adapting dynamically to MY actual decision and introducing realistic twists/pushback.',
+                '3. Below your in-character line, add a brief scaffolding hint (WITHOUT spoiling full model sentences) so I practice building ideas in my head:',
+                '   - **🧭 Idea Map (3 hooks):** [Hook 1: Direct status/answer] → [Hook 2: Reason/condition] → [Hook 3: Next step]',
+                '   - **🔗 Connector / Grammar cue:** suggest 1 useful connector or structure to try.',
+                '',
+                'End-of-Session Wrap-Up (after 6–8 turns):',
+                '- Stop the roleplay and output:',
+                '  1. At most 3 real errors in a 5-column Markdown table: `| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |`',
+                '  2. 3–4 best Natural B2 Upgrades from my turns (with / sound blocks + reusable collocations) so I can save them to D1.',
+                '  3. One 30-second Swap-Context drill: keep 1 grammar structure I practiced, switch to a new everyday/work situation.'
+            ].filter(line => line !== '');
+
+            const buildFullBranchingPrompt = () => {
+                const meta = getLessonMeta();
+                const branchList = branches.map(b =>
+                    `- Option ${b.id}: ${b.label}${b.twist ? ` (Possible twist later: ${b.twist})` : ''}`
+                );
+                return [
+                    `Act as BOTH my conversation partner (${partnerName}) AND my B2 Plain English speaking/writing coach in an interactive branching roleplay.`,
+                    'I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).',
+                    `Scenario: ${contextText || partnerName}`,
+                    '',
+                    'Branching directions you can explore based on what I choose (do NOT force me onto a rigid script—adapt to my real answer):',
+                    ...branchList,
+                    ...coachingRules(meta),
+                    '',
+                    `Start Turn 1 right now as ${partnerName} with this opening line (you may make it sound natural):`,
+                    `"${openingText}"`,
+                    'Briefly list the 3 possible directions (A/B/C) as short intents (no full model answers) plus your first 🧭 Idea Map (3 hooks) and 🔗 Connector cue, then wait for my reply.'
+                ].join('\n');
             };
 
             const buildGeminiPrompt = b => {
                 const d = drafts.get(b.id) || { t1: '', t2: '' };
-                const { targets } = getLessonMeta();
+                const meta = getLessonMeta();
                 return [
-                    `Continue this branching English conversation as ${partnerName}. I am practicing B1–B2 workplace & everyday English via text chat (voice optional).`,
+                    `Continue this branching English roleplay as BOTH ${partnerName} AND my B2 Plain English speaking/writing coach.`,
+                    'I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).',
                     `Scenario: ${contextText || partnerName}`,
                     `Chosen Branch (${b.id}): ${b.label}`,
                     '',
@@ -821,13 +872,10 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     `- Me (Turn 2): ${d.t2.trim() || b.model2 || '(not typed yet)'}`,
                     '',
                     `Next twist to introduce right now: ${b.twist || 'Introduce one realistic unexpected complication or pushback.'}`,
-                    targets ? `Try to help me naturally recycle 2–3 of today's chunks if relevant: ${targets}` : '',
-                    'Prioritize natural, problem-solving everyday English—strictly NO show-off words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table). Focus on E1 (verb patterns) and E2 (articles/plurals) errors, without inventing mistakes.',
-                    'Run 6–8 learner turns (1 short message at a time). After EACH of my replies, give concise feedback:',
-                    'Fix: [Correct at most 2 real grammar/Vietlish issues, or write "Natural!"]',
-                    'Natural B2 upgrade: [1 crisp, natural B2 spoken/chat version with / breath chunks using sharper verbs or collocations + brief Vietnamese note on why it sounds more natural]',
-                    'Then immediately reply in character to keep the conversation moving. Start now by reacting to my Turn 2 and introducing the twist.'
-                ].filter(Boolean).join('\n');
+                    ...coachingRules(meta),
+                    '',
+                    'Start now by giving brief 4-line feedback on my Turn 1–2 replies above (only if I typed them), then react in character to introduce the twist with the 🧭 Idea Map and 🔗 Connector cue.'
+                ].join('\n');
             };
 
             scenario.practiceAnswers = () => {
@@ -862,6 +910,7 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     <div class="branch-status-bar">
                         <span>🎯 Chọn hướng xử lý để bẻ lái hội thoại</span>
                         <span class="branch-explored">Đã thử: <strong>${explored.size}/${branches.length}</strong> nhánh</span>
+                        <button type="button" class="banner-action-btn branch-full-prompt-btn" title="Mở & copy prompt rẽ nhánh đầy đủ để luyện với AI ngoài (Gemini web / ChatGPT / Claude / IDE)">📋 Prompt AI ngoài (Full rẽ nhánh)</button>
                     </div>
                     <div class="chat-turn is-partner branch-opening">
                         <div class="chat-speaker-row">
@@ -917,8 +966,8 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                                 <div class="branch-handoff-card">
                                     <div class="branch-twist"><strong>🎭 Biến cố Tầng 3 (Gemini Twist):</strong> ${escapeHtml(active.twist || '')}</div>
                                     <div class="practice-actions branch-handoff-actions">
-                                        <button type="button" class="banner-action-btn branch-gemini-btn">🔥 Đi tiếp nhánh ${escapeHtml(active.id)} với Gemini Chat</button>
-                                        <button type="button" class="branch-copy-btn">📋 Copy prompt (Gemini web free)</button>
+                                        <button type="button" class="banner-action-btn branch-copy-btn">📋 Mở / Copy prompt nhánh ${escapeHtml(active.id)} (AI ngoài)</button>
+                                        <button type="button" class="branch-gemini-btn">💬 Đưa vào Chat trên web</button>
                                         <button type="button" class="branch-switch-btn">🔄 Thử rẽ nhánh khác</button>
                                     </div>
                                 </div>` : ''}
@@ -927,6 +976,17 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                 `;
 
                 scenario.querySelector('.branch-open-tts').onclick = () => speakPracticeText(openingText);
+                const fullPromptBtn = scenario.querySelector('.branch-full-prompt-btn');
+                if (fullPromptBtn) {
+                    fullPromptBtn.onclick = () => {
+                        showAIHandoff({
+                            title: `Prompt rẽ nhánh đầy đủ · ${partnerName} (dán vào Gemini / ChatGPT / Claude / IDE)`,
+                            filename: 'branching-roleplay-prompt.md',
+                            text: buildFullBranchingPrompt(),
+                            showToast
+                        });
+                    };
+                }
                 scenario.querySelectorAll('.branch-choice-btn').forEach(btn => {
                     btn.onclick = () => {
                         activeId = btn.dataset.branch;
@@ -985,14 +1045,14 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
                     }
                     const copyBtn = scenario.querySelector('.branch-copy-btn');
                     if (copyBtn) {
-                        copyBtn.onclick = async () => {
+                        copyBtn.onclick = () => {
                             explored.add(active.id);
-                            try {
-                                await navigator.clipboard.writeText(buildGeminiPrompt(active));
-                                showToast?.('Đã copy prompt nhánh này! Bạn có thể dán trực tiếp vào gemini.google.com miễn phí.');
-                            } catch {
-                                showToast?.('Không copy được tự động — hãy bấm nút Đi tiếp với Gemini Chat.');
-                            }
+                            showAIHandoff({
+                                title: `Prompt đi tiếp Nhánh ${active.id} · ${partnerName} (AI ngoài)`,
+                                filename: `branch-${active.id.toLowerCase()}-prompt.md`,
+                                text: buildGeminiPrompt(active),
+                                showToast
+                            });
                         };
                     }
                     const switchBtn = scenario.querySelector('.branch-switch-btn');
@@ -1220,11 +1280,18 @@ function enhanceSpeakingBlock(block) {
 function enhanceOutputWriting(blocks, { chat, showToast }) {
     for (const block of blocks) {
         for (const heading of block.querySelectorAll('h3')) {
-            if (!/^[123]A\./.test(heading.textContent)) continue;
+            const isRebuild2B = /^2B\./.test(heading.textContent) && !heading.parentElement?.querySelector('.tier2-chat');
+            if (!/^[123]A\./.test(heading.textContent) && !isRebuild2B) continue;
             const label = document.createElement('label');
             label.className = 'session-log';
             label.textContent = /^1A/.test(heading.textContent) ? 'Gõ 2–3 câu mới tránh lỗi mục tiêu' :
-                /^2A/.test(heading.textContent) ? 'Mỗi câu hỏi: gõ 2–3 câu trả lời; thêm bản B1 đơn giản' : 'Gõ đoạn 4–6 câu của bạn';
+                /^2A/.test(heading.textContent)
+                    ? (/ghép|ngữ pháp|sentence/i.test(heading.textContent)
+                        ? 'Gõ 3 câu mở rộng từ lõi S–V–O + cấu trúc ngữ pháp mục tiêu'
+                        : 'Mỗi câu hỏi: gõ 2–3 câu trả lời; thêm bản B1 đơn giản')
+                    : isRebuild2B
+                        ? 'Gõ Bước 2 (dựng lại 4 câu từ 4 khung xương) + Bước 3 (đổi bối cảnh 2–3 câu)'
+                        : 'Nháp 4 từ khóa ý tưởng trước, rồi gõ đoạn 4–6 câu ngắn chia nhịp /';
             const input = document.createElement('textarea');
             input.className = 'output-writing';
             input.rows = 6;

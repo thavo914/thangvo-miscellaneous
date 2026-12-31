@@ -48,23 +48,23 @@ Do not overwrite an actual `weekly-source.md` export with a speculative pack.
 </details>
 
 ## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
-### 2A. Mở rộng và đổi sắc thái (6 mins)
-<!-- 3–4 questions; 2–3 sentence answers, direct answer + reason, then a B1 fallback -->
-### 2B. Hội thoại theo từ khóa (9 mins)
-<!-- direct UL: Partner full EN line, YOU [3–5 English cues], 5–6 turns total -->
-<!-- direct details > UL: one model reply per YOU turn -->
+### 2A. Ghép lõi & Ngữ pháp thực chiến — Sentence Builder (6 mins)
+<!-- 3 items: short S–V–O core + target grammar/connector cue -> 1–2 clear cause/effect sentences + collapsed models -->
+### 2B. Linearthinking: Bóc xương → Dựng lại đoạn (9 mins)
+<!-- Step 1 (2m): collapsed 4-sentence natural B2 model + S–V–O/grammar breakdown -->
+<!-- Step 2 (4m): 4 short English skeleton hooks to rebuild the paragraph mentally/typed -->
+<!-- Step 3 (3m): Swap Context prompt reusing the exact same 4 frames in a fresh daily/work situation -->
 
 ## Block 3: 🔴 Cấp 3 — Khó (20 mins)
 ### 3A. Trả lời theo Linearthinking (8 mins)
-<!-- one question; 4–6 sentences, 2–3 Must-Use chunks; collapsed model -->
+<!-- one question; Step 1: 4 keyword hooks; Step 2: 4–6 sentences, 2–3 Must-Use chunks; collapsed model -->
 > **Must-Use:** `chunk` · `chunk` · `chunk`
-<!-- Grade actual typed answer: logic, grammar/Vietlish, one Plain English B2 / version -->
-### 3B. Đấu tập Gemini Chat (12 mins)
-<!-- EN prompt: 6–8 learner turns, previous-session chunks, one question at a time -->
-<!-- Fix: at most 1–2 genuine errors or Natural!; Native upgrade: / version; next question -->
+### 3B. Đấu tập Rẽ nhánh với AI ngoài (12 mins)
+<!-- External AI branching prompt: 6–8 dynamic turns with twists, 🧭 Idea Map (3 hooks), 🔗 Connector cue -->
+<!-- 4-line feedback: Fix + Sentence & Grammar Tip (VI) + Natural B2 Upgrade (no buzzwords) + Quick Retry; end with D1 error table & B2 upgrades -->
 
 ## Block 4: 📝 Chốt lỗi (5 mins)
-<!-- 2–3 actual errors: Original | Correction | Group | Chunk to retry | New/repeated -->
+<!-- Export to IDE -> verify -> save ≤3 real errors (notes:) and natural B2 upgrades (upgrades:) into D1 -->
 ```
 
 ## Pedagogy and UI
