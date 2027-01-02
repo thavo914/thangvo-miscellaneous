@@ -43,11 +43,19 @@ test('all 32 generated documents match authored sources; twenty complete 50m les
     }
     if (!/\/day\d/.test(path)) continue;
     const headings = [...content.matchAll(/^## Block (\d): .*?\((\d+) mins\)/gm)];
-    const expected = /day6-/.test(path) ? [10, 15, 5] : [10, 15, 20, 5];
+    const isDual = /week-31\//.test(path) && !/day6-/.test(path);
+    const expected = /day6-/.test(path) ? [10, 15, 5] : isDual ? [3, 20, 22, 5] : [10, 15, 20, 5];
     assert.deepEqual(headings.map(h => Number(h[2])), expected, path);
     assert.deepEqual(headings.map(h => Number(h[1])), expected.map((_, i) => i + 1));
     assert.ok(marked.parse(content).includes('<h2>Block 1:'), path);
     if (/day6-/.test(path)) continue;
+    if (isDual) {
+      assert.ok(content.includes('### Plain Collocations thông dụng'), `${path}: missing Plain Collocations`);
+      assert.ok(content.includes('### Khung câu thực dụng & Điểm ngữ pháp'), `${path}: missing Grammar & Structures`);
+      assert.equal((content.match(/^#### 🔀 Nhánh [A-C]:/gm) || []).length, 6, `${path}: expected 6 branches (3 everyday + 3 workplace)`);
+      assert.equal((content.match(/^- \*\*Opening \(/gm) || []).length, 2, `${path}: expected 2 branching scenarios`);
+      continue;
+    }
     for (const section of ['1A.', '1B.', '2A.', '2B.', '3A.', '3B.']) assert.ok(content.includes(`### ${section}`), `${path} ${section}`);
     const isV2 = /week-30\/practice\/day5-|week-3[1-3]\//.test(path);
     if (isV2) {
@@ -103,9 +111,23 @@ test('source answer pairs stay within 10–18 words, use chunks, and future week
     assert.equal(week.days.length, 5);
     for (const lesson of week.days) {
       assert.ok(!titles.has(lesson.title)); titles.add(lesson.title);
-      assert.ok(!questions.has(lesson.hard)); questions.add(lesson.hard);
       assert.equal(lesson.targets.length, 6);
       assert.equal(new Set(lesson.targets).size, 6);
+      if (week.format === 'dual-branching') {
+        assert.ok(lesson.collocations.length >= 4, `${lesson.title}: need plain collocations`);
+        assert.ok(lesson.structures.length >= 2, `${lesson.title}: need sentence structures`);
+        assert.ok(lesson.grammar.length >= 2, `${lesson.title}: need grammar points`);
+        for (const side of ['everyday', 'workplace']) {
+          assert.ok(lesson[side], `${lesson.title}: missing ${side} branching`);
+          assert.equal(lesson[side].branches.length, 3, `${lesson.title}/${side}: expected 3 branches`);
+          for (const b of lesson[side].branches) {
+            assert.ok(b.id && b.label && b.intent1 && b.model1 && b.followup && b.intent2 && b.model2 && b.twist,
+              `${lesson.title}/${side} branch ${b.id}: incomplete fields`);
+          }
+        }
+        continue;
+      }
+      assert.ok(!questions.has(lesson.hard)); questions.add(lesson.hard);
       assert.equal(lesson.medium.length, 3);
       assert.ok(lesson.model.length >= 4 && lesson.model.length <= 6);
       for (const [, cue] of lesson.dialogue) {

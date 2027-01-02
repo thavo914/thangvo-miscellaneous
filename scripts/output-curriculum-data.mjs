@@ -317,57 +317,387 @@ export const weeks = [
       },
       role: 'a running friend planning the weekend. Ask me to explain my busy week simply, then negotiate a shorter route and a clear meeting time' }
   ] },
-  { week: 31, start: '2027-01-04', topic: 'Asking & Clarifying', focus: ['E2', 'E4'], days: [
-    { title: 'Hỏi rõ giá và phạm vi', targets: ['clarify','confirm','mean','meet','happen','sense'],
-      medium: ['Why would you confirm the full room price before paying?', 'What must you clarify before adding archived accounts to a report?', 'Explain “scope” to a friend using a room-booking example.'],
-      dialogue: [
-        ['We have a quiet room available. Shall I book it?', 'clarify / breakfast / included', "Could you clarify / whether breakfast is included? I'd like / to know the total price."],
-        ['Breakfast costs extra. Do you still want it?', 'Do you mean / per person / per room', "Do you mean / the extra charge is per person / rather than per room?"],
-        ['It is per room. Shall I confirm two nights?', 'Just to confirm / two nights / total price', "Just to confirm, / that's two nights / at the total price we discussed?"]
+  { week: 31, start: '2027-01-04', format: 'dual-branching', topic: 'Asking & Clarifying', everydayTopic: 'Services & Shopping', focus: ['E2', 'E4'], days: [
+    { title: 'Hỏi rõ giá, phí và phạm vi trước khi chốt', targets: ['clarify','confirm','mean','meet','happen','sense'],
+      collocations: [
+        { phrase: 'check the price', meaning: 'hỏi / kiểm tra kỹ giá cả', example: "Let's check the price / before we book the room.", domain: 'everyday' },
+        { phrase: 'pay extra', meaning: 'trả thêm tiền / phụ phí', example: 'Do we have to pay extra / for breakfast?', domain: 'everyday' },
+        { phrase: 'check the details', meaning: 'kiểm tra kỹ các chi tiết', example: "Let's check the details / before I start the report.", domain: 'workplace' },
+        { phrase: 'set a clear deadline', meaning: 'chốt thời hạn rõ ràng', example: "Let's set a clear deadline / once we agree on the scope.", domain: 'workplace' },
+        { phrase: 'save time', meaning: 'tiết kiệm thời gian', example: 'Checking a small sample first / will save us time later.', domain: 'workplace' }
       ],
-      hard: 'Which questions should you ask before accepting a vague reporting request?',
-      model: ["I'd clarify / who will use the report / and which decision it supports.", "A vague request / can lead to unnecessary work.", "Could you clarify / whether archived accounts / belong in the total?", "Just to confirm, / I'd also ask / which date range matters.", "That makes sense / before we promise / a delivery time."],
-      role: 'a hotel receptionist describing an unclear price. Let me clarify inclusions, dates, and cancellation terms before I agree' },
-    { title: 'Làm rõ lỗi thay vì đoán', targets: ['mean','clarify','confirm','hand','wait','before'],
-      medium: ['Why is “the dashboard is wrong” not enough to start a fix?', 'How would you clarify an unclear pickup location?', 'Explain “reproduce the issue” without engineering jargon.'],
-      dialogue: [
-        ['The numbers are wrong again. Can you fix them?', 'Do you mean / daily / monthly', "Do you mean / the daily total / or the monthly total? I need / one example."],
-        ['The daily total differs from the CSV.', 'clarify / date / time zone', "Could you clarify / the date and time zone? That will help / me compare the same records."],
-        ['It is yesterday in Vietnam time.', 'confirm / same filters / compare', "Just to confirm, / I'll use the same filters. Then I'll compare / the underlying records."]
+      structures: [
+        { pattern: 'Could you tell me + [wh-word + S + V]?', meaning: 'Hỏi thông tin lịch sự (KHÔNG đảo động từ)', example: 'Could you tell me / what the total price is / for two nights?', watchout: '❌ what is the total price → ✅ what the total price is' },
+        { pattern: 'Just to make sure, + [S + V], right?', meaning: 'Xác nhận nhanh một ý để khỏi hiểu nhầm', example: 'Just to make sure, / breakfast is included, / right?', watchout: 'Ngắn gọn, thân thiện hơn "Please confirm whether..."' },
+        { pattern: 'Before + [S + V hiện tại đơn], + I\'ll / we should + [V0].', meaning: 'Nói việc làm trước trong tương lai', example: "Before I build the report, / I'll share a small sample.", watchout: '❌ Before I will build → ✅ Before I build' }
       ],
-      hard: 'How do you investigate conflicting totals without assuming either report is correct?',
-      model: ["I'd compare / the definitions / before changing either report.", "We may be counting / different dates or account types.", "Do you mean / Vietnam time / when you say yesterday?", "We have a sample / on hand / to check both calculations.", "Just to confirm, / I'll document the filters / before we compare results."],
-      role: 'a PM saying that a dashboard total is wrong. Give details only when I ask; challenge my assumptions about date, filters, and account status' },
-    { title: 'Xác nhận lịch và điều kiện', targets: ['confirm','place','arrangements','duration','case','clarify'],
-      medium: ['Why would you repeat the collection time at the end of a call?', 'How do you distinguish a thirty-minute task from a task due in thirty minutes?', 'Explain the difference between a deadline and a duration with one everyday example.'],
-      dialogue: [
-        ['Your repair should be ready on Friday. Can you collect it?', 'Just to confirm / before six / Friday', "Just to confirm, / can I collect it / before six on Friday?"],
-        ['Yes, but the inspection may take another hour.', 'clarify / ready time / call first', "Could you clarify / whether I should call first? I don't want / to arrive before it's ready."],
-        ['Please call at four. We will know then.', 'In that case / arrangements / later pickup', "In that case, / I'll call at four / and make arrangements for a later pickup."]
+      grammar: [
+        { tag: 'E2', title: 'Mạo từ a/an & số nhiều -s', rule: 'Danh từ đếm được số ít luôn cần a/an; số nhiều nhớ bật -s.', wrong: 'I need sample / two night / some advices', right: 'I need a sample / two nights / some advice' },
+        { tag: 'E4', title: 'for + khoảng thời gian · $ trước số', rule: 'Dùng for cho độ dài thời gian; ký hiệu $ đặt trước con số.', wrong: 'stay in two nights / 85$', right: 'stay for two nights / $85' }
       ],
-      hard: 'How can you make an appointment clear without sounding repetitive?',
-      model: ["I'd confirm / only the details / that could change the plan.", "The start time / and the expected duration / are different things.", "Could you clarify / how long / the inspection normally takes?", "Just to confirm, / I'll call before / I leave home.", "In that case, / neither of us / needs to wait unnecessarily."],
-      role: 'a repair-shop assistant arranging collection. Give an estimated finish time, then introduce a delay and ask me to confirm the revised plan' },
-    { title: 'Chốt tiêu chí trước khi làm', targets: ['meet','before','clarify','mean','talk','aslong'],
-      medium: ['Why does a report need an agreed definition of “active user”?', 'How would you clarify what a friend means by a cheap restaurant?', 'Explain “acceptance criteria” as a short practical checklist.'],
-      dialogue: [
-        ['Can you add active users to the export?', 'Do you mean / signed in / purchased', "Do you mean / users who signed in / or users who made a purchase?"],
-        ['Anyone who signed in during the last month.', 'clarify / calendar month / thirty days', "Could you clarify / whether that's a calendar month / or the last thirty days?"],
-        ['Use the last thirty days, ending yesterday.', 'meet requirements / example / before build', "I'll share an example / before I build it. We can check / whether it meets your requirements."]
+      everyday: {
+        context: 'Đặt phòng cuối tuần — giá phòng chưa rõ ăn sáng, phụ phí và chính sách hủy',
+        partner: 'Receptionist',
+        toolbox: ['check the price', 'pay extra', 'Could you tell me + wh + S + V?', 'Just to make sure, ... right?'],
+        opening: "We have a quiet double room open for this weekend at $85 a night. Would you like me to book it for you?",
+        branches: [
+          { id: 'A', label: 'Hỏi rõ tổng tiền & ăn sáng trước khi chốt (Check full price)',
+            intent1: 'Hỏi xem ăn sáng có nằm trong giá $85 không và tổng tiền cho 2 đêm là bao nhiêu.',
+            model1: "Before I book it, / could you tell me / whether breakfast is included / in the $85 price, / and what the total cost is / for two nights?",
+            followup: "Breakfast is $12 extra per person, and there's a $10 weekend service fee. So two nights with breakfast for two comes to $228 total.",
+            intent2: 'Xác nhận lại $228 đã gồm hết thuế/phí chưa và hỏi hạn hủy phòng miễn phí.',
+            model2: "Just to make sure, / $228 includes all taxes and fees, / right? Also, could you tell me / when the free cancellation deadline is?",
+            twist: "The receptionist says the $85 rate is non-refundable, while a refundable room costs $15 more per night—decide which option fits your plans and explain why." },
+          { id: 'B', label: 'Bỏ ăn sáng để tiết kiệm, giữ mọi thứ gọn (Skip extras)',
+            intent1: 'Nói bạn không cần ăn sáng ở khách sạn và hỏi giá phòng không ăn sáng cho 2 đêm.',
+            model1: "I don't need breakfast at the hotel, / so could you tell me / what the room-only price is / for two nights? I don't want to pay extra / for food I might skip.",
+            followup: "Room-only is $180 total including taxes. Would you also like early check-in at noon for an extra $20?",
+            intent2: 'Từ chối nhận phòng sớm, hỏi xem có gửi hành lý miễn phí nếu tới sớm không.',
+            model2: "I'll pass on early check-in, thanks. / Just to make sure, / can I leave my bags at the front desk / for free if I arrive early?",
+            twist: "The receptionist mentions the room only has one large bed instead of two twin beds—check whether that works or ask for another room." },
+          { id: 'C', label: 'Chưa chốt ngay — xin giữ phòng tới tối để bàn lại (Hold before paying)',
+            intent1: 'Nói bạn cần hỏi ý kiến người đi cùng trước và hỏi có giữ phòng miễn phí tới tối không.',
+            model1: "That sounds good, / but I want to check with my friend / before I pay. Could you tell me / if you can hold the room / until 7 PM tonight?",
+            followup: "I can hold it until 6 PM without a deposit, or you can book now with free cancellation up to 24 hours before check-in.",
+            intent2: 'Xác nhận lại điều kiện hủy miễn phí và hỏi khi nào họ trừ tiền thẻ.',
+            model2: "Just to make sure, / if I book now and cancel tomorrow, / I won't pay any fee, right? Also, / when do you charge my card?",
+            twist: "The receptionist says only one room is left at the $85 rate and another guest is asking about it right now." }
+        ]
+      },
+      workplace: {
+        context: 'PM nhắn yêu cầu làm báo cáo khách hàng rất mơ hồ ("pull the customer numbers by tomorrow")',
+        partner: 'PM',
+        toolbox: ['check the details', 'set a clear deadline', 'save time', 'Do you mean [A] or [B]?', 'Before + S + V hiện tại đơn...'],
+        opening: "Hey, could you pull the customer numbers and send them over by tomorrow afternoon? Leadership wants a quick look.",
+        branches: [
+          { id: 'A', label: 'Hỏi PM làm rõ người xem, cột dữ liệu & khoảng ngày (Clarify with PM)',
+            intent1: 'Nói bạn sẵn sàng hỗ trợ, nhưng muốn hỏi rõ khoảng ngày và họ cần số khách hàng mới hay tất cả.',
+            model1: "Sure, I can help with that. / Before I start, / could you tell me / what date range you need, / and whether you mean / new customers or all active accounts?",
+            followup: "Mainly active customers from the last 30 days, broken down by region. Just send whatever format is easiest.",
+            intent2: 'Hỏi xem họ muốn file CSV hay link dashboard và xác nhận hạn gửi trước mấy giờ.',
+            model2: "Do you want me to send / a simple CSV file / or a dashboard link? Also, just to make sure, / sending it by 3 PM tomorrow / works for you, right?",
+            twist: "The PM adds that leadership also wants a comparison against last year's numbers, which takes extra checks—clarify whether they can wait or take a simpler version first." },
+          { id: 'B', label: 'Hỏi rõ quy tắc dữ liệu (tài khoản đã đóng / bản test) (Clarify data rules)',
+            intent1: 'Hỏi xem có cần loại bỏ tài khoản đã lưu trữ (archived) và tài khoản nội bộ không để khỏi lệch số.',
+            model1: "I'd like to check the details first / so we save time later. / Do you mean we should include / archived accounts, / or only paying customers?",
+            followup: "Only paying customers—definitely exclude test and archived accounts. Does that change how long it takes?",
+            intent2: 'Nói rõ quy tắc đó rất rõ ràng và chốt giờ bạn sẽ gửi báo cáo.',
+            model2: "That makes sense, / and it's much clearer now. / Before I send the full file, / I'll double-check the filters / and share it by 2 PM tomorrow.",
+            twist: "The PM asks if you can also include unpaid trial users in a separate column, even though trial tracking had missing logs last week." },
+          { id: 'C', label: 'Chưa hứa giờ xong ngay — đề xuất gửi mẫu nhỏ trước (Agree on scope first)',
+            intent1: 'Nói bạn muốn gửi một bảng mẫu nhỏ trong chiều nay để PM duyệt cột trước khi chạy toàn bộ và chốt hạn.',
+            model1: "To save time for both of us, / I can send a small sample / this afternoon first. / Once you confirm the columns, / we can set a clear deadline / for the full file.",
+            followup: "Fair enough. What do you need from me right now so you can put that sample together?",
+            intent2: 'Hỏi 2 thông tin tối thiểu cần ngay (khoảng ngày & 1 chỉ số chính) và hẹn giờ gửi mẫu.',
+            model2: "Just two quick things: / could you tell me / which date range matters most / and which main metric leadership looks at? / I'll send a sample in two hours.",
+            twist: "The PM replies 'Actually, the VP just moved the meeting to 10 AM tomorrow'—negotiate what is realistic to deliver by 10 AM." }
+        ]
+      }
+    },
+    { title: 'Báo nhầm lẫn và làm rõ lỗi thay vì đoán', targets: ['mean','clarify','confirm','hand','wait','before'],
+      collocations: [
+        { phrase: 'send a photo', meaning: 'gửi ảnh chụp bằng chứng', example: "I can send a photo / of the wrong item / right now.", domain: 'everyday' },
+        { phrase: 'get a replacement', meaning: 'nhận hàng đổi mới', example: "I'd like to get a replacement / in the right color.", domain: 'everyday' },
+        { phrase: 'ask for a refund', meaning: 'yêu cầu hoàn tiền', example: "If it's out of stock, / I'll ask for a refund.", domain: 'everyday' },
+        { phrase: 'check the numbers', meaning: 'kiểm tra lại số liệu', example: "Let's check the numbers / using the same date range.", domain: 'workplace' },
+        { phrase: 'find the cause', meaning: 'tìm ra nguyên nhân', example: 'One clear example / will help me find the cause faster.', domain: 'workplace' }
       ],
-      hard: 'Should you start building when the stakeholder says “use your judgment” but the metric is undefined?',
-      model: ["I'd clarify / the metric / before building the full report.", "Different definitions / can produce very different totals.", "Could you clarify / which user action / should count?", "Let's talk it over / using a small example / rather than a full build.", "We can proceed / as long as / we agree on that definition."],
-      role: 'a tech lead requesting an active-user export. Initially say “use your judgment”; let me clarify the metric, date window, and completion check' },
-    { title: 'Xác nhận lại mà không hỏi lan man', targets: ['confirm','sense','case','meet','mean','next'],
-      medium: ['Which three details matter most before confirming a group booking?', 'How would you summarize an agreed reporting request in two sentences?', 'Replace “validate the requirements” with a simple everyday explanation.'],
-      dialogue: [
-        ['Can you book somewhere for Saturday dinner?', 'Do you mean / six people / seven', "Do you mean / six people at seven, / like we discussed yesterday?"],
-        ['Yes, but one person needs a vegetarian meal.', 'meet requirements / menu / check', "I'll check the menu / to make sure / it meets your requirements."],
-        ['Great. Can you send us the details tonight?', 'next step / confirm booking / message', "The next step is / to confirm the booking. I'll message everyone / once it's accepted."]
+      structures: [
+        { pattern: 'Do you mean + [A] + or + [B]?', meaning: 'Khoanh vùng nhanh 2 khả năng thay vì đoán mò', example: 'Do you mean / the daily total / or the monthly total?', watchout: 'Cực hiệu quả khi đối phương nói chung chung ("the numbers are wrong")' },
+        { pattern: 'If + [S + V hiện tại đơn], + I\'d rather / I can + [V0].', meaning: 'Đưa điều kiện rõ ràng khi chọn phương án', example: "If the blue pair is out of stock, / I'd rather ask for a refund.", watchout: '❌ If it will be out of stock → ✅ If it is out of stock' },
+        { pattern: 'Once + [S + V hiện tại đơn], + I\'ll + [V0].', meaning: 'Ngay khi xong việc A thì sẽ làm việc B', example: "Once I check the source file, / I'll send you an update.", watchout: 'Dùng hiện tại đơn sau once / before / when' }
       ],
-      hard: 'How can you tell whether you have asked enough clarification questions?',
-      model: ["I'd stop / when we agree / on the action and its limits.", "More questions / aren't useful / if they won't change the decision.", "Just to confirm, / I'd repeat / the date, output, and owner.", "That makes sense / for both bookings / and reporting requests.", "The next step is / to send / a short written summary."],
-      role: 'a friend arranging a group meal. Add one dietary requirement, change the headcount, and ask me to summarize the final agreement without repeating every question' }
+      grammar: [
+        { tag: 'E2', title: 'these/those + số nhiều · a/an trước danh từ đơn', rule: 'Đi với đồ vật có cặp (shoes, earbuds) dùng these/those + số nhiều; 1 lỗi/1 ảnh dùng an error / a photo.', wrong: 'this earbuds / send photo / a example', right: 'these earbuds / send a photo / an example' },
+        { tag: 'E1', title: 'wait for + [người/vật] + to + [V0]', rule: 'Chờ ai hoặc cái gì làm gì luôn dùng for + to V0.', wrong: 'waiting the courier comes / wait you check', right: 'waiting for the courier to come / waiting for you to check' }
+      ],
+      everyday: {
+        context: 'Đặt mua đôi giày chạy màu xanh online, nhưng shop giao nhầm màu trắng và hộp bị móp',
+        partner: 'Shop Support',
+        opening: "Hi there! Thanks for reaching out. I see your order was delivered this morning—what seems to be the issue?",
+        toolbox: ['send a photo', 'get a replacement', 'ask for a refund', 'If + S + V hiện tại...', 'these shoes'],
+        branches: [
+          { id: 'A', label: 'Yêu cầu đổi đúng màu mình đặt (Get a replacement)',
+            intent1: 'Báo shop giao nhầm màu trắng thay vì màu xanh, nói bạn có thể gửi ảnh ngay và muốn đổi đúng đôi màu xanh.',
+            model1: "Hi, you sent me / the white running shoes / instead of the blue pair I ordered. / I can send a photo right now, / and I'd like to get a replacement / in blue.",
+            followup: "Sorry about the mix-up! Please send a photo of the box label. Just a heads-up, the blue pair is low in stock and takes three days to ship.",
+            intent2: 'Nói bạn chờ được 3 ngày, nhưng hỏi rõ ai trả phí ship gửi trả đôi cũ.',
+            model2: "Waiting for three days / is fine with me. / Before I send these shoes back, / could you tell me / whether return shipping is free?",
+            twist: "The agent says their courier can only pick up during working hours (9 AM–5 PM), and you're at the office all day—ask for another option." },
+          { id: 'B', label: 'Xin hoàn tiền luôn vì cần dùng gấp cuối tuần (Ask for a refund)',
+            intent1: 'Giải thích bạn cần giày chạy cuối tuần này nên không chờ đổi được, muốn gửi trả và hoàn tiền.',
+            model1: "My order arrived with the wrong color, / and the box is damaged too. / Because I need these shoes this weekend, / I'd like to return them / and ask for a refund.",
+            followup: "I understand. We can give you store credit today, or refund your card in five business days after we receive the shoes. Which do you prefer?",
+            intent2: 'Chọn hoàn tiền về thẻ (không lấy voucher) và hỏi rõ bao lâu nhận được nhãn gửi trả.',
+            model2: "I'd rather get a card refund / instead of store credit. / Could you tell me / when you'll email me the return label?",
+            twist: "The support agent says original shipping ($5) isn't normally refunded—politely push back because the mistake was on their side." },
+          { id: 'C', label: 'Cân nhắc giữ đôi màu trắng nếu được giảm giá (Keep with discount)',
+            intent1: 'Hỏi xem nếu bạn giữ luôn đôi màu trắng cho đỡ mất công đổi trả thì shop có hỗ trợ giảm một phần tiền không.',
+            model1: "Even though I ordered blue, / these white shoes fit fine. / To save time for both of us, / would it be possible / to keep them with a small discount?",
+            followup: "We can offer a 15% partial refund if you keep them, or a full free exchange if you prefer blue.",
+            intent2: 'Xác nhận rõ số tiền hoàn 15% là bao nhiêu và khi nào tiền về thẻ.',
+            model2: "That makes sense—I'll keep them. / Just to make sure, / how much is the 15% refund, / and when will it show up on my card?",
+            twist: "After checking the shoes closely, you notice a small glue stain near the toe and need to decide whether to still keep them or switch to a return." }
+        ]
+      },
+      workplace: {
+        context: 'Finance nhắn "The dashboard numbers look wrong again" mà không nói rõ ngày hay chỉ số nào',
+        partner: 'Finance Lead',
+        toolbox: ['check the numbers', 'find the cause', 'Do you mean [A] or [B]?', 'Once + S + V hiện tại...'],
+        opening: "Hey, the dashboard numbers look wrong again—they don't match my spreadsheet. Can you fix it quickly?",
+        branches: [
+          { id: 'A', label: 'Khoanh vùng nhanh: hỏi rõ chỉ số nào & ngày nào (Pin down the example)',
+            intent1: 'Hỏi xem họ đang xem tổng ngày hay tổng tháng, và xin 1 ví dụ cụ thể để kiểm tra ngay.',
+            model1: "Sure, I'll look into it right away. / Do you mean the daily total / or the monthly total? / Could you send me one example date / so I can find the cause faster?",
+            followup: "It's yesterday's daily revenue—your dashboard shows $42,000, while my spreadsheet has $45,500.",
+            intent2: 'Xác nhận sẽ kiểm tra chênh lệch $3,500 đó ở file nguồn và hẹn thời gian báo lại.',
+            model2: "Got it, thanks for the clear numbers. / Once I check the source file / for that $3,500 gap, / I'll send you an update / in about 30 minutes.",
+            twist: "Finance replies that they actually included pending orders in their spreadsheet while your dashboard only counts paid orders—explain the difference simply." },
+          { id: 'B', label: 'Kiểm tra bộ lọc & múi giờ trước khi sửa code (Check filters & time zone)',
+            intent1: 'Hỏi rõ bảng tính của Finance đang tính theo giờ Việt Nam hay UTC và có lọc đơn hoàn tiền không.',
+            model1: "Before I change anything in the pipeline, / let's check the numbers with the same rules. / Could you tell me / which time zone your spreadsheet uses, / and whether it includes refunds?",
+            followup: "Mine uses Vietnam time and doesn't remove refunds yet. Does the dashboard run on UTC?",
+            intent2: 'Xác nhận đúng là lệch ở múi giờ hoặc đơn hoàn tiền, và hỏi xem họ muốn hai bên thống nhất theo quy tắc nào.',
+            model2: "Yes, the dashboard uses UTC / and removes refunds automatically. / Do you want me to keep that rule, / or match your spreadsheet settings?",
+            twist: "Finance says their director prefers seeing gross revenue before refunds—ask whether adding a second column works for both teams." },
+          { id: 'C', label: 'Báo đang chờ file gốc đồng bộ và xin 30 phút kiểm tra (Verify before guessing)',
+            intent1: 'Nói bạn chưa muốn đoán vội, xin 30 phút kiểm tra file tải lên sáng nay rồi báo lại nguyên nhân rõ ràng.',
+            model1: "I don't want to guess before I check the logs. / We're waiting for / one partner file to finish syncing, / so give me 30 minutes / to find the cause and update you.",
+            followup: "Okay, I have a budget review at 11 AM. Should I hold off on sharing the dashboard link until you reply?",
+            intent2: 'Khuyên họ tạm khoan gửi bản mới, hoặc dùng số hôm qua đã xác nhận trong lúc chờ.',
+            model2: "Yes, please wait for me / to confirm the numbers first. / If you need something before 11, / you can use yesterday's verified file.",
+            twist: "At 10:45 AM, you discover the pipeline actually worked fine—Finance accidentally filtered out one region in Excel. Tell them politely without making them feel bad." }
+        ]
+      }
+    },
+    { title: 'Xác nhận giờ hẹn, thời lượng và điều kiện', targets: ['confirm','place','arrangements','duration','case','clarify'],
+      collocations: [
+        { phrase: 'book a time', meaning: 'đặt lịch giờ cụ thể', example: 'Can I book a time / on Saturday morning instead?', domain: 'everyday' },
+        { phrase: 'take extra time', meaning: 'tốn thêm thời gian', example: 'Could you tell me / if the check will take extra time?', domain: 'everyday' },
+        { phrase: 'fix a mistake', meaning: 'sửa một lỗi sai', example: 'Confirming the column name now / helps us avoid fixing a mistake later.', domain: 'workplace' },
+        { phrase: 'send an update', meaning: 'gửi thông báo cập nhật', example: "I'll send an update / as soon as the test finishes.", domain: 'workplace' },
+        { phrase: 'keep it simple', meaning: 'giữ mọi thứ đơn giản, dễ hiểu', example: "Let's keep it simple / and keep the old column for three days.", domain: 'workplace' }
+      ],
+      structures: [
+        { pattern: 'for + [khoảng thời gian] vs. in + [sau bao lâu nữa]', meaning: 'Phân biệt độ dài công việc với mốc hoàn thành', example: 'The check takes 40 minutes, / so it will be ready / in an hour.', watchout: '❌ wait in 20 minutes → ✅ wait for 20 minutes' },
+        { pattern: 'Would it be possible to + [V0]?', meaning: 'Đề nghị/xin đổi điều kiện một cách lịch sự', example: 'Would it be possible / to keep the old column / for three more days?', watchout: 'Dùng được cho cả đời thường (đổi lịch) lẫn công việc (thương lượng)' },
+        { pattern: 'In that case, + [S + V].', meaning: 'Nếu vậy thì... (phản ứng nhanh khi tình huống đổi)', example: "In that case, / I'll call you at four / before I leave home.", watchout: 'Nối mạch cực tự nhiên khi đối phương báo thay đổi' }
+      ],
+      grammar: [
+        { tag: 'E4', title: 'for vs. in · according to', rule: 'for + khoảng thời gian (for two hours); in + mốc tương lai (in two hours); luôn có to sau according.', wrong: 'worked in two hours / according the plan', right: 'worked for two hours / according to the plan' },
+        { tag: 'E2', title: 'Danh từ không đếm được (information, feedback, time)', rule: 'Không thêm -s và không dùng a/an trước information / feedback / advice.', wrong: 'an information / many feedbacks', right: 'some information / useful feedback' }
+      ],
+      everyday: {
+        context: 'Đem laptop/điện thoại đi sửa, tiệm báo chiều Thứ Sáu xong nhưng có thể phải kiểm tra thêm',
+        partner: 'Repair Technician',
+        toolbox: ['book a time', 'take extra time', 'for vs. in', 'In that case', 'Would it be possible to + V0?'],
+        opening: "Your phone battery replacement should be ready on Friday afternoon, though the final check might take extra time.",
+        branches: [
+          { id: 'A', label: 'Xác nhận giờ lấy chắc chắn & hỏi gọi trước khi qua (Confirm pickup)',
+            intent1: 'Xác nhận xem có thể lấy trước 6 giờ chiều Thứ Sáu không và hỏi xem bạn có nên gọi trước khi qua không.',
+            model1: "Just to make sure, / can I pick it up / before 6 PM on Friday? / Also, should I call you first / so I don't wait for a long time?",
+            followup: "Yes, please call at 4 PM. The test usually runs for about an hour, so we'll know for sure by then.",
+            intent2: 'Đồng ý gọi lúc 4 giờ và hỏi xem tiệm đóng cửa lúc mấy giờ để lỡ kẹt xe vẫn kịp.',
+            model2: "In that case, / I'll call you at four / before I leave the office. / Could you tell me / what time the shop closes on Friday?",
+            twist: "On Friday at 4 PM, the technician says they found a loose charging port that takes another 90 minutes and $25 to fix—decide whether to fix it now or leave it." },
+          { id: 'B', label: 'Hỏi rõ mất thêm bao lâu và có phát sinh phí không (Check duration & cost)',
+            intent1: 'Hỏi rõ bước kiểm tra thêm mất bao lâu và có phải trả thêm tiền ngoài giá đã báo không.',
+            model1: "Could you tell me / how long the final check takes, / and whether I need to pay extra / if you find another small issue?",
+            followup: "The check itself is free and takes about 45 minutes. We only charge extra if another part needs replacing, and we'll call you first.",
+            intent2: 'Cảm ơn và dặn rõ đừng thay thêm linh kiện nào trước khi báo giá cho bạn.',
+            model2: "That makes sense, thanks. / Just to make sure, / please call me with the price / before you replace any extra part.",
+            twist: "The technician asks whether you backed up your phone data because their diagnostic check sometimes resets settings." },
+          { id: 'C', label: 'Đổi lịch sang sáng Thứ Bảy cho thong thả (Move to Saturday)',
+            intent1: 'Nói chiều Thứ Sáu bạn hay kẹt việc, hỏi có đặt lịch lấy vào sáng Thứ Bảy được không.',
+            model1: "Friday afternoons are busy for me. / Would it be possible / to book a time / on Saturday morning instead?",
+            followup: "Sure, we open at 9 AM on Saturday. We can hold your phone safely overnight at no extra charge.",
+            intent2: 'Chốt 9:30 sáng Thứ Bảy và hỏi cần mang theo giấy biên nhận bản giấy hay ảnh chụp được rồi.',
+            model2: "In that case, / I'll come by around 9:30 on Saturday. / Just to make sure, / can I show a photo of the receipt / instead of the paper copy?",
+            twist: "The technician says they need the original paper receipt or your ID card according to shop policy, and asks how you'll pay." }
+        ]
+      },
+      workplace: {
+        context: 'Tech Lead nói nhanh trong cuộc họp về việc đổi tên cột trong bảng dữ liệu vào tuần này',
+        partner: 'Tech Lead',
+        toolbox: ['fix a mistake', 'send an update', 'keep it simple', 'Would it be possible to + V0?', 'for vs. in'],
+        opening: "Quick heads-up—we're renaming the user_status column in the main table on Thursday to clean up the schema. Shouldn't be a big deal.",
+        branches: [
+          { id: 'A', label: 'Hỏi xác nhận lại tên cột mới & giờ chạy chính xác (Clarify exact change)',
+            intent1: 'Hỏi lại rõ tên cột mới là gì và thay đổi diễn ra vào mấy giờ Thứ Năm để bạn cập nhật kịp.',
+            model1: "Sorry, I caught the part about Thursday, / but could you tell me / what the new column name is / and what time the change runs?",
+            followup: "It's changing from user_status to account_state at 2 PM Thursday. Are any of your reporting jobs reading that column?",
+            intent2: 'Nói có 2 báo cáo đang đọc cột đó, hẹn kiểm tra và gửi cập nhật lại trong 1 tiếng.',
+            model2: "Yes, two daily reports read that column. / I'll check both queries / and send an update in an hour / so we don't break anything.",
+            twist: "The Tech Lead says another team might push the change early to Wednesday evening if testing finishes fast—ask for a clear notice window." },
+          { id: 'B', label: 'Hỏi rõ những báo cáo/team nào khác bị ảnh hưởng (Check impact)',
+            intent1: 'Hỏi xem đã báo cho team BI / Finance chưa và liệu các dashboard cũ có bị lỗi khi đổi tên cột không.',
+            model1: "Before we make the change, / could you clarify / which dashboards use that column? / I want to make sure / we don't have to fix a mistake / right before Friday's report.",
+            followup: "Good question—I only checked our backend services, not the BI dashboards. Can you check the downstream list?",
+            intent2: 'Nhận kiểm tra danh sách bảng phụ thuộc và đề nghị thêm chủ dashboard vào nhóm chat.',
+            model2: "Sure, I'll check the downstream tables / for the next 30 minutes / and add the dashboard owner to this chat.",
+            twist: "You find a Finance report that runs automatically at 3 PM Thursday right after the change—propose a safe sequence." },
+          { id: 'C', label: 'Đề nghị giữ song song cả cột cũ lẫn cột mới thêm 3 ngày (Safety window)',
+            intent1: 'Đề xuất giữ đơn giản và an toàn: giữ cả cột cũ lẫn cột mới song song thêm 3 ngày trước khi xóa cột cũ.',
+            model1: "To keep it simple and safe, / would it be possible / to keep both columns / for three more days / before we drop the old one?",
+            followup: "We can keep a temporary view for three days, as long as someone confirms all queries are updated by Monday.",
+            intent2: 'Nhận trách nhiệm kiểm tra và xác nhận lại vào sáng Thứ Hai để họ dọn sạch bảng.',
+            model2: "That works for me. / I'll update our queries by Friday / and send an update on Monday morning / once everything looks clean.",
+            twist: "The Tech Lead asks why you need three full days instead of just one day—explain your testing plan calmly." }
+        ]
+      }
+    },
+    { title: 'Hỏi rõ khoản phí lạ và chốt tiêu chí trước khi làm', targets: ['meet','before','clarify','mean','talk','aslong'],
+      collocations: [
+        { phrase: 'check the bill', meaning: 'kiểm tra hóa đơn', example: 'I checked the bill / and saw an extra $15 charge.', domain: 'everyday' },
+        { phrase: 'change my plan', meaning: 'đổi gói dịch vụ', example: "I'd like to change my plan / to the basic option.", domain: 'everyday' },
+        { phrase: 'agree on the rules', meaning: 'thống nhất quy tắc chung', example: "Let's agree on the rules / before I write the query.", domain: 'workplace' },
+        { phrase: 'share an example', meaning: 'gửi một ví dụ mẫu', example: "I'll share an example / with ten rows first.", domain: 'workplace' },
+        { phrase: 'avoid confusion', meaning: 'tránh hiểu nhầm', example: 'Writing the definition down / helps us avoid confusion.', domain: 'workplace' }
+      ],
+      structures: [
+        { pattern: 'Do you want me to + [V0] + or + [V0]?', meaning: 'Đưa 2 phương án cụ thể để đối phương chốt ngay', example: 'Do you want me to count / people who signed in / or people who placed an order?', watchout: 'Rất hữu ích khi sếp bảo "use your judgment"' },
+        { pattern: 'Even though + [S + V], + [S + V].', meaning: 'Nhượng bộ nhẹ rồi nêu điều bạn cần (KHÔNG thêm but)', example: "Even though it's a small fee, / I'd like to know / what it's for.", watchout: '❌ Even though it is small, but I want... → ✅ bỏ but' },
+        { pattern: 'as long as + [S + V hiện tại đơn]', meaning: 'Đồng ý kèm điều kiện rõ ràng', example: "I'm fine with that / as long as we agree on the date range.", watchout: 'Giúp bạn linh hoạt mà vẫn giữ ranh giới rõ' }
+      ],
+      grammar: [
+        { tag: 'E4', title: 'even though (không dùng bare even, không thêm but)', rule: 'Luôn đi đủ cụm even though + S + V, vế sau không thêm but.', wrong: 'Even it is $15 / Even though I canceled, but they charged me', right: "Even though it's $15 / Even though I canceled, they still charged me" },
+        { tag: 'E2', title: 'a/an với danh từ đếm được (a charge, a plan, a fee)', rule: 'Mỗi khoản phí / gói cước / câu hỏi số ít đều cần a/an.', wrong: 'extra charge / basic plan / quick question', right: 'an extra charge / a basic plan / a quick question' }
+      ],
+      everyday: {
+        context: 'Xem sao kê thấy gói tập gym / internet bị trừ thêm $15 so với mọi tháng',
+        partner: 'Billing Support',
+        toolbox: ['check the bill', 'change my plan', 'Even though + S + V...', 'Could you tell me + wh + S + V?'],
+        opening: "Hello! Thanks for contacting billing support. How can I help you with your account today?",
+        branches: [
+          { id: 'A', label: 'Hỏi rõ khoản $15 phát sinh là phí gì (Ask about the charge)',
+            intent1: 'Báo bạn vừa xem hóa đơn tháng này thấy tăng thêm $15 so với tháng trước và hỏi rõ đó là phí gì.',
+            model1: "Hi, I checked the bill this morning / and saw an extra $15 charge. / Could you tell me / what that charge is for?",
+            followup: "Let me check—it looks like a monthly add-on for premium classes started automatically after your free trial ended.",
+            intent2: 'Nói bạn chưa dùng gói mở rộng đó bao giờ, muốn hủy ngay và hỏi có được hoàn lại $15 tháng này không.',
+            model2: "Even though I signed up for the free trial, / I haven't used any premium classes. / Could you cancel that add-on today / and refund the $15 charge?",
+            twist: "Billing says they can cancel it for next month, but can only give a $15 gym credit instead of a card refund—decide how to respond." },
+          { id: 'B', label: 'Yêu cầu hoàn khoản thu nhầm & xác nhận bằng email (Refund in writing)',
+            intent1: 'Nói rõ bạn đã hủy gói thử từ tuần trước, yêu cầu hoàn lại $15 và gửi email xác nhận.',
+            model1: "I canceled the add-on last week, / so this $15 charge is a mistake. / I'd like to ask for a refund / and get a confirmation email / once it's processed.",
+            followup: "I see the note on your account now—sorry for the error. I can process the $15 refund today, and it takes three to five days to appear.",
+            intent2: 'Cảm ơn và xác nhận lại rằng hóa đơn tháng sau sẽ quay về đúng mức giá cũ.',
+            model2: "Thanks for fixing that quickly. / Just to make sure, / my next bill will go back / to the regular $35 price, right?",
+            twist: "Support mentions the regular plan price is increasing by $5 starting next month unless you switch to an annual plan—ask clarifying questions." },
+          { id: 'C', label: 'Hạ xuống gói cơ bản cho gọn và dễ kiểm soát (Switch to basic plan)',
+            intent1: 'Nói hóa đơn hiện tại cao hơn nhu cầu, muốn đổi sang gói cơ bản và hỏi giá trọn gói hằng tháng.',
+            model1: "My monthly bill is higher than I expected. / I'd like to change my plan / to the basic option—could you tell me / what the total monthly cost is?",
+            followup: "The basic plan is $25 a month with no add-ons, and the change starts on your next billing date.",
+            intent2: 'Xác nhận ngày đổi gói và hỏi có mất phí chuyển đổi hay bị khóa hợp đồng không.',
+            model2: "That sounds good. / Before I switch, / could you confirm / there's no extra fee to change my plan / and no long-term contract?",
+            twist: "Support warns that switching to the basic plan means you can only use the gym before 5 PM on weekdays—decide if that fits your work schedule." }
+        ]
+      },
+      workplace: {
+        context: 'PM bảo "Just add active users to the export—use your judgment" nhưng chưa chốt định nghĩa',
+        partner: 'PM',
+        toolbox: ['agree on the rules', 'share an example', 'avoid confusion', 'Do you want me to [A] or [B]?', 'as long as'],
+        opening: "Hey, can you add an active users column to the weekly export? Just use your judgment on the definition—we need it soon.",
+        branches: [
+          { id: 'A', label: 'Đưa 2 định nghĩa rõ ràng để PM chọn ngay (Offer 2 clear choices)',
+            intent1: 'Nói ngắn gọn rằng có 2 cách hiểu khác nhau và hỏi PM muốn tính người đăng nhập hay người có đơn hàng.',
+            model1: "Happy to add it, / but let's agree on the rules / to avoid confusion. / Do you want me to count / users who signed in / or users who made a purchase?",
+            followup: "Let's count anyone who signed in at least once. Does that make it easy to pull?",
+            intent2: 'Hỏi chốt khoảng ngày (30 ngày gần nhất hay theo tháng lịch) rồi báo giờ xong.',
+            model2: "Yes, that's straightforward. / Just to make sure, / do you mean the last 30 days / or the current calendar month?",
+            twist: "The PM says 'Actually, Marketing uses 7 days while Finance uses 30 days—which one should we put in this export?' Help them decide cleanly." },
+          { id: 'B', label: 'Hỏi chốt cửa sổ ngày & xử lý user nội bộ trước khi code (Confirm window)',
+            intent1: 'Giải thích hai cách tính ngày sẽ ra số rất khác nhau, hỏi xác nhận khoảng ngày trước khi viết query.',
+            model1: "Even though it looks simple, / different date windows give very different numbers. / Before I write the query, / could you tell me / if we should use a 30-day window?",
+            followup: "Yes, use the last 30 days ending yesterday, and skip internal staff accounts.",
+            intent2: 'Xác nhận đã rõ hết quy tắc và nói sẽ ghi chú định nghĩa ngay trong file gửi đi.',
+            model2: "Got it—last 30 days ending yesterday, / without staff accounts. / I'll add a short note at the top / to avoid confusion later.",
+            twist: "When you check the table, you see mobile app sessions are tracked in a different table from web logins—ask whether mobile users must be included today." },
+          { id: 'C', label: 'Đề xuất gửi bảng mẫu 10 dòng duyệt trước khi chạy toàn bộ (Send sample first)',
+            intent1: 'Nói bạn có thể bắt đầu ngay miễn là hai bên thống nhất qua 1 bảng mẫu 10 dòng trước khi xuất file lớn.',
+            model1: "I can start right away / as long as we check a quick sample first. / I'll share an example / with ten rows in an hour / so you can see if it fits what you need.",
+            followup: "Good idea—send the ten-row sample in Slack and I'll reply within 15 minutes.",
+            intent2: 'Xác nhận sẽ gửi vào Slack sau 1 tiếng kèm câu giải thích ngắn cho cột mới.',
+            model2: "Sounds good. / Once I share the example in Slack, / let me know if any column needs a tweak / before I run the full export.",
+            twist: "After seeing your sample, the PM asks to split active users into free vs. paid tiers—check if they still need it today or can take it tomorrow." }
+        ]
+      }
+    },
+    { title: 'Xác nhận gọn trước khi chốt cuối tuần', targets: ['confirm','sense','case','meet','mean','next'],
+      collocations: [
+        { phrase: 'book a table', meaning: 'đặt bàn ăn', example: "I'd like to book a table / for six people at seven.", domain: 'everyday' },
+        { phrase: 'change the headcount', meaning: 'đổi số lượng người', example: 'What if we need to change the headcount / on Saturday morning?', domain: 'everyday' },
+        { phrase: 'summarize the plan', meaning: 'tóm tắt ngắn gọn kế hoạch', example: "Let me summarize the plan / in three quick points.", domain: 'workplace' },
+        { phrase: 'check the results', meaning: 'kiểm tra kết quả chạy', example: 'Who will check the results / on Monday morning?', domain: 'workplace' },
+        { phrase: 'push it to next week', meaning: 'đẩy sang tuần sau', example: 'Can we push the extra chart / to next week?', domain: 'workplace' }
+      ],
+      structures: [
+        { pattern: 'Just to sum up, + [3 ý ngắn]. Did I miss anything?', meaning: 'Chốt gọn toàn bộ thỏa thuận mà không hỏi lan man', example: "Just to sum up, / we're sending the CSV / on Monday at nine. / Did I miss anything?", watchout: 'Rất chuyên nghiệp cho cả cuối cuộc gọi đặt bàn lẫn cuối buổi họp' },
+        { pattern: 'What happens if + [S + V hiện tại đơn]?', meaning: 'Hỏi trước phương án dự phòng', example: 'What happens if / one person cancels / at the last minute?', watchout: 'Giúp hỏi thẳng rủi ro bằng ngôn ngữ đơn giản' },
+        { pattern: 'The next step is to + [V0].', meaning: 'Chốt hành động tiếp theo rõ ràng', example: 'The next step is / to confirm the booking / and message the group.', watchout: 'Tránh kết thúc hội thoại lơ lửng không ai làm gì' }
+      ],
+      grammar: [
+        { tag: 'E2', title: 'Tổng ôn a/an, số nhiều -s & không đếm được', rule: 'Kiểm tra nhanh 3 thứ: a table / six people / two charts / some feedback.', wrong: 'book table for six peoples / a feedback', right: 'book a table for six people / some feedback' },
+        { tag: 'E4', title: 'Tổng ôn giới từ & liên từ (for, in, by, according to, even though)', rule: 'by + hạn chót (by 9 AM); for + độ dài (for two hours); in + sau bao lâu (in ten minutes).', wrong: 'finish until 9 AM / wait in 15 minutes', right: 'finish by 9 AM / wait for 15 minutes' }
+      ],
+      everyday: {
+        context: 'Đặt bàn ăn tối Thứ Bảy cho nhóm 6 người (có 1 bạn ăn chay) — cần xác nhận chỗ ngồi & phụ phí',
+        partner: 'Restaurant Host',
+        toolbox: ['book a table', 'change the headcount', 'Just to sum up, ... Did I miss anything?', 'What happens if + S + V?'],
+        opening: "Good afternoon! Thanks for calling River Bistro. Are you looking to book a table for this weekend?",
+        branches: [
+          { id: 'A', label: 'Xác nhận đủ 3 điểm chính: số người, món chay & giá/phí (Confirm key details)',
+            intent1: 'Hỏi đặt bàn 6 người lúc 7 giờ tối Thứ Bảy, hỏi có món chay không và có cần đặt cọc không.',
+            model1: "Yes, I'd like to book a table / for six people at 7 PM on Saturday. / One person in our group is vegetarian—could you tell me / if you have vegetarian dishes / and whether we need a deposit?",
+            followup: "We have a table at 7 PM and several vegetarian mains. For groups of six or more, we ask for a $30 deposit and add a 10% service charge.",
+            intent2: 'Tóm tắt ngắn gọn lại toàn bộ thông tin đã chốt để xác nhận lần cuối.',
+            model2: "That makes sense. / Just to sum up, / it's a table for six at 7 PM on Saturday, / with a $30 deposit and 10% service charge. / Did I miss anything?",
+            twist: "The host says they only hold tables for 15 minutes and asks what happens if part of your group runs late in Saturday traffic." },
+          { id: 'B', label: 'Hỏi đổi sang khu bàn thường nếu phòng riêng tính phụ phí (Avoid extra fee)',
+            intent1: 'Hỏi xem bàn thường trong khu yên tĩnh có mất phụ phí không vì bạn không muốn trả thêm tiền phòng riêng.',
+            model1: "I'd like to book a table for six on Saturday at seven. / Could you tell me / if there's an extra fee for a quiet corner table, / or only for a private room?",
+            followup: "Only the private room has a $40 fee; a regular corner table is free. Shall I put you down for the corner table?",
+            intent2: 'Đồng ý bàn góc thường, hỏi xem quán có chỗ đậu xe gần đó không.',
+            model2: "Yes, let's book the regular corner table—no need to pay extra. / Also, could you tell me / if there's parking nearby?",
+            twist: "The host warns that the restaurant gets loud after 8 PM because of live music and asks if you'd prefer an earlier 6:30 slot instead." },
+          { id: 'C', label: 'Hỏi rõ chính sách đổi số người / hủy bàn sát giờ (Check flexibility)',
+            intent1: 'Nói hiện tại nhóm có 6 người nhưng có thể tăng lên 7 hoặc giảm còn 5, hỏi điều kiện đổi số người.',
+            model1: "I want to book a table / for six people at 7 PM on Saturday. / Before I confirm, / what happens if we need to change the headcount / on Saturday morning?",
+            followup: "Going down to five is totally fine, and we can fit seven as long as you let us know by 2 PM on Saturday.",
+            intent2: 'Chốt đặt trước cho 6 người và hẹn sẽ gọi lại trước 2 giờ chiều Thứ Bảy nếu số người đổi.',
+            model2: "Great, let's book for six for now. / The next step is / to check with my friends, / and I'll call you by 2 PM on Saturday / if the headcount changes.",
+            twist: "On Saturday at 1 PM, two friends cancel because of rain, dropping the group to four—call the host to update the booking politely." }
+        ]
+      },
+      workplace: {
+        context: 'Chiều Thứ Sáu chốt tiêu chí bàn giao báo cáo với PM trước khi chạy chính thức sáng Thứ Hai',
+        partner: 'PM',
+        toolbox: ['summarize the plan', 'check the results', 'push it to next week', 'Just to sum up, ...', 'The next step is to + V0'],
+        opening: "Before we wrap up for the week, are we all set for Monday's report release, or is anything still unclear?",
+        branches: [
+          { id: 'A', label: 'Tóm tắt gọn 3 điểm đã chốt (nội dung, giờ giao, người kiểm tra) (Short final summary)',
+            intent1: 'Tóm tắt gọn kế hoạch Thứ Hai trong 3 ý rõ ràng và hỏi PM xem có bỏ sót chi tiết nào không.',
+            model1: "We're almost set. / Just to sum up, / the new CSV includes active users from the last 30 days, / goes out by 9 AM Monday, / and Linh will check the results first. / Did I miss anything?",
+            followup: "That covers the main points. Just one thing—will you send the file by email or post it in the Finance channel?",
+            intent2: 'Chốt kênh gửi rõ ràng và nêu bước cuối cùng bạn làm trước khi nghỉ cuối tuần.',
+            model2: "We'll post it in the Finance channel / so everyone sees the same file. / The next step is / to run one final test today / before I log off.",
+            twist: "The PM asks what the backup plan is if Monday morning's upload fails while Linh is in another meeting." },
+          { id: 'B', label: 'Xác nhận rõ ai sở hữu bước kiểm tra sáng Thứ Hai (Confirm ownership)',
+            intent1: 'Xác nhận bạn đã chạy xong test nhưng muốn làm rõ ai ký duyệt số liệu sáng Thứ Hai trước khi gửi lãnh đạo.',
+            model1: "The data checks passed today, / but I want to confirm one detail. / Could you tell me / who will check the results / on Monday morning / before we send them to leadership?",
+            followup: "I can review the numbers at 8:30 AM if you drop the link in Slack by 8:15. Does that timing work?",
+            intent2: 'Xác nhận mốc 8:15 sáng Thứ Hai và dặn rõ nếu có lệch số sẽ gọi xử lý ngay.',
+            model2: "Yes, 8:15 AM works for me. / If you spot any mismatch, / ping me right away / and I'll look into it before the 9 AM meeting.",
+            twist: "The PM replies 'Wait, I just remembered I'm out Monday morning until 10'—work out who else can review it on time." },
+          { id: 'C', label: 'Xử lý yêu cầu thêm 1 biểu đồ phút chót (Clarify priority & push back)',
+            intent1: 'Nói bản chính đã xong, nhưng hỏi rõ liệu yêu cầu thêm biểu đồ có thật sự gấp cho Thứ Hai hay đẩy sang tuần sau được.',
+            model1: "The main export is ready for Monday. / Even though we could add the extra chart, / testing it properly takes extra time. / Do you need it for Monday, / or can we push it to next week?",
+            followup: "Leadership would love to see it, but they mainly need the clean numbers first. Would pushing it to Wednesday work?",
+            intent2: 'Chốt gửi file số liệu sạch vào sáng Thứ Hai, còn biểu đồ giao vào chiều Thứ Tư.',
+            model2: "That makes sense. / Just to sum up, / we'll deliver the verified numbers / by 9 AM Monday / and share the new chart on Wednesday afternoon.",
+            twist: "The PM asks you to send a two-sentence message they can forward directly to the VP explaining why the chart is coming on Wednesday." }
+        ]
+      }
+    }
   ] },
   { week: 32, start: '2027-01-11', topic: 'Solutions', focus: ['E1', 'E3'], days: [
     { title: 'Chọn cách sửa nhỏ trước', targets: ['recommend','instead','check','due','case','next'],

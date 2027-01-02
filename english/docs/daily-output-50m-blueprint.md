@@ -1,7 +1,18 @@
-# 🎯 Sườn Bài Học Output Hằng Ngày — 50 Phút (3 Cấp Độ: Dễ → Trung Bình → Khó)
+# 🎯 Sườn Bài Học Output Hằng Ngày — 50 Phút (Dual Branching · Từ Week 31)
 
-> **Trạng thái:** 🟢 Đã triển khai mã và giáo án từ **Week 30 · T2 28/12/2026**: giáo án tuần 30–33, giao diện 4 bước 10/15/20/5, ô gõ tự lưu, form lỗi 5 trường, lưu cụm Chậm và tổng hợp khi xuất tuần. Phát hành qua **GitHub `main` → CI/CD → Cloudflare**.
-> **Luồng chấm trong mã hiện tại:** **📤 Xuất bài + câu trả lời** gom nguyên bài học, các ô đã gõ, mọi thẻ phản xạ (kể cả thẻ không đang hiển thị), hội thoại theo cue, cụm Chậm và sổ lỗi. Xem trước → sao chép hoặc tải `.md` → dán vào **Gemini web / IDE** để chấm và tổng hợp lỗi; **không gọi API AI của app**. Phản hồi ngoài app cần bạn kiểm tra và lưu thủ công. Tuần 31–33 vẫn là bài soạn trước, chờ nguồn thật cuối tuần.
+> **Trạng thái:** 🟢 **Phiên bản v2 (Dual Branching + Plain Collocations & Grammar)** áp dụng từ **Week 31 · T2 04/01/2027**. *(Week 30 giữ nguyên lịch sử bản v1: 3 cấp độ 10/15/20/5).* Phát hành qua **GitHub `main` → CI/CD → Cloudflare**.
+> **Triết lý cốt lõi (Anti-Exam Mode):** Giao tiếp thật **không có 1 đáp án đúng duy nhất**. Toàn bộ 50 phút chuyển sang **2 Câu chuyện rẽ nhánh song song** (*1 Đời thường + 1 Công việc*), gõ theo **Mục tiêu lượt nói (Intent)** thay vì bị ép theo cue cứng, đi kèm **Toolbox 3 lớp** *(Plain Collocations thông dụng, dễ hiểu — không fancy + Khung câu thực dụng + Điểm ngữ pháp từ `error-log.md`)*.
+> **Nhịp chủ đề mỗi tuần (Cách A — 1+1):** **1 chủ đề Đời thường** + **1 chủ đề Công việc** xuyên suốt T2–T6 để lặp lại tự nhiên ~16–20 plain collocations & 2–3 điểm ngữ pháp trong nhiều bối cảnh khác nhau.
+> **Cấu trúc 50 phút (v2 · từ Week 31):**
+> - **Block 1 · 🧰 Nạp nhanh Toolbox (3 phút):** Lướt 4–5 Plain Collocations + 2 khung câu + 1–2 điểm ngữ pháp (từ `error-log.md`). Chỉ là hộp công cụ tùy chọn, không học thuộc lòng.
+> - **Block 2 · ☕ Chuyện Đời Thường — Everyday Branching (20 phút):** Chọn 1 trong 3 nhánh thái độ (A/B/C) → gõ 2 lượt theo *Intent* → đấu **Biến cố Tầng 3 (Twist)** với Gemini Chat (4–5 lượt).
+> - **Block 3 · 💼 Chuyện Công Việc — Workplace Branching (22 phút):** Chọn 1 trong 3 nhánh theo đối tượng/chiến lược (PM / Tech Lead / Push back) → gõ 2 lượt theo *Intent* → đấu **Twist kỹ thuật/áp lực** với Gemini Chat (5–6 lượt).
+> - **Block 4 · 📝 Chốt lỗi & Lưu cụm hay (5 phút):** Lưu 2–3 lỗi thực tế (5 trường) + chọn 1–2 collocation/khung câu đắc dụng đẩy vào FSRS.
+> - **Ngày bận (~25 phút):** Chọn **1 trong 2 câu chuyện** (hôm nay Đời thường, mai Công việc) + 3p chốt lỗi.
+> - **Thứ 7 (Day 6 · Tùy chọn ~30 phút):** **Replay nhánh ngược lại** của 1 cảnh Đời thường + 1 cảnh Công việc trong tuần, kết hợp ôn collocations & lỗi thực tế.
+> - **Luật phản hồi Gemini (Anti-Exam Mode):** 3 phần ngắn sau mỗi lượt — `Fix:` (tối đa 1–2 lỗi thật, ổn ghi `Natural!`), `Native option:` (1 cách nói Plain English gọn có `/`, **cấm từ fancy/buzzwords**), `Partner:` (phản ứng tiếp theo đẩy câu chuyện rẽ nhánh).
+>
+> **Luồng chấm trong mã hiện tại:** **📤 Xuất bài + câu trả lời** gom nguyên bài học, các ô đã gõ (bao gồm mọi nhánh đã thử), phiên chat ngoài và sổ lỗi. Xem trước → sao chép hoặc tải `.md` → dán vào **Gemini web / IDE** để chấm và tổng hợp lỗi; **không gọi API AI của app**. Phản hồi ngoài app cần bạn kiểm tra và lưu thủ công. Tuần 32–33 vẫn là bài soạn trước, chờ nguồn thật cuối tuần.
 > **Tùy chọn chấm API:** nút **Chấm qua API · Free → Groq** dùng riêng `GEMINI_FREE_API_KEY` rồi `GROQ_API_KEY`, **không dùng khóa Pay**, chỉ gọi khi bấm. Có chọn model, Dừng và giữ kết quả cũ nếu lỗi; không tự ghi sổ lỗi. Free Tier do tài khoản/project quyết định, không phải tên biến. Giới hạn 32.000 ký tự/gói và 2.048 output tokens; không tự cắt bài dài — dùng xuất `.md` nếu vượt hạn mức.
 > **3 Trụ cột nội dung trọng tâm:**
 > 1. **Giao tiếp tình huống đời thường** *(hẹn lịch, đổi trả, xử lý việc phát sinh, trò chuyện tự nhiên hằng ngày)*.

@@ -449,6 +449,353 @@ async function exportWeeklySource(week, showToast) {
     }
 }
 
+// Reusable interactive branching scenario widget (used by both 2C subtab and Dual Branching blocks)
+function enhanceBranchScenario(container, { chat, showToast, scenarioLabel = '2C', scenarioKey = '2c', path = '', antiExam = false } = {}) {
+    const openingLi = [...container.querySelectorAll(':scope > ul > li')].find(li => /opening/i.test(li.textContent));
+    const h4s = [...container.querySelectorAll(':scope > h4')];
+    if (!openingLi || h4s.length < 2) return false;
+
+    const openingLabel = openingLi.querySelector('strong')?.textContent || 'Opening (Partner):';
+    const partnerName = openingLabel.match(/\(([^)]+)\)/)?.[1] || 'Partner';
+    const openingClone = openingLi.cloneNode(true);
+    openingClone.querySelector('strong')?.remove();
+    const openingText = openingClone.textContent.replace(/^\s*:\s*/, '').trim();
+    const contextText = container.querySelector(':scope > blockquote')?.textContent.trim() || '';
+
+    const branches = h4s.map((h4, bIdx) => {
+        const headingText = h4.textContent.replace(/#\s*$/, '').trim();
+        const idMatch = headingText.match(/Nhánh\s+([A-Z0-9]+)/i);
+        const id = idMatch ? idMatch[1] : String.fromCharCode(65 + bIdx);
+        const label = headingText.replace(/^.*?Nhánh\s+[A-Z0-9]+\s*:\s*/i, '').trim() || headingText;
+        const ul = h4.nextElementSibling?.tagName === 'UL' ? h4.nextElementSibling : null;
+        const fields = {};
+        for (const li of ul ? ul.querySelectorAll(':scope > li') : []) {
+            const key = (li.querySelector('strong')?.textContent || '').toLowerCase();
+            const c = li.cloneNode(true);
+            c.querySelector('strong')?.remove();
+            const val = c.textContent.replace(/^\s*:\s*/, '').trim();
+            if (key.includes('mục tiêu lượt 1')) fields.intent1 = val;
+            else if (key.includes('lượt 1')) fields.cues1 = val;
+            else if (key.includes('gợi ý 1')) fields.model1 = val;
+            else if (key.includes('phản hồi')) fields.followup = val;
+            else if (key.includes('mục tiêu lượt 2')) fields.intent2 = val;
+            else if (key.includes('lượt 2')) fields.cues2 = val;
+            else if (key.includes('gợi ý 2')) fields.model2 = val;
+            else if (key.includes('biến cố') || key.includes('twist')) fields.twist = val;
+        }
+        return { id, label, ...fields, ul, h4 };
+    });
+
+    const scenario = document.createElement('div');
+    scenario.className = 'branch-scenario';
+    let activeId = null;
+    const drafts = new Map();
+    const revealedTurn2 = new Set();
+    const explored = new Set();
+
+    const storeKey = (branchId, turn) => path ? `draft:branch-${scenarioKey}-${branchId}-${turn}:${path}` : '';
+    const loadDraft = branchId => {
+        if (drafts.has(branchId)) return drafts.get(branchId);
+        const saved = (path && typeof learningStore !== 'undefined') ? {
+            t1: learningStore.get(storeKey(branchId, 't1')) || '',
+            t2: learningStore.get(storeKey(branchId, 't2')) || ''
+        } : { t1: '', t2: '' };
+        drafts.set(branchId, saved);
+        return saved;
+    };
+    const saveDraft = (branchId, turn, value) => {
+        const cur = loadDraft(branchId);
+        cur[turn] = value;
+        drafts.set(branchId, cur);
+        if (path && typeof learningStore !== 'undefined') {
+            learningStore.set(storeKey(branchId, turn), value.slice(0, 16000) || null);
+        }
+    };
+    for (const b of branches) {
+        const d = loadDraft(b.id);
+        if (d.t1.trim() || d.t2.trim()) explored.add(b.id);
+    }
+
+    const getLessonMeta = () => {
+        const article = container.closest('article') || document;
+        const introText = article.querySelector('.session-intro')?.textContent || '';
+        const targets = (introText.match(/(?:Plain Collocations|Cụm đích):\s*([^\n]+)/)?.[1] || '').trim();
+        const grammar = (introText.match(/Khung câu & Ngữ pháp[^:]*:\s*([^\n]+)/)?.[1] || '').trim();
+        return { targets, grammar };
+    };
+
+    const buildGeminiPrompt = b => {
+        const d = loadDraft(b.id);
+        const { targets, grammar } = getLessonMeta();
+        if (antiExam) {
+            return [
+                `Continue this branching English conversation as ${partnerName}. I am practicing B1–B2 ${scenarioLabel.toLowerCase()} English via text chat (voice optional).`,
+                `Scenario: ${contextText || partnerName}`,
+                `Chosen Branch (${b.id}): ${b.label}`,
+                '',
+                'Conversation so far:',
+                `- ${partnerName}: ${openingText}`,
+                `- Me (Turn 1): ${d.t1.trim() || b.model1 || '(not typed yet)'}`,
+                `- ${partnerName}: ${b.followup || ''}`,
+                `- Me (Turn 2): ${d.t2.trim() || b.model2 || '(not typed yet)'}`,
+                '',
+                `Next twist to introduce right now: ${b.twist || 'Introduce one realistic unexpected complication or pushback.'}`,
+                targets ? `Optional plain collocations (never force them—only suggest if genuinely natural): ${targets}` : '',
+                grammar ? `Grammar & sentence structures to watch for (only fix when I actually make a mistake): ${grammar}` : '',
+                'Rules:',
+                '- There is NO single "right answer". Accept any clear, natural way I choose to handle the situation.',
+                '- Use plain, everyday English only—strictly NO fancy academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table).',
+                '- Run 4–6 learner turns (1 short partner message at a time). After EACH of my replies, return exactly three concise parts:',
+                'Fix: [Correct at most 1–2 real grammar or naturalness errors, or write "Natural!"]',
+                'Native option: [1 shorter, natural plain English alternative with / breath chunks, framed as an optional idea—not the only right answer]',
+                'Partner: [Your natural in-character reaction moving the branching story forward]',
+                'After the conversation wraps up, list at most 3 real recurring errors in a 5-column table if any appeared.',
+                'Start now by reacting to my Turn 2 and introducing the twist.'
+            ].filter(Boolean).join('\n');
+        }
+        return [
+            `Continue this branching English conversation as ${partnerName}. I am practicing B1–B2 workplace & everyday English via text chat (voice optional).`,
+            `Scenario: ${contextText || partnerName}`,
+            `Chosen Branch (${b.id}): ${b.label}`,
+            '',
+            'Conversation so far:',
+            `- ${partnerName}: ${openingText}`,
+            `- Me (Turn 1): ${d.t1.trim() || b.model1 || '(not typed yet)'}`,
+            `- ${partnerName}: ${b.followup || ''}`,
+            `- Me (Turn 2): ${d.t2.trim() || b.model2 || '(not typed yet)'}`,
+            '',
+            `Next twist to introduce right now: ${b.twist || 'Introduce one realistic unexpected complication or pushback.'}`,
+            targets ? `Try to help me naturally recycle 2–3 of today's chunks if relevant: ${targets}` : '',
+            'Prioritize natural, problem-solving everyday English—strictly NO show-off words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table). Focus on E1 (verb patterns) and E2 (articles/plurals) errors, without inventing mistakes.',
+            'Run 6–8 learner turns (1 short message at a time). After EACH of my replies, give concise feedback:',
+            'Fix: [Correct at most 2 real grammar/Vietlish issues, or write "Natural!"]',
+            'Natural B2 upgrade: [1 crisp, natural B2 spoken/chat version with / breath chunks using sharper verbs or collocations + brief Vietnamese note on why it sounds more natural]',
+            'Then immediately reply in character to keep the conversation moving. Start now by reacting to my Turn 2 and introducing the twist.'
+        ].filter(Boolean).join('\n');
+    };
+
+    const buildFullBranchingPrompt = () => {
+        const { targets, grammar } = getLessonMeta();
+        const branchList = branches.map(b =>
+            `- Option ${b.id}: ${b.label}${b.twist ? ` (Possible twist later: ${b.twist})` : ''}`
+        );
+        return [
+            `Act as BOTH my conversation partner (${partnerName}) AND my plain-English speaking/writing coach in an interactive branching roleplay.`,
+            `I am practicing natural B1–B2 ${scenarioLabel.toLowerCase()} English via text chat (voice optional).`,
+            `Scenario: ${contextText || partnerName}`,
+            '',
+            'Branching directions you can explore based on what I choose (never force one "right" answer—adapt to my real decision):',
+            ...branchList,
+            targets ? `Optional plain collocations / chunks (only suggest when genuinely natural): ${targets}` : '',
+            grammar ? `Grammar & sentence structures to watch for (only fix real mistakes): ${grammar}` : '',
+            '',
+            'Rules:',
+            '- Use plain, everyday English only—strictly NO fancy academic words or corporate buzzwords/clichés.',
+            '- Run 5–7 learner turns (1 short message at a time). After EACH of my replies, return three short parts:',
+            'Fix: [At most 1–2 real grammar/naturalness issues, or "Natural!"]',
+            'Native option: [1 shorter plain English alternative with / breath chunks as an optional idea]',
+            'Partner: [Your natural in-character reply moving the story forward]',
+            'After wrapping up, list at most 3 real recurring errors in a 5-column Markdown table if any appeared.',
+            '',
+            `Start Turn 1 now as ${partnerName} with: "${openingText}"`,
+            'Briefly list the 3 possible directions (A/B/C) as short intents (no full model answers) and wait for my reply.'
+        ].filter(Boolean).join('\n');
+    };
+
+    scenario.practiceAnswers = () => {
+        const list = [];
+        for (const b of branches) {
+            const d = loadDraft(b.id);
+            if (!d) continue;
+            if (d.t1?.trim()) {
+                list.push({
+                    task: `${scenarioLabel} · Nhánh ${b.id} (${b.label}) · Lượt 1`,
+                    context: `${partnerName}: ${openingText}\n${b.intent1 ? `Mục tiêu: ${b.intent1}` : `Cues: ${b.cues1 || ''}`}`,
+                    answer: d.t1.trim()
+                });
+            }
+            if (d.t2?.trim()) {
+                list.push({
+                    task: `${scenarioLabel} · Nhánh ${b.id} (${b.label}) · Lượt 2`,
+                    context: `${partnerName}: ${b.followup || ''}\n${b.intent2 ? `Mục tiêu: ${b.intent2}` : `Cues: ${b.cues2 || ''}`}`,
+                    answer: d.t2.trim()
+                });
+            }
+        }
+        return list;
+    };
+
+    const guideMarkup = (intent, cues) => intent
+        ? `<div class="chat-cues">🎯 <strong>Mục tiêu:</strong> ${escapeHtml(intent)}</div>`
+        : cues ? `<div class="chat-cues"><code>${escapeHtml(cues)}</code></div>` : '';
+
+    const renderBranchUI = () => {
+        const active = branches.find(b => b.id === activeId) || null;
+        const d = active ? loadDraft(active.id) : null;
+        const showTurn2 = active ? (revealedTurn2.has(active.id) || Boolean(d?.t2)) : false;
+
+        scenario.innerHTML = `
+            <div class="branch-status-bar">
+                <span>🎯 Chọn hướng xử lý để bẻ lái hội thoại (không có 1 đáp án đúng duy nhất)</span>
+                <span class="branch-explored">Đã thử: <strong>${explored.size}/${branches.length}</strong> nhánh</span>
+                <button type="button" class="banner-action-btn branch-full-prompt-btn" title="Mở & copy prompt rẽ nhánh đầy đủ để luyện với AI ngoài (Gemini web / ChatGPT / Claude / IDE)">📋 Prompt AI ngoài (Full rẽ nhánh)</button>
+            </div>
+            <div class="chat-turn is-partner branch-opening">
+                <div class="chat-speaker-row">
+                    <span class="chat-speaker">🎬 ${escapeHtml(partnerName)} · Mở đầu</span>
+                    <button type="button" class="practice-tts-btn branch-open-tts">🔊 Nghe</button>
+                </div>
+                <div class="chat-msg">${escapeHtml(openingText)}</div>
+            </div>
+            <div class="branch-choices" role="radiogroup" aria-label="Chọn nhánh hội thoại">
+                ${branches.map(b => `
+                    <button type="button" class="branch-choice-btn ${b.id === activeId ? 'active' : ''} ${explored.has(b.id) ? 'explored' : ''}" data-branch="${escapeHtml(b.id)}">
+                        <span class="branch-id">Nhánh ${escapeHtml(b.id)}${explored.has(b.id) ? ' ✓' : ''}</span>
+                        <strong class="branch-label">${escapeHtml(b.label)}</strong>
+                    </button>`).join('')}
+            </div>
+            ${active ? `
+                <div class="branch-thread">
+                    <div class="chat-turn is-you">
+                        <div class="chat-speaker">🗣️ Bạn · Nhánh ${escapeHtml(active.id)} · Lượt 1</div>
+                        ${guideMarkup(active.intent1, active.cues1)}
+                        <div class="practice-input-row chat-reply-row">
+                            <input type="text" class="practice-answer-input branch-t1-input" value="${escapeHtml(d.t1)}" placeholder="Gõ cách trả lời tự nhiên của bạn cho Nhánh ${escapeHtml(active.id)}..." autocomplete="off">
+                        </div>
+                        <div class="branch-step-actions">
+                            ${!showTurn2 ? `<button type="button" class="primary-btn branch-advance-btn">Gửi & xem phản ứng của ${escapeHtml(partnerName)} →</button>` : ''}
+                            ${active.model1 ? `
+                                <details class="chat-turn-hint">
+                                    <summary>👁 Cách nói tham khảo lượt 1</summary>
+                                    <div class="chat-hint-body">${escapeHtml(active.model1)}</div>
+                                </details>` : ''}
+                        </div>
+                    </div>
+                    ${showTurn2 ? `
+                        <div class="chat-turn is-partner branch-followup">
+                            <div class="chat-speaker-row">
+                                <span class="chat-speaker">⚡ ${escapeHtml(partnerName)} · Diễn biến nhánh ${escapeHtml(active.id)}</span>
+                                <button type="button" class="practice-tts-btn branch-fu-tts">🔊 Nghe</button>
+                            </div>
+                            <div class="chat-msg">${escapeHtml(active.followup || '')}</div>
+                        </div>
+                        <div class="chat-turn is-you">
+                            <div class="chat-speaker">🗣️ Bạn · Xử lý tình huống phát sinh · Lượt 2</div>
+                            ${guideMarkup(active.intent2, active.cues2)}
+                            <div class="practice-input-row chat-reply-row">
+                                <input type="text" class="practice-answer-input branch-t2-input" value="${escapeHtml(d.t2)}" placeholder="Gõ câu trả lời xử lý diễn biến mới..." autocomplete="off">
+                            </div>
+                            ${active.model2 ? `
+                                <details class="chat-turn-hint">
+                                    <summary>👁 Cách nói tham khảo lượt 2</summary>
+                                    <div class="chat-hint-body">${escapeHtml(active.model2)}</div>
+                                </details>` : ''}
+                        </div>
+                        <div class="branch-handoff-card">
+                            <div class="branch-twist"><strong>🎭 Biến cố Tầng 3 (Gemini Twist):</strong> ${escapeHtml(active.twist || '')}</div>
+                            <div class="practice-actions branch-handoff-actions">
+                                <button type="button" class="banner-action-btn branch-copy-btn">📋 Mở / Copy prompt nhánh ${escapeHtml(active.id)} (AI ngoài)</button>
+                                <button type="button" class="branch-gemini-btn">💬 Đưa vào Chat trên web</button>
+                                <button type="button" class="branch-switch-btn">🔄 Thử rẽ nhánh khác</button>
+                            </div>
+                        </div>` : ''}
+                </div>` : `
+                <div class="branch-empty-prompt">👆 Bấm chọn <strong>Nhánh A, B hoặc C</strong> ở trên để bắt đầu bẻ lái cuộc hội thoại.</div>`}
+        `;
+
+        scenario.querySelector('.branch-open-tts').onclick = () => speakPracticeText(openingText);
+        const fullPromptBtn = scenario.querySelector('.branch-full-prompt-btn');
+        if (fullPromptBtn) {
+            fullPromptBtn.onclick = () => {
+                showAIHandoff({
+                    title: `Prompt rẽ nhánh đầy đủ · ${partnerName} (dán vào Gemini / ChatGPT / Claude / IDE)`,
+                    filename: `branch-${scenarioKey}-full-prompt.md`,
+                    text: buildFullBranchingPrompt(),
+                    showToast
+                });
+            };
+        }
+        scenario.querySelectorAll('.branch-choice-btn').forEach(btn => {
+            btn.onclick = () => {
+                activeId = btn.dataset.branch;
+                loadDraft(activeId);
+                renderBranchUI();
+                scenario.querySelector('.branch-t1-input')?.focus();
+            };
+        });
+
+        if (active) {
+            const t1Input = scenario.querySelector('.branch-t1-input');
+            if (t1Input) {
+                t1Input.after(createVoiceInputButton(t1Input, showToast));
+                t1Input.oninput = () => saveDraft(active.id, 't1', t1Input.value);
+                t1Input.onkeydown = e => {
+                    if (e.key === 'Enter' && !showTurn2) {
+                        e.preventDefault();
+                        revealedTurn2.add(active.id);
+                        explored.add(active.id);
+                        renderBranchUI();
+                        scenario.querySelector('.branch-t2-input')?.focus();
+                    }
+                };
+            }
+            const advBtn = scenario.querySelector('.branch-advance-btn');
+            if (advBtn) {
+                advBtn.onclick = () => {
+                    revealedTurn2.add(active.id);
+                    explored.add(active.id);
+                    renderBranchUI();
+                    scenario.querySelector('.branch-t2-input')?.focus();
+                };
+            }
+            const fuTts = scenario.querySelector('.branch-fu-tts');
+            if (fuTts) fuTts.onclick = () => speakPracticeText(active.followup || '');
+            const t2Input = scenario.querySelector('.branch-t2-input');
+            if (t2Input) {
+                t2Input.after(createVoiceInputButton(t2Input, showToast));
+                t2Input.oninput = () => {
+                    saveDraft(active.id, 't2', t2Input.value);
+                    explored.add(active.id);
+                };
+            }
+            const geminiBtn = scenario.querySelector('.branch-gemini-btn');
+            if (geminiBtn) {
+                geminiBtn.onclick = () => {
+                    explored.add(active.id);
+                    chat?.(buildGeminiPrompt(active));
+                };
+            }
+            const copyBtn = scenario.querySelector('.branch-copy-btn');
+            if (copyBtn) {
+                copyBtn.onclick = () => {
+                    explored.add(active.id);
+                    showAIHandoff({
+                        title: `Prompt đi tiếp Nhánh ${active.id} · ${partnerName} (AI ngoài)`,
+                        filename: `branch-${scenarioKey}-${active.id.toLowerCase()}-prompt.md`,
+                        text: buildGeminiPrompt(active),
+                        showToast
+                    });
+                };
+            }
+            const switchBtn = scenario.querySelector('.branch-switch-btn');
+            if (switchBtn) {
+                switchBtn.onclick = () => {
+                    activeId = null;
+                    renderBranchUI();
+                };
+            }
+        }
+    };
+
+    openingLi.closest('ul').replaceWith(scenario);
+    for (const b of branches) {
+        b.h4.remove();
+        b.ul?.remove();
+    }
+    renderBranchUI();
+    return true;
+}
+
 // Enhance Block 2 into sub-tabs: Target Bank, 3-Second Flashcard Deck, Chat-Bubble Tier 2, AI Roleplay
 function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
     const h3s = [...block.querySelectorAll(':scope > h3')];
@@ -761,317 +1108,9 @@ function enhanceActiveReflexBlock(block, { chat, showToast } = {}) {
     // Enhance 2C Branching Scenario into interactive choice tree + Gemini Chat / Free copy handoff
     const branchGroup = groups.find(g => g.kind === 'branching');
     if (branchGroup) {
-        const pane = branchGroup.pane;
-        const openingLi = [...pane.querySelectorAll(':scope > ul > li')].find(li => /opening/i.test(li.textContent));
-        const h4s = [...pane.querySelectorAll(':scope > h4')];
-        if (openingLi && h4s.length >= 2) {
-            const openingLabel = openingLi.querySelector('strong')?.textContent || 'Opening (Partner):';
-            const partnerName = openingLabel.match(/\(([^)]+)\)/)?.[1] || 'Partner';
-            const openingClone = openingLi.cloneNode(true);
-            openingClone.querySelector('strong')?.remove();
-            const openingText = openingClone.textContent.replace(/^\s*:\s*/, '').trim();
-            const contextText = pane.querySelector(':scope > blockquote')?.textContent.trim() || '';
-
-            const branches = h4s.map((h4, bIdx) => {
-                const headingText = h4.textContent.replace(/#\s*$/, '').trim();
-                const idMatch = headingText.match(/Nhánh\s+([A-Z0-9]+)/i);
-                const id = idMatch ? idMatch[1] : String.fromCharCode(65 + bIdx);
-                const label = headingText.replace(/^.*?Nhánh\s+[A-Z0-9]+\s*:\s*/i, '').trim() || headingText;
-                const ul = h4.nextElementSibling?.tagName === 'UL' ? h4.nextElementSibling : null;
-                const fields = {};
-                for (const li of ul ? ul.querySelectorAll(':scope > li') : []) {
-                    const key = (li.querySelector('strong')?.textContent || '').toLowerCase();
-                    const c = li.cloneNode(true);
-                    c.querySelector('strong')?.remove();
-                    const val = c.textContent.replace(/^\s*:\s*/, '').trim();
-                    if (key.includes('lượt 1')) fields.cues1 = val;
-                    else if (key.includes('gợi ý 1')) fields.model1 = val;
-                    else if (key.includes('phản hồi')) fields.followup = val;
-                    else if (key.includes('lượt 2')) fields.cues2 = val;
-                    else if (key.includes('gợi ý 2')) fields.model2 = val;
-                    else if (key.includes('biến cố') || key.includes('twist')) fields.twist = val;
-                }
-                return { id, label, ...fields, ul, h4 };
-            });
-
-            const scenario = document.createElement('div');
-            scenario.className = 'branch-scenario';
-            let activeId = null;
-            const drafts = new Map();
-            const revealedTurn2 = new Set();
-            const explored = new Set();
-
-            const getLessonMeta = () => {
-                const article = block.closest('article') || document;
-                const introText = article.querySelector('.session-intro')?.textContent || '';
-                const targets = introText.match(/Cụm đích:\s*([^\n]+)/)?.[1]?.trim() || '';
-                const relay = introText.match(/Ôn chéo buổi trước:\s*([^\n]+)/)?.[1]?.trim() || '';
-                return { targets, relay };
-            };
-
-            const coachingRules = ({ targets, relay }) => [
-                targets ? `Target chunks to recycle naturally (when they fit): ${targets}` : '',
-                relay ? `Previous-session chunks to recycle if relevant: ${relay}` : '',
-                '',
-                'Coaching Goals (Sentence Building · Idea Structuring · Grammar Reflexes):',
-                '- Style: natural B1–B2 everyday/workplace English. Strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).',
-                '- Focus on helping me build complete sentences and short paragraphs mentally before speaking: core S–V–O first (8–14 words), one clear connector (because / so / before / unless / in case / while), and short separate sentences instead of one long run-on.',
-                '- Watch for real errors without inventing mistakes: E1 (verb patterns), E2 (articles/plurals/uncountables), E3 (tense), E4 (prepositions/word choice), Vietlish.',
-                '',
-                'Turn-by-Turn Loop (run 6–8 learner turns, ONE short turn at a time):',
-                '1. After EACH of my replies, give concise 4-line feedback:',
-                '   - **Fix:** Correct at most 2 real grammar/Vietlish issues, or write "Natural!".',
-                '   - **Sentence & Grammar Tip (VI):** 1–2 short lines in Vietnamese explaining the S–V–O structure, connector, or grammar rule behind the fix/upgrade.',
-                '   - **Natural B2 Upgrade:** 1 crisp, natural B2 spoken/chat version with / between 2–5 word sound blocks (zero buzzwords).',
-                '   - **Quick Retry (only if needed):** If I had a clear grammar break or fragmented sentence, ask me to type 1 quick fixed sentence before continuing.',
-                '2. Then reply in character as ' + partnerName + ' (1–3 natural sentences), adapting dynamically to MY actual decision and introducing realistic twists/pushback.',
-                '3. Below your in-character line, add a brief scaffolding hint (WITHOUT spoiling full model sentences) so I practice building ideas in my head:',
-                '   - **🧭 Idea Map (3 hooks):** [Hook 1: Direct status/answer] → [Hook 2: Reason/condition] → [Hook 3: Next step]',
-                '   - **🔗 Connector / Grammar cue:** suggest 1 useful connector or structure to try.',
-                '',
-                'End-of-Session Wrap-Up (after 6–8 turns):',
-                '- Stop the roleplay and output:',
-                '  1. At most 3 real errors in a 5-column Markdown table: `| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |`',
-                '  2. 3–4 best Natural B2 Upgrades from my turns (with / sound blocks + reusable collocations) so I can save them to D1.',
-                '  3. One 30-second Swap-Context drill: keep 1 grammar structure I practiced, switch to a new everyday/work situation.'
-            ].filter(line => line !== '');
-
-            const buildFullBranchingPrompt = () => {
-                const meta = getLessonMeta();
-                const branchList = branches.map(b =>
-                    `- Option ${b.id}: ${b.label}${b.twist ? ` (Possible twist later: ${b.twist})` : ''}`
-                );
-                return [
-                    `Act as BOTH my conversation partner (${partnerName}) AND my B2 Plain English speaking/writing coach in an interactive branching roleplay.`,
-                    'I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).',
-                    `Scenario: ${contextText || partnerName}`,
-                    '',
-                    'Branching directions you can explore based on what I choose (do NOT force me onto a rigid script—adapt to my real answer):',
-                    ...branchList,
-                    ...coachingRules(meta),
-                    '',
-                    `Start Turn 1 right now as ${partnerName} with this opening line (you may make it sound natural):`,
-                    `"${openingText}"`,
-                    'Briefly list the 3 possible directions (A/B/C) as short intents (no full model answers) plus your first 🧭 Idea Map (3 hooks) and 🔗 Connector cue, then wait for my reply.'
-                ].join('\n');
-            };
-
-            const buildGeminiPrompt = b => {
-                const d = drafts.get(b.id) || { t1: '', t2: '' };
-                const meta = getLessonMeta();
-                return [
-                    `Continue this branching English roleplay as BOTH ${partnerName} AND my B2 Plain English speaking/writing coach.`,
-                    'I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).',
-                    `Scenario: ${contextText || partnerName}`,
-                    `Chosen Branch (${b.id}): ${b.label}`,
-                    '',
-                    'Conversation so far:',
-                    `- ${partnerName}: ${openingText}`,
-                    `- Me (Turn 1): ${d.t1.trim() || b.model1 || '(not typed yet)'}`,
-                    `- ${partnerName}: ${b.followup || ''}`,
-                    `- Me (Turn 2): ${d.t2.trim() || b.model2 || '(not typed yet)'}`,
-                    '',
-                    `Next twist to introduce right now: ${b.twist || 'Introduce one realistic unexpected complication or pushback.'}`,
-                    ...coachingRules(meta),
-                    '',
-                    'Start now by giving brief 4-line feedback on my Turn 1–2 replies above (only if I typed them), then react in character to introduce the twist with the 🧭 Idea Map and 🔗 Connector cue.'
-                ].join('\n');
-            };
-
-            scenario.practiceAnswers = () => {
-                const list = [];
-                for (const b of branches) {
-                    const d = drafts.get(b.id);
-                    if (!d) continue;
-                    if (d.t1?.trim()) {
-                        list.push({
-                            task: `2C · Nhánh ${b.id} (${b.label}) · Lượt 1`,
-                            context: `${partnerName}: ${openingText}\nCues: ${b.cues1 || ''}`,
-                            answer: d.t1.trim()
-                        });
-                    }
-                    if (d.t2?.trim()) {
-                        list.push({
-                            task: `2C · Nhánh ${b.id} (${b.label}) · Lượt 2`,
-                            context: `${partnerName}: ${b.followup || ''}\nCues: ${b.cues2 || ''}`,
-                            answer: d.t2.trim()
-                        });
-                    }
-                }
-                return list;
-            };
-
-            const renderBranchUI = () => {
-                const active = branches.find(b => b.id === activeId) || null;
-                const d = active ? (drafts.get(active.id) || { t1: '', t2: '' }) : null;
-                const showTurn2 = active ? (revealedTurn2.has(active.id) || Boolean(d?.t2)) : false;
-
-                scenario.innerHTML = `
-                    <div class="branch-status-bar">
-                        <span>🎯 Chọn hướng xử lý để bẻ lái hội thoại</span>
-                        <span class="branch-explored">Đã thử: <strong>${explored.size}/${branches.length}</strong> nhánh</span>
-                        <button type="button" class="banner-action-btn branch-full-prompt-btn" title="Mở & copy prompt rẽ nhánh đầy đủ để luyện với AI ngoài (Gemini web / ChatGPT / Claude / IDE)">📋 Prompt AI ngoài (Full rẽ nhánh)</button>
-                    </div>
-                    <div class="chat-turn is-partner branch-opening">
-                        <div class="chat-speaker-row">
-                            <span class="chat-speaker">🎬 ${escapeHtml(partnerName)} · Mở đầu</span>
-                            <button type="button" class="practice-tts-btn branch-open-tts">🔊 Nghe</button>
-                        </div>
-                        <div class="chat-msg">${escapeHtml(openingText)}</div>
-                    </div>
-                    <div class="branch-choices" role="radiogroup" aria-label="Chọn nhánh hội thoại">
-                        ${branches.map(b => `
-                            <button type="button" class="branch-choice-btn ${b.id === activeId ? 'active' : ''} ${explored.has(b.id) ? 'explored' : ''}" data-branch="${escapeHtml(b.id)}">
-                                <span class="branch-id">Nhánh ${escapeHtml(b.id)}${explored.has(b.id) ? ' ✓' : ''}</span>
-                                <strong class="branch-label">${escapeHtml(b.label)}</strong>
-                            </button>`).join('')}
-                    </div>
-                    ${active ? `
-                        <div class="branch-thread">
-                            <div class="chat-turn is-you">
-                                <div class="chat-speaker">🗣️ Bạn · Nhánh ${escapeHtml(active.id)} · Lượt 1</div>
-                                ${active.cues1 ? `<div class="chat-cues"><code>${escapeHtml(active.cues1)}</code></div>` : ''}
-                                <div class="practice-input-row chat-reply-row">
-                                    <input type="text" class="practice-answer-input branch-t1-input" value="${escapeHtml(d.t1)}" placeholder="Gõ câu trả lời của bạn để rẽ sang Nhánh ${escapeHtml(active.id)}..." autocomplete="off">
-                                </div>
-                                <div class="branch-step-actions">
-                                    ${!showTurn2 ? `<button type="button" class="primary-btn branch-advance-btn">Gửi & xem phản ứng của ${escapeHtml(partnerName)} →</button>` : ''}
-                                    ${active.model1 ? `
-                                        <details class="chat-turn-hint">
-                                            <summary>👁 Gợi ý lượt 1</summary>
-                                            <div class="chat-hint-body">${escapeHtml(active.model1)}</div>
-                                        </details>` : ''}
-                                </div>
-                            </div>
-                            ${showTurn2 ? `
-                                <div class="chat-turn is-partner branch-followup">
-                                    <div class="chat-speaker-row">
-                                        <span class="chat-speaker">⚡ ${escapeHtml(partnerName)} · Diễn biến nhánh ${escapeHtml(active.id)}</span>
-                                        <button type="button" class="practice-tts-btn branch-fu-tts">🔊 Nghe</button>
-                                    </div>
-                                    <div class="chat-msg">${escapeHtml(active.followup || '')}</div>
-                                </div>
-                                <div class="chat-turn is-you">
-                                    <div class="chat-speaker">🗣️ Bạn · Xử lý tình huống phát sinh · Lượt 2</div>
-                                    ${active.cues2 ? `<div class="chat-cues"><code>${escapeHtml(active.cues2)}</code></div>` : ''}
-                                    <div class="practice-input-row chat-reply-row">
-                                        <input type="text" class="practice-answer-input branch-t2-input" value="${escapeHtml(d.t2)}" placeholder="Gõ câu trả lời xử lý diễn biến mới..." autocomplete="off">
-                                    </div>
-                                    ${active.model2 ? `
-                                        <details class="chat-turn-hint">
-                                            <summary>👁 Gợi ý lượt 2</summary>
-                                            <div class="chat-hint-body">${escapeHtml(active.model2)}</div>
-                                        </details>` : ''}
-                                </div>
-                                <div class="branch-handoff-card">
-                                    <div class="branch-twist"><strong>🎭 Biến cố Tầng 3 (Gemini Twist):</strong> ${escapeHtml(active.twist || '')}</div>
-                                    <div class="practice-actions branch-handoff-actions">
-                                        <button type="button" class="banner-action-btn branch-copy-btn">📋 Mở / Copy prompt nhánh ${escapeHtml(active.id)} (AI ngoài)</button>
-                                        <button type="button" class="branch-gemini-btn">💬 Đưa vào Chat trên web</button>
-                                        <button type="button" class="branch-switch-btn">🔄 Thử rẽ nhánh khác</button>
-                                    </div>
-                                </div>` : ''}
-                        </div>` : `
-                        <div class="branch-empty-prompt">👆 Bấm chọn <strong>Nhánh A, B hoặc C</strong> ở trên để bắt đầu bẻ lái cuộc hội thoại.</div>`}
-                `;
-
-                scenario.querySelector('.branch-open-tts').onclick = () => speakPracticeText(openingText);
-                const fullPromptBtn = scenario.querySelector('.branch-full-prompt-btn');
-                if (fullPromptBtn) {
-                    fullPromptBtn.onclick = () => {
-                        showAIHandoff({
-                            title: `Prompt rẽ nhánh đầy đủ · ${partnerName} (dán vào Gemini / ChatGPT / Claude / IDE)`,
-                            filename: 'branching-roleplay-prompt.md',
-                            text: buildFullBranchingPrompt(),
-                            showToast
-                        });
-                    };
-                }
-                scenario.querySelectorAll('.branch-choice-btn').forEach(btn => {
-                    btn.onclick = () => {
-                        activeId = btn.dataset.branch;
-                        if (!drafts.has(activeId)) drafts.set(activeId, { t1: '', t2: '' });
-                        renderBranchUI();
-                        scenario.querySelector('.branch-t1-input')?.focus();
-                    };
-                });
-
-                if (active) {
-                    const t1Input = scenario.querySelector('.branch-t1-input');
-                    if (t1Input) {
-                        t1Input.after(createVoiceInputButton(t1Input, showToast));
-                        t1Input.oninput = () => {
-                            const cur = drafts.get(active.id) || { t1: '', t2: '' };
-                            cur.t1 = t1Input.value;
-                            drafts.set(active.id, cur);
-                        };
-                        t1Input.onkeydown = e => {
-                            if (e.key === 'Enter' && !showTurn2) {
-                                e.preventDefault();
-                                revealedTurn2.add(active.id);
-                                explored.add(active.id);
-                                renderBranchUI();
-                                scenario.querySelector('.branch-t2-input')?.focus();
-                            }
-                        };
-                    }
-                    const advBtn = scenario.querySelector('.branch-advance-btn');
-                    if (advBtn) {
-                        advBtn.onclick = () => {
-                            revealedTurn2.add(active.id);
-                            explored.add(active.id);
-                            renderBranchUI();
-                            scenario.querySelector('.branch-t2-input')?.focus();
-                        };
-                    }
-                    const fuTts = scenario.querySelector('.branch-fu-tts');
-                    if (fuTts) fuTts.onclick = () => speakPracticeText(active.followup || '');
-                    const t2Input = scenario.querySelector('.branch-t2-input');
-                    if (t2Input) {
-                        t2Input.after(createVoiceInputButton(t2Input, showToast));
-                        t2Input.oninput = () => {
-                            const cur = drafts.get(active.id) || { t1: '', t2: '' };
-                            cur.t2 = t2Input.value;
-                            drafts.set(active.id, cur);
-                            explored.add(active.id);
-                        };
-                    }
-                    const geminiBtn = scenario.querySelector('.branch-gemini-btn');
-                    if (geminiBtn) {
-                        geminiBtn.onclick = () => {
-                            explored.add(active.id);
-                            chat?.(buildGeminiPrompt(active));
-                        };
-                    }
-                    const copyBtn = scenario.querySelector('.branch-copy-btn');
-                    if (copyBtn) {
-                        copyBtn.onclick = () => {
-                            explored.add(active.id);
-                            showAIHandoff({
-                                title: `Prompt đi tiếp Nhánh ${active.id} · ${partnerName} (AI ngoài)`,
-                                filename: `branch-${active.id.toLowerCase()}-prompt.md`,
-                                text: buildGeminiPrompt(active),
-                                showToast
-                            });
-                        };
-                    }
-                    const switchBtn = scenario.querySelector('.branch-switch-btn');
-                    if (switchBtn) {
-                        switchBtn.onclick = () => {
-                            activeId = null;
-                            renderBranchUI();
-                        };
-                    }
-                }
-            };
-
-            openingLi.closest('ul').replaceWith(scenario);
-            for (const b of branches) {
-                b.h4.remove();
-                b.ul?.remove();
-            }
-            renderBranchUI();
-        }
+        enhanceBranchScenario(branchGroup.pane, {
+            chat, showToast, scenarioLabel: '2C', scenarioKey: '2c', path: block.dataset.outputPath || ''
+        });
     }
 
     tabs.className = 'reflex-subtabs';
@@ -1399,8 +1438,9 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
     // Only enhance recognized lessons. An edited document can still be read as ordinary Markdown.
     const headings = [...body.querySelectorAll(':scope > h2')];
     const output = headings.length === 4 && /Cấp 1/.test(headings[0].textContent);
+    const dualBranching = headings.length === 4 && /Toolbox|Khởi động/i.test(headings[0].textContent) && /Đời thường|Everyday/i.test(headings[1].textContent);
     const wrapup = day.number === 6 && /week-3[0-3]\//.test(path);
-    const modern = output || wrapup;
+    const modern = output || dualBranching || wrapup;
     const minutes = headings.map(h => Number(h.textContent.match(/\((\d+)\s*mins?\b/i)?.[1]));
     if (!headings.length || minutes.some(n => !n) ||
         headings.some((h, i) => !new RegExp(`(?:Block|Part) ${i + 1}:`).test(h.textContent))) return;
@@ -1409,7 +1449,7 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
     article.querySelector('#doc-main-title').textContent = title.replace(/^.*?Day \d+:\s*/, '').replace(/\s*\([^()]+\)$/, '');
     article.querySelector('.badge-tag').textContent = `${weekdays[day.number - 1]} · Day ${day.number}`;
     article.querySelector('.badge-time').textContent = `${minutes.reduce((a, b) => a + b)} phút`;
-    article.querySelector('.badge-words').textContent = `Tuần ${week} · ${modern ? `Output ${wrapup ? 30 : 50}m · Gõ/Chat` : 'Daily Practice 2.0'}`;
+    article.querySelector('.badge-words').textContent = `Tuần ${week} · ${dualBranching ? 'Dual Branching 50m · Gõ/Chat' : modern ? `Output ${wrapup ? 30 : 50}m · Gõ/Chat` : 'Daily Practice 2.0'}`;
 
     const intro = element('details', '', 'session-intro');
     intro.append(element('summary', 'Mục tiêu và cụm từ của buổi học'));
@@ -1423,17 +1463,35 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
         return section;
     });
 
-    // Apply Daily Practice 2.0 block enhancements
-    if (output) {
+    // Apply Daily Practice 2.0 / Dual Branching block enhancements
+    if (dualBranching) {
+        for (const ol of blocks[0].querySelectorAll('ol')) {
+            ol.classList.add('target-card-list');
+            for (const li of ol.querySelectorAll(':scope > li')) {
+                const speakText = li.querySelector('code, strong')?.textContent || '';
+                if (!speakText.trim()) continue;
+                const tts = document.createElement('button');
+                tts.type = 'button';
+                tts.className = 'practice-tts-btn';
+                tts.textContent = '🔊 Nghe';
+                tts.title = 'Nghe phát âm mẫu';
+                tts.onclick = () => speakPracticeText(speakText);
+                li.prepend(tts);
+            }
+        }
+        enhanceBranchScenario(blocks[1], { chat, showToast, scenarioLabel: 'Đời thường', scenarioKey: 'everyday', path, antiExam: true });
+        enhanceBranchScenario(blocks[2], { chat, showToast, scenarioLabel: 'Công việc', scenarioKey: 'workplace', path, antiExam: true });
+    } else if (output) {
         blocks[0].dataset.outputPath = path;
+        blocks[1].dataset.outputPath = path;
         enhanceActiveReflexBlock(blocks[0], { chat, showToast });
         enhanceActiveReflexBlock(blocks[1], { chat, showToast });
         enhanceOutputWriting(blocks, { chat, showToast });
     } else if (wrapup) {
-        const label = element('label', 'Gõ đoạn 4–6 câu của bạn', 'session-log');
+        const label = element('label', 'Gõ đoạn trả lời hoặc tóm tắt của bạn', 'session-log');
         const input = element('textarea', '', 'output-writing');
         input.rows = 6;
-        input.dataset.practiceTask = 'Stress test · 4–6 câu';
+        input.dataset.practiceTask = 'Stress test · Ôn tập cuối tuần';
         input.dataset.practiceContext = blocks[1].textContent.trim();
         label.append(input);
         blocks[1].append(label);
@@ -1447,7 +1505,7 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
     }
     if (!modern && blocks[1]) enhanceActiveReflexBlock(blocks[1], { chat, showToast });
     if (!modern && blocks[2]) enhanceSwitchingBlock(blocks[2], { chat, showToast });
-    const speakingBlock = blocks.find(b => [...b.querySelectorAll('blockquote p')].some(p => /must-use/i.test(p.textContent))) || blocks[3];
+    const speakingBlock = dualBranching ? null : (blocks.find(b => [...b.querySelectorAll('blockquote p')].some(p => /must-use/i.test(p.textContent))) || blocks[3]);
     const stopRecorder = speakingBlock ? enhanceSpeakingBlock(speakingBlock) : null;
     if (modern) for (const box of body.querySelectorAll('.voice-recorder-box')) {
         const optional = element('details');
@@ -1464,7 +1522,7 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
         tick();
     };
     review.append(reviewLink, element('small', '5 phút ôn → 5 phút điền cụm → 3 phút đổi cách nói → 2 phút nói lại.'));
-    if (!output && minutes[2] === 15) headings[2].after(review);
+    if (!output && !dualBranching && minutes[2] === 15) headings[2].after(review);
     const state = { index: 0, done: [], remaining: {}, ...read(day), total: blocks.length };
     let gradingController = null;
     state.remaining = { ...state.remaining };
@@ -1475,7 +1533,9 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
         learningStore.set(`day:${progressPath(path)}`, { index, total, remaining: { ...remaining }, until });
         for (let i = 0; i < total; i++) learningStore.set(`block:${i}:${progressPath(path)}`, state.done.includes(i) || null);
     }
-    const names = output ? ['🟢 Dễ', '🟡 Trung bình', '🔴 Khó', '📝 Chốt lỗi'] : wrapup ? ['Ôn cụm chậm', 'Stress test', 'Ghi lỗi'] :
+    const names = dualBranching ? ['🧰 Toolbox', '☕ Đời thường', '💼 Công việc', '📝 Chốt lỗi'] :
+        output ? ['🟢 Dễ', '🟡 Trung bình', '🔴 Khó', '📝 Chốt lỗi'] :
+        wrapup ? ['Ôn cụm & lỗi', 'Replay / Stress test', 'Ghi lỗi'] :
         ['Sửa lỗi', 'Phản xạ', 'Đổi cách nói', 'Luyện nói', 'Ghi lỗi'];
     const steps = element('div', '', 'session-steps');
     const controls = element('div', '', 'session-controls');
@@ -1612,7 +1672,7 @@ function renderPractice({ practice, path, body, title, markdown = '', onStep, ch
         quickForm.querySelector('.eq-wrong').setAttribute('aria-label', 'Câu đã viết');
         quickForm.querySelector('.eq-fix').setAttribute('aria-label', 'Cách sửa chuẩn');
         // Separate v1 drafts from historical five-block lesson progress; no old records are deleted.
-        for (const [i, field] of [...body.querySelectorAll('.practice-answer-input:not(.flash-answer-input), .output-writing')].entries()) {
+        for (const [i, field] of [...body.querySelectorAll('.practice-answer-input:not(.flash-answer-input):not(.branch-t1-input):not(.branch-t2-input), .output-writing')].entries()) {
             const key = `draft:output-${i}:${path}`;
             field.maxLength = 16000;
             field.value = learningStore.get(key) || '';

@@ -1,169 +1,100 @@
-# Week 31 — Day 3: Xác nhận lịch và điều kiện
+# Week 31 — Day 3: Xác nhận giờ hẹn, thời lượng và điều kiện
 
-> **2027-01-06 · Asking & Clarifying** · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.
-> **Cụm đích:** `Just to confirm` · `take place` · `arrangements` · `for + duration / in + ETA` · `In that case` · `Could you clarify ...?`
-> **Ôn chéo buổi trước:** `Do you mean ...?` · `Could you clarify ...?` · `Just to confirm` — Day D−1 → Day D.
-> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md). Không lấy notes/ tĩnh hoặc giả định transcript chưa được cung cấp.
+> **2027-01-06 · Dual Branching** *(Đời thường: Services & Shopping · Công việc: Asking & Clarifying)* · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.
+> **Plain Collocations:** `book a time` · `take extra time` · `fix a mistake` · `send an update` · `keep it simple`
+> **Khung câu & Ngữ pháp (E2 + E4):** `for + [khoảng thời gian] vs. in + [sau bao lâu nữa]` · `Would it be possible to + [V0]?` · `In that case, + [S + V].` · `E4: for vs. in · according to` · `E2: Danh từ không đếm được (information, feedback, time)`
+> **Ôn chéo FSRS:** `Do you mean ...?` · `Could you clarify ...?` · `Just to confirm` *(tùy chọn, dùng nếu thấy tự nhiên)*
+> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md).
 
-## Block 1: 🟢 Cấp 1 — Dễ (10 mins)
+## Block 1: 🧰 Nạp nhanh Toolbox (3 mins)
 
-### Target Bank
+Đọc lướt **3 phút** trước khi vào tình huống. Đây là **hộp công cụ tùy chọn** — không học thuộc lòng, không bị ép dùng hết; thấy cụm nào hợp nhánh bạn chọn thì rút ra dùng.
 
-Không dành thêm thời gian học lý thuyết. Chọn cụm để dùng ngay khi tự tạo câu.
+### Plain Collocations thông dụng (dễ hiểu, không fancy)
 
-1. **`Just to confirm`** — xác nhận lại một thông tin. *Just to confirm, / should I collect the parcel / before the shop closes at six?*
-2. **`take place`** — diễn ra theo lịch. *The club meeting will / take place on Saturday / after our easy morning run.*
-3. **`arrangements`** — việc thu xếp cụ thể. *I've made arrangements / for an early taxi / so we won't miss our flight.*
-4. **`for + duration / in + ETA`** — for = kéo dài; in = sau bao lâu. *I waited / for twenty minutes, / but the next bus leaves in ten minutes.*
-5. **`In that case`** — nếu vậy thì. *In that case, / let's sit inside / and order some coffee while we wait.*
-6. **`Could you clarify ...?`** — nhờ làm rõ điều cụ thể. *Could you clarify / whether breakfast is included / in the price of this room?*
+1. **`book a time`** *(Đời thường)* — đặt lịch giờ cụ thể. *Can I book a time / on Saturday morning instead?*
+2. **`take extra time`** *(Đời thường)* — tốn thêm thời gian. *Could you tell me / if the check will take extra time?*
+3. **`fix a mistake`** *(Công việc)* — sửa một lỗi sai. *Confirming the column name now / helps us avoid fixing a mistake later.*
+4. **`send an update`** *(Công việc)* — gửi thông báo cập nhật. *I'll send an update / as soon as the test finishes.*
+5. **`keep it simple`** *(Công việc)* — giữ mọi thứ đơn giản, dễ hiểu. *Let's keep it simple / and keep the old column for three days.*
 
-### 1A. Sửa lỗi chủ đích (3 mins)
+### Khung câu thực dụng & Điểm ngữ pháp
 
-Ưu tiên lỗi thực tế của buổi trước nếu đã có. Nếu chưa có, dùng hai bẫy E2 / E4 dưới đây; không coi đây là lỗi bạn vừa mắc.
+- **`for + [khoảng thời gian] vs. in + [sau bao lâu nữa]`** — Phân biệt độ dài công việc với mốc hoàn thành. *The check takes 40 minutes, / so it will be ready / in an hour.* *(Lưu ý: ❌ wait in 20 minutes → ✅ wait for 20 minutes)*
+- **`Would it be possible to + [V0]?`** — Đề nghị/xin đổi điều kiện một cách lịch sự. *Would it be possible / to keep the old column / for three more days?* *(Lưu ý: Dùng được cho cả đời thường (đổi lịch) lẫn công việc (thương lượng))*
+- **`In that case, + [S + V].`** — Nếu vậy thì... (phản ứng nhanh khi tình huống đổi). *In that case, / I'll call you at four / before I leave home.* *(Lưu ý: Nối mạch cực tự nhiên khi đối phương báo thay đổi)*
+- **Ngữ pháp E4 · for vs. in · according to:** for + khoảng thời gian (for two hours); in + mốc tương lai (in two hours); luôn có to sau according. — ❌ *worked in two hours / according the plan* → ✅ *worked for two hours / according to the plan*
+- **Ngữ pháp E2 · Danh từ không đếm được (information, feedback, time):** Không thêm -s và không dùng a/an trước information / feedback / advice. — ❌ *an information / many feedbacks* → ✅ *some information / useful feedback*
 
-1. **E2 · Articles / plurals:** Tạo một câu đời thường với advice hoặc content (không đếm được, không thêm -s); một câu công việc nói về social media (không dùng the).
-2. **E4 · Prepositions / connectors:** Tạo một câu với on our team (dùng on, không in); một câu phân biệt look into (điều tra) với look over (xem lướt).
-Gõ tổng cộng **2–3 câu mới**, có cả đời thường và công việc. Không chép mẫu; thay người, đồ vật hoặc thời điểm.
+## Block 2: ☕ Chuyện Đời Thường — Services & Shopping (20 mins)
 
-<details>
-<summary>Gợi ý kiểm tra sau khi tự gõ</summary>
+> **Bối cảnh:** Đem laptop/điện thoại đi sửa, tiệm báo chiều Thứ Sáu xong nhưng có thể phải kiểm tra thêm · **Toolbox gợi ý:** `book a time` · `take extra time` · `for vs. in` · `In that case` · `Would it be possible to + V0?` · **Không có 1 đáp án đúng duy nhất** — chọn nhánh bạn muốn đi, gõ theo ý mình rồi đấu tiếp biến cố với Gemini.
 
-- **E2:** Thanks for / the useful advice / about my race plan. / We should check / social media feedback / after the launch.
-- **E4:** A new engineer / on our team / joined this week. / I'll look into / the failed run / after I look over the logs.
+- **Opening (Repair Technician):** Your phone battery replacement should be ready on Friday afternoon, though the final check might take extra time.
 
-</details>
+#### 🔀 Nhánh A: Xác nhận giờ lấy chắc chắn & hỏi gọi trước khi qua (Confirm pickup)
+- **Mục tiêu lượt 1:** Xác nhận xem có thể lấy trước 6 giờ chiều Thứ Sáu không và hỏi xem bạn có nên gọi trước khi qua không.
+- **Gợi ý 1:** Just to make sure, / can I pick it up / before 6 PM on Friday? / Also, should I call you first / so I don't wait for a long time?
+- **Phản hồi (Repair Technician):** Yes, please call at 4 PM. The test usually runs for about an hour, so we'll know for sure by then.
+- **Mục tiêu lượt 2:** Đồng ý gọi lúc 4 giờ và hỏi xem tiệm đóng cửa lúc mấy giờ để lỡ kẹt xe vẫn kịp.
+- **Gợi ý 2:** In that case, / I'll call you at four / before I leave the office. / Could you tell me / what time the shop closes on Friday?
+- **Biến cố Tầng 3 (Gemini Twist):** On Friday at 4 PM, the technician says they found a loose charging port that takes another 90 minutes and $25 to fix—decide whether to fix it now or leave it.
 
-### 1B. Trả lời câu hỏi ngắn (7 mins)
+#### 🔀 Nhánh B: Hỏi rõ mất thêm bao lâu và có phát sinh phí không (Check duration & cost)
+- **Mục tiêu lượt 1:** Hỏi rõ bước kiểm tra thêm mất bao lâu và có phải trả thêm tiền ngoài giá đã báo không.
+- **Gợi ý 1:** Could you tell me / how long the final check takes, / and whether I need to pay extra / if you find another small issue?
+- **Phản hồi (Repair Technician):** The check itself is free and takes about 45 minutes. We only charge extra if another part needs replacing, and we'll call you first.
+- **Mục tiêu lượt 2:** Cảm ơn và dặn rõ đừng thay thêm linh kiện nào trước khi báo giá cho bạn.
+- **Gợi ý 2:** That makes sense, thanks. / Just to make sure, / please call me with the price / before you replace any extra part.
+- **Biến cố Tầng 3 (Gemini Twist):** The technician asks whether you backed up your phone data because their diagnostic check sometimes resets settings.
 
-Sáu thẻ: **3 đời thường + 3 công việc**. Trả lời trực diện **1 câu, 10–18 từ**. Mục tiêu 3 giây để bắt đầu nghĩ/nói, không phải gõ xong trong 3 giây. Gõ trước, lật so sánh sau; chọn ⚡ Nhanh hoặc 🐢 Chậm. Hai mẫu là hai bối cảnh dùng cụm, không phải hai bản dịch cùng tình huống.
+#### 🔀 Nhánh C: Đổi lịch sang sáng Thứ Bảy cho thong thả (Move to Saturday)
+- **Mục tiêu lượt 1:** Nói chiều Thứ Sáu bạn hay kẹt việc, hỏi có đặt lịch lấy vào sáng Thứ Bảy được không.
+- **Gợi ý 1:** Friday afternoons are busy for me. / Would it be possible / to book a time / on Saturday morning instead?
+- **Phản hồi (Repair Technician):** Sure, we open at 9 AM on Saturday. We can hold your phone safely overnight at no extra charge.
+- **Mục tiêu lượt 2:** Chốt 9:30 sáng Thứ Bảy và hỏi cần mang theo giấy biên nhận bản giấy hay ảnh chụp được rồi.
+- **Gợi ý 2:** In that case, / I'll come by around 9:30 on Saturday. / Just to make sure, / can I show a photo of the receipt / instead of the paper copy?
+- **Biến cố Tầng 3 (Gemini Twist):** The technician says they need the original paper receipt or your ID card according to shop policy, and asks how you'll pay.
 
-1. **Đời thường:** You want to check the collection time. What do you ask? → dùng `Just to confirm`.
-2. **Công việc:** When is the review of the release? → dùng `take place`.
-3. **Đời thường:** Have you sorted out your airport transport? → dùng `arrangements`.
-4. **Công việc:** How long has the job run, and when will it finish? → dùng `for + duration / in + ETA`.
-5. **Đời thường:** The outdoor tables are all wet. What now? → dùng `In that case`.
-6. **Công việc:** Does the request include archived accounts? → dùng `Could you clarify ...?`.
+## Block 3: 💼 Chuyện Công Việc — Asking & Clarifying (22 mins)
 
-<details>
-<summary>✅ Hai cách dùng để so sánh</summary>
+> **Bối cảnh:** Tech Lead nói nhanh trong cuộc họp về việc đổi tên cột trong bảng dữ liệu vào tuần này · **Toolbox gợi ý:** `fix a mistake` · `send an update` · `keep it simple` · `Would it be possible to + V0?` · `for vs. in` · **Không có 1 đáp án đúng duy nhất** — chọn nhánh bạn muốn đi, gõ theo ý mình rồi đấu tiếp biến cố với Gemini.
 
-1. **Đời thường:** Just to confirm, / should I collect the parcel / before the shop closes at six?<br>**Kỹ thuật:** Just to confirm, / do you need a CSV file / rather than a dashboard link?
-2. **Đời thường:** The club meeting will / take place on Saturday / after our easy morning run.<br>**Kỹ thuật:** The release review will / take place tomorrow morning / before we change the schedule.
-3. **Đời thường:** I've made arrangements / for an early taxi / so we won't miss our flight.<br>**Kỹ thuật:** I've made arrangements / for Linh to check / the dashboard while I'm away.
-4. **Đời thường:** I waited / for twenty minutes, / but the next bus leaves in ten minutes.<br>**Kỹ thuật:** The job has run / for thirty minutes / and should finish in ten minutes.
-5. **Đời thường:** In that case, / let's sit inside / and order some coffee while we wait.<br>**Kỹ thuật:** In that case, / let's use yesterday's snapshot / and clearly label its date.
-6. **Đời thường:** Could you clarify / whether breakfast is included / in the price of this room?<br>**Kỹ thuật:** Could you clarify / whether the report should include / accounts that we archived last month?
+- **Opening (Tech Lead):** Quick heads-up—we're renaming the user_status column in the main table on Thursday to clean up the schema. Shouldn't be a big deal.
 
-</details>
+#### 🔀 Nhánh A: Hỏi xác nhận lại tên cột mới & giờ chạy chính xác (Clarify exact change)
+- **Mục tiêu lượt 1:** Hỏi lại rõ tên cột mới là gì và thay đổi diễn ra vào mấy giờ Thứ Năm để bạn cập nhật kịp.
+- **Gợi ý 1:** Sorry, I caught the part about Thursday, / but could you tell me / what the new column name is / and what time the change runs?
+- **Phản hồi (Tech Lead):** It's changing from user_status to account_state at 2 PM Thursday. Are any of your reporting jobs reading that column?
+- **Mục tiêu lượt 2:** Nói có 2 báo cáo đang đọc cột đó, hẹn kiểm tra và gửi cập nhật lại trong 1 tiếng.
+- **Gợi ý 2:** Yes, two daily reports read that column. / I'll check both queries / and send an update in an hour / so we don't break anything.
+- **Biến cố Tầng 3 (Gemini Twist):** The Tech Lead says another team might push the change early to Wednesday evening if testing finishes fast—ask for a clear notice window.
 
-## Block 2: 🟡 Cấp 2 — Trung bình (15 mins)
+#### 🔀 Nhánh B: Hỏi rõ những báo cáo/team nào khác bị ảnh hưởng (Check impact)
+- **Mục tiêu lượt 1:** Hỏi xem đã báo cho team BI / Finance chưa và liệu các dashboard cũ có bị lỗi khi đổi tên cột không.
+- **Gợi ý 1:** Before we make the change, / could you clarify / which dashboards use that column? / I want to make sure / we don't have to fix a mistake / right before Friday's report.
+- **Phản hồi (Tech Lead):** Good question—I only checked our backend services, not the BI dashboards. Can you check the downstream list?
+- **Mục tiêu lượt 2:** Nhận kiểm tra danh sách bảng phụ thuộc và đề nghị thêm chủ dashboard vào nhóm chat.
+- **Gợi ý 2:** Sure, I'll check the downstream tables / for the next 30 minutes / and add the dashboard owner to this chat.
+- **Biến cố Tầng 3 (Gemini Twist):** You find a Finance report that runs automatically at 3 PM Thursday right after the change—propose a safe sequence.
 
-### 2A. Ghép lõi & Ngữ pháp thực chiến — Sentence Builder (6 mins)
+#### 🔀 Nhánh C: Đề nghị giữ song song cả cột cũ lẫn cột mới thêm 3 ngày (Safety window)
+- **Mục tiêu lượt 1:** Đề xuất giữ đơn giản và an toàn: giữ cả cột cũ lẫn cột mới song song thêm 3 ngày trước khi xóa cột cũ.
+- **Gợi ý 1:** To keep it simple and safe, / would it be possible / to keep both columns / for three more days / before we drop the old one?
+- **Phản hồi (Tech Lead):** We can keep a temporary view for three days, as long as someone confirms all queries are updated by Monday.
+- **Mục tiêu lượt 2:** Nhận trách nhiệm kiểm tra và xác nhận lại vào sáng Thứ Hai để họ dọn sạch bảng.
+- **Gợi ý 2:** That works for me. / I'll update our queries by Friday / and send an update on Monday morning / once everything looks clean.
+- **Biến cố Tầng 3 (Gemini Twist):** The Tech Lead asks why you need three full days instead of just one day—explain your testing plan calmly.
 
-Mục tiêu: luyện phản xạ **lắp câu hoàn chỉnh trong đầu** (`Lõi S–V–O` → `Cầu nối / Ngữ pháp` → `Ý bổ sung`). Với mỗi mục, tự gõ **1–2 câu rõ nhân–quả** (10–18 từ, chia `/`), không dùng buzzword.
+## Block 4: 📝 Chốt lỗi & Lưu cụm hay (5 mins)
 
-1. **Lõi:** `Just to confirm...` → Dùng cấu trúc `Just to confirm` (có thể nối thêm `take place` hoặc `because / so / before`) để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *Why would you repeat the collection time at the end of a call?*
-2. **Lõi:** `I've made arrangements...` → Dùng cấu trúc `arrangements` (có thể nối thêm `for + duration / in + ETA` hoặc `because / so / before`) để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *How do you distinguish a thirty-minute task from a task due in thirty minutes?*
-3. **Lõi:** `In that case...` → Dùng cấu trúc `In that case` (có thể nối thêm `Could you clarify ...?` hoặc `because / so / before`) để mở rộng thành 1–2 câu rõ nhân–quả cho bối cảnh: *Explain the difference between a deadline and a duration with one everyday example.*
-
-<details>
-<summary>👁 Gợi ý khung câu sau khi tự gõ</summary>
-
-1. Just to confirm, / should I collect the parcel / before the shop closes at six?
-2. I've made arrangements / for Linh to check / the dashboard while I'm away.
-3. In that case, / let's sit inside / and order some coffee while we wait.
-
-</details>
-
-### 2B. Linearthinking: Bóc xương → Dựng lại đoạn (9 mins)
-
-> **Chủ đề:** Đời thường · Xác nhận lịch và điều kiện · Đọc mẫu 1 lần rồi **gập lại**, nhìn **4 khung xương** để tự dựng thành 4 câu ngắn (chấm câu để xả RAM), sau đó đổi sang bối cảnh mới.
-
-<details>
-<summary>📖 Bước 1 (2p): Đọc mẫu & Bóc xương S–V–O (đọc xong bấm gập lại để che mẫu)</summary>
-
-**Đoạn mẫu B2 tự nhiên (chia nhịp `/`):**
-> I'd confirm / only the details / that could change the plan.
-> The start time / and the expected duration / are different things.
-> Could you clarify / how long / the inspection normally takes?
-> Just to confirm, / I'll call before / I leave home.
-
-**Bóc xương ngữ pháp & mạch nối:**
-- **Câu 1 (Direct / Status):** `I'd confirm | only the details | that could change the plan.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
-- **Câu 2 (Reason / Constraint):** `The start time | and the expected duration | are different things.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
-- **Câu 3 (Check / Condition):** `Could you clarify | how long | the inspection normally takes?` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
-- **Câu 4 (Action / Next step):** `Just to confirm, | I'll call before | I leave home.` — khóa lõi `S–V–O` ngắn rồi chấm câu rõ nhịp.
-
-</details>
-
-**Bước 2 (4p) · Dựng lại từ 4 khung xương (che mẫu ở trên):**
-1. `[Direct / Status]` I'd / confirm / only / the / details / that
-2. `[Reason / Constraint]` The / start / time / and / the / expected
-3. `[Check / Condition]` Could / you / clarify / how / long / the
-4. `[Action / Next step]` Just / confirm, / I'll / call / before / leave
-
-**Bước 3 (3p) · Đổi bối cảnh (Swap Context):** **Đổi sang Kỹ thuật / Công việc (2–3 câu):** Giữ đúng khung nối 4 bước ở trên và dùng ít nhất 2 cụm (`Just to confirm`, `take place`) để nói về một tình huống thật của bạn.
-
-## Block 3: 🔴 Cấp 3 — Khó (20 mins)
-
-### 3A. Trả lời theo Linearthinking (8 mins)
-
-**Question:** How can you make an appointment clear without sounding repetitive?
-
-> **Must-Use:** `Just to confirm` · `In that case` · `Could you clarify ...?`
-
-**Bước 1 (1p):** Nháp nhanh **4 từ khóa** (`Answer | Reason | Example | Next`) trước — đừng viết câu dài. **Bước 2 (7p):** Nhìn 4 từ khóa đó gõ **4–6 câu ngắn** chia nhịp `/` (dùng 2–3 cụm Must-Use). Nếu ở nhà có thể ghi âm 60–90s.
-
-<details>
-<summary>✅ Bài mẫu — chỉ mở sau khi viết</summary>
-
-I'd confirm / only the details / that could change the plan. The start time / and the expected duration / are different things. Could you clarify / how long / the inspection normally takes? Just to confirm, / I'll call before / I leave home. In that case, / neither of us / needs to wait unnecessarily.
-
-</details>
-
-**Chấm bài:** nút dưới ô gõ tạo prompt chấm bài (hoặc bấm **📤 Xuất bài + câu trả lời** ở cuối buổi để chấm toàn bộ trong IDE và lưu lỗi + bản nâng cấp B2 vào D1).
-
-### 3B. Đấu tập Rẽ nhánh với AI ngoài (12 mins)
-
-**Bối cảnh đời thường:** copy prompt bên dưới dán vào **Gemini web / ChatGPT / Claude / IDE** để chạy 6–8 lượt rẽ nhánh sống động (AI tự tạo biến cố theo lựa chọn của bạn, gợi ý `🧭 Idea Map` + `🔗 Connector`, sửa ngữ pháp và nâng cấp B2 không buzzword).
-
-```text
-Act as BOTH my conversation partner AND my B2 Plain English speaking/writing coach in an interactive branching roleplay.
-I am a Vietnamese engineer practicing natural B1–B2 workplace & everyday English via text chat (voice optional).
-Weekly topic: Asking & Clarifying.
-Scenario: Act as a repair-shop assistant arranging collection. Give an estimated finish time, then introduce a delay and ask me to confirm the revised plan.
-Create 3 realistic branching directions (A / B / C) based on how I respond and adapt dynamically with realistic twists/pushback.
-Target chunks to recycle naturally (when they fit): Just to confirm; take place; arrangements; for + duration / in + ETA; In that case; Could you clarify ...?.
-Previous-session chunks to recycle if relevant: Do you mean ...?; Could you clarify ...?; Just to confirm.
-Prioritize E2 and E4 errors only when I actually make them—never invent mistakes.
-Coaching Goals (Sentence Building · Idea Structuring · Grammar Reflexes):
-- Style: natural B1–B2 everyday/workplace English. Strictly NO show-off academic words or corporate buzzwords/clichés (e.g., utilize, leverage, synergy, facilitate, bring to the table, circle back).
-- Train me to build complete sentences and short paragraphs mentally: core S–V–O first (8–14 words), one clear connector (because / so / before / unless / in case / while), and short separate sentences instead of one long run-on.
-Turn-by-Turn Loop (run 6–8 learner turns, ONE short turn at a time):
-1. After EACH of my replies, give concise 4-line feedback:
-   - Fix: correct at most 2 real grammar/Vietlish issues, or write "Natural!".
-   - Sentence & Grammar Tip (VI): 1–2 short lines in Vietnamese explaining the S–V–O structure, connector, or grammar rule.
-   - Natural B2 Upgrade: 1 crisp, natural B2 version with / between 2–5 word sound blocks (zero buzzwords).
-   - Quick Retry (only if needed): if I had a clear grammar break, have me type 1 quick fixed sentence before continuing.
-2. Reply in character (1–3 natural sentences), adapting dynamically to MY actual decision and introducing realistic pushback/twists.
-3. Below your in-character reply, add a brief scaffolding hint (WITHOUT spoiling full model answers):
-   - 🧭 Idea Map (3 hooks): [Direct status/answer] → [Reason/condition] → [Next step]
-   - 🔗 Connector / Grammar cue: suggest 1 connector or structure to try.
-End-of-Session Wrap-Up (after 6–8 turns):
-- Stop and output: (1) at most 3 real errors in a 5-column Markdown table (`| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi (E1/E2/E3/E4/that/Vietlish) | Cụm cần tái luyện | Mức độ (🆕 Mới/🔁 Lặp) |`); (2) 3–4 best Natural B2 Upgrades with / chunks so I can save them to D1; (3) one 30-second Swap-Context drill.
-Start Turn 1 now with your opening line, list 3 short branch intents (A/B/C, no full answers) plus the first 🧭 Idea Map and 🔗 Connector cue, and wait for my reply.
-```
-
-## Block 4: 📝 Chốt lỗi (5 mins)
-
-Ghi **2–3 lỗi có thật** từ bài vừa gõ hoặc phản hồi Fix. Không có lỗi rõ thì ghi “không có lỗi nổi bật”, không tự tạo lịch sử sai. Chọn một cụm 🐢 Chậm để đặt câu mới ở buổi kế tiếp.
+Ghi **2–3 lỗi có thật** từ các lượt bạn vừa gõ hoặc từ phản hồi `Fix:` của Gemini. Nếu câu trả lời tự nhiên và không có lỗi nổi bật, đừng tự bịa lỗi. Chọn thêm **1–2 collocation hoặc khung câu** bạn thấy đắc dụng nhất để lưu vào FSRS.
 
 | Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |
 |---|---|---|---|---|
 | | | | | |
 
-Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ; có thể thêm dòng thủ công. Cuối tuần bấm **📦 Xuất dữ liệu tuần**: kiểm tra lỗi lặp, cụm chậm, transcript và thẻ mới trước khi điều chỉnh tuần sau. Chỉ nâng trạng thái lỗi sau bằng chứng thực tế.
+Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ. Cuối tuần bấm **📦 Xuất dữ liệu tuần** để tổng hợp lỗi lặp và chuẩn bị tuần sau.
 
-**Ngày bận:** 10 phút Cấp 1 + 15 phút Cấp 2 + 3 phút ghi lỗi ≈ 28 phút; không đánh dấu Cấp 3 đã hoàn thành nếu bỏ qua.
+**Ngày bận (~25 phút):** Chọn trọn **1 trong 2 câu chuyện** (hôm nay Đời thường, mai Công việc) + 3 phút ghi lỗi.
 **Input riêng:** 4 bài nghe + 4 bài chép chính tả TOEIC, phân tích transcript và FSRS đến hạn; không tính vào 50 phút Output.

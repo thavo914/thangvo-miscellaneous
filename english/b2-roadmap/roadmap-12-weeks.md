@@ -1,7 +1,7 @@
 # 🗺️ 12-Week B1+ → Solid B2 Workplace English Roadmap
 
 > **Goal**: Build solid, confident **B2 workplace English** (meetings, technical trade-offs, polite pushback, and everyday flow) using **Plain English**, **Linearthinking + O-R-E-O**, **Sound-Block Chunking (`/`)**, and **Deep Topic Repetition** (1 core workplace topic/week).  
-> **Active Output Time**: **50 minutes/day**, text/chat first (Mon–Fri; optional 30m review on Sat). Applied from **Week 30 · Monday 2026-12-28**. See [current blueprint](../docs/daily-output-50m-blueprint.md).
+> **Active Output Time**: **50 minutes/day**, text/chat first (Mon–Fri; optional 30m replay/review on Sat). **From Week 31 · Monday 2027-01-04**: **Dual Branching Scenarios** (`3m Toolbox + 20m Everyday Branching + 22m Workplace Branching + 5m Wrap-up`) with **1 Everyday + 1 Workplace topic/week**, plain everyday collocations, practical sentence structures, and targeted grammar watchpoints (no forced single "right" answer). See [current blueprint](../docs/daily-output-50m-blueprint.md).
 > **Daily Input Stream (Separate from Active Output)**:
 > - **TOEIC Part 3 & 4 Dictation (Bắt buộc 7 ngày/tuần — kể cả Chủ Nhật)**: *DailyDictation* xếp xen kẽ cụm 10 bài (`Conv 61–69 ➔ ST 61–69`, bỏ bài Pro `10, 20...`). Tốc độ **2 bài mới/ngày** theo nhịp `2 Chép + 2 Nghe lại` (**4 bài chép + 4 bài nghe lại/ngày**, ~25–30p; mốc kế hoạch cũ: **423 bài Free ≈ 7 tháng**). Lưu cụm cần ôn vào thẻ FSRS, giữ phân tích trong Transcript; cuối tuần xuất `weekly-source.md`, không lấy `notes/` tĩnh làm nguồn Output.
 >   - **Lịch chuyển giao bắt đầu từ Chủ Nhật (27/12/2026):**
@@ -14,21 +14,22 @@
 
 ---
 
-## 1. Daily Active-Output Flow (50 Mins | Text/Chat First)
+## 1. Daily Active-Output Flow (50 Mins | Dual Branching · Text/Chat First)
 
-**Core Anti-Translation & Repetition Principles:**
-- **Deep Topic Loop**: One core workplace topic/week, plus practical everyday situations. Produce first → compare → fix → retry. Existing FSRS targets may recur intentionally.
-- **3-Level Progression**: one direct sentence → 2–3 sentences and English keyword-cue dialogue → 4–6 sentence Linearthinking answer and unscripted chat. Default is silent typing at work, not compulsory speaking.
-- **2-Line Inline Feedback**: After every AI turn ➔ `1. Fix` + `2. Native upgrade` (`/` breath chunks) ➔ immediately retry or continue.
+**Core Anti-Translation & Anti-Exam Principles:**
+- **1 + 1 Weekly Topic Lock**: **1 Everyday topic** + **1 Workplace topic** per week across Mon–Fri so high-frequency plain collocations and 2–3 grammar structures repeat naturally across 5 different situations.
+- **No Fixed "Right" Answer**: Choose Branch A, B, or C based on attitude or audience, write freely using a clear **Turn Intent** (not rigid cues), and handle an unexpected **Twist** in Gemini Chat.
+- **3-Layer Optional Toolbox**: Plain, high-frequency collocations (zero fancy words or buzzwords) + 2 practical sentence structures + 1–2 active grammar watchpoints from `error-log.md`.
+- **3-Part Inline Feedback**: After every AI turn ➔ `Fix:` (at most 1–2 real issues, or `Natural!`) + `Native option:` (plain English with `/` breath chunks) + `Partner:` (natural in-character reaction moving the story forward).
 
 | Block | Time | Activity | Core Objective |
 | :--- | :---: | :--- | :--- |
-| **1. Easy** | **10 min** | 1A: 2–3 fresh sentences correcting real error patterns (3m). 1B: six–eight one-sentence answers, half everyday and half technical (7m). | Produce short clear answers before revealing models. |
-| **2. Medium** | **15 min** | 2A: three–four questions, 2–3 sentences each, including B1 fallback (6m). 2B: English-only keyword-cue dialogue (9m). | Answer directly, then give a reason or detail. |
-| **3. Hard** | **20 min** | 3A: one 4–6 sentence Linearthinking response (8m). 3B: six–eight learner turns with Gemini Chat or a partner (12m). | Direct answer → reason/trade-off → example → next action; reuse previous-session chunks. |
-| **4. Error wrap-up** | **5 min** | Save 2–3 real errors in five fields and revisit slow cards. | Feed the next session and weekly export; never fabricate mistakes. |
+| **1. Toolbox** | **3 min** | Scan today's 4–5 plain collocations, 2 sentence structures, and 1–2 grammar watchpoints (plus active FSRS chunks). | Prime useful tools without rote memorization. |
+| **2. Everyday Branching** | **20 min** | Pick Branch A/B/C → write 2 Intent-based turns (9m) → continue the Twist in Gemini Chat for 4–5 turns (11m). | React flexibly in real-life situations without searching for one "correct" line. |
+| **3. Workplace Branching** | **22 min** | Pick Branch A/B/C by audience/strategy (PM / Tech Lead / Push back) → write 2 Intent-based turns (9m) → handle the Twist in Gemini Chat for 5–6 turns (13m). | Switch register cleanly, clarify requirements, and handle pushback in Plain English. |
+| **4. Wrap-up** | **5 min** | Save 2–3 real errors in five fields and pick 1–2 useful collocations/structures to add to FSRS. | Feed tomorrow and next week with genuine mistakes and favorite expressions. |
 
-**Sources:** exported FSRS cards + preceding-week analyzed transcripts + actual error logs. Missing sources must be disclosed. Weeks 31–33 are prewritten until fresh exports replace the baseline. Busy day: **10 + 15 + 3 = 28m**. Day 6: optional 30m slow-card review and stress test. Sound-block `/` models remain available, with speech/recording optional.
+**Sources:** exported FSRS cards + preceding-week analyzed transcripts + actual error logs + weekly plain collocation & grammar packs. Missing sources must be disclosed. Busy day: **1 branching story + 3m error wrap-up ≈ 25m**. Day 6: optional 30m **Reverse-Branch Replay** (replay an unexplored branch from the week). Sound-block `/` models remain available, with speech/recording optional.
 
 ---
 
@@ -68,7 +69,7 @@
 | **1** | `week-28` | Phase 1 | Foundation Error Cleanup (Verb Patterns, `Wh-` Clauses, `that` Keep vs. Drop) | ✅ Done |
 | **2** | `week-29` | Phase 1 | Foundation Error Cleanup + B2–C1 ↔ Daily Switching | Lịch trước; giữ lịch sử |
 | **3** | `week-30` | Phase 1 | **Work Updates** · 28/12/2026–03/01/2027 · E1 + E2 | 🟡 Active · Output 50m |
-| **4** | `week-31` | Phase 1 | **Asking & Clarifying** · 04–10/01/2027 · E2 + E4 | 📝 Soạn trước; chờ nguồn tuần 30 |
+| **4** | `week-31` | Phase 1 | **Asking & Clarifying** + *Services & Shopping* · 04–10/01/2027 · E2 + E4 | 🟢 Ready · Dual Branching 50m |
 | **5** | `week-32` | Phase 2 | **Solutions** · 11–17/01/2027 · E1 + E3 | 📝 Soạn trước; chờ nguồn tuần 31 |
 | **6** | `week-33` | Phase 2 | **Team Discussions** · 18–24/01/2027 · E1 + E4 | 📝 Soạn trước; chờ nguồn tuần 32 |
 | **7** | `week-34` | Phase 2 | **Topic 5 — Negotiating** *(Thương lượng deadline, khối lượng công việc, ngân sách)* | ⬜ Pending |

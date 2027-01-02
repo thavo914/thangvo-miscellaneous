@@ -152,28 +152,103 @@ const buildExternalBranchingPrompt = (lesson, week, targets, relay) => {
   ];
 };
 
+function renderDualBranchingSection(scenario) {
+  return [
+    `> **Bối cảnh:** ${scenario.context} · **Toolbox gợi ý:** ${codes(scenario.toolbox)} · **Không có 1 đáp án đúng duy nhất** — chọn nhánh bạn muốn đi, gõ theo ý mình rồi đấu tiếp biến cố với Gemini.`,
+    '',
+    `- **Opening (${scenario.partner}):** ${scenario.opening}`,
+    '',
+    ...scenario.branches.flatMap(b => [
+      `#### 🔀 Nhánh ${b.id}: ${b.label}`,
+      `- **Mục tiêu lượt 1:** ${b.intent1}`,
+      `- **Gợi ý 1:** ${b.model1}`,
+      `- **Phản hồi (${scenario.partner}):** ${b.followup}`,
+      `- **Mục tiêu lượt 2:** ${b.intent2}`,
+      `- **Gợi ý 2:** ${b.model2}`,
+      `- **Biến cố Tầng 3 (Gemini Twist):** ${b.twist}`,
+      ''
+    ])
+  ];
+}
+
 export function curriculumFiles() {
   const files = new Map();
   let previous = ['plan', 'another', 'sense'];
   for (const week of weeks) {
     const folder = `english/week-${week.week}`;
+    const isDual = week.format === 'dual-branching';
     const overview = [
-      `# Week ${week.week} · ${week.topic} · Output 50m`,
+      `# Week ${week.week} · ${week.topic}${isDual ? ` + ${week.everydayTopic}` : ''} · Output 50m`,
       '',
       `> **Lịch:** ${week.start} → ${date(week.start, 6)} · T2–T6: 50 phút · T7: tùy chọn 30 phút.`,
       '> **Mặc định:** ⌨️ Gõ/Chat tại công ty. Nói/ghi âm/Live chỉ là tùy chọn ở nơi riêng tư.',
-      '> **Nhịp mới:** 10 phút Dễ → 15 phút Trung bình → 20 phút Khó → 5 phút chốt lỗi.',
+      isDual
+        ? `> **Nhịp Dual Branching (v2):** 3 phút Toolbox → 20 phút Đời thường (${week.everydayTopic}) → 22 phút Công việc (${week.topic}) → 5 phút chốt lỗi. Không ép 1 đáp án đúng duy nhất.`
+        : '> **Nhịp mới:** 10 phút Dễ → 15 phút Trung bình → 20 phút Khó → 5 phút chốt lỗi.',
       `> **Hai nhóm lỗi ưu tiên:** ${week.focus.join(' + ')} — lựa chọn từ sổ lỗi, không phải bảng xếp hạng lỗi đo được trong tương lai.`,
       '',
-      `**Nguồn và giới hạn:** [Hồ sơ nguồn](../curriculum-source.md). ${week.week === 30 ? 'Dùng 24 thẻ trong bản xuất có thật; bản xuất ghi 0 transcript và 0 error notes.' : 'Bài soạn trước: tái luyện nguồn đã có và bổ sung cụm thực dụng. Chưa có transcript/FSRS/lỗi của tuần trước ở thời điểm soạn.'}`,
+      `**Nguồn và giới hạn:** [Hồ sơ nguồn](../curriculum-source.md). ${week.week === 30 ? 'Dùng 24 thẻ trong bản xuất có thật; bản xuất ghi 0 transcript và 0 error notes.' : isDual ? 'Bài soạn theo mô hình Dual Branching + Plain Collocations & Grammar; chưa có transcript/FSRS/lỗi mới nhất của tuần liền trước ở thời điểm soạn.' : 'Bài soạn trước: tái luyện nguồn đã có và bổ sung cụm thực dụng. Chưa có transcript/FSRS/lỗi của tuần trước ở thời điểm soạn.'}`,
       '',
-      '| Ngày | Ngày tháng | Chủ đề | Cụm đích · tái sử dụng có chủ đích | Bài |',
+      isDual
+        ? '| Ngày | Ngày tháng | Chủ đề ngày | Plain Collocations | Bài |'
+        : '| Ngày | Ngày tháng | Chủ đề | Cụm đích · tái sử dụng có chủ đích | Bài |',
       '|---|---|---|---|---|'
     ];
     for (const [i, lesson] of week.days.entries()) {
       const day = i + 1;
       const targets = selected(lesson.targets);
       const relay = selected(previous.slice(0, 3)).map(p => p.term);
+      if (isDual) {
+        const collocs = lesson.collocations || [];
+        const structures = lesson.structures || [];
+        const grammar = lesson.grammar || [];
+        const lines = [
+          `# Week ${week.week} — Day ${day}: ${lesson.title}`,
+          '',
+          `> **${date(week.start, i)} · Dual Branching** *(Đời thường: ${week.everydayTopic} · Công việc: ${week.topic})* · Output 50m · ⌨️ Gõ/Chat trước, 🎙️ tùy chọn.`,
+          `> **Plain Collocations:** ${codes(collocs.map(c => c.phrase))}`,
+          `> **Khung câu & Ngữ pháp (${week.focus.join(' + ')}):** ${codes(structures.map(s => s.pattern))} · ${codes(grammar.map(g => `${g.tag}: ${g.title}`))}`,
+          `> **Ôn chéo FSRS:** ${codes(relay)} *(tùy chọn, dùng nếu thấy tự nhiên)*`,
+          `> **Nguồn:** [hồ sơ tuần](../curriculum-source.md) · [sổ lỗi](../../b2-roadmap/error-log.md).`,
+          '',
+          '## Block 1: 🧰 Nạp nhanh Toolbox (3 mins)',
+          '',
+          'Đọc lướt **3 phút** trước khi vào tình huống. Đây là **hộp công cụ tùy chọn** — không học thuộc lòng, không bị ép dùng hết; thấy cụm nào hợp nhánh bạn chọn thì rút ra dùng.',
+          '',
+          '### Plain Collocations thông dụng (dễ hiểu, không fancy)',
+          '',
+          numbered(collocs.map(c => `**\`${c.phrase}\`** *(${c.domain === 'everyday' ? 'Đời thường' : 'Công việc'})* — ${c.meaning}. *${c.example}*`)),
+          '',
+          '### Khung câu thực dụng & Điểm ngữ pháp',
+          '',
+          ...structures.map(s => `- **\`${s.pattern}\`** — ${s.meaning}. *${s.example}* *(Lưu ý: ${s.watchout})*`),
+          ...grammar.map(g => `- **Ngữ pháp ${g.tag} · ${g.title}:** ${g.rule} — ❌ *${g.wrong}* → ✅ *${g.right}*`),
+          '',
+          `## Block 2: ☕ Chuyện Đời Thường — ${week.everydayTopic} (20 mins)`,
+          '',
+          ...renderDualBranchingSection(lesson.everyday),
+          `## Block 3: 💼 Chuyện Công Việc — ${week.topic} (22 mins)`,
+          '',
+          ...renderDualBranchingSection(lesson.workplace),
+          '## Block 4: 📝 Chốt lỗi & Lưu cụm hay (5 mins)',
+          '',
+          'Ghi **2–3 lỗi có thật** từ các lượt bạn vừa gõ hoặc từ phản hồi `Fix:` của Gemini. Nếu câu trả lời tự nhiên và không có lỗi nổi bật, đừng tự bịa lỗi. Chọn thêm **1–2 collocation hoặc khung câu** bạn thấy đắc dụng nhất để lưu vào FSRS.',
+          '',
+          '| Câu đã viết (❌) | Cách sửa (✅) | Nhóm lỗi | Cụm cần tái luyện | Mức độ |',
+          '|---|---|---|---|---|',
+          '| | | | | |',
+          '',
+          'Form bên dưới tự lưu theo tài khoản qua D1 khi đồng bộ. Cuối tuần bấm **📦 Xuất dữ liệu tuần** để tổng hợp lỗi lặp và chuẩn bị tuần sau.',
+          '',
+          '**Ngày bận (~25 phút):** Chọn trọn **1 trong 2 câu chuyện** (hôm nay Đời thường, mai Công việc) + 3 phút ghi lỗi.',
+          '**Input riêng:** 4 bài nghe + 4 bài chép chính tả TOEIC, phân tích transcript và FSRS đến hạn; không tính vào 50 phút Output.',
+          ''
+        ];
+        files.set(`${folder}/practice/day${day}-ai-practice.md`, lines.join('\n'));
+        overview.push(`| Day ${day} | ${date(week.start, i)} | ${lesson.title} | ${codes(collocs.map(c => c.phrase))} | [Mở bài](day${day}-ai-practice.md) |`);
+        previous = lesson.targets;
+        continue;
+      }
       const mode = day % 2 ? 'đời thường' : 'kỹ thuật';
       const isV2 = (week.week === 30 && day === 5) || week.week >= 31;
       const builders = isV2 ? buildSentenceBuilders(lesson, targets) : null;
@@ -343,12 +418,47 @@ export function curriculumFiles() {
       overview.push(`| Day ${day} | ${date(week.start, i)} | ${lesson.title} | ${codes(targets.map(p => p.term))} | [Mở bài](day${day}-ai-practice.md) |`);
       previous = lesson.targets;
     }
-    overview.push(`| Day 6 · tùy chọn | ${date(week.start, 5)} | Ôn cụm chậm + stress test | Day 5 và lỗi thực tế | [Mở bài](day6-ai-wrapup.md) |`,
+    overview.push(
+      isDual
+        ? `| Day 6 · tùy chọn | ${date(week.start, 5)} | Replay nhánh ngược lại + Ôn collocations | Collocations tuần ${week.week} và lỗi thực tế | [Mở bài](day6-ai-wrapup.md) |`
+        : `| Day 6 · tùy chọn | ${date(week.start, 5)} | Ôn cụm chậm + stress test | Day 5 và lỗi thực tế | [Mở bài](day6-ai-wrapup.md) |`,
       '', '**Chủ nhật:** nghỉ Output hoặc ôn nhẹ; lịch nghe/chép TOEIC và FSRS là Input riêng.',
       '', '**Vòng lặp cuối tuần:** xuất nguồn thực tế → chọn hai nhóm lỗi cần sửa → cập nhật giáo án tuần kế. Tuần soạn sẵn không thay thế bước này.',
       '', '[Mẫu học mới](../../docs/daily-output-50m-blueprint.md) · [Lộ trình B2](../../b2-roadmap/roadmap-12-weeks.md)', '');
     files.set(`${folder}/practice/practice-overview.md`, overview.join('\n'));
-    files.set(`${folder}/practice/day6-ai-wrapup.md`, [
+    const allWeekCollocs = isDual ? [...new Set(week.days.flatMap(d => (d.collocations || []).map(c => c.phrase)))] : [];
+    files.set(`${folder}/practice/day6-ai-wrapup.md`, isDual ? [
+      `# Week ${week.week} — Day 6: Replay nhánh ngược lại & Ôn Collocations`,
+      '', `> **${date(week.start, 5)} · Tùy chọn 30 phút.** Gõ/Chat mặc định; không học thêm cụm mới.`,
+      '',
+      '## Block 1: Ôn Plain Collocations & Lỗi thực tế trong tuần (10 mins)',
+      '',
+      `Lướt lại bộ Plain Collocations tuần ${week.week} (${codes(allWeekCollocs.slice(0, 12))}) và sổ lỗi Day 1–5. Chọn **3–4 cụm bạn ít dùng nhất** trong tuần, gõ nhanh 1 câu ngắn tự nhiên cho mỗi cụm (chú ý **${week.focus.join(' + ')}** và không đảo ngữ trong câu hỏi gián tiếp).`,
+      '',
+      '## Block 2: Replay nhánh ngược lại — Stress Test (15 mins)',
+      '',
+      `> **Gợi ý dùng lại tự nhiên (tùy chọn):** ${codes(allWeekCollocs.slice(0, 6))}`,
+      '',
+      'Mở lại **1 ngày bất kỳ trong Day 1–5** mà bạn thấy hay nhất, nhưng lần này chọn **nhánh ngược lại** với nhánh bạn đã đi trong tuần (ví dụ: trong tuần chọn thỏa hiệp → hôm nay thử hỏi kỹ / push back). Hoặc dùng prompt bên dưới để chạy 1 phiên tổng hợp 6 lượt với Gemini:',
+      '',
+      '```text',
+      `Act as my conversation partner for a 6-turn review of Week ${week.week}. Mix two quick situations: first an everyday ${week.everydayTopic} mix-up (3 turns), then a workplace ${week.topic} discussion (3 turns).`,
+      `Use plain, everyday English only—no fancy academic words or corporate buzzwords. Accept any natural way I handle each situation.`,
+      `Encourage me to naturally reuse 2–3 of these plain collocations if they fit: ${allWeekCollocs.slice(0, 8).join('; ')}.`,
+      `Focus on ${week.focus.join(' and ')} errors plus indirect questions (no inversion after "Could you tell me..."), only when I actually make those mistakes.`,
+      'After each reply, give three short parts:',
+      'Fix: [at most 1–2 real grammar/naturalness issues, or "Natural!"]',
+      'Native option: [one shorter plain English version with / breath chunks as an optional idea]',
+      'Partner: [your natural in-character reply moving the scenario forward]',
+      'After 6 learner turns, stop and list at most 3 real recurring errors in a 5-column table.',
+      'Start with the everyday situation now.',
+      '```',
+      '',
+      '## Block 3: Ghi lỗi và xuất nguồn (5 mins)',
+      '',
+      'Nhập 2–3 lỗi thực tế bằng form cuối bài; nếu không có thì không bịa lỗi. Chọn 2–3 collocations bạn thích nhất đẩy vào FSRS, rồi bấm **📦 Xuất dữ liệu tuần** để chuẩn bị Week ' + (week.week + 1) + '.',
+      ''
+    ].join('\n') : [
       `# Week ${week.week} — Day 6: Ôn cụm chậm và stress test`,
       '', `> **${date(week.start, 5)} · Tùy chọn 30 phút.** Gõ/Chat mặc định; không học thêm cụm mới.`,
       '',
@@ -380,17 +490,21 @@ export function curriculumFiles() {
     files.set(`${folder}/curriculum-source.md`, [
       `# Hồ sơ nguồn · Output Week ${week.week}`,
       '',
-      `- **Soạn ngày:** 2026-12-28. **Tuần học:** ${week.start} → ${date(week.start, 6)}.`,
+      `- **Soạn ngày:** ${isDual ? '2027-01-02' : '2026-12-28'}. **Tuần học:** ${week.start} → ${date(week.start, 6)}.`,
       '- **Nguồn thật:** [weekly-source Week 30](../week-30/weekly-source.md), xuất 2026-12-26: 24 thẻ, 0 transcript, 0 error notes; [sổ lỗi](../b2-roadmap/error-log.md).',
-      '- **Không có:** transcript tuần trước để trích hội thoại. Mọi hội thoại trong bộ này là tình huống tự soạn, không phải hội thoại đã xuất từ D1.',
-      `- **Trạng thái:** ${week.week === 30 ? 'Áp dụng từ hôm nay, T2 28/12/2026.' : 'Soạn trước; chưa có dữ liệu FSRS/transcript/lỗi thực tế của tuần liền trước.'}`,
+      isDual ? `- **Mô hình Output:** Dual Branching v2 — 1 chủ đề Đời thường (**${week.everydayTopic}**) + 1 chủ đề Công việc (**${week.topic}**) + Plain Collocations thông dụng & Ngữ pháp (${week.focus.join(' + ')}).` : '- **Không có:** transcript tuần trước để trích hội thoại. Mọi hội thoại trong bộ này là tình huống tự soạn, không phải hội thoại đã xuất từ D1.',
+      ...(isDual ? ['- **Không có:** transcript tuần trước để trích hội thoại. Mọi tình huống rẽ nhánh là nội dung soạn sẵn gắn với sổ lỗi và chủ đề tuần.'] : []),
+      `- **Trạng thái:** ${week.week === 30 ? 'Áp dụng từ hôm nay, T2 28/12/2026.' : isDual ? 'Đã nâng cấp sang mẫu Dual Branching cho Week 31 (bắt đầu T2 04/01/2027).' : 'Soạn trước; chưa có dữ liệu FSRS/transcript/lỗi thực tế của tuần liền trước.'}`,
       `- **Ưu tiên lỗi:** ${week.focus.join(' + ')} là trọng tâm giáo án từ các nhóm Active, không phải tần suất đo của một tuần chưa diễn ra.`,
       '- **Cuối tuần:** xuất weekly-source.md mới; thay nguồn và điều chỉnh bài của tuần kế. Không dùng notes/ tĩnh thay cho dữ liệu còn thiếu.',
-      '- **Lặp có chủ đích:** cụm nguồn được dùng lại xuyên tuần để luyện truy xuất; bối cảnh 2B/3A/3B đổi theo ngày. Không ghi cụm bổ sung là thẻ đã ôn.',
+      ...(isDual ? [] : ['- **Lặp có chủ đích:** cụm nguồn được dùng lại xuyên tuần để luyện truy xuất; bối cảnh 2B/3A/3B đổi theo ngày. Không ghi cụm bổ sung là thẻ đã ôn.']),
       '',
-      '| Cụm | Nguồn |',
+      isDual ? '| Plain Collocation | Chủ đề |' : '| Cụm | Nguồn |',
       '|---|---|',
-      ...[...new Set(week.days.flatMap(day => day.targets))].map(key => `| ${phrases[key].term} | ${phrases[key].source} |`),
+      ...(isDual
+        ? [...new Map(week.days.flatMap(d => (d.collocations || []).map(c => [c.phrase, c]))).values()]
+            .map(c => `| ${c.phrase} | ${c.domain === 'everyday' ? week.everydayTopic : week.topic} |`)
+        : [...new Set(week.days.flatMap(day => day.targets))].map(key => `| ${phrases[key].term} | ${phrases[key].source} |`)),
       ''
     ].join('\n'));
   }
